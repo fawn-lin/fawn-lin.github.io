@@ -1,283 +1,50 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>台股上漲股票</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台股報表總覽</title>
 <style>
-/* Layout: trading-terminal board — summary strip, market tabs, dense sortable quote table */
-:root{
-  --bg:#000; --panel:#0c0c0e; --line:#1f1f24; --fg:#e8e6e3; --muted:#8a8892;
-  --up:#ff4d4f; --up-dim:#3a1214; --dn:#2ecc71; --limit:#ff2d55; --accent:#f5c451;
-  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-  color-scheme:dark;
-}
-html,body{background:var(--bg);color:var(--fg)}
-body{font-family:var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
-.wrap{max-width:1560px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px}
-h1{margin:0;font-size:1.6rem;font-weight:700;letter-spacing:.02em;text-wrap:balance}
-h1 span{color:var(--up)}
-.meta{color:var(--muted);font-size:.82rem;font-family:var(--mono)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.stat{background:var(--panel);padding:14px 16px;display:flex;flex-direction:column;gap:4px;cursor:pointer;border:0;color:inherit;text-align:left;font:inherit}
-.stat:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.stat[aria-pressed="true"]{background:#141418;box-shadow:inset 0 -2px 0 var(--accent)}
-.stat .lbl{font-size:.78rem;color:var(--muted);letter-spacing:.08em}
-.stat .num{font-family:var(--mono);font-size:1.6rem;font-weight:600;color:var(--up);font-variant-numeric:tabular-nums}
-.stat .sub{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.tools input{flex:1 1 200px;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--fg);padding:9px 12px;font:inherit;border-radius:4px}
-.tools input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.chk{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--muted);font-size:.85rem;cursor:pointer}
-.chk input{accent-color:var(--up)}
-.count{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-left:auto}
-.tbl{overflow:auto;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);border:1px solid var(--line);overscroll-behavior:contain}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:1180px}
-th,td{padding:8px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
-th{position:sticky;top:0;z-index:2;box-shadow:inset 0 -1px 0 var(--line);background:var(--panel);color:var(--muted);font-weight:500;font-size:.78rem;letter-spacing:.06em;cursor:pointer;user-select:none}
-th:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-th.on{color:var(--accent)}
-th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
-td{font-family:var(--mono);font-size:.88rem}
-td.nm{font-family:var(--sans)}
-td.nm a{color:var(--fg);text-decoration:none;border-bottom:1px dotted #555}
-td.nm a:hover,td.nm a:focus-visible{color:var(--accent);border-color:var(--accent);outline:none}
-td.code{color:var(--muted)}
-td.up{color:var(--up)}
-td.dn{color:var(--dn)}
-td.na{color:#4a4950}
-td.ind{font-family:var(--sans);font-size:.8rem;color:var(--muted)}
-td.per{color:var(--muted);font-size:.78rem;border-left:1px solid var(--line)}
-td.pair .prev{color:var(--muted)}
-td.pair .arr{color:#4a4950;margin:0 6px}
-td.pair .up{color:var(--up)} td.pair .dn{color:var(--dn)}
-td.pair.turn{background:rgba(245,196,81,.10);box-shadow:inset 3px 0 0 var(--accent)}
-td.pair.turn .now{color:#14110a;background:var(--accent);padding:1px 6px;border-radius:3px;font-weight:600}
-.tag{font-family:var(--sans);font-size:.68rem;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 4px;margin-right:6px}
-tr.turnrow td.nm a{color:var(--accent);border-color:var(--accent)}
-th small{display:block;font-size:.68rem;letter-spacing:0;color:#5c5b63;margin-top:2px}
-th{vertical-align:bottom}
-th:nth-child(4),td:nth-child(4){text-align:left}
-th:nth-child(9),td:nth-child(9){border-left:1px solid var(--line)}
-.tools select{background:var(--panel);border:1px solid var(--line);color:var(--fg);padding:9px 10px;font:inherit;border-radius:4px;max-width:100%}
-.tools select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.mk{font-family:var(--sans);font-size:.72rem;padding:2px 6px;border:1px solid var(--line);color:var(--muted);border-radius:3px}
-tr.limit .pct{background:var(--limit);color:#fff;padding:2px 6px;border-radius:3px}
-tbody tr:hover{background:#101014}
-.bar{display:inline-block;height:6px;background:var(--up-dim);vertical-align:middle;margin-right:8px;position:relative;width:60px}
-.bar i{position:absolute;inset:0 auto 0 0;background:var(--up)}
-.inds{border:1px solid var(--line);background:var(--panel);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
-.inds-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
-.inds-head h2{margin:0;font-size:.95rem;font-weight:700;letter-spacing:.04em}
-.inds-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.72rem}
-.inds-legend span{display:inline-flex;align-items:center;gap:6px}
-.sw{display:inline-block;width:12px;height:8px}
-.sw-all{background:var(--up-dim)} .sw-lim{background:var(--up)}
-.lnk{margin-left:auto;background:none;border:0;color:var(--accent);font:inherit;font-size:.8rem;cursor:pointer;padding:2px 0}
-.lnk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.inds-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:2px 28px}
-.irow{display:grid;grid-template-columns:8.2em minmax(0,1fr) auto;align-items:center;gap:10px;padding:5px 6px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:3px;min-width:0}
-.irow:hover{background:#141418}
-.irow:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.irow[aria-pressed="true"]{background:#1c1a10;box-shadow:inset 2px 0 0 var(--accent)}
-.irow .in{font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.irow .ib{height:8px;background:#141417;position:relative}
-.irow .ib i,.irow .ib b{position:absolute;inset:0 auto 0 0}
-.irow .ib i{background:var(--up-dim)} .irow .ib b{background:var(--up)}
-.irow .iv{font-family:var(--mono);font-size:.76rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.irow .iv em{font-style:normal;color:var(--fg);font-weight:600}
-.irow .iv .lm{color:var(--limit)}
-footer{color:var(--muted);font-size:.78rem;line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
-@media (max-width:560px){.stat .num{font-size:1.25rem}.bar{display:none}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-/* fit table to viewport: readable font, tight spacing, no horizontal scrollbar */
-.tbl{overflow-x:auto;overflow-y:auto}
-table{min-width:0;width:100%}
-th,td{padding:6px 4px;font-size:13px}
-th{white-space:normal;line-height:1.25;font-size:12px;letter-spacing:0}
-th small{font-size:10.5px}
-td.nm,td.ind{white-space:normal;line-height:1.3}
-td.ind{font-size:12px;min-width:4.5em}
-td.per{font-size:12px}
-.mk{font-size:11px;padding:1px 3px}
-td.pair .arr{margin:0 2px}
-.tag{margin-right:3px;padding:0 3px}
-tr.limit .pct{padding:1px 4px}
-.bar{display:none}
-@media (min-width:1700px){.bar{display:inline-block;width:40px}}
-@media (max-width:1000px){td.pair{white-space:normal;line-height:1.3} td.pair .prev,td.pair>span:last-child{display:block} td.pair .arr{display:none} td.pair .tag{display:inline-block;margin:0 0 2px}}
-@media (max-width:1100px){th:nth-child(1),td:nth-child(1){display:none} th,td{padding:5px 3px}}
-@media (max-width:900px){th:nth-child(4),td:nth-child(4),th:nth-child(12),td:nth-child(12){display:none} th,td{font-size:12px} th{font-size:11px}}
-@media (max-width:640px){th:nth-child(6),td:nth-child(6),th:nth-child(8),td:nth-child(8){display:none} th small{display:none} td.pair .tag{display:none} td.nm{min-width:3.5em}}
-@media (max-width:420px){th,td{font-size:11px;padding:4px 2px} th{font-size:10px} td.code{font-size:10px} .tbl{margin:0 -8px} th:nth-child(11),td:nth-child(11),th:nth-child(13),td:nth-child(13){display:none}}
-/* sticky header pinned to the viewport while the whole page scrolls */
-.tbl{overflow:visible!important;max-height:none!important}
-table{border-collapse:separate;border-spacing:0}
-th{top:env(safe-area-inset-top,0px);z-index:5;box-shadow:inset 0 -1px 0 var(--line),0 4px 8px -4px rgba(0,0,0,.8)}
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b0d10;color:#e6e8eb;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+  main{max-width:880px;margin:0 auto;padding:40px 20px 56px}
+  h1{font-size:28px;margin:0 0 6px;letter-spacing:.02em}
+  .sub{color:#9aa1ab;margin:0 0 36px;font-size:14px}
+  h2{font-size:14px;font-weight:600;color:#9aa1ab;letter-spacing:.08em;margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid #23272e}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  a.card{display:block;background:#15181d;border:1px solid #23272e;border-radius:12px;padding:18px 18px 16px;color:inherit;text-decoration:none;transition:border-color .15s,background .15s}
+  a.card:hover,a.card:focus-visible{border-color:#e5484d;background:#1a1e24;outline:none}
+  .t{font-size:17px;font-weight:600;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px}
+  .t::after{content:"→";color:#5c636e}
+  a.card:hover .t::after{color:#e5484d}
+  .d{font-size:13px;color:#9aa1ab;margin:0}
+  .when{display:inline-block;margin-top:10px;font-size:12px;color:#ff8a8d;background:#2a1517;border-radius:999px;padding:2px 10px}
+  .when.manual{color:#9aa1ab;background:#1f2329}
+  footer{margin-top:44px;font-size:12px;color:#5c636e}
 </style>
+</head>
+<body>
+<main>
+  <h1>台股報表總覽</h1>
+  <p class="sub">點選報表進入。每日報表於交易日自動更新；主題頁不定期更新。</p>
 
-<div class="wrap">
-  <header>
-    <div>
-      <h1>台股上漲股票 <span>▲</span></h1>
-      <div class="meta" id="tdate">上市 / 上櫃 / 興櫃</div>
-    </div>
-    <div class="meta">紅色為上漲（台股慣例）· 點股票名稱開啟玩股網技術分析</div>
-  </header>
-
-  <div class="stats" id="stats"></div>
-
-  <section class="inds" aria-labelledby="indsH">
-    <div class="inds-head">
-      <h2 id="indsH">產業分布</h2>
-      <span class="meta" id="indsSum"></span>
-      <button type="button" id="indsMore" class="lnk" aria-expanded="false">顯示全部產業</button>
-    </div>
-    <div class="inds-legend meta"><span><i class="sw sw-all"></i>上漲檔數</span><span><i class="sw sw-lim"></i>其中漲停</span><span>點產業可篩選下方表格</span></div>
-    <div class="inds-list" id="indsList"></div>
-  </section>
-
-  <div class="tools">
-    <input id="q" type="search" placeholder="搜尋代號或名稱" aria-label="搜尋代號或名稱">
-    <select id="ind" aria-label="產業別"></select>
-    <label class="chk"><input id="lim" type="checkbox"> 只看漲停（≥9.5%）</label>
-    <label class="chk"><input id="turn" type="checkbox"> 只看 EPS 轉虧為盈（<span id="turnN"></span> 檔）</label>
-    <span class="count" id="count"></span>
+  <h2>每日更新</h2>
+  <div class="grid">
+    <a class="card" href="brief/"><p class="t">每日財經晨報</p><p class="d">美日韓台股、VIX、台股個股新聞、國際市場與今日關注</p><span class="when">平日 08:20</span></a>
+    <a class="card" href="gainers/"><p class="t">台股上漲股票</p><p class="d">上市、上櫃、興櫃當日上漲股，含產業、營收、季線、EPS 轉盈</p><span class="when">交易日 21:10</span></a>
+    <a class="card" href="growth/"><p class="t">台股雙成長選股</p><p class="d">最新季報六項全成長且月營收雙增，含籌碼與大戶持股</p><span class="when">交易日 21:30</span></a>
   </div>
 
-  <div class="tbl">
-    <table>
-      <thead><tr id="hd"></tr></thead>
-      <tbody id="tb"></tbody>
-    </table>
+  <h2>主題選股</h2>
+  <div class="grid">
+    <a class="card" href="yield/"><p class="t">台股殖利率排行</p><p class="d">上市、上櫃、興櫃與 ETF 殖利率排行</p><span class="when manual">不定期更新</span></a>
+    <a class="card" href="pqc/"><p class="t">資安與 PQC 概念股</p><p class="d">台股資安、後量子密碼 PQC／PUF 概念股分類</p><span class="when manual">不定期更新</span></a>
+    <a class="card" href="robot/"><p class="t">台股陸股機器人概念股</p><p class="d">台股與陸股機器人概念股及相關 ETF</p><span class="when manual">不定期更新</span></a>
+    <a class="card" href="satellite/"><p class="t">低軌衛星概念股</p><p class="d">低軌衛星供應鏈相關台股</p><span class="when manual">不定期更新</span></a>
   </div>
 
-  <footer>
-    資料來源：臺灣證券交易所每日收盤行情（不含 ETF、權證）、證券櫃檯買賣中心上櫃每日收盤行情、興櫃股票當日行情表。<br>
-    上市、上櫃以收盤價與前日收盤比較；興櫃無漲跌停限制，以「日均價」對比「前日均價」判定漲跌，並排除當日首日掛牌、無前日均價者。成交量單位為張（千股）。<br>
-    產業別、月增 %、年增 %：公開資訊觀測站／櫃買中心每月營業收入彙總，採最新已公布月份（目前為 <span id="revym"></span>營收）。月增為與上月比較，年增為與去年同月比較；營收基期極小的公司增減幅會異常放大。<br>
-    距季線 %：(交易日收盤 − 近 60 個交易日收盤平均) ÷ 60 日均價。採未還原權值的收盤價，無成交日沿用前一日收盤；興櫃以日均價計算。上市未滿 60 日，或期間因面額變更、減資等出現價格斷層者，顯示「—」。<br>
-    毛利率、EPS：公開資訊觀測站綜合損益表彙總。上市櫃取各公司最新已公布季報的「單季」數字，與去年同季比較（財報期欄標示，例如 26Q2 = 2026 年第 2 季）；單季由累計數相減而得。興櫃公司只需公布半年報與年報，故比較最新半年度或年度累計數（例如 26H1）。毛利率＝營業毛利淨額 ÷ 營業收入；金融保險業無毛利率。紅色表示較去年同期改善；金色底「轉盈」表示 EPS 由去年同期的負值轉為正值，股票名稱也會改用金色。<br>
-    產業分布：依交易所／櫃買中心官方產業別統計（上櫃「金融業」併入「金融保險業」），隨上方市場切換；電子相關指半導體、電腦及週邊、光電、通信網路、電子零組件、電子通路、資訊服務、其他電子與數位雲端。<br>
-    <span id="upd"></span>僅供參考，不構成投資建議。
-  </footer>
-</div>
-
-<script>
-const DATA = {"twse":[["1210","大成",52.7,0.2,0.38,2817,"食品工業",2.75,12.09,2.62,"115Q3",14.85,13.89,0.93,1.09],["1232","大統益",176,4,2.33,552,"食品工業",4.2,41.97,10.63,"115Q3",12.89,14.11,1.91,3.32],["1236","宏亞",26.85,0.05,0.19,64,"食品工業",20.2,13.81,2.83,"115Q3",28.21,29.07,0.29,0.42],["1341","富林-KY",63,0.2,0.32,11,"塑膠工業",-10.55,7.78,5.63,"115Q3",21.66,18.29,0.79,0.8],["1465","偉全",10.15,0.1,1,116,"紡織纖維",-1.38,59.26,-10.01,"115Q3",-8.9,-3.05,0.21,-0.1],["1476","儒鴻",394,5,1.29,2242,"紡織纖維",2.61,20.66,18.19,"115Q3",28.66,31.18,6.02,6.35],["1623","大東電",170,1.5,0.89,296,"電器電纜",-12.13,10.5,-1.48,"115Q3",14.87,10.63,2.91,1.15],["1707","葡萄王",77.1,0.7,0.92,448,"生技醫療業",37.32,-5.91,-5.63,"115Q3",73.59,71.37,2,1.43],["1786","科妍",42.7,0.6,1.43,599,"生技醫療業",3.99,1.52,-1.11,"115Q3",69.59,69.66,0.81,0.32],["1795","美時",129.5,6,4.86,9726,"生技醫療業",41.3,184.88,-14.96,"115Q3",57.32,47.45,5.53,-0.47],["1817","凱撒衛",39.8,0.3,0.76,91,"玻璃陶瓷",16.55,24.59,-0.32,"115Q3",36.5,36.99,1.21,1.13],["2008","高興昌",30.05,0.05,0.17,39,"鋼鐵工業",11.14,63.37,-1.93,"115Q3",17.16,15.03,0.3,0.29],["2029","盛餘",21.3,0.3,1.43,580,"鋼鐵工業",21.96,37.01,0.2,"115Q3",6.06,13.3,-0.06,0.72],["2109","華豐",14.15,0.15,1.07,243,"橡膠工業",8.6,17.67,-0.21,"115Q3",19.2,18.97,0.27,0.25],["2207","和泰車",540,10,1.89,623,"汽車工業",19.63,36.9,2.43,"115Q3",null,null,10.03,10.29],["2359","所羅門",102,2,2,44962,"其他電子業",39.56,44.12,-5.4,"115Q3",24.28,20.44,1.03,0.35],["2380","虹光",11.05,0.3,2.79,65,"電腦及週邊設備業",10.91,-34.2,-23.29,"115Q3",24.57,19.85,-0.26,-1.46],["2424","隴華",9.86,0.01,0.1,20,"通信網路業",68.71,147.84,-8.46,"115Q3",-6.17,-2.98,-0.6,-0.34],["2886","兆豐金",46.75,0.3,0.65,19629,"金融保險業",-19.35,-13.87,-8.72,"115Q3",null,null,0.68,0.77],["3018","隆銘綠能",7.78,0.34,4.57,28,"其他電子業",-3.29,-22.34,-21.05,"115Q3",-24.03,-6.41,-1.6,-0.25],["3045","台灣大",128,1.5,1.19,12861,"通信網路業",62.16,19.73,1.11,"115Q3",21.31,21.56,1.19,1.4],["3593","力銘",5.59,0.09,1.64,21,"電子零組件業",-18,-23.71,-36.23,"115Q3",3.35,-11.57,-1.04,-0.86],["4155","訊映",17.4,0.65,3.88,1474,"生技醫療業",6.47,44.64,9.57,"115Q3",34.9,35.48,0.6,0.71],["4169","泰宗",107,1.5,1.42,170,"生技醫療業",4.6,2.29,-17.52,"115Q3",45.19,47.41,0.13,0.14],["4178","永笙-KY",13.5,0.95,7.57,386,"生技醫療業",52.88,65.48,-13.8,"115Q3",29.32,26.7,-0.22,-0.21],["4441","振大環球",181,1.5,0.84,127,"紡織纖維",-34.56,-15.93,5.67,"115Q3",23.26,27.97,6.14,6.98],["4943","康控-KY",5.55,0.07,1.28,16,"電子零組件業",21.34,36.97,-12.73,"115Q3",0.08,-4.62,0.42,0.36],["5258","虹堡",47.2,1.4,3.06,1029,"電腦及週邊設備業",21.83,18.56,13.66,"115Q3",36.14,31.47,1.26,1.38],["6183","關貿",99.7,9,9.92,912,"資訊服務業",34.71,36.12,10.21,"115Q3",45.84,45.47,1.21,1.56],["6464","台數科",76,1,1.33,54,"其他",1.1,-2.93,-0.48,"115Q3",49.23,50.92,1.36,1.22],["6550","北極星藥業-KY",14.6,1.3,9.77,2935,"生技醫療業",8.89,-25.78,null,"115Q3",-300.61,-1020.01,-0.89,-0.67],["6598","ABC-KY",21.9,0.15,0.69,92,"生技醫療業",87.4,129.93,-15.35,"115Q3",63.41,59.03,-0.33,-0.19],["6614","資拓宏宇",55.9,5,9.82,8437,"數位雲端",167.03,189.78,43.18,"115Q3",12.13,7.49,0.41,-0.2],["6743","安普新",35.3,3.05,9.46,3893,"其他電子業",5.01,97,11.97,"115Q3",21.61,23.57,0.79,1.43],["6947","台鎔科技",50.9,0.5,0.99,661,"綠能環保",-2.13,-0.49,-18.13,"115Q3",null,28.97,null,0.06],["7791","皇家可口",41.35,0.55,1.35,51,"食品工業",-10.61,3.49,-15.56,"115Q3",33.77,32.44,1.3,0.91],["7799","禾榮科",512,8,1.59,2811,"生技醫療業",-52.3,-33.59,11.44,"115Q3",-56.54,-827.85,-1.63,-0.73],["7823","奧義賽博-KY創",82.2,2.5,3.14,789,"數位雲端",18.99,6.82,8.87,"115Q3",null,78.86,null,-0.55],["7827","漢康-KY創",87.4,3.8,4.55,334,"生技醫療業",null,null,-31.68,"115Q3",100,6.5,0.59,-2.63],["7867","特力屋",44.1,0.5,1.15,380,"居家生活",-7.61,-9.88,null,"115Q3",null,39.56,null,0.52],["8101","華冠",9.39,0.7,8.06,4,"通信網路業",-29.23,5.08,-4.22,"115Q3",23.54,13.53,-0.83,-0.55],["8443","阿瘦",10,0.13,1.32,11,"貿易百貨",-11.03,-31.44,-6.96,"115Q3",55.91,52.45,-0.65,-0.82],["8466","美吉吉-KY",19.25,0.1,0.52,139,"其他",-20.07,-7.36,28.85,"115Q3",9.83,5.3,-0.23,-1.16],["8478","東哥遊艇",112,10,9.8,333,"運動休閒",137.11,84.62,-10.3,"115Q3",36.59,34.37,5.42,0.76],["9935","慶豐富",20.25,0.1,0.5,1170,"居家生活",3.23,9.14,6.99,"115Q3",26.3,31.14,0.71,0.75]],"tpex":[["1259","安心",75,1.3,1.76,92,"觀光餐旅",-2.33,4.84,12.19,"115Q3",22.66,23.64,0.1,0.65],["1264","德麥",245,2.5,1.03,19,"食品工業",5.8,2.93,-0.04,"115Q3",32.94,34.78,5.66,6.51],["1294","漢田生技",50.7,0.1,0.2,96,"食品工業",4.56,-10.06,6.59,"115Q3",35.14,28.5,1.02,0.61],["1584","精剛",17.1,0.15,0.88,547,"其他",-0.86,3.02,-0.32,"115Q3",8.41,16.47,0.19,0.21],["1591","駿吉-KY",44.6,0.95,2.18,1331,"電機機械",-31.19,487.11,25.3,"115Q3",-1.43,39.26,-0.75,0.12],["1780","立弘",24.05,0.05,0.21,31,"食品工業",-14.82,34.02,-0.47,"115Q3",36.31,38.73,0.67,0.36],["1781","合世",7.5,0.03,0.4,19,"生技醫療業",30.98,-33.76,-17.38,"115Q3",15.33,12.8,-0.38,-0.44],["1799","易威",31.7,2.5,8.56,3335,"生技醫療業",5.53,9.92,20.57,"115Q3",49.7,42.31,0.05,0.09],["2067","嘉鋼",3.28,0.1,3.14,5,"電機機械",-14.38,-19.15,-24.24,"115Q3",-2.04,-1.88,-1.03,-2.67],["2221","大甲",126.5,3,2.43,13084,"其他",23.57,96.98,-10.1,"115Q3",18.6,30.1,0.58,2.04],["2235","謚源",31.2,0.8,2.63,2,"電機機械",-20.69,-1.43,5.76,"115Q3",16.36,16.53,0.55,0.2],["2249","湧盛",60,0.1,0.17,48,"電機機械",194.87,-21.47,null,"115Q3",null,24.16,null,1.15],["2724","藝舍-KY",10.7,0.45,4.39,17,"其他",27.18,73.88,-7.82,"115Q3",-3.56,28.21,-0.25,0.01],["2756","聯發國際",63.7,0.5,0.79,13,"觀光餐旅",-6.35,-28.34,1,"115Q3",51.43,52.5,1.5,0.98],["2926","誠品生活",29,1.1,3.94,8,"文化創意業",2.21,6.59,-1.64,"115Q3",38.48,37.71,0.11,0.15],["2938","床的世界",16.75,1.45,9.48,27,"居家生活",-16.31,-15.46,null,"115Q3",null,68.31,null,0.27],["2941","米斯特",21.9,0.15,0.69,24,"居家生活",9.48,-17.78,-22.38,"115Q3",63.98,64.25,0.69,-0.2],["2947","振宇五金",59.3,0.1,0.17,38,"居家生活",-5.53,1.59,4.69,"115Q3",38.86,40.73,0.81,1.13],["3118","進階",29.15,0.3,1.04,46,"生技醫療業",25.06,-1.74,-4.21,"115Q3",38.43,32.14,0.83,0.47],["3158","嘉實",84.5,0.4,0.48,10,"資訊服務業",27.24,35.75,0.77,"115Q3",64.37,67.22,1.59,2.38],["3224","三顧",29.85,0.05,0.17,58,"電子通路業",14.57,130.41,-2.18,"115Q3",12.17,11.54,-0.23,0.03],["3232","昱捷",17.1,0.2,1.18,50,"電子通路業",-0.99,23.63,-10.73,"115Q3",20.49,17.6,0.32,0.16],["3285","微端",65.5,5.9,9.9,1902,"其他電子業",30.13,333.12,38.94,"115Q3",28.36,30.13,0.55,0.6],["3521","台鋼建設",10.45,0.25,2.45,66,"建材營造",340,-92.95,-7.85,"115Q3",-1.14,-2464.86,0.21,-0.21],["3564","其陽",60.1,5.4,9.87,11781,"通信網路業",-6.4,24.49,11.22,"115Q3",22.79,30.51,0.18,0.5],["3570","大塚",175.5,1,0.57,356,"資訊服務業",9.99,82.88,4.21,"115Q3",28.54,26.58,3.31,4.46],["3594","磐儀",41.9,1.4,3.46,2119,"電腦及週邊設備業",24.49,60.76,-2.54,"115Q3",35.21,32.46,0.36,0.45],["3632","研勤",13.9,0.85,6.51,14,"通信網路業",36.41,12.1,null,"115Q3",55.36,48.68,-0.16,-0.42],["3684","榮昌",46.4,1.15,2.54,62,"通信網路業",3.58,57.72,-7.84,"115Q3",32.6,30.13,1.32,0.81],["3685","元創精密",35.2,0.85,2.47,3886,"電機機械",63.56,21.25,10.45,"115Q3",20.93,26.51,0.05,0],["3687","歐買尬",41.5,0.4,0.97,25,"數位雲端",9.64,8.15,-22.16,"115Q3",40.28,39.58,3.55,0.51],["4127","天良",35.95,0.2,0.56,51,"生技醫療業",8.93,8.07,-8.15,"115Q3",54.85,60.04,0.51,-0.59],["4154","樂威科-KY",10,0.31,3.2,1,"其他",2.52,172.21,-11.33,"115Q3",-28.54,14.87,-0.3,-0.14],["4168","醣聯",20.55,1,5.12,530,"生技醫療業",252.87,null,0.5,"115Q3",65.42,33.36,-0.55,-0.51],["4174","浩鼎",106,6.4,6.43,4819,"生技醫療業",274.64,7.8,89.75,"115Q3",-211.59,-329.54,-1.78,-1.88],["4192","杏國",14.85,0.2,1.37,10,"生技醫療業",10.98,-16.52,-12.8,"115Q3",116.14,64.09,-0.23,-0.29],["4198","欣大健康",59.6,1.4,2.41,343,"生技醫療業",4.17,38.74,23.69,"115Q3",34.85,36.35,-0.5,-0.37],["4304","勝昱",12.5,0.2,1.63,11,"塑膠工業",-9.18,-4.08,-21.77,"115Q3",15.28,7.21,-0.14,-0.34],["4406","新昕纖",9.69,0.15,1.57,3,"紡織纖維",-57.64,-89.52,-3,"115Q3",-12.55,-3.18,-0.18,-0.19],["4419","皇家美食",46.6,0.3,0.65,5,"觀光餐旅",-0.06,-2.23,-0.18,"115Q3",24.11,23.31,-0.45,-0.5],["4442","竣邦-KY",52,0.6,1.17,22,"紡織纖維",10.31,56.34,-1.41,"115Q3",29.18,26.34,0.98,1.79],["4523","永彰",20.7,0.3,1.47,199,"電機機械",127.78,325.79,-8.67,"115Q3",-242.05,16.26,29.53,-0.17],["4527","方土霖",41,0.45,1.11,12,"電機機械",6.41,-22.08,-3.78,"115Q3",25.32,21.45,0.61,0.76],["4529","淳紳",2.82,0.01,0.36,43,"其他",-10.52,488.13,-10.77,"115Q3",65.45,39.45,-0.18,-0.18],["4563","百德",56.5,3.1,5.81,539,"電機機械",64.53,54.36,9.56,"115Q3",26.93,33.74,0.19,0.41],["4745","合富-KY",10.6,0.45,4.43,85,"生技醫療業",71.25,70.34,-2.99,"115Q3",15.03,19.86,-0.42,-0.49],["4924","欣厚-KY",15.2,1.35,9.75,111,"綠能環保",-40.07,-25.61,-7.05,"115Q3",22.09,20.24,0.47,-0.26],["4950","金耘國際",15.2,0.2,1.33,16,"鋼鐵工業",-2.3,48.3,-2.57,"115Q3",15.81,19.85,-0.23,0.39],["5009","榮剛",28.9,0.8,2.85,1937,"鋼鐵工業",14.16,33.68,-7.01,"115Q3",19.09,24,0.3,0.51],["5013","強新",42.65,0.95,2.28,2681,"鋼鐵工業",-2.69,11.41,-11.18,"115Q3",13.13,18.39,0.41,1.4],["5278","尚凡*",23.4,0.1,0.43,100,"數位雲端",78.88,28.14,-1.46,"115Q3",56.81,56.61,0.19,0.63],["5321","美而快",45.8,3.3,7.76,490,"數位雲端",5.43,73.71,-18.45,"115Q3",51.68,47.36,0.01,1.75],["5364","力麗店",6.47,0.02,0.31,38,"觀光餐旅",-10.72,-72.27,-18.14,"115Q3",20.13,26.76,-0.12,-3.04],["5455","昇益",30.7,0.6,1.99,1,"建材營造",-93.86,36535.5,1.62,"115Q3",9.18,28.94,-0.09,3.9],["5475","德宏",164.5,12,7.87,18476,"電子零組件業",4.71,357.28,-7.63,"115Q3",21.46,46.25,0,2.25],["5490","同亨",42.1,0.55,1.32,5385,"電腦及週邊設備業",50.7,56.97,57.15,"115Q3",42.55,47.27,0.4,1.07],["5543","桓鼎-KY",26.4,1,3.94,3,"建材營造",17.62,-14.14,2.2,"115Q3",11.86,14.9,-0.55,0],["5704","老爺知",20.6,0.1,0.49,16,"觀光餐旅",14.25,34.47,-4.9,"115Q3",39.69,-34.07,0.31,-0.74],["5905","南仁湖",6.7,0.02,0.3,1062,"觀光餐旅",-18.78,-19.38,-0.93,"115Q3",72.36,60.96,-0.03,0.1],["6103","合邦",29,0.1,0.35,4,"半導體業",0.52,-13.6,-13.56,"115Q3",17.34,-2.77,0.4,-0.34],["6150","撼訊",88,2.8,3.29,18354,"電腦及週邊設備業",47.12,84.94,25.54,"115Q3",7.8,13.15,0.54,1.56],["6161","捷波",50.6,1.6,3.27,1054,"電腦及週邊設備業",-8.47,-7.52,8.34,"115Q3",30.14,39.68,0.82,1.12],["6195","詩肯",27.35,0.05,0.18,4,"居家生活",-10.81,5.51,-0.37,"115Q3",55.58,57.27,0.07,0.13],["6221","晉泰",41.45,3.75,9.95,10876,"資訊服務業",70.48,182.74,17.62,"115Q3",19.22,18.75,0.19,0.43],["6241","鑫永洋",17.4,1.55,9.78,202,"通信網路業",47.45,84.11,10.02,"115Q3",13.04,13.79,0.04,0.36],["6276","安鈦克",16.95,0.85,5.28,1,"電腦及週邊設備業",36.39,-43.33,1.35,"115Q3",21.57,20.15,0.25,-0.26],["6423","億而得",92,7,8.24,956,"半導體業",-68.14,100.22,13.79,"115Q3",96.12,98.75,0.31,0.89],["6425","易發",74.3,5.9,8.63,5403,"電機機械",67.34,423.7,4.26,"115Q3",28.56,30.08,-0.57,0.51],["6516","勤崴國際",53.5,0.2,0.38,91,"資訊服務業",-6.89,-25.02,-2.82,"115Q3",54.15,55.04,0.22,0.51],["6556","勝品",64.5,2.2,3.53,39,"光電業",38.29,6.13,4.01,"115Q3",29.58,40.21,1.84,2.35],["6590","普鴻",169.5,15,9.71,1164,"資訊服務業",4.31,14.08,108.99,"115Q3",48.46,46.93,1.12,0.89],["6616","特昇-KY",7.09,0.14,2.01,12,"居家生活",-9.23,3.08,-12.87,"115Q3",11.9,16.04,-0.04,0.11],["6752","叡揚",115,6.5,5.99,1400,"資訊服務業",8.21,-2.03,22.56,"115Q3",50.51,50.53,1.4,1.92],["6762","達亞",115,1,0.88,16,"生技醫療業",-12.28,-13.69,-21.34,"115Q3",27.06,37.11,0.29,1.25],["6767","台微醫",20.2,0.2,1,26,"生技醫療業",16.12,67.04,-12.39,"115Q3",79.75,78.63,0.09,-0.05],["6844","諾貝兒",53,0.3,0.57,11,"生技醫療業",-7.47,-5.83,-4.48,"115Q3",34.42,31.77,0.35,2.74],["6865","偉康科技",46.5,1.1,2.42,378,"數位雲端",-24.25,-42.86,52.05,"115Q3",48.28,39.87,0.51,-0.52],["6872","浩宇生醫",17.5,0.05,0.29,40,"生技醫療業",-7.62,-18.97,-9.87,"115Q3",20.32,-18.36,-0.5,-0.51],["6875","國邑*",28.05,0.05,0.18,126,"生技醫療業",2829.83,1.49,4.7,"115Q3",16.69,10.39,-0.35,-0.92],["6899","創為精密",41.95,0.9,2.19,2,"光電業",-26.19,-5.59,-9.91,"115Q3",37.33,33.84,1.26,0.67],["6938","藍新資訊",98.2,8.9,9.97,788,"資訊服務業",25.9,41.79,null,"115Q3",null,30.14,null,1.56],["6971","惠民實業",20.9,0.1,0.48,4,"綠能環保",21.22,-18.07,-11.29,"115Q3",11.61,9.66,0.74,0.34],["7703","銳澤",149,1,0.68,63,"其他電子業",31.55,47.63,-11.79,"115Q3",21.92,18.99,1.94,2.01],["7738","東聯互動",149,0.5,0.34,6,"數位雲端",-4.09,28.97,-5.05,"115Q3",56.96,57.23,4.2,3.96],["7814","海昌生技",26.35,0.7,2.73,15,"生技醫療業",82.15,-14.13,-3.93,"115Q3",71.15,71.68,0.08,0.13],["8067","志旭",11.9,0.4,3.48,1,"電子通路業",-0.71,-15.27,-0.09,"115Q3",44.53,39.62,0.82,-0.12],["8085","福華",11.1,0.25,2.3,92,"其他電子業",-8.67,-22.23,-14.46,"115Q3",5.5,2.24,0.32,-0.12],["8088","品安",36.1,2.55,7.6,7037,"半導體業",301.81,248.24,-5.25,"115Q3",8.9,8.77,0.43,0.55],["8093","保銳",22.6,0.2,0.89,6,"電子零組件業",-28.31,-11.95,-8.75,"115Q3",28.31,14.79,-0.44,-0.03],["8097","常珵",49.4,0.1,0.2,128,"通信網路業",137.02,254.79,2.47,"115Q3",-8.5,2.99,0,-0.38],["8272","全景軟體",125.5,0.5,0.4,1344,"資訊服務業",24.74,-3.22,56.92,"115Q3",68.98,68.09,0.98,0.91],["8401","白紗科",21.95,0.1,0.46,27,"其他",7.56,12.98,-1.3,"115Q3",30.85,30.74,0.55,0.59],["8423","保綠-KY",17.3,0.05,0.29,11,"綠能環保",-17.03,-23.66,-2.43,"115Q3",27.59,31.08,0.22,0.29],["8440","綠電",18.3,0.05,0.27,116,"綠能環保",2.34,42.47,-4.81,"115Q3",7.72,18.17,0.08,0.45],["8477","創業家",14.95,1.2,8.73,257,"數位雲端",320,288.69,13.98,"115Q3",10.32,7.87,-0.16,-0.06],["8905","裕國",37.4,0.6,1.63,3,"其他",-0.97,30.71,5.4,"115Q3",7.59,9.78,0.09,0.21],["8924","大田",37.1,0.45,1.23,52,"運動休閒",-21.55,-47.07,-14.18,"115Q3",19.24,3.61,1.7,-1.09],["8937","合騏*",24.2,1.35,5.91,274,"其他",-32.46,1460.17,0.8,"115Q3",-95.61,32.77,0.23,-0.13],["9962","有益",9.92,0.03,0.3,66,"鋼鐵工業",79.23,125.89,0.18,"115Q3",3.06,7.67,-0.08,0.18]],"emg":[["1269","乾杯",47.72,0.06,0.13,18.27,"觀光餐旅",-3.87,-9.36,-9.2,"115H1",45.83,46.41,-0.48,0.42],["1293","利統",19.6,0.04,0.2,0,"食品工業",-24.19,-12.61,-12.06,"115H1",35.41,31.12,0.87,0.43],["1594","日高",6.4,0.52,8.84,0,"電機機械",-17.68,-13.55,-11.45,"115H1",9.35,3.7,-0.26,-0.14],["2644","中信造船",67.76,0.56,0.83,125.86,"航運業",1.33,-42.02,-5.69,"115H1",6.1,6.41,0.05,0.26],["2741","老四川",17.05,0.16,0.95,0.03,"觀光餐旅",-7.34,-3.19,-9.47,"115H1",39.85,41.15,0.22,0.53],["3194","圓方科技",24.4,0.1,0.41,2.01,"資訊服務業",-48.44,-14.69,-17.97,"115H1",null,43.78,null,1.31],["4115","善德生技",6.67,0.11,1.68,4.18,"生技醫療業",17.78,5.34,-4.53,"115H1",10.99,16.95,-0.33,0.04],["4170","鑫品生醫",10.35,0.28,2.78,9,"生技醫療業",-8.57,59.93,-9.59,"115H1",42.14,35.27,0.09,0.59],["4570","傑生",69.69,0.52,0.75,7,"電機機械",2.28,20.18,-0.64,"115H1",43.37,40.48,0.5,1.18],["6473","美賣*",6.95,0.01,0.14,448.99,"數位雲端",14.34,1353.18,2.85,"115H1",58.38,3.2,-0.56,-0.68],["6555","榮炭",9.18,0.04,0.44,39,"電子零組件業",19.64,-15.41,-20.11,"115H1",0.3,3.78,-1.52,-2.51],["6565","物聯",26.44,4.54,20.73,1874.94,"數位雲端",-6.54,57.89,66.39,"115H1",45.26,57.64,0.32,0.77],["6586","醣基",74.77,1.43,1.95,510.54,"生技醫療業",0,3.23,-18.67,"115H1",70.51,59.43,-0.55,-0.45],["6595","光禹國際",29.97,0.26,0.88,288.01,"文化創意業",-19.48,-19.63,2.1,"115H1",44.31,47.05,0.08,0.12],["6622","百聿數碼",7.98,0.23,2.97,19,"文化創意業",157.86,1516.79,2.41,"115H1",16.64,10.8,-0.42,0.44],["6638","沅聖",40.75,0.09,0.22,1,"電腦及週邊設備業",27.52,-19.46,-4.01,"115H1",18.51,20.65,-9.78,2.54],["6723","傑智環境",22.6,0.26,1.16,4,"綠能環保",73.84,-10.56,-19.21,"115H1",26.65,28.41,2.31,0.79],["6775","穎台科技",21.13,0.34,1.64,123.43,"光電業",-11.58,-6.94,-33.01,"115H1",17.9,17.93,-1.73,0.41],["6848","拉法醫",19.16,0.29,1.54,8.8,"生技醫療業",17.59,61.54,-5.11,"115H1",46.91,46.65,0.86,0.61],["6850","光鼎生技",25.01,0.55,2.25,8,"生技醫療業",8.49,-4.44,-13.43,"115H1",63.36,63.39,0.17,0.38],["6867","坦德科技",20.85,0.45,2.21,0.01,"光電業",27.31,-33.73,-10.84,"115H1",27.81,35.67,-0.81,1.09],["6882","甲尚",15.59,1.22,8.49,157.96,"資訊服務業",59.13,-15.18,7.03,"115H1",87.55,85.28,-1.09,-1.33],["6892","台寶生醫",27.62,0.26,0.95,266.54,"生技醫療業",-50.1,3.35,4.88,"115H1",68.92,51.27,-2.28,-2.04],["6911","群運",23.95,0.6,2.57,8.9,"其他",14.08,-7.8,-9.53,"115H1",31.38,26.75,0.86,0.43],["6912","益鈞環科*",6.96,0.03,0.43,48.01,"綠能環保",20.33,40450,-23.12,"115H1",-6057.84,-1297.65,-0.38,-0.44],["6950","科科科技-KY",20.12,0.11,0.55,10.4,"數位雲端",2.72,35.18,-15.48,"115H1",null,36.11,null,0.47],["6977","聯純",161.17,8.85,5.81,112.21,"綠能環保",47.66,113.38,-10.88,"115H1",19.06,19.74,7.73,3.29],["6984","ACpay",12.56,0.98,8.46,9.26,"數位雲端",0.9,44.08,3.45,"115H1",32.08,29.78,0.36,0.01],["7443","凡事康",8.71,0.15,1.75,2,"其他",-29.35,-9.27,4.42,"115H1",20.54,18.06,0.24,-0.06],["7516","清淨海",7.06,0.04,0.57,2.02,"其他",33.11,13.04,-8.56,"115H1",24.51,27.07,0.27,0.16],["7578","利百景",25.17,0.17,0.68,62.22,"其他",64.25,166.01,14.17,"115H1",22.93,12.25,0.07,0.03],["7724","諾亞克",14.5,0.17,1.19,11,"生技醫療業",12.79,0,4.23,"115H1",25.9,22.4,-0.15,-0.69],["7759","視航生醫",51.54,0.53,1.04,109.17,"生技醫療業",null,null,4.66,"115H1",null,null,-1.36,-0.78],["7784","安邦生技*",9.07,0.06,0.67,50.36,"生技醫療業",null,null,-6.62,"115H1",null,null,-0.51,-0.78],["7789","開展",39.75,0.25,0.63,1,"觀光餐旅",-7.46,18.72,-13.17,"115H1",48.79,48.66,0.22,0.14],["7826","極風雲創",24.95,0.46,1.88,98.9,"數位雲端",54.94,50.03,-16.72,"115H1",34.52,32.57,0.07,-1.01],["7841","經貿聯網",25.1,0.88,3.63,14.1,"資訊服務業",17.69,-38.57,1.18,"115H1",30.03,33.15,0.85,0.96],["7846","德揚",79.49,1.41,1.81,2.11,"綠能環保",30.35,48.02,-11.3,"115H1",30.18,40.82,0.7,3.66],["7847","豊漁",11.59,0.2,1.76,39.32,"觀光餐旅",-5.06,-4.45,-27.47,"115H1",31.68,32.95,-0.61,-3.78],["7849","旭誼",172.41,0.98,0.57,3.76,"其他電子業",25.24,565.92,12.85,"115H1",25.57,28.92,2.77,3.69],["7859","翰可能源",30.31,0.37,1.24,1.1,"綠能環保",223.5,-69.68,null,"115H1",4.06,5.26,0.05,0.91],["7863","中科物流",61,1.89,3.2,0.01,"航運業",-0.94,19.8,11.15,"115H1",49.21,56.53,1.22,2.85],["7875","安圖斯",90.81,0.01,0.01,1,"電腦及週邊設備業",-12.04,2.76,-8.7,"115H1",7.52,6.92,0.93,1.45],["7886","科建",79.66,0.09,0.11,11.49,"半導體業",-2.28,117.45,-2.69,"115H1",24.88,29.95,0.37,0.82],["7897","禾迅綠電",27,0.27,1.01,1,"綠能環保",-15.72,-7.18,-2.58,"115H1",52.68,50.95,-0.55,-0.03],["7907","錸恩帕斯",188.73,2.94,1.58,18.93,"其他電子業",-13.02,89.13,-12.45,"115H1",35.3,35.14,3.92,3.63],["7913","通寶半導體",298.17,3.5,1.19,195.46,"半導體業",-19.42,37.79,13.71,"115H1",null,66.55,null,0.02],["7921","台普威",54.03,4.41,8.89,67.22,"綠能環保",156.74,356.67,-23.2,"115H1",null,34.15,null,3.6],["7925","健生",73.5,3.5,5,3,"電機機械",1.41,7.71,-0.83,"115H1",null,31.86,null,2.18],["7955","車麗屋",176.41,4.47,2.6,1.02,"居家生活",1.99,-5.47,null,"115H1",null,32.5,null,4.08],["7957","第一傳動",156.48,1.09,0.7,3.81,"電機機械",6.68,26.07,null,"115H1",null,38.95,null,4.31],["7958","六俊",45.42,0.28,0.62,57.16,"電機機械",41.54,65.19,null,"115H1",null,49.8,null,1.32],["7973","數位至匯",109.09,0.46,0.42,43.85,"數位雲端",null,63.76,null,"115H1",null,59.82,null,4.48]],"meta":{"date":"2026-12-11","revYM":"115 年 11 月","updated":"2026-12-11 21:15"}};
-const $ = id => document.getElementById(id);
-const MK = {twse:"上市", tpex:"上櫃", emg:"興櫃"};
-const COLS = [
-  {k:"mk", t:"市場"}, {k:"code", t:"代號"}, {k:"name", t:"名稱"}, {k:"ind", t:"產業別"},
-  {k:"close", t:"收盤 / 均價"}, {k:"chg", t:"漲跌"}, {k:"pct", t:"漲幅 %"}, {k:"vol", t:"成交量(張)"},
-  {k:"mom", t:"月增 %"}, {k:"yoy", t:"年增 %"}, {k:"ma", t:"距季線 %"},
-  {k:"per", t:"財報期"}, {k:"gm", t:"毛利率 %<small>去年 → 今年</small>"}, {k:"eps", t:"EPS<small>去年 → 今年</small>"}
-];
-const TEXT_KEYS = new Set(["mk","code","name","ind","per"]);
-const PER = p => p ? String(+p.slice(0,3)+1911).slice(2) + p.slice(3) : null;
-const META = DATA.meta || {};
-{ const DOW="日一二三四五六"; const d=META.date? new Date(META.date+"T00:00:00+08:00"):null;
-  if(d) $("tdate").textContent = `交易日 ${META.date}（${DOW[d.getDay()]}）收盤 · 上市 / 上櫃 / 興櫃`;
-  $("revym").textContent = META.revYM || "";
-  $("upd").textContent = META.updated ? `資料更新於 ${META.updated}（台北時間），每個交易日傍晚自動更新；` : ""; }
-const rows = [];
-for (const m of ["twse","tpex","emg"]) for (const r of DATA[m])
-  rows.push({m, mk:MK[m], code:r[0], name:r[1], close:r[2], chg:r[3], pct:r[4], vol:r[5], ind:(r[6]==="金融業"?"金融保險業":r[6])||"—", mom:r[7], yoy:r[8], ma:r[9],
-    per:PER(r[10]), gmP:r[11], gm:r[12], epsP:r[13], eps:r[14]});
-const INDS = [...new Set(rows.map(r=>r.ind))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
-$("ind").innerHTML = `<option value="">全部產業</option>` + INDS.map(i=>`<option>${i}</option>`).join("");
-
-let market = "all", sortK = "pct", sortDir = -1;
-
-function statTile(key, label, list){
-  const lim = list.filter(r=>r.pct>=9.5).length;
-  const b = document.createElement("button");
-  b.className="stat"; b.type="button"; b.id="st-"+key;
-  b.setAttribute("aria-pressed", market===key);
-  b.innerHTML = `<span class="lbl">${label}</span><span class="num">${list.length}</span><span class="sub">${key==="emg"?"無漲跌停":"漲停 "+lim+" 檔"}</span>`;
-  b.onclick = () => { market = market===key ? "all" : key; render(); };
-  return b;
-}
-function renderStats(){
-  const s=$("stats"); s.innerHTML="";
-  s.append(statTile("twse","上市上漲",rows.filter(r=>r.m==="twse")),
-           statTile("tpex","上櫃上漲",rows.filter(r=>r.m==="tpex")),
-           statTile("emg","興櫃上漲",rows.filter(r=>r.m==="emg")));
-}
-function renderHead(){
-  $("hd").innerHTML = COLS.map(c=>`<th tabindex="0" data-k="${c.k}" class="${c.k===sortK?'on':''}">${c.t}${c.k===sortK?(sortDir<0?' ▼':' ▲'):''}</th>`).join("");
-  $("hd").querySelectorAll("th").forEach(th=>{
-    const go=()=>{const k=th.dataset.k; if(k===sortK) sortDir*=-1; else {sortK=k; sortDir=TEXT_KEYS.has(k)?1:-1;} render();};
-    th.onclick=go; th.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};
-  });
-}
-const fmt = (n,d=2)=>n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
-function sg(v){
-  if(v==null) return `<td class="na">—</td>`;
-  const c = v>0?"up":v<0?"dn":"";
-  const a = Math.abs(v), t = a>=10000 ? fmt(v/10000,1)+"萬" : a>=1000 ? Math.round(v).toLocaleString("en-US") : fmt(v);
-  return `<td class="${c}">${v>0?"+":""}${t}</td>`;
-}
-const isTurn = r => r.epsP!=null && r.eps!=null && r.epsP<0 && r.eps>0;
-function pair(p,n,turn){
-  if(turn) return `<td class="pair turn" title="EPS 由負轉正"><span class="tag">轉盈</span><span class="prev">${fmt(p)}</span><span class="arr">→</span><span class="now">${fmt(n)}</span></td>`;
-  if(p==null&&n==null) return `<td class="na">—</td>`;
-  const f = v => v==null ? "—" : fmt(v);
-  const c = (p!=null&&n!=null) ? (n>p?"up":n<p?"dn":"") : "";
-  return `<td class="pair"><span class="prev">${f(p)}</span><span class="arr">→</span><span class="${c}">${f(n)}</span></td>`;
-}
-const ELEC = new Set(["半導體業","電腦及週邊設備業","光電業","通信網路業","電子零組件業","電子通路業","資訊服務業","其他電子業","數位雲端"]);
-let indsAll = false;
-const isLim = r => r.m!=="emg" && r.pct>=9.5;
-function renderInds(){
-  const base = rows.filter(r=>market==="all"||r.m===market);
-  const g = new Map();
-  for(const r of base){ const k=r.ind; if(!g.has(k)) g.set(k,[]); g.get(k).push(r); }
-  const list = [...g.entries()].map(([k,v])=>({k,n:v.length,lim:v.filter(isLim).length,avg:v.reduce((a,r)=>a+r.pct,0)/v.length}))
-    .sort((a,b)=>b.n-a.n||b.avg-a.avg);
-  const max = list.length? list[0].n : 1;
-  const e = base.filter(r=>ELEC.has(r.ind)), L = base.filter(isLim);
-  $("indsSum").textContent = base.length ? `${base.length} 檔上漲 · 電子相關 ${e.length} 檔（${Math.round(e.length/base.length*100)}%）` + (L.length?` · 上市櫃漲停 ${L.length} 檔，電子佔 ${L.filter(r=>ELEC.has(r.ind)).length} 檔`:"") : "";
-  const cur = $("ind").value, shown = indsAll ? list : list.slice(0,12);
-  $("indsMore").hidden = list.length<=12;
-  $("indsMore").textContent = indsAll ? "只顯示前 12 名" : `顯示全部 ${list.length} 個產業`;
-  $("indsMore").setAttribute("aria-expanded", indsAll);
-  $("indsList").innerHTML = shown.map(x=>`<button type="button" class="irow" data-ind="${x.k}" aria-pressed="${cur===x.k}" title="${x.k}：${x.n} 檔上漲、${x.lim} 檔漲停、平均漲幅 ${fmt(x.avg)}%">
-    <span class="in">${x.k}</span>
-    <span class="ib"><i style="width:${x.n/max*100}%"></i><b style="width:${x.lim/max*100}%"></b></span>
-    <span class="iv"><em>${x.n}</em> 檔 · 均 +${fmt(x.avg,1)}%${x.lim?` · <span class="lm">停 ${x.lim}</span>`:""}</span></button>`).join("");
-  $("indsList").querySelectorAll(".irow").forEach(b=>b.onclick=()=>{ const k=b.dataset.ind; $("ind").value = $("ind").value===k ? "" : k; render(); });
-}
-$("indsMore").addEventListener("click",()=>{indsAll=!indsAll;renderInds();});
-function render(){
-  renderStats(); renderHead(); renderInds();
-  const q=$("q").value.trim().toLowerCase(), lim=$("lim").checked, ind=$("ind").value, tn=$("turn").checked;
-  let list = rows.filter(r=>(market==="all"||r.m===market)&&(!q||r.code.includes(q)||r.name.toLowerCase().includes(q))&&(!lim||r.pct>=9.5)&&(!ind||r.ind===ind)&&(!tn||isTurn(r)));
-  list.sort((a,b)=>{const x=a[sortK],y=b[sortK];
-    if(x==null&&y==null) return b.pct-a.pct; if(x==null) return 1; if(y==null) return -1;
-    return (typeof x==="string"? x.localeCompare(y,"zh-Hant"): x-y)*sortDir || b.pct-a.pct;});
-  const maxP=10;
-  $("tb").innerHTML = list.map(r=>`<tr class="${r.pct>=9.5&&r.m!=='emg'?'limit':''} ${isTurn(r)?'turnrow':''}">
-    <td><span class="mk">${r.mk}</span></td>
-    <td class="code">${r.code}</td>
-    <td class="nm"><a href="https://www.wantgoo.com/stock/${encodeURIComponent(r.code)}/technical-chart" target="_blank" rel="noopener">${r.name}</a></td>
-    <td class="ind">${r.ind}</td>
-    <td>${fmt(r.close)}</td>
-    <td class="up">+${fmt(r.chg)}</td>
-    <td class="up"><span class="bar"><i style="width:${Math.min(100,r.pct/maxP*100)}%"></i></span><span class="pct">+${fmt(r.pct)}%</span></td>
-    <td>${r.vol.toLocaleString("en-US",{maximumFractionDigits:r.m==='emg'?2:0})}</td>
-    ${sg(r.mom)}${sg(r.yoy)}${sg(r.ma)}
-    <td class="per">${r.per||"—"}</td>${pair(r.gmP,r.gm)}${pair(r.epsP,r.eps,isTurn(r))}
-  </tr>`).join("");
-  $("count").textContent = `顯示 ${list.length} 檔 / 共 ${rows.length} 檔上漲`;
-}
-$("q").addEventListener("input",render);
-$("lim").addEventListener("change",render);
-$("turn").addEventListener("change",render);
-$("turnN").textContent = rows.filter(isTurn).length;
-$("ind").addEventListener("change",render);
-render();
-</script>
-
-</body></html>
+  <footer>資料來源：臺灣證券交易所、證券櫃檯買賣中心、公開資訊觀測站等。以上為資訊整理，非投資建議。</footer>
+</main>
+</body>
+</html>
