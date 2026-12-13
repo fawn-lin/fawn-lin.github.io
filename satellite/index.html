@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>低軌衛星概念股</title>
-<meta name="claude:search" content="低軌衛星（LEO）概念股族群地圖：台股上市、上櫃、興櫃依供應鏈環節與衛星營收純度分類，另列美股、日股、陸股（A股）相關個股，以及台灣、美國、中國的低軌衛星與太空 ETF。可依市場、環節篩選、搜尋與排序。黑底研究筆記風格，類似券商產業報告的供應鏈地圖。">
+<meta name="claude:search" content="低軌衛星（LEO）概念股族群地圖：台股上市、上櫃、興櫃依供應鏈環節與衛星營收純度分類，另列美股、日股、陸股（A股）相關個股，以及台灣、美國、中國的低軌衛星與太空ETF，並附太空電源用的鈣鈦礦概念股。個股附玩股網技術分析連結。可依市場、環節篩選、搜尋與排序。黑底研究筆記風格，類似券商產業報告的供應鏈地圖。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +40,7 @@ h1,h2{line-height:1.08;text-wrap:balance;margin:0 0 14px;font-weight:900}h2{font
 @media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.orbit{display:none}}
 </style>
 <header class="band hero"><div class="orbit" aria-hidden="true"></div><div class="wrap">
-<p class="mute" style="margin:0 0 8px;font-size:14px;position:relative">全球族群地圖 · 資料截至 2026-12-11</p>
+<p class="mute" style="margin:0 0 8px;font-size:14px;position:relative">全球族群地圖 · 資料截至 2026-12-13</p>
 <h1 style="position:relative">低軌衛星股很多，衛星營收過半的只有少數</h1>
 <p class="lede" style="position:relative">SpaceX 6/12 掛牌、FCC 11 月批准 Starmind 太空資料中心之後，低軌衛星從題材變成部分台廠的主力營收。這頁把台股上市、上櫃、興櫃依供應鏈環節和「衛星純度」分類，再列出美股、日股、陸股的對應族群。</p>
 <div class="kpis">
@@ -49,7 +49,7 @@ h1,h2{line-height:1.08;text-wrap:balance;margin:0 0 14px;font-weight:900}h2{font
 <div class="kpi"><b class="n" id="kO">0</b><span>美日陸收錄個股</span></div>
 <div class="kpi"><b class="n">1.3萬</b><span>2026 年全球低軌營運商在軌衛星（約）</span></div>
 </div>
-<nav class="jump" aria-label="章節"><a href="#chain">供應鏈剖面</a><a href="#tw">台股總表</a><a href="#global">美股・日股・陸股</a><a href="#etf">低軌衛星 ETF</a><a href="#risk">風險</a></nav>
+<nav class="jump" aria-label="章節"><a href="#chain">供應鏈剖面</a><a href="#tw">台股總表</a><a href="#pvk">鈣鈦礦概念股</a><a href="#global">美股・日股・陸股</a><a href="#etf">低軌衛星 ETF</a><a href="#risk">風險</a></nav>
 </div></header>
 
 <style>
@@ -82,6 +82,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:0 1px 0 var(--line)}
 td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 a.lk{color:inherit;text-decoration:underline;text-decoration-color:#55555c;text-underline-offset:3px}a.lk:hover{text-decoration-color:var(--warm)}a.lk:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+a.wg{display:inline-block;font-size:13px;font-weight:700;color:var(--cool);text-decoration:none;padding:3px 9px;border:1px solid #24414a;white-space:nowrap;min-height:28px}a.wg:hover{background:var(--cool);color:#0a0a0b}a.wg:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
 td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-left:6px;font-size:14px}
 .mk{display:inline-block;font-size:12px;padding:1px 7px;border:1px solid var(--line);white-space:nowrap}
 .mk.e{border-color:var(--warm);color:var(--warm)}.mk.x{border-color:var(--hot);color:var(--hot)}
@@ -95,8 +96,8 @@ td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-l
 <div class="bar"><input class="q" id="q" type="search" placeholder="搜尋代號、名稱或關鍵字，例如 SpaceX、濾波器、雷射" aria-label="搜尋台股個股"><span class="cnt" id="cnt"></span></div>
 <div class="bar" id="segs"></div>
 <div class="bar" id="sorts"><span class="lbl">排序</span><button data-k="def" aria-pressed="true">預設</button><button data-k="seg" aria-pressed="false">環節</button><button data-k="pur" aria-pressed="false">衛星純度</button></div>
-<table class="stack"><thead><tr><th>公司</th><th>市場</th><th>環節</th><th>衛星純度</th><th>低軌衛星布局</th><th>觀察重點</th></tr></thead><tbody id="tb"></tbody></table>
-<p class="mute" style="font-size:13px;margin-top:12px">衛星純度三格：滿格＝衛星為主力營收或全球主要供應商；兩格＝已出貨、占比中等；一格＝驗證中、占比小或題材連動。公司名連到官網，官網不確定者連到 Yahoo 股市公司資料頁。市場別依公開報導整理，交易前請以公開資訊觀測站為準。</p>
+<table class="stack"><thead><tr><th>公司</th><th>市場</th><th>技術面</th><th>環節</th><th>衛星純度</th><th>低軌衛星布局</th><th>觀察重點</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="mute" style="font-size:13px;margin-top:12px">衛星純度三格：滿格＝衛星為主力營收或全球主要供應商；兩格＝已出貨、占比中等；一格＝驗證中、占比小或題材連動。公司名連到官網，官網不確定者連到 Yahoo 股市公司資料頁；「K線」連到玩股網技術分析頁。市場別依公開報導整理，交易前請以公開資訊觀測站為準。</p>
 </div></section>
 
 <style>
@@ -107,6 +108,15 @@ td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-l
 .note{background:var(--panel);border:1px solid var(--line);padding:14px 18px;margin:0 0 14px;font-size:15px;color:#d6d6d3;max-width:90ch}
 .note b{color:var(--warm)}
 </style>
+<section class="band" style="padding-top:0" id="pvk"><div class="wrap">
+<h2>鈣鈦礦概念股：太空 AI 要的電，2028 年才看得到營收</h2>
+<p class="mute" style="margin:0;max-width:70ch">太空資料中心單星耗電大增，太陽能板又重又貴。鈣鈦礦電池重量約為傳統面板十分之一，被視為砷化鎵與矽晶之後的太空電源。台廠多在材料、設備、檢測卡位，真正放量要等在軌驗證，法人把 2028 年視為從題材股轉營收股的觀察點。</p>
+<div class="flow" id="pflow"></div>
+<div class="bar"><input class="q" id="pq" type="search" placeholder="搜尋代號、名稱或關鍵字，例如 疊層、封裝、檢測" aria-label="搜尋鈣鈦礦個股"><span class="cnt" id="pcnt"></span></div>
+<table class="stack"><thead><tr><th>公司</th><th>市場</th><th>技術面</th><th>環節</th><th>關聯度</th><th>鈣鈦礦布局</th><th>觀察重點</th></tr></thead><tbody id="pb"></tbody></table>
+<p class="mute" style="font-size:13px;margin-top:12px">關聯度三格：滿格＝已有鈣鈦礦產線或明確量產時程；兩格＝產品或材料已送樣、合作驗證；一格＝周邊材料或題材連動。台灣鈣鈦礦科技（台鈣科）為未上市公司，盟立、機光等為其合作夥伴。點擊環節方塊可篩選。</p>
+</div></section>
+
 <section class="band" style="padding-top:0" id="global"><div class="wrap">
 <h2>美股・日股・陸股：營運商在美國，零件在台灣</h2>
 <p class="mute" style="margin:0;max-width:68ch">美股是星座營運商和火箭；日股多是電信夥伴和衛星新創；陸股是國家隊星座（星網、千帆）的供應鏈，與台廠幾乎不重疊。代號連到 Yahoo Finance 報價頁。</p>
@@ -117,6 +127,11 @@ td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-l
 </div></section>
 
 <style>
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:18px}
+.flow button{background:var(--panel);border:0;color:var(--ink);text-align:left;padding:14px 16px;cursor:pointer;font:inherit;min-height:44px}
+.flow button b{display:block;font-size:17px}.flow button small{color:var(--mute);font-size:13px}.flow button .n{color:var(--warm);font-weight:700}
+.flow button[aria-pressed=true]{background:#2a1513;box-shadow:inset 0 -3px 0 var(--hot)}.flow button:focus-visible{outline:2px solid var(--cool);outline-offset:-2px}
+@media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .risks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px}
 .risks div{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
 .risks b{display:block;font-size:17px;margin-bottom:6px;color:var(--warm)}.risks p{margin:0;font-size:15px;color:#cfcfcc}
@@ -237,6 +252,7 @@ cn:{name:'陸股',note:'<b>重點：</b>核心星座營運商中國星網（GW �
 };
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wg=(c,n,etf)=>`<a class="wg" href="https://www.wantgoo.com/stock/${etf?'etf/':''}${encodeURIComponent(c)}/technical-chart" target="_blank" rel="noopener" title="${esc(n)} 玩股網技術分析">K線↗</a>`;
 const segName=k=>SEG.find(s=>s[0]==k)[1];
 const segIdx=k=>SEG.findIndex(s=>s[0]==k);
 let st={m:'all',s:'all',q:'',sort:'def'};
@@ -256,7 +272,7 @@ function render(){
  if(st.sort=='seg')rs=[...rs].sort((a,b)=>segIdx(a[3])-segIdx(b[3])||b[4]-a[4]);
  if(st.sort=='pur')rs=[...rs].sort((a,b)=>b[4]-a[4]||segIdx(a[3])-segIdx(b[3]));
  $('#cnt').textContent=`${rs.length} / ${TW.length} 檔`;
- $('#tb').innerHTML=rs.length?rs.map(r=>`<tr><td class="c"><a class="lk" href="${esc(r[5])}" target="_blank" rel="noopener"><b>${esc(r[1])}</b></a><span class="n">${esc(r[0])}</span></td><td><span class="mk${r[2]=='興櫃'?' e':''}">${esc(r[2])}</span></td><td>${esc(segName(r[3]))}</td><td><span class="dot" aria-label="純度 ${r[4]} 格">${[1,2,3].map(i=>`<i class="${i<=r[4]?'on':''}"></i>`).join('')}</span></td><td>${esc(r[6])}</td><td class="mute">${r[0]=='2314'?'<span class="mk x">即將下市</span> ':''}${esc(r[7])}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">沒有符合的個股</td></tr>`;
+ $('#tb').innerHTML=rs.length?rs.map(r=>`<tr><td class="c"><a class="lk" href="${esc(r[5])}" target="_blank" rel="noopener"><b>${esc(r[1])}</b></a><span class="n">${esc(r[0])}</span></td><td><span class="mk${r[2]=='興櫃'?' e':''}">${esc(r[2])}</span></td><td>${wg(r[0],r[1])}</td><td>${esc(segName(r[3]))}</td><td><span class="dot" aria-label="純度 ${r[4]} 格">${[1,2,3].map(i=>`<i class="${i<=r[4]?'on':''}"></i>`).join('')}</span></td><td>${esc(r[6])}</td><td class="mute">${r[0]=='2314'?'<span class="mk x">即將下市</span> ':''}${esc(r[7])}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">沒有符合的個股</td></tr>`;
  document.querySelectorAll('#mkts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==st.m));
  document.querySelectorAll('#segs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==st.s));
  document.querySelectorAll('#sorts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==st.sort));
@@ -267,6 +283,33 @@ $('#sorts').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('#ladder').addEventListener('click',e=>{const b=e.target.closest('.rung');if(b){st.s=st.s==b.dataset.s?'all':b.dataset.s;render();$('#tw').scrollIntoView({behavior:'smooth'})}});
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
 render();
+const PSEG=[['cell','電池模組','疊層、量產線'],['mat','材料','傳輸層、封裝膠'],['eq','設備','塗佈、真空製程'],['test','檢測','光電轉換量測'],['heat','太空散熱','輻射散熱材料']];
+// [代號,名稱,市場,環節,關聯度,網址,布局,觀察]
+const PV=[
+['6443','元晶','上市','cell',3,'https://www.tsecpv.com','鈣鈦礦／矽晶疊層電池，已切入 SpaceX 衛星太陽能供應鏈','預計 2028 年量產量子疊層產品'],
+['3576','聯合再生','上市','cell',2,Y('3576'),'開發高效疊層電池，與中研院合作挑戰 31% 以上轉換效率','本業模組虧損，疊層進度是轉機'],
+['6244','茂迪','上櫃','cell',1,Y('6244'),'太陽能電池廠，隨光電族群列入鈣鈦礦題材','尚未見具體鈣鈦礦產品時程'],
+['3508','位速','上櫃','mat',2,Y('3508'),'切入鈣鈦礦電池電洞傳輸層（HTL）與電子傳輸層（ETL）塗佈','材料送樣與客戶驗證'],
+['1711','永光','上市','mat',2,Y('1711'),'推出 Eversolar 系列封裝技術，保護電池抵抗 UV 與輻射','特化本業占比大，看封裝材料出貨量'],
+['1326','台化','上市','mat',1,'https://www.fcfc.com.tw','台塑集團，切入鈣鈦礦太陽能電池材料應用','占比極小，石化本業為主'],
+['2464','盟立','上市','eq',2,Y('2464'),'把面板真空搬運、精密塗佈技術轉用於鈣鈦礦產線，與台鈣科合作','2025 年底完成多處場域驗證'],
+['7728','光焱科技','上櫃','test',2,Y('7728'),'太陽能電池量子效率與光電轉換檢測，模擬光源','研發機構採用度高，另有矽光子檢測'],
+['5234','達興材料','上市','heat',1,Y('5234'),'開發高階散熱與電子特化材料','太空輻射散熱為長線題材'],
+['1809','中釉','上市','heat',1,Y('1809'),'陶瓷釉料延伸至散熱塗層材料','題材連動為主'],
+['1717','長興','上市','heat',1,Y('1717'),'電子特化與散熱材料','占比極小']
+];
+let pst={s:'all',q:''};
+const pname=k=>PSEG.find(x=>x[0]==k)[1];
+function prender(){
+ $('#pflow').innerHTML=PSEG.map(x=>`<button data-s="${x[0]}" aria-pressed="${pst.s==x[0]}"><b>${x[1]} <span class="n">${PV.filter(r=>r[3]==x[0]).length}</span></b><small>${x[2]}</small></button>`).join('');
+ const q=pst.q.trim().toLowerCase();
+ const rs=PV.filter(r=>(pst.s=='all'||r[3]==pst.s)&&(!q||[r[0],r[1],pname(r[3]),r[6],r[7]].join(' ').toLowerCase().includes(q)));
+ $('#pcnt').textContent=`${rs.length} / ${PV.length} 檔`;
+ $('#pb').innerHTML=rs.length?rs.map(r=>`<tr><td class="c"><a class="lk" href="${esc(r[5])}" target="_blank" rel="noopener"><b>${esc(r[1])}</b></a><span class="n">${esc(r[0])}</span></td><td><span class="mk">${esc(r[2])}</span></td><td>${wg(r[0],r[1])}</td><td>${esc(pname(r[3]))}</td><td><span class="dot" aria-label="關聯度 ${r[4]} 格">${[1,2,3].map(i=>`<i class="${i<=r[4]?'on':''}"></i>`).join('')}</span></td><td>${esc(r[6])}</td><td class="mute">${esc(r[7])}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">沒有符合的個股</td></tr>`;
+}
+$('#pflow').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pst.s=pst.s==b.dataset.s?'all':b.dataset.s;prender()}});
+$('#pq').addEventListener('input',e=>{pst.q=e.target.value;prender()});
+prender();
 let reg='us',gq='';
 $('#tabs').innerHTML=Object.entries(G).map(([k,g])=>`<button role="tab" data-r="${k}" aria-selected="${k==reg}">${g.name} <span class="n">${g.rows.length}</span></button>`).join('');
 function grender(){
@@ -305,7 +348,7 @@ let ereg='tw';
 $('#etabs').innerHTML=Object.entries(E).map(([k,g])=>`<button role="tab" data-r="${k}" aria-selected="${k==ereg}">${g.name} <span class="n">${g.rows.length}</span></button>`).join('');
 function erender(){
  const g=E[ereg];$('#enote').innerHTML=g.note;
- $('#eb').innerHTML=g.rows.map(r=>{const u=r[6].startsWith('http')?r[6]:'https://finance.yahoo.com/quote/'+encodeURIComponent(r[6]);return `<tr><td class="c"><a class="lk" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(r[0])}</b></a><span class="n">${esc(r[1])}</span></td><td><span class="mk">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="mute">${esc(r[5])}</td></tr>`}).join('');
+ $('#eb').innerHTML=g.rows.map(r=>{const u=r[6].startsWith('http')?r[6]:'https://finance.yahoo.com/quote/'+encodeURIComponent(r[6]);return `<tr><td class="c"><a class="lk" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(r[0])}</b></a><span class="n">${esc(r[1])}</span>${ereg=='tw'?' '+wg(r[0],r[1],1):''}</td><td><span class="mk">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="mute">${esc(r[5])}</td></tr>`}).join('');
  document.querySelectorAll('#etabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r==ereg));
 }
 $('#etabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ereg=b.dataset.r;erender()}});
