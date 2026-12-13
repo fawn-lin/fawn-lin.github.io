@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>股票 · 報表總覽</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b0d10;color:#e6e8eb;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+  main{max-width:880px;margin:0 auto;padding:40px 20px 56px}
+  h1{font-size:28px;margin:0 0 6px;letter-spacing:.02em}
+  .sub{color:#9aa1ab;margin:0 0 36px;font-size:14px}
+  h2{font-size:14px;font-weight:600;color:#9aa1ab;letter-spacing:.08em;margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid #23272e}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  a.card{display:block;background:#15181d;border:1px solid #23272e;border-radius:12px;padding:18px 18px 16px;color:inherit;text-decoration:none;transition:border-color .15s,background .15s}
+  a.card:hover,a.card:focus-visible{border-color:#e5484d;background:#1a1e24;outline:none}
+  .t{font-size:17px;font-weight:600;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px}
+  .t::after{content:"→";color:#5c636e}
+  a.card:hover .t::after{color:#e5484d}
+  .d{font-size:13px;color:#9aa1ab;margin:0}
+  .when{display:inline-block;margin-top:10px;font-size:12px;color:#ff8a8d;background:#2a1517;border-radius:999px;padding:2px 10px}
+  .when.manual{color:#9aa1ab;background:#1f2329}
+  h3.group{font-size:20px;margin:40px 0 8px;letter-spacing:.02em}
+  h3.group:first-of-type{margin-top:0}
+  a.card.trip:hover,a.card.trip:focus-visible{border-color:#4fb3bf}
+  a.card.trip:hover .t::after{color:#4fb3bf}
+  .when.trip{color:#7fd3dc;background:#12262a}
+  footer{margin-top:44px;font-size:12px;color:#5c636e}
+
+  .back{display:inline-block;margin:0 0 20px;font-size:14px;color:#9aa1ab;text-decoration:none}
+  .back:hover{color:#e6e8eb}
+  .empty{background:#15181d;border:1px dashed #2f343c;border-radius:12px;padding:28px;color:#9aa1ab;text-align:center}
+  .n{display:inline-block;margin-top:10px;font-size:12px;color:#9aa1ab;background:#1f2329;border-radius:999px;padding:2px 10px}
+</style>
+</head>
+<body>
+<main>
+
+  <h1>總覽</h1>
+  <p class="sub">點選分類進入。</p>
+
+  <h3 class="group">旅遊</h3>
+  <div class="grid">
+    <a class="card trip" target="_blank" rel="noopener" href="https://fawn-lin.github.io/travel/"><p class="t">旅遊總覽</p><p class="d">2027 東京・茨城・千葉 家族半自駕之旅（1/31–2/8）</p><span class="when trip">行程整理</span></a>
+  </div>
+
+  <h3 class="group">台股報表</h3>
+  <p class="sub" style="margin-bottom:0">每日報表於交易日自動更新；主題頁不定期更新。</p>
+
+  <h2>每日更新</h2>
+  <div class="grid">
+    <a class="card" target="_blank" rel="noopener" href="../brief/"><p class="t">每日財經晨報</p><p class="d">美日韓台股、VIX、台股個股新聞、國際市場與今日關注</p><span class="when">平日 08:20</span></a>
+    <a class="card" target="_blank" rel="noopener" href="../yield/"><p class="t">台股殖利率排行</p><p class="d">上市、上櫃、興櫃與 ETF 殖利率排行，含股票股利換算、季報、月營收、季線</p><span class="when">交易日 20:00</span></a>
+    <a class="card" target="_blank" rel="noopener" href="../gainers/"><p class="t">台股上漲股票</p><p class="d">上市、上櫃、興櫃當日上漲股，含產業、營收、季線、EPS 轉盈</p><span class="when">交易日 21:10</span></a>
+    <a class="card" target="_blank" rel="noopener" href="../growth/"><p class="t">台股雙成長選股</p><p class="d">最新季報六項全成長且月營收雙增，含籌碼與大戶持股</p><span class="when">交易日 21:30</span></a>
+  </div>
+
+  <h2>主題選股</h2>
+  <div class="grid">
+    <a class="card" target="_blank" rel="noopener" href="../pqc/"><p class="t">資安與 PQC 概念股</p><p class="d">台股資安、後量子密碼 PQC／PUF 概念股分類</p><span class="when manual">不定期更新</span></a>
+    <a class="card" target="_blank" rel="noopener" href="../robot/"><p class="t">台股陸股機器人概念股</p><p class="d">台股與陸股機器人概念股及相關 ETF</p><span class="when manual">不定期更新</span></a>
+    <a class="card" target="_blank" rel="noopener" href="../satellite/"><p class="t">低軌衛星概念股</p><p class="d">低軌衛星與鈣鈦礦供應鏈，含台美日陸股與 ETF</p><span class="when manual">不定期更新</span></a>
+  </div>
+
+  <footer>資料來源：臺灣證券交易所、證券櫃檯買賣中心、公開資訊觀測站等。以上為資訊整理，非投資建議。</footer>
+
+</main>
+</body>
+</html>
