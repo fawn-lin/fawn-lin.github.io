@@ -83,6 +83,8 @@ th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:8px 
 td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 a.lk{color:inherit;text-decoration:underline;text-decoration-color:#55555c;text-underline-offset:3px}a.lk:hover{text-decoration-color:var(--warm)}a.lk:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
 a.wg{display:inline-block;font-size:13px;font-weight:700;color:var(--cool);text-decoration:none;padding:3px 9px;border:1px solid #24414a;white-space:nowrap;min-height:28px}a.wg:hover{background:var(--cool);color:#0a0a0b}a.wg:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+.tip{position:relative}.tip:hover::after,.tip:focus-visible::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 6px);background:#000;color:var(--ink);border:1px solid var(--warm);padding:4px 9px;font:500 12px/1.4 "Noto Sans TC",sans-serif;white-space:nowrap;z-index:9;pointer-events:none}
+a.cd{color:var(--cool);text-decoration:underline dotted;text-underline-offset:3px}a.cd:hover{color:var(--warm)}a.cd:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
 td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-left:6px;font-size:14px}
 .mk{display:inline-block;font-size:12px;padding:1px 7px;border:1px solid var(--line);white-space:nowrap}
 .mk.e{border-color:var(--warm);color:var(--warm)}.mk.x{border-color:var(--hot);color:var(--hot)}
@@ -96,8 +98,8 @@ td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-l
 <div class="bar"><input class="q" id="q" type="search" placeholder="搜尋代號、名稱或關鍵字，例如 SpaceX、濾波器、雷射" aria-label="搜尋台股個股"><span class="cnt" id="cnt"></span></div>
 <div class="bar" id="segs"></div>
 <div class="bar" id="sorts"><span class="lbl">排序</span><button data-k="def" aria-pressed="true">預設</button><button data-k="seg" aria-pressed="false">環節</button><button data-k="pur" aria-pressed="false">衛星純度</button></div>
-<table class="stack"><thead><tr><th>公司</th><th>市場</th><th>技術面</th><th>環節</th><th>衛星純度</th><th>低軌衛星布局</th><th>觀察重點</th></tr></thead><tbody id="tb"></tbody></table>
-<p class="mute" style="font-size:13px;margin-top:12px">衛星純度三格：滿格＝衛星為主力營收或全球主要供應商；兩格＝已出貨、占比中等；一格＝驗證中、占比小或題材連動。公司名連到官網，官網不確定者連到 Yahoo 股市公司資料頁；「K線」連到玩股網技術分析頁。市場別依公開報導整理，交易前請以公開資訊觀測站為準。</p>
+<table class="stack"><thead><tr><th>公司</th><th>市場</th><th>環節</th><th>衛星純度</th><th>低軌衛星布局</th><th>觀察重點</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="mute" style="font-size:13px;margin-top:12px">衛星純度三格：滿格＝衛星為主力營收或全球主要供應商；兩格＝已出貨、占比中等；一格＝驗證中、占比小或題材連動。滑鼠移到公司名稱會提示並連結至官網（官網未確認者連到 Yahoo 股市公司資料頁）；移到股票代號會提示並連結到玩股網技術分析頁。市場別依公開報導整理，交易前請以公開資訊觀測站為準。</p>
 </div></section>
 
 <style>
@@ -113,7 +115,7 @@ td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-l
 <p class="mute" style="margin:0;max-width:70ch">太空資料中心單星耗電大增，太陽能板又重又貴。鈣鈦礦電池重量約為傳統面板十分之一，被視為砷化鎵與矽晶之後的太空電源。台廠多在材料、設備、檢測卡位，真正放量要等在軌驗證，法人把 2028 年視為從題材股轉營收股的觀察點。</p>
 <div class="flow" id="pflow"></div>
 <div class="bar"><input class="q" id="pq" type="search" placeholder="搜尋代號、名稱或關鍵字，例如 疊層、封裝、檢測" aria-label="搜尋鈣鈦礦個股"><span class="cnt" id="pcnt"></span></div>
-<table class="stack"><thead><tr><th>公司</th><th>市場</th><th>技術面</th><th>環節</th><th>關聯度</th><th>鈣鈦礦布局</th><th>觀察重點</th></tr></thead><tbody id="pb"></tbody></table>
+<table class="stack"><thead><tr><th>公司</th><th>市場</th><th>環節</th><th>關聯度</th><th>鈣鈦礦布局</th><th>觀察重點</th></tr></thead><tbody id="pb"></tbody></table>
 <p class="mute" style="font-size:13px;margin-top:12px">關聯度三格：滿格＝已有鈣鈦礦產線或明確量產時程；兩格＝產品或材料已送樣、合作驗證；一格＝周邊材料或題材連動。台灣鈣鈦礦科技（台鈣科）為未上市公司，盟立、機光等為其合作夥伴。點擊環節方塊可篩選。</p>
 <h3 style="font-size:20px;margin:30px 0 4px">日股・陸股：日本押國產材料，中國押量產與在軌測試</h3>
 <p class="mute" style="margin:0;max-width:70ch">日本把鈣鈦礦列為國策（2040 年導入 20GW），主要原料碘是日本強項；中國則以 GW 級產線和衛星搭載測試搶太空光伏。代號連到 Yahoo Finance 報價頁（玩股網無日陸個股頁）。</p>
@@ -258,6 +260,13 @@ cn:{name:'陸股',note:'<b>重點：</b>核心星座營運商中國星網（GW �
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wg=(c,n,etf)=>`<a class="wg" href="https://www.wantgoo.com/stock/${etf?'etf/':''}${encodeURIComponent(c)}/technical-chart" target="_blank" rel="noopener" title="${esc(n)} 玩股網技術分析">K線↗</a>`;
+const lnk=(u,txt,tip,cls)=>`<a class="${cls} tip" href="${esc(u)}" target="_blank" rel="noopener" data-tip="${esc(tip)}" aria-label="${esc(tip)}：${esc(txt)}">${cls=='lk'?'<b>'+esc(txt)+'</b>':esc(txt)}</a>`;
+const WG=(c,etf)=>`https://www.wantgoo.com/stock/${etf?'etf/':''}${encodeURIComponent(c)}/technical-chart`;
+const nameL=(u,n,yh)=>u?lnk(u,n,/tw\.stock\.yahoo|finance\.yahoo/.test(u)?(yh||'官網未確認，連結至 Yahoo 股市公司資料'):'連結至官網','lk'):`<b>${esc(n)}</b>`;
+const twc=r=>`${nameL(r[5],r[1])}<span class="n">${lnk(WG(r[0]),r[0],'連結到玩股網技術分析','cd')}</span>`;
+const yq=c=>'https://finance.yahoo.com/quote/'+encodeURIComponent(c);
+const OS={SPCX:'spacex.com',AMZN:'aboutamazon.com',ASTS:'ast-science.com',RKLB:'rocketlabusa.com',IRDM:'iridium.com',SATS:'echostar.com',VSAT:'viasat.com',TSAT:'telesat.com',MDA:'mda.space',PL:'planet.com',FLY:'fireflyspace.com',GILT:'gilat.com',TMUS:'t-mobile.com','9433':'kddi.com','9432':'group.ntt','4755':'global.rakuten.com/corp','9412':'skyperfectjsat.space','6503':'mitsubishielectric.com','6701':'nec.com','7011':'mhi.com','7013':'ihi.co.jp','5595':'i-qps.net','290A':'synspective.com','186A':'astroscale.com','9348':'ispace-inc.com','4204':'sekisui.co.jp','6752':'holdings.panasonic','6753':'corporate.jp.sharp','4118':'kaneka.co.jp','7752':'ricoh.com','7259':'aisin.com','688599':'trinasolar.com','601012':'longi.com','688223':'jinkosolar.com','002459':'jasolar.com','03800':'gcl-tech.com','00910':'fsitc.com.tw',UFO:'procureetfs.com',ARKX:'ark-funds.com',ROKT:'ssga.com',MARS:'roundhillinvestments.com',NASA:'temaetfs.com',ORBX:'globalxetfs.com',WARP:'vaneck.com'};
+const osc=(c,n,ys)=>`${OS[c]?nameL('https://www.'+OS[c],n):nameL(yq(ys).replace('/quote/','/quote/')+'/profile',n,'官網未確認，連結至 Yahoo Finance 公司資料')}<span class="n">${lnk(yq(ys),c,'連結至 Yahoo Finance 報價（玩股網無此市場個股頁）','cd')}</span>`;
 const segName=k=>SEG.find(s=>s[0]==k)[1];
 const segIdx=k=>SEG.findIndex(s=>s[0]==k);
 let st={m:'all',s:'all',q:'',sort:'def'};
@@ -277,7 +286,7 @@ function render(){
  if(st.sort=='seg')rs=[...rs].sort((a,b)=>segIdx(a[3])-segIdx(b[3])||b[4]-a[4]);
  if(st.sort=='pur')rs=[...rs].sort((a,b)=>b[4]-a[4]||segIdx(a[3])-segIdx(b[3]));
  $('#cnt').textContent=`${rs.length} / ${TW.length} 檔`;
- $('#tb').innerHTML=rs.length?rs.map(r=>`<tr><td class="c"><a class="lk" href="${esc(r[5])}" target="_blank" rel="noopener"><b>${esc(r[1])}</b></a><span class="n">${esc(r[0])}</span></td><td><span class="mk${r[2]=='興櫃'?' e':''}">${esc(r[2])}</span></td><td>${wg(r[0],r[1])}</td><td>${esc(segName(r[3]))}</td><td><span class="dot" aria-label="純度 ${r[4]} 格">${[1,2,3].map(i=>`<i class="${i<=r[4]?'on':''}"></i>`).join('')}</span></td><td>${esc(r[6])}</td><td class="mute">${r[0]=='2314'?'<span class="mk x">即將下市</span> ':''}${esc(r[7])}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">沒有符合的個股</td></tr>`;
+ $('#tb').innerHTML=rs.length?rs.map(r=>`<tr><td class="c">${twc(r)}</td><td><span class="mk${r[2]=='興櫃'?' e':''}">${esc(r[2])}</span></td><td>${esc(segName(r[3]))}</td><td><span class="dot" aria-label="純度 ${r[4]} 格">${[1,2,3].map(i=>`<i class="${i<=r[4]?'on':''}"></i>`).join('')}</span></td><td>${esc(r[6])}</td><td class="mute">${r[0]=='2314'?'<span class="mk x">即將下市</span> ':''}${esc(r[7])}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">沒有符合的個股</td></tr>`;
  document.querySelectorAll('#mkts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==st.m));
  document.querySelectorAll('#segs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==st.s));
  document.querySelectorAll('#sorts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==st.sort));
@@ -310,7 +319,7 @@ function prender(){
  const q=pst.q.trim().toLowerCase();
  const rs=PV.filter(r=>(pst.s=='all'||r[3]==pst.s)&&(!q||[r[0],r[1],pname(r[3]),r[6],r[7]].join(' ').toLowerCase().includes(q)));
  $('#pcnt').textContent=`${rs.length} / ${PV.length} 檔`;
- $('#pb').innerHTML=rs.length?rs.map(r=>`<tr><td class="c"><a class="lk" href="${esc(r[5])}" target="_blank" rel="noopener"><b>${esc(r[1])}</b></a><span class="n">${esc(r[0])}</span></td><td><span class="mk">${esc(r[2])}</span></td><td>${wg(r[0],r[1])}</td><td>${esc(pname(r[3]))}</td><td><span class="dot" aria-label="關聯度 ${r[4]} 格">${[1,2,3].map(i=>`<i class="${i<=r[4]?'on':''}"></i>`).join('')}</span></td><td>${esc(r[6])}</td><td class="mute">${esc(r[7])}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">沒有符合的個股</td></tr>`;
+ $('#pb').innerHTML=rs.length?rs.map(r=>`<tr><td class="c">${twc(r)}</td><td><span class="mk">${esc(r[2])}</span></td><td>${esc(pname(r[3]))}</td><td><span class="dot" aria-label="關聯度 ${r[4]} 格">${[1,2,3].map(i=>`<i class="${i<=r[4]?'on':''}"></i>`).join('')}</span></td><td>${esc(r[6])}</td><td class="mute">${esc(r[7])}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">沒有符合的個股</td></tr>`;
 }
 $('#pflow').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pst.s=pst.s==b.dataset.s?'all':b.dataset.s;prender()}});
 $('#pq').addEventListener('input',e=>{pst.q=e.target.value;prender()});
@@ -343,7 +352,7 @@ let preg='jp';
 $('#ptabs').innerHTML=Object.entries(PG).map(([k,g])=>`<button role="tab" data-r="${k}" aria-selected="${k==preg}">${g.name} <span class="n">${g.rows.length}</span></button>`).join('');
 function pgrender(){
  const g=PG[preg];$('#pnote').innerHTML=g.note;
- $('#pgb').innerHTML=g.rows.map(r=>`<tr><td class="c"><a class="lk" href="https://finance.yahoo.com/quote/${encodeURIComponent(r[7])}" target="_blank" rel="noopener"><b>${esc(r[1])}</b></a><span class="n">${esc(r[0])}</span></td><td><span class="mk">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td><span class="dot" aria-label="關聯度 ${r[4]} 格">${[1,2,3].map(i=>`<i class="${i<=r[4]?'on':''}"></i>`).join('')}</span></td><td>${esc(r[5])}</td><td class="mute">${esc(r[6])}</td></tr>`).join('');
+ $('#pgb').innerHTML=g.rows.map(r=>`<tr><td class="c">${osc(r[0],r[1],r[7])}</td><td><span class="mk">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td><span class="dot" aria-label="關聯度 ${r[4]} 格">${[1,2,3].map(i=>`<i class="${i<=r[4]?'on':''}"></i>`).join('')}</span></td><td>${esc(r[5])}</td><td class="mute">${esc(r[6])}</td></tr>`).join('');
  document.querySelectorAll('#ptabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r==preg));
 }
 $('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){preg=b.dataset.r;pgrender()}});
@@ -356,7 +365,7 @@ function grender(){
  const q=gq.trim().toLowerCase();
  const rs=g.rows.filter(r=>!q||r.slice(0,6).join(' ').toLowerCase().includes(q));
  $('#gcnt').textContent=`${rs.length} / ${g.rows.length} 檔`;
- $('#gb').innerHTML=rs.length?rs.map(r=>`<tr><td class="c"><a class="lk" href="https://finance.yahoo.com/quote/${encodeURIComponent(r[6])}" target="_blank" rel="noopener"><b>${esc(r[1])}</b></a><span class="n">${esc(r[0])}</span></td><td><span class="mk">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="mute">${esc(r[5])}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">沒有符合的個股</td></tr>`;
+ $('#gb').innerHTML=rs.length?rs.map(r=>`<tr><td class="c">${osc(r[0],r[1],r[6])}</td><td><span class="mk">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="mute">${esc(r[5])}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">沒有符合的個股</td></tr>`;
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r==reg));
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){reg=b.dataset.r;grender()}});
@@ -387,7 +396,7 @@ let ereg='tw';
 $('#etabs').innerHTML=Object.entries(E).map(([k,g])=>`<button role="tab" data-r="${k}" aria-selected="${k==ereg}">${g.name} <span class="n">${g.rows.length}</span></button>`).join('');
 function erender(){
  const g=E[ereg];$('#enote').innerHTML=g.note;
- $('#eb').innerHTML=g.rows.map(r=>{const u=r[6].startsWith('http')?r[6]:'https://finance.yahoo.com/quote/'+encodeURIComponent(r[6]);return `<tr><td class="c"><a class="lk" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(r[0])}</b></a><span class="n">${esc(r[1])}</span>${ereg=='tw'?' '+wg(r[0],r[1],1):''}</td><td><span class="mk">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="mute">${esc(r[5])}</td></tr>`}).join('');
+ $('#eb').innerHTML=g.rows.map(r=>{const nm=OS[r[0]]?nameL('https://www.'+OS[r[0]],r[1]):`<b>${esc(r[1])}</b>`;const cd=ereg=='tw'?lnk(WG(r[0],1),r[0],'連結到玩股網技術分析','cd'):lnk(yq(r[6]),r[0],'連結至 Yahoo Finance 報價（玩股網無此市場頁）','cd');return `<tr><td class="c">${nm}<span class="n">${cd}</span></td><td><span class="mk">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="mute">${esc(r[5])}</td></tr>`}).join('');
  document.querySelectorAll('#etabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r==ereg));
 }
 $('#etabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ereg=b.dataset.r;erender()}});
