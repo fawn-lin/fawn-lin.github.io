@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美股熱門股與對應台股 2026-12-14</title>
+<meta name="claude:search" content="黑底網頁，整理美股前一交易日的熱門漲跌股，並列出每檔對應的台股供應鏈或同族群個股代號。頂端是四大指數與台積電ADR等重點數字，接著是漲跌幅長條圖與逐檔卡片。類似盤前美股連動台股對照表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0d10;--panel:#14171c;--line:#262b33;--ink:#eef1f4;--mute:#9aa3ae;--up:#ff4d4f;--dn:#2ecc71;--acc:#ffd84a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Manrope",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Manrope","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.code{font-family:Manrope,sans-serif;font-weight:700;color:var(--acc)}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:36px 0 18px;border-bottom:1px solid var(--line)}
+header p.sub{color:var(--mute);margin:10px 0 0}
+h1{font-size:clamp(30px,5vw,48px);font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
+.k{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.k b{display:block;font:800 22px/1.2 Manrope,sans-serif}
+.k span{font-size:13px;color:var(--mute)}
+.k.hot{background:var(--acc);color:#111;border-color:var(--acc)}
+.k.hot span{color:#333}
+.k.hot .up{color:#c4161c}
+</style>
+<header class="wrap">
+  <h1>晶片股跌深反彈：博通、美光領漲，台股今天看半導體與記憶體</h1>
+  <p class="sub">美股 2026/12/11（五）收盤 → 台股 12/14（一）開盤參考　｜　紅漲綠跌　｜　更新 12/14 07:35</p>
+  <div class="kpis">
+    <div class="k hot"><span>費城半導體</span><b class="up">▲4.24%</b><span>9,167.84</span></div>
+    <div class="k"><span>那斯達克</span><b class="up">▲1.09%</b><span>23,587.96</span></div>
+    <div class="k"><span>S&amp;P 500</span><b class="up">▲0.28%</b><span>7,066.17</span></div>
+    <div class="k"><span>道瓊</span><b class="dn">▼0.31%</b><span>48,993.88</span></div>
+    <div class="k"><span>台積電 ADR</span><b class="up">▲2.07%</b><span>330.97 美元｜折台股 2,190.76</span></div>
+    <div class="k"><span>台指期夜盤</span><b class="up">▲779 點</b><span>台股 12/11 收 36,814（▼2,065）</span></div>
+  </div>
+</header>
+
+<style>
+section{padding:30px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin-bottom:14px}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.6em;align-items:center;gap:10px;font-size:15px}
+.bar .t{font-family:Manrope,sans-serif;font-weight:700}
+.bar .t small{display:block;font:400 12px/1.2 "Noto Sans TC",sans-serif;color:var(--mute)}
+.track{height:20px;position:relative;background:#171b21;border-radius:4px}
+.track i{position:absolute;top:0;bottom:0;border-radius:4px}
+.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid #3a414b}
+.bar .v{text-align:right;font:700 15px Manrope,sans-serif}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<section class="wrap">
+  <h2>熱門股漲跌一覽</h2>
+  <div class="bars" id="bars"></div>
+  <p class="note">漲跌幅為 12/11 收盤；長條以中線為 0%，最長約 ±18%。</p>
+</section>
+
+<style>
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ctx div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctx h3{font-size:16px;margin-bottom:6px;color:var(--acc)}
+.ctx p{margin:0;font-size:15px;color:#cfd5dc}
+</style>
+<section class="wrap">
+  <h2>這一週發生什麼事</h2>
+  <div class="ctx">
+    <div><h3>週四大跌、週五反彈</h3><p>Fed 週三升息一碼、11 月 CPI 年增 3.7%，週四美股重挫約 3%、費半跌 4.69%；週五晶片股回補，但四大指數全週仍收黑，S&amp;P 週跌 3.2%。</p></div>
+    <div><h3>油價重挫，航空與能源兩極</h3><p>布蘭特原油跌約 6% 至四個月低點，航空股大漲、能源類股跌 4.8%；10 年期美債殖利率小降至 4.89%。</p></div>
+    <div><h3>AI 內部分歧</h3><p>博通、美光帶頭反彈，但 CoreWeave、Nebius 等新雲端業者因融資疑慮連兩天下跌，Dell 也因輝達系統供應模式的報導重挫。</p></div>
+  </div>
+</section>
+
+<style>
+.grp{margin-top:22px}
+.grp>h3{font-size:18px;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card .hd h4{margin:0;font:800 19px/1.2 Manrope,"Noto Sans TC",sans-serif}
+.card .hd h4 small{font:500 13px "Noto Sans TC",sans-serif;color:var(--mute);margin-left:6px}
+.card .pct{font:800 22px Manrope,sans-serif}
+.card .why{margin:8px 0 12px;font-size:15px;color:#cfd5dc}
+.tw{width:100%;border-collapse:collapse;font-size:14px}
+.tw td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
+.tw td:first-child{white-space:nowrap;width:8.5em}
+.tw td:last-child{color:var(--mute)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;margin-left:6px;background:#2a2f37;color:#cfd5dc}
+.tag.pos{background:rgba(255,77,79,.16);color:#ff8a8c}.tag.neg{background:rgba(46,204,113,.16);color:#7fe0a8}
+</style>
+<section class="wrap">
+  <h2>熱門股 → 對應台股</h2>
+  <p class="note" style="margin-top:-6px">對應關係為供應鏈、客戶或同業族群，用來找連動標的，不代表今天一定同漲同跌。</p>
+  <div class="grp"><h3 class="up">▲ 領漲族群</h3><div class="cards" id="upCards"></div></div>
+  <div class="grp"><h3 class="dn">▼ 走弱族群</h3><div class="cards" id="dnCards"></div></div>
+</section>
+
+<style>
+.watch ul{margin:0;padding-left:1.2em}
+.watch li{margin:6px 0}
+footer{padding:26px 0 40px;font-size:13px;color:var(--mute)}
+footer ul{padding-left:1.2em;margin:6px 0 14px}
+</style>
+<section class="wrap watch">
+  <h2>今天盤前留意</h2>
+  <ul>
+    <li><b>台積電：</b>ADR 折台股 2,190.76 元，比 12/11 現貨收盤 2,010 元高約 9%，是今天權值股能否止跌的第一個觀察點。</li>
+    <li><b>記憶體：</b>美光下週四（美東 12/17）公布財報，南亞科、華邦電、群聯等本週容易隨美光波動。</li>
+    <li><b>博通鏈：</b>ASIC 與 CPO 光通訊在週四已逆勢表現，週五台股重挫後是否率先反彈值得看。</li>
+    <li><b>伺服器組裝：</b>Dell 大跌與「輝達改租不賣」的報導，對緯創、英業達等 ODM 屬負面雜音，留意是否擴散。</li>
+    <li><b>航空：</b>油價四個月低，長榮航、華航、星宇等有燃油成本題材。</li>
+  </ul>
+</section>
+
+<footer class="wrap">
+  資料來源：
+  <ul>
+    <li>自由財經、新頭殼、中央社（美股收盤、費半、台積電 ADR 折台股）</li>
+    <li>Motley Fool、Unusual Whales、Rock &amp; Turner、First Feed News、Business Upturn、Morningstar Movers（個股漲跌與原因）</li>
+    <li>Unusual Whales、TIKR、Coinotag（Dell 下跌原因）；Micron 新聞稿與 TrendForce（車用 LPDDR6）</li>
+    <li>工商時報（博通 ASIC 概念股、美光帶動台股記憶體）、Yahoo 股市（台指期夜盤）</li>
+  </ul>
+  非投資建議。台股對應依公開供應鏈與同業關係整理，請自行查證後再做決策。
+</footer>
+
+<script>
+{
+const movers=[
+ ["GME","GameStop",-17.56],["UAL","聯合航空",10.81],["SHOP","Shopify",10.3],["LSCC","Lattice",9.0],
+ ["AVGO","博通",8.72],["DELL","Dell",-8.8],["HAL","Halliburton",-8.0],["MU","美光",6.62],
+ ["TER","Teradyne",6.21],["META","Meta",5.85],["CVX","雪佛龍",-5.53],["XOM","埃克森美孚",-5.26],["NVDA","輝達",1.56]
+];
+const max=18;
+document.getElementById('bars').innerHTML=movers.map(([t,n,p])=>{
+  const w=Math.min(Math.abs(p),max)/max*50, up=p>0;
+  const pos=up?`left:50%;width:${w}%;background:var(--up)`:`right:50%;width:${w}%;background:var(--dn)`;
+  return `<div class="bar"><div class="t">${t}<small>${n}</small></div><div class="track"><i style="${pos}"></i></div><div class="v ${up?'up':'dn'}">${up?'▲':'▼'}${Math.abs(p).toFixed(2)}%</div></div>`;
+}).join('');
+
+const card=c=>`<div class="card"><div class="hd"><h4>${c.t}<small>${c.n}</small></h4><span class="pct ${c.p>0?'up':'dn'}">${c.p>0?'▲':'▼'}${c.ps}</span></div>
+<p class="why">${c.why}</p><table class="tw">${c.tw.map(r=>`<tr><td><span class="code">${r[0]}</span> ${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div>`;
+
+const ups=[
+ {t:"AVGO",n:"博通",p:1,ps:"8.72%",why:"財報後連四漲，AI 晶片展望強勁，上修 2027 財年 AI 半導體營收目標，帶動整個半導體族群回神。<span class='tag pos'>ASIC・CPO</span>",
+  tw:[["2330","台積電","ASIC 晶圓代工"],["3711","日月光投控","先進封裝"],["6223","旺矽","探針卡"],["6515","穎崴","測試座"],["3264","欣銓","晶圓測試"],["3081","聯亞","CPO 雷射光源"],["3363","上詮","光纖連接"],["2345","智邦","AI 交換器（用博通晶片）"]]},
+ {t:"MU",n:"美光",p:1,ps:"6.62%",why:"率先出貨車用 LPDDR6 樣品，加上 12/9 起庫藏股限制解除，下週四公布財報前資金搶進。<span class='tag pos'>記憶體</span>",
+  tw:[["2408","南亞科","DRAM"],["2344","華邦電","利基型 DRAM／Flash"],["2337","旺宏","NOR／NAND"],["6770","力積電","DRAM 代工"],["8299","群聯","NAND 控制晶片"],["3260","威剛","記憶體模組"],["2454","聯發科","車用 SoC 搭配 LPDDR6"]]},
+ {t:"META",n:"Meta",p:1,ps:"5.85%",why:"AI 產品獲法人背書，七巨頭中漲幅最大；AI 資本支出題材延續。<span class='tag pos'>AI 伺服器</span>",
+  tw:[["6669","緯穎","Meta 主力伺服器供應商"],["2382","廣達","AI 伺服器"],["2345","智邦","資料中心交換器"],["2368","金像電","伺服器 PCB"]]},
+ {t:"TER",n:"Teradyne",p:1,ps:"6.21%",why:"半導體測試設備隨晶片股反彈，AI 晶片測試需求是主軸。<span class='tag pos'>測試</span>",
+  tw:[["2449","京元電子","AI 晶片測試"],["6515","穎崴","測試座"],["6223","旺矽","探針卡"],["6510","精測","測試介面"]]},
+ {t:"COHR／SITM",n:"Coherent・SiTime",p:1,ps:"≥7%",why:"光通訊模組與 MEMS 時脈元件同步大漲，屬 AI 資料中心周邊零組件。<span class='tag pos'>光通訊・時脈</span>",
+  tw:[["4979","華星光","光收發模組"],["6642","光聖","光纖元件"],["4977","眾達-KY","光通訊模組"],["3042","晶技","石英元件（SiTime 同業）"],["3221","台嘉碩","頻率元件（同業）"]]},
+ {t:"NVDA",n:"輝達",p:1,ps:"1.56%",why:"跟著費半反彈但幅度落後；治理爭議與系統供應模式報導仍壓抑股價。<span class='tag'>落後反彈</span>",
+  tw:[["2317","鴻海","GB 系列機櫃組裝"],["2382","廣達","AI 伺服器"],["3017","奇鋐","散熱"],["2308","台達電","電源・液冷"]]},
+ {t:"UAL／DAL／LUV",n:"美國航空股",p:1,ps:"10.81%",why:"油價重挫至四個月低點，燃油成本下降，聯合航空領漲 S&P 500，達美、西南漲 7% 左右。<span class='tag pos'>油價受惠</span>",
+  tw:[["2618","長榮航","燃油成本下降"],["2610","華航","燃油成本下降"],["2646","星宇航空","燃油成本下降"],["6757","台灣虎航","廉航"]]}
+];
+const dns=[
+ {t:"DELL",n:"Dell",p:-1,ps:"8.8%",why:"報導指輝達可能改為自己持有或出租整合式 AI 系統，壓縮伺服器品牌商空間；近一個月已跌約 19%。<span class='tag neg'>伺服器品牌</span>",
+  tw:[["3231","緯創","Dell 主要 ODM"],["2356","英業達","伺服器 ODM"],["2317","鴻海","伺服器組裝"],["2301","光寶科","伺服器電源"]]},
+ {t:"CRWV／NBIS",n:"新雲端業者",p:-1,ps:"5–6%",why:"CoreWeave、Nebius 在科技股反彈日仍連兩天下跌，AI 資料中心融資疑慮未解。<span class='tag neg'>Neocloud</span>",
+  tw:[["6669","緯穎","雲端伺服器（間接）"],["2382","廣達","雲端伺服器（間接）"],["3017","奇鋐","散熱（間接）"]]},
+ {t:"XOM／CVX／HAL",n:"能源股",p:-1,ps:"5–8%",why:"原油大跌，埃克森美孚、雪佛龍跌逾 5%，Halliburton 跌 8%，能源類股全天最弱。<span class='tag neg'>油價</span>",
+  tw:[["6505","台塑化","煉油（油價跌有庫存損失）"],["1301","台塑","石化（原料成本下降）"]]}
+];
+document.getElementById('upCards').innerHTML=ups.map(card).join('');
+document.getElementById('dnCards').innerHTML=dns.map(card).join('');
+}
+</script>
+</body>
+</html>
