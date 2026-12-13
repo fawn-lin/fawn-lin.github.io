@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>低軌衛星概念股</title>
-<meta name="claude:search" content="低軌衛星（LEO）概念股族群地圖：台股上市、上櫃、興櫃依供應鏈環節與衛星營收純度分類，另列美股、日股、陸股（A股）相關個股，以及台灣、美國、中國的低軌衛星與太空ETF，並附太空電源用的鈣鈦礦概念股。個股附玩股網技術分析連結。可依市場、環節篩選、搜尋與排序。黑底研究筆記風格，類似券商產業報告的供應鏈地圖。">
+<meta name="claude:search" content="低軌衛星（LEO）概念股族群地圖：台股上市、上櫃、興櫃依供應鏈環節與衛星營收純度分類，另列美股、日股、陸股（A股）相關個股，以及台灣、美國、中國的低軌衛星與太空ETF，並附太空電源用的鈣鈦礦概念股（台股、日股、陸股）。個股附玩股網技術分析連結。可依市場、環節篩選、搜尋與排序。黑底研究筆記風格，類似券商產業報告的供應鏈地圖。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -115,6 +115,11 @@ td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-l
 <div class="bar"><input class="q" id="pq" type="search" placeholder="搜尋代號、名稱或關鍵字，例如 疊層、封裝、檢測" aria-label="搜尋鈣鈦礦個股"><span class="cnt" id="pcnt"></span></div>
 <table class="stack"><thead><tr><th>公司</th><th>市場</th><th>技術面</th><th>環節</th><th>關聯度</th><th>鈣鈦礦布局</th><th>觀察重點</th></tr></thead><tbody id="pb"></tbody></table>
 <p class="mute" style="font-size:13px;margin-top:12px">關聯度三格：滿格＝已有鈣鈦礦產線或明確量產時程；兩格＝產品或材料已送樣、合作驗證；一格＝周邊材料或題材連動。台灣鈣鈦礦科技（台鈣科）為未上市公司，盟立、機光等為其合作夥伴。點擊環節方塊可篩選。</p>
+<h3 style="font-size:20px;margin:30px 0 4px">日股・陸股：日本押國產材料，中國押量產與在軌測試</h3>
+<p class="mute" style="margin:0;max-width:70ch">日本把鈣鈦礦列為國策（2040 年導入 20GW），主要原料碘是日本強項；中國則以 GW 級產線和衛星搭載測試搶太空光伏。代號連到 Yahoo Finance 報價頁（玩股網無日陸個股頁）。</p>
+<div class="tabs" role="tablist" id="ptabs"></div>
+<p class="note" id="pnote"></p>
+<table class="stack"><thead><tr><th>公司</th><th>交易所</th><th>環節</th><th>關聯度</th><th>鈣鈦礦布局</th><th>觀察重點</th></tr></thead><tbody id="pgb"></tbody></table>
 </div></section>
 
 <section class="band" style="padding-top:0" id="global"><div class="wrap">
@@ -310,6 +315,40 @@ function prender(){
 $('#pflow').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pst.s=pst.s==b.dataset.s?'all':b.dataset.s;prender()}});
 $('#pq').addEventListener('input',e=>{pst.q=e.target.value;prender()});
 prender();
+const PG={
+jp:{name:'日股',note:'<b>重點：</b>積水化學 2026 年 3 月開賣薄膜型鈣鈦礦「SOLAFIL」，2027 年 4 月堺工廠 100MW 量產線啟動，2030 年目標 GW 級。東芝已下市，エネコート等新創未上市。',rows:[
+['4204','積水化学工業','東證 Prime','電池模組',3,'薄膜型鈣鈦礦 SOLAFIL 已開賣，舊夏普堺工廠新設 100MW 產線','2027-04 量產、2030 年 GW 級；政府補助','4204.T'],
+['6752','パナソニックHD','東證 Prime','電池模組',2,'玻璃型鈣鈦礦，主攻建材一體化','與積水並列日本供給雙雄','6752.T'],
+['6753','シャープ','東證 Prime','電池模組',2,'太空用化合物太陽電池老牌廠，研發鈣鈦礦疊層','太空電源是本業延伸','6753.T'],
+['4107','伊勢化学工業','東證 Standard','材料',2,'碘生產商；碘是鈣鈦礦主要原料，日本為全球第二大產國','原料受惠，不受技術路線勝負影響','4107.T'],
+['4118','カネカ','東證 Prime','電池模組',1,'異質接面（HJT）與疊層電池研發','量產時程未定','4118.T'],
+['7752','リコー','東證 Prime','電池模組',1,'固態色素增感電池，延伸鈣鈦礦研發','室內與 IoT 用途為主','7752.T'],
+['7259','アイシン','東證 Prime','電池模組',1,'噴塗式鈣鈦礦電池開發','仍在研發階段','7259.T']]},
+cn:{name:'陸股',note:'<b>重點：</b>協鑫光電已有 1GW 鈣鈦礦產能投產，疊層組件認證效率 30.23%，2026 年進行多次太空搭載測試；但協鑫光電、纖納光電、極電光能都未上市，A 股與港股受惠者是母公司與設備、材料廠。',rows:[
+['002506','協鑫集成','深交所','電池模組',3,'協鑫系 A 股平台，2026-02 太空光伏題材三連板','跟著協鑫光電在軌測試結果走','002506.SZ'],
+['03800','協鑫科技','港交所','電池模組',2,'協鑫集團港股平台，入列「太空能源發展聯盟」','本業多晶矽為主','3800.HK'],
+['002865','鈞達股份','深交所','電池模組',2,'投資 3000 萬元布局鈣鈦礦太空光伏項目','金額小，仍屬探索','002865.SZ'],
+['688599','天合光能','上交所科創板','電池模組',2,'鈣鈦礦晶矽疊層研發，太空能源聯盟成員','2030 年疊層與 TOPCon 3.0 並行','688599.SS'],
+['002459','晶澳科技','深交所','電池模組',2,'研發輕量化、抗輻照航天級電池與封裝','發起「太空能源技術生態聯盟」','002459.SZ'],
+['601012','隆基綠能','上交所','電池模組',2,'P 型 HJT／鈣鈦礦疊層技術路線','疊層效率紀錄與量產','601012.SS'],
+['688223','晶科能源','上交所科創板','電池模組',1,'疊層技術路線成員','本業 TOPCon 為主','688223.SS'],
+['300724','捷佳偉創','深交所創業板','設備',2,'電池設備，太空能源技術生態聯盟成員','設備訂單先行','300724.SZ'],
+['300776','帝爾激光','深交所創業板','設備',1,'雷射設備，用於疊層電池製程','跟隨擴產','300776.SZ'],
+['688726','拉普拉斯','上交所科創板','設備',1,'電池設備，HJT／疊層路線','跟隨擴產','688726.SS'],
+['000821','ST京機','深交所','設備',1,'鈣鈦礦設備','ST 風險','000821.SZ'],
+['600586','金晶科技','上交所','材料',1,'TCO 導電玻璃','玻璃基板需求','600586.SS'],
+['603212','賽伍技術','上交所','材料',1,'封裝材料，太空能源技術生態聯盟成員','抗輻照封裝','603212.SS']]}
+};
+let preg='jp';
+$('#ptabs').innerHTML=Object.entries(PG).map(([k,g])=>`<button role="tab" data-r="${k}" aria-selected="${k==preg}">${g.name} <span class="n">${g.rows.length}</span></button>`).join('');
+function pgrender(){
+ const g=PG[preg];$('#pnote').innerHTML=g.note;
+ $('#pgb').innerHTML=g.rows.map(r=>`<tr><td class="c"><a class="lk" href="https://finance.yahoo.com/quote/${encodeURIComponent(r[7])}" target="_blank" rel="noopener"><b>${esc(r[1])}</b></a><span class="n">${esc(r[0])}</span></td><td><span class="mk">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td><span class="dot" aria-label="關聯度 ${r[4]} 格">${[1,2,3].map(i=>`<i class="${i<=r[4]?'on':''}"></i>`).join('')}</span></td><td>${esc(r[5])}</td><td class="mute">${esc(r[6])}</td></tr>`).join('');
+ document.querySelectorAll('#ptabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r==preg));
+}
+$('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){preg=b.dataset.r;pgrender()}});
+$('#ptabs').addEventListener('keydown',e=>{const ks=Object.keys(PG);let i=ks.indexOf(preg);if(e.key=='ArrowRight')i=(i+1)%ks.length;else if(e.key=='ArrowLeft')i=(i+ks.length-1)%ks.length;else return;preg=ks[i];pgrender();$(`#ptabs [data-r="${preg}"]`).focus()});
+pgrender();
 let reg='us',gq='';
 $('#tabs').innerHTML=Object.entries(G).map(([k,g])=>`<button role="tab" data-r="${k}" aria-selected="${k==reg}">${g.name} <span class="n">${g.rows.length}</span></button>`).join('');
 function grender(){
