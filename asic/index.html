@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台日韓美 ASIC・IP 概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台灣、日本、韓國、美國的 ASIC 客製化晶片設計服務與矽智財 IP 概念股。可依市場與類別篩選、搜尋、點欄位排序，代號連到技術線圖，公司名連到官網。類似概念股清單或族群總表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#ececec;--dim:#9a9a9a;--line:#262626;--card:#0d0d0d;--acc:#35e0a1;--tw:#4ea3ff;--jp:#ff5d6c;--kr:#ffc23d;--us:#b98bff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:5.5em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--dim)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent.replace(/[▲▼↕]/g,'').trim()||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{padding:40px 0 20px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.08;margin:0 0 10px;font-weight:900}
+.sub{color:var(--dim);margin:0;max-width:70ch}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 8px}
+.chain div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.chain b{display:block;font-size:17px;color:var(--acc)}
+.chain span{font-size:14px;color:var(--dim)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:22px 0 6px}
+.figs strong{display:block;font-size:34px;font-weight:900;line-height:1.1}
+.figs p{margin:4px 0 0;font-size:14px;color:var(--dim)}
+.bars{margin-top:22px;display:grid;gap:6px}
+.bars div{display:grid;grid-template-columns:3em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px}
+.bars i{display:block;height:12px;border-radius:3px}
+</style>
+<header><div class="wrap">
+<h1>台日韓美 ASIC・IP 概念股</h1>
+<p class="sub">雲端大廠自研 AI 晶片，訂單從上游 IP 授權一路流到 ASIC 設計服務。依市場與角色分類，資料整理至 2026-12-14（不含即時股價）。</p>
+<div class="chain">
+<div><b>矽智財 IP</b><span>授權金＋量產權利金：CPU、介面、記憶體、安全</span></div>
+<div><b>ASIC 設計服務</b><span>NRE 委託設計＋Turnkey 量產</span></div>
+<div><b>晶圓代工・封裝</b><span>台積電先進製程、CoWoS（不在本表）</span></div>
+</div>
+<div class="figs">
+<div><strong>+44.6%</strong><p>TrendForce 估 2026 年 CSP 自研 ASIC 伺服器成長率，GPU 伺服器約 16.1%</p></div>
+<div><strong>約 95%</strong><p>Broadcom 與 Marvell 合計占 AI ASIC 共同設計市場的比重（2026 年 5 月估）</p></div>
+<div><strong id="cnt">—</strong><p>本表收錄檔數</p></div>
+</div>
+<div class="bars" id="bars"></div>
+</div></header>
+
+<style>
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.ctl .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:inherit;font-size:15px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #3a3a3a;background:#111;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.chip:focus-visible,input:focus-visible,th:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sep{width:1px;height:26px;background:var(--line);margin:0 4px}
+#q{font:inherit;font-size:16px;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #3a3a3a;background:#111;color:var(--ink);flex:1 1 180px}
+</style>
+<div class="ctl"><div class="wrap" id="ctl"></div></div>
+
+<style>
+main{padding:10px 0 40px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:var(--ctlh,64px);background:#141414;z-index:4;text-align:left;font-weight:700;padding:10px 8px;border-bottom:2px solid #333;cursor:pointer;white-space:nowrap;user-select:none}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:hover{background:#0f0f0f}
+.mk{font-weight:700;white-space:nowrap}
+.code{font-variant-numeric:tabular-nums;white-space:nowrap}
+.code a,.nm a{text-decoration:none;border-bottom:1px dotted #666}
+.code a:hover,.nm a:hover{color:var(--acc);border-color:var(--acc)}
+.nm{font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid #444;white-space:nowrap}
+.t-asic{border-color:var(--acc);color:var(--acc)}
+.t-ip{border-color:#6fc3ff;color:#6fc3ff}
+.t-ic{border-color:#ffa36b;color:#ffa36b}
+.t-eda{border-color:#c9a3ff;color:#c9a3ff}
+.t-tr{border-color:#777;color:#bbb}
+.note{color:#cfcfcf;max-width:52ch}
+.empty{padding:30px;text-align:center;color:var(--dim)}
+</style>
+<main><div class="wrap">
+<table class="stack" id="tb">
+<thead><tr>
+<th data-k="m" tabindex="0">市場 ↕</th><th data-k="code" tabindex="0">代號 ↕</th><th data-k="name" tabindex="0">公司 ↕</th><th data-k="board" tabindex="0">板別 ↕</th><th data-k="cat" tabindex="0">類別 ↕</th><th data-k="note">題材與最新動態</th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div></main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--dim);font-size:14px}
+footer ul{padding-left:1.2em;margin:8px 0}
+</style>
+<footer><div class="wrap">
+<p>連結說明：台股代號連到玩股網技術線圖；日、韓、美股代號連到 Yahoo Finance 報價。公司名連到官網（查不到官網者不加連結）。</p>
+<ul>
+<li>「轉型 ASIC」為原本做自有產品、近年切入設計服務的公司，訂單能否落地仍待觀察。</li>
+<li>EPS、目標價、合約金額取自 2026 年新聞與法人報告，數字會變動，僅供分類參考，非投資建議。</li>
+</ul>
+<p>主要來源：三立新聞（2026/9/23）、中時旺得富（2026/11）、工商時報、經濟日報、MoneyLink、Tom's Hardware、Korea Herald、Socionext 新聞稿。</p>
+</div></footer>
+
+<script>
+{
+const C={asic:['ASIC 設計服務','t-asic'],ip:['矽智財 IP','t-ip'],ic:['IC 設計兼 ASIC','t-ic'],eda:['EDA＋IP','t-eda'],tr:['轉型 ASIC','t-tr']};
+const M={tw:['台灣','var(--tw)'],jp:['日本','var(--jp)'],kr:['韓國','var(--kr)'],us:['美國','var(--us)']};
+const D=[
+['tw','3661','世芯-KY','https://www.alchip.com/','上市','asic','台灣 ASIC 純度最高，主攻 3～7 奈米先進製程，深度綁定 AWS Trainium；亞馬遜、聯發科都曾參與私募。2026 上半年 EPS 37.57 元。'],
+['tw','3443','創意','https://www.guc-asic.com/','上市','asic','台積電持股約 35%，NRE＋Turnkey 一條龍，布局 HBM、CoWoS 與 CPO（結盟 Ayar Labs）。2026 上半年 EPS 23.89 元；法人 11 月報告目標價 9,300 元。'],
+['tw','3035','智原','https://www.faraday-tech.com/','上市','asic','聯電體系拆分，ASIC＋IP 雙引擎，以成熟製程為主；加入 Arm 車用生態系與 Intel Foundry 設計服務聯盟。'],
+['tw','8227','巨有科技','https://www.pgc.com.tw/','上櫃','asic','台積電 DCA 成員、Synopsys IP OEM 夥伴；已跨入 6 奈米並推進 5／4 奈米專案，強化 COT 模式，與日月光合作封測。'],
+['tw','7796','擷發科技','','興櫃','asic','瑞昱背景創辦，從 IP 商城起家，做前段設計服務與自研 EDA，鎖定成熟製程新興應用。'],
+['tw','7707','益芯科','','興櫃','asic','世界先進轉投資的 IC 設計服務公司。'],
+['tw','3228','金麗科','','上櫃','asic','HPC 相關晶片設計與 IP 次族群，中小型設計服務股。'],
+['tw','2454','聯發科','https://www.mediatek.com/','上市','ic','手機晶片大廠切入雲端 AI ASIC，與 Google TPU 合作；輝達 8 月認購其 35 億美元海外可轉債。2026 上半年 EPS 30.44 元。'],
+['tw','3034','聯詠','https://www.novatek.com.tw/','上市','ic','驅動 IC 大廠，「整合 IP 系統技術投入 ASIC」為四大營運方向之一。2026 上半年 EPS 16.59 元。'],
+['tw','6462','神盾','https://www.egistec.com/','上市','tr','併購 IC 設計同業，轉型 ASIC 與 AI 伺服器晶片；法人認為仍在產品轉型期。'],
+['tw','8054','安國','https://www.alcor.com.tw/','上櫃','tr','神盾集團成員，轉型 ASIC 設計服務，題材能否轉成訂單是關鍵。'],
+['tw','6695','芯鼎','https://www.icatchtek.com/','上櫃','tr','神盾集團影像處理晶片廠，轉型 ASIC 中。'],
+['tw','3529','力旺','https://www.ememory.com.tw/','上櫃','ip','eNVM（OTP／MTP）與 PUF 安全 IP 龍頭；PUFrt 打入輝達 Vera Rubin 平台，加入 Arm Total Design。法人估 2026 EPS 32.31 元，目標價 3,000 元。'],
+['tw','6643','M31','https://www.m31tech.com/','上櫃','ip','高速介面 IP 與基礎元件 IP（標準元件庫、記憶體編譯器），啟動 2／3 奈米新專案；法人目標價 540 元。'],
+['tw','6533','晶心科','https://www.andestech.com/','上市','ip','RISC-V CPU IP 供應商；法人估 2027 EPS 5.77 元，目標價 260 元。'],
+['tw','6423','億而得','','上櫃','ip','eNVM IP（1T1C 專利，MTP 面積較小），毛利率約 99%；2026/1/22 由創新板轉上櫃，新熔絲 IP 下半年驗證。'],
+['jp','6526','Socionext','https://www.socionext.com/','東証プライム','asic','富士通與 Panasonic 系統 LSI 合併而來的客製 SoC 大廠；以台積電 A14 開發運算小晶片（2026/9 投片），8 月宣布採用 Intel 18A-P，並參與 Arm Total Design。'],
+['jp','6875','MegaChips','https://www.megachips.co.jp/','東証プライム','asic','日本客製 ASIC 龍頭，業務含 ASIC、ASSP 與模組，拓展邊緣 AI 與美國市場。'],
+['jp','3652','DMP','https://www.dmprof.com/','東証グロース','ip','GPU 與 AI 推論 IP 授權商（依公司業務分類，近期動態未查證）。'],
+['kr','445090','Asicland','https://www.asicland.com/','KOSDAQ','asic','韓國唯一台積電 VCA 夥伴；2026 上半年營收 1,137 億韓元並轉盈，6 月接下 SK 海力士 318.5 億韓元設計合約。'],
+['kr','399720','Gaonchips','https://www.gaonchips.com/','KOSDAQ','asic','三星 Foundry 設計解決方案夥伴；2026/6 與全球 AI 晶片商簽 296 億韓元 ASIC 合約，約為其 2025 年營收 43%。'],
+['kr','200710','ADTechnology','https://www.adtek.co.kr/','KOSDAQ','asic','三星 Foundry 設計夥伴，營收與獲利同步改善，轉向 AI 晶片架構設計。'],
+['kr','','SEMIFIVE','https://www.semifive.com/','KOSDAQ','asic','AI ASIC 平台化設計公司，2025 年 12 月上市；2026 上半年營收 947 億韓元，年增 97%。'],
+['kr','045970','CoAsia','','KOSDAQ','asic','三星 Foundry 設計夥伴；2026/9 向 Qualitas 取得約 19.8 億韓元 IP 授權。'],
+['kr','394280','Openedges','https://www.openedges.com/','KOSDAQ','ip','NPU 與記憶體子系統 IP（DDR／LPDDR PHY、控制器），延伸至 HBM；累計授權 75 件，客戶含三星、SK 海力士、美光。仍虧損。'],
+['kr','432720','Qualitas','','KOSDAQ','ip','介面 IP，主攻三星 Foundry 生態系的無晶圓廠客戶。'],
+['kr','094360','Chips&Media','https://www.chipsnmedia.com/','KOSDAQ','ip','影像編解碼與影像 NPU IP。'],
+['us','AVGO','Broadcom','https://www.broadcom.com/','NASDAQ','asic','AI ASIC 共同設計霸主，確認 6 大 XPU 客戶（Google、Meta 等）；Q1 FY26 AI 半導體營收 84 億美元，年增 106%。Counterpoint 估 2027 年市占約 60%。'],
+['us','MRVL','Marvell','https://www.marvell.com/','NASDAQ','asic','與 AWS Trainium、微軟 Maia 合作，並有光通訊與互連產品；但 Counterpoint 估其設計服務市占到 2027 年可能降至 8%。'],
+['us','ARM','Arm','https://www.arm.com/','NASDAQ','ip','CPU IP 龍頭，以 Arm Total Design 串聯 Socionext、力旺等夥伴；推出 AGI CPU，跨足資料中心硬體。'],
+['us','SNPS','Synopsys','https://www.synopsys.com/','NASDAQ','eda','EDA 與介面 IP 雙龍頭之一，經營小晶片生態系；處理器 IP（ARC）已售予格羅方德。'],
+['us','CDNS','Cadence','https://www.cadence.com/','NASDAQ','eda','EDA＋IP，建 Chiplet 平台；以 AI 代理協助 Socionext 做 3 奈米實體設計。'],
+['us','RMBS','Rambus','https://www.rambus.com/','NASDAQ','ip','記憶體介面與安全 IP，也賣記憶體介面晶片。'],
+['us','CEVA','CEVA','https://www.ceva-ip.com/','NASDAQ','ip','DSP、無線連接與邊緣 NPU IP 授權商。'],
+['us','QCOM','Qualcomm','https://www.qualcomm.com/','NASDAQ','ic','已收購 Alphawave Semi，取得高速互連 IP 與客製晶片能力。'],
+['us','GFS','GlobalFoundries','https://gf.com/','NASDAQ','ip','晶圓代工廠，收購 Synopsys 的 ARC 處理器 IP 業務。']
+].map(([m,code,name,url,board,cat,note])=>({m,code,name,url,board,cat,note}));
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const qlink=r=>{if(!r.code)return'—';let u,t;
+ if(r.m==='tw'){u=`https://www.wantgoo.com/stock/${r.code}/technical-chart`;t='玩股網技術分析'}
+ else{const s=r.m==='jp'?r.code+'.T':r.m==='kr'?r.code+(r.board==='KOSPI'?'.KS':'.KQ'):r.code;u=`https://finance.yahoo.com/quote/${s}`;t='Yahoo Finance 報價'}
+ return `<a href="${u}" target="_blank" rel="noopener" title="${t}">${esc(r.code)}</a>`};
+
+let fm='all',fc='all',q='',sk='m',sd=1;
+const order={m:{tw:0,jp:1,kr:2,us:3},cat:{asic:0,ic:1,tr:2,ip:3,eda:4}};
+
+const ctl=document.getElementById('ctl');
+const mk=(g,v,l)=>`<button class="chip" data-g="${g}" data-v="${v}" aria-pressed="${v==='all'}">${l}</button>`;
+ctl.innerHTML=mk('m','all','全部市場')+Object.entries(M).map(([k,v])=>mk('m',k,v[0])).join('')+'<span class="sep"></span>'+mk('c','all','全部類別')+Object.entries(C).map(([k,v])=>mk('c',k,v[0])).join('')+'<input id="q" type="search" placeholder="搜尋代號、公司、題材" aria-label="搜尋">';
+
+function draw(){
+ let L=D.filter(r=>(fm==='all'||r.m===fm)&&(fc==='all'||r.cat===fc)&&(!q||(r.code+r.name+r.note+r.board).toLowerCase().includes(q)));
+ L.sort((a,b)=>{const o=order[sk];let x=o?o[a[sk]]:a[sk],y=o?o[b[sk]]:b[sk];
+  if(x<y)return-sd;if(x>y)return sd;return(order.m[a.m]-order.m[b.m])||(order.cat[a.cat]-order.cat[b.cat])});
+ document.getElementById('rows').innerHTML=L.length?L.map(r=>`<tr>
+<td class="mk" style="color:${M[r.m][1]}">${M[r.m][0]}</td>
+<td class="code">${qlink(r)}</td>
+<td class="nm">${r.url?`<a href="${r.url}" target="_blank" rel="noopener" title="前往 ${esc(r.name)} 官網">${esc(r.name)}</a>`:esc(r.name)}</td>
+<td>${esc(r.board)}</td>
+<td><span class="tag ${C[r.cat][1]}">${C[r.cat][0]}</span></td>
+<td class="note">${esc(r.note)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">沒有符合的公司</td></tr>';
+ document.querySelectorAll('th[data-k]').forEach(th=>{const k=th.dataset.k;if(k==='note')return;th.textContent=th.textContent.replace(/[▲▼↕]/g,'').trim()+' '+(k===sk?(sd>0?'▲':'▼'):'↕')});
+}
+
+document.getElementById('cnt').textContent=D.length+' 檔';
+const mx=Math.max(...Object.keys(M).map(k=>D.filter(r=>r.m===k).length));
+document.getElementById('bars').innerHTML=Object.entries(M).map(([k,v])=>{const n=D.filter(r=>r.m===k).length;return `<div><span>${v[0]}</span><i style="width:${n/mx*100}%;background:${v[1]}"></i><span>${n}</span></div>`}).join('');
+
+ctl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+ if(b.dataset.g==='m')fm=b.dataset.v;else fc=b.dataset.v;
+ ctl.querySelectorAll(`.chip[data-g="${b.dataset.g}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();draw()});
+const sortBy=th=>{const k=th.dataset.k;if(!k||k==='note')return;sd=sk===k?-sd:1;sk=k;draw()};
+document.querySelectorAll('th[data-k]').forEach(th=>{th.addEventListener('click',()=>sortBy(th));th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sortBy(th)}})});
+const setH=()=>document.documentElement.style.setProperty('--ctlh',document.querySelector('.ctl').offsetHeight+'px');
+const ro=new ResizeObserver(setH);ro.observe(document.querySelector('.ctl'));
+draw();
+}
+</script>
+</body>
+</html>
