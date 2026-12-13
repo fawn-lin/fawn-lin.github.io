@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>台股報表總覽</title>
+<title>總覽</title>
 <style>
   :root{color-scheme:dark}
   *{box-sizing:border-box}
@@ -21,13 +21,26 @@
   .d{font-size:13px;color:#9aa1ab;margin:0}
   .when{display:inline-block;margin-top:10px;font-size:12px;color:#ff8a8d;background:#2a1517;border-radius:999px;padding:2px 10px}
   .when.manual{color:#9aa1ab;background:#1f2329}
+  h3.group{font-size:20px;margin:40px 0 8px;letter-spacing:.02em}
+  h3.group:first-of-type{margin-top:0}
+  a.card.trip:hover,a.card.trip:focus-visible{border-color:#4fb3bf}
+  a.card.trip:hover .t::after{color:#4fb3bf}
+  .when.trip{color:#7fd3dc;background:#12262a}
   footer{margin-top:44px;font-size:12px;color:#5c636e}
 </style>
 </head>
 <body>
 <main>
-  <h1>台股報表總覽</h1>
-  <p class="sub">點選報表進入。每日報表於交易日自動更新；主題頁不定期更新。</p>
+  <h1>總覽</h1>
+  <p class="sub">點選分類進入。</p>
+
+  <h3 class="group">旅遊</h3>
+  <div class="grid">
+    <a class="card trip" target="_blank" rel="noopener" href="travel/"><p class="t">旅遊總覽</p><p class="d">2027 東京・茨城・千葉 家族半自駕之旅（1/31–2/8）</p><span class="when trip">行程整理</span></a>
+  </div>
+
+  <h3 class="group">台股報表</h3>
+  <p class="sub" style="margin-bottom:0">每日報表於交易日自動更新；主題頁不定期更新。</p>
 
   <h2>每日更新</h2>
   <div class="grid">
@@ -42,11 +55,6 @@
     <a class="card" target="_blank" rel="noopener" href="pqc/"><p class="t">資安與 PQC 概念股</p><p class="d">台股資安、後量子密碼 PQC／PUF 概念股分類</p><span class="when manual">不定期更新</span></a>
     <a class="card" target="_blank" rel="noopener" href="robot/"><p class="t">台股陸股機器人概念股</p><p class="d">台股與陸股機器人概念股及相關 ETF</p><span class="when manual">不定期更新</span></a>
     <a class="card" target="_blank" rel="noopener" href="satellite/"><p class="t">低軌衛星概念股</p><p class="d">低軌衛星與鈣鈦礦供應鏈，含台美日陸股與 ETF</p><span class="when manual">不定期更新</span></a>
-  </div>
-
-  <h2>旅遊</h2>
-  <div class="grid">
-    <a class="card" target="_blank" rel="noopener" href="travel/"><p class="t">旅遊總覽</p><p class="d">2027 東京・茨城・千葉 家族半自駕之旅（1/31–2/8）</p><span class="when manual">行程整理</span></a>
   </div>
 
   <footer>資料來源：臺灣證券交易所、證券櫃檯買賣中心、公開資訊觀測站等。以上為資訊整理，非投資建議。</footer>
