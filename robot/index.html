@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台股陸股機器人概念股</title>
+<meta name="claude:search" content="黑底機器人概念股整理頁，分台股（上市、上櫃、興櫃）與陸股（A股及港股優必選）兩個分頁。依減速機、馬達驅動、滑軌螺桿、感測視覺、大腦晶片、整機等供應鏈環節分類，可搜尋、篩選、排序，附行情與公司官網連結。另有相關 ETF 分頁，整理台灣掛牌的全球與日本機器人 ETF，以及 A 股追蹤中證、國證機器人指數的 ETF。人形機器人供應鏈、Optimus 概念股清單。">
+<style>
+/* VOICE 冷靜的研究員筆記，黑底
+   IDEA 機器人關節拆解圖：一條供應鏈從上游零件到整機
+   PICTURE 頂部一條供應鏈環節帶，點擊即篩選，顯示每環節檔數
+   COLOUR 純黑底，白字，一個電光青 #3be8d0 當重點
+   TYPE Noto Sans TC + Space Grotesk 數字 */
+:root{color-scheme:dark;--bg:#000;--panel:#0d0f10;--line:#24292b;--ink:#eef2f2;--mute:#8d9799;--acc:#3be8d0;--hot:#ff6b4a;--mid:#f5c542}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.num{font-family:"Space Grotesk",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+a{color:var(--acc)}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<style>
+header{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:900;text-wrap:balance}
+.lede{color:var(--mute);max-width:70ch;margin:0 0 18px}
+.lede b{color:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:17px;font-weight:700;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+<header class="band">
+  <h1>台股與陸股機器人概念股</h1>
+  <p class="lede">2026 年人形機器人從展示走向出貨：<b>宇樹科技 8/19 登陸科創板</b>，成為 A 股人形機器人第一股；台股以上銀、達明、所羅門等零組件與協作手臂為主軸。下表依供應鏈環節分類，點上方環節即可篩選。資料整理至 2026/12/10。</p>
+  <div class="tabs" role="group" aria-label="市場">
+    <button id="tTW" aria-pressed="true">台股 <span class="num" id="cTW"></span></button>
+    <button id="tCN" aria-pressed="false">陸股 <span class="num" id="cCN"></span></button>
+    <button id="tETF" aria-pressed="false">相關 ETF <span class="num" id="cETF"></span></button>
+  </div>
+</header>
+
+<style>
+.chain{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+.rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;position:relative}
+.seg{position:relative;font:inherit;text-align:left;cursor:pointer;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:12px 12px 10px;min-height:86px;transition:border-color .2s,transform .2s}
+.seg:hover{transform:translateY(-2px)}
+.seg .k{display:block;font-size:13px;color:var(--mute)}
+.seg .n{display:block;font-size:30px;font-weight:700;line-height:1.1}
+.seg .t{display:block;font-size:15px;font-weight:700}
+.seg[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
+.seg[aria-pressed=true] .n{color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--mute);font-size:13px;margin:12px 0 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
+</style>
+<div id="stockView">
+<section class="chain" aria-label="供應鏈環節">
+  <div class="rail" id="rail"></div>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--acc)"></i>核心：機器人專用產品或已有出貨、定點</span>
+    <span><i class="dot" style="background:var(--mid)"></i>高度：有明確布局、送樣或關鍵零件</span>
+    <span><i class="dot" style="background:#5d6668"></i>題材：市場歸類，營收占比低</span>
+  </div>
+</section>
+
+<style>
+.tools{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:22px;padding-bottom:12px}
+.tools input,.tools select{font:inherit;font-size:16px;min-height:44px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:0 12px}
+.tools input{flex:1 1 220px}
+.tools .meta{color:var(--mute);font-size:14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px) 30px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;z-index:2;background:#111516;color:var(--mute);font-weight:700;font-size:13px;text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+thead th[aria-sort=ascending]::after{content:" ▲";color:var(--acc)}
+thead th[aria-sort=descending]::after{content:" ▼";color:var(--acc)}
+tbody td{padding:11px 8px;border-bottom:1px solid #161a1b;vertical-align:top}
+tbody tr:hover{background:#0b1112}
+.code{white-space:nowrap}.code a{font-weight:700;text-decoration:none}
+.nm{font-weight:700;white-space:nowrap}.nm a.web{color:var(--ink);text-decoration:none;border-bottom:1px dotted #5d6668}.nm a.web:hover{color:var(--acc);border-color:var(--acc)}.nm a.web span{font-size:11px;color:var(--mute);margin-left:3px}
+.mk{font-size:12px;padding:2px 7px;border-radius:5px;border:1px solid var(--line);white-space:nowrap;color:var(--mute)}
+.mk.e{color:var(--hot);border-color:#5a2a1f}
+.lv{white-space:nowrap;font-size:13px;font-weight:700}
+.lv i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.biz{color:#c9d1d2}
+.dt{color:var(--mute);font-size:14px}
+.up{color:var(--hot)}.dn{color:#58c98a}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.seg{min-height:74px}.seg .n{font-size:24px}}
+</style>
+<div class="tools band">
+  <input id="q" type="search" placeholder="搜尋代號、公司、產品（如 減速機、Optimus、靈巧手）" aria-label="搜尋">
+  <select id="mf" aria-label="市場別"></select>
+  <span class="meta" id="meta"></span>
+</div>
+<div class="wrap">
+  <table class="stack" id="tb">
+    <thead><tr>
+      <th data-k="code">代號</th><th data-k="name">公司</th><th data-k="mk">市場</th><th data-k="seg">環節</th><th data-k="lv">關聯度</th><th data-k="biz">機器人相關業務</th><th data-k="dt">2026 動能／備註</th>
+    </tr></thead>
+    <tbody id="body"></tbody>
+  </table>
+</div>
+</div>
+
+<style>
+#etfView{max-width:1240px;margin:0 auto;padding:22px max(4vw,14px) 30px}
+.eg{margin:0 0 30px}
+.eg h2{font-size:22px;margin:0 0 4px}
+.eg>p{color:var(--mute);margin:0 0 14px;font-size:15px;max-width:75ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.card .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card .cd{font-size:22px;font-weight:700;text-decoration:none}
+.card .cd.off{color:var(--mute)}
+.card .nm2{font-size:17px;font-weight:700}
+.card .tag{margin-left:auto;font-size:12px;padding:2px 8px;border-radius:5px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.card .tag.hot{color:#000;background:var(--acc);border-color:var(--acc)}
+.card .tag.wait{color:var(--hot);border-color:#5a2a1f}
+.kv{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;font-size:14px;margin:0}
+.kv dt{color:var(--mute)}.kv dd{margin:0;color:#c9d1d2}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:3px 9px;border-radius:999px;background:#0f2422;color:var(--acc);border:1px solid #1d4a45}
+.chips span.x{background:transparent;color:var(--mute);border-color:var(--line)}
+.purity{height:6px;background:#1a1f20;border-radius:3px;overflow:hidden}
+.purity i{display:block;height:100%;background:var(--acc)}
+</style>
+<section id="etfView" hidden aria-label="相關 ETF">
+  <div class="eg"><h2>台股掛牌的機器人 ETF</h2>
+  <p>台灣目前沒有只買台股機器人概念股的 ETF，掛牌的機器人 ETF 都投資海外，主要是美股與日股，所以幾乎不持有本頁的台股個股。</p>
+  <div class="cards" id="etfTW"></div></div>
+  <div class="eg"><h2>陸股 A 股機器人 ETF</h2>
+  <p>A 股機器人主題 ETF 主要追蹤兩條指數：中證機器人指數（H30590）和國證機器人產業指數（980022）。綠色標籤是同時出現在本頁陸股清單的權重股。</p>
+  <div class="cards" id="etfCN"></div></div>
+</section>
+
+<style>
+.notes{max-width:1240px;margin:0 auto;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.notes h2{color:var(--ink);font-size:18px;margin:0 0 8px}
+.notes ul{padding-left:1.2em;margin:0 0 12px}
+</style>
+<section class="notes band">
+  <h2>閱讀提醒</h2>
+  <ul>
+    <li>陸股「2026H1」為上半年歸母淨利年增率；埃斯頓、凌雲光的高成長主要來自股權公允價值變動，扣非後成長幅度小很多。</li>
+    <li>宇樹科技發行價 150.8 元，上市首日開盤 1,100 元，之後股價回檔；上緯新材市值押注智元入主，上半年仍虧損 1.67 億元，尚未批量出貨。</li>
+    <li>台股「關聯度」為依公開報導的整理判斷，非公司揭露的營收占比。台股市場別已逐檔對照公開資料（2026/12/10）。</li>
+    <li>ETF 卡片的「機器人純度」是依各檔官方說明的人形或機器人含量粗估（例：易方達標示人形相關超過九成），不是精確持股比例；A 股 13 檔機器人 ETF 在 2026/5/25 總規模約 574 億元人民幣。</li>
+    <li>點代號開啟行情頁（台股連 Yahoo 股市，陸股連東方財富）；點公司名稱開啟官網。本頁僅供研究，不構成投資建議。</li>
+  </ul>
+</section>
+
+<script>
+{
+const SEG={tw:["減速機","滑軌螺桿","馬達驅動","控制大腦","視覺感測","整機手臂","整合結構"],cn:["整機","減速器","電機驅動","執行器絲槓","感測器","晶片大腦","結構製造","稀土磁材"]};
+const LV={3:["核心","var(--acc)"],2:["高度","var(--mid)"],1:["題材","#5d6668"]};
+// [代號,名稱,市場,環節,關聯度,業務,動能]
+const TW=[
+["2049","上銀","上市","滑軌螺桿",3,"滾珠螺桿、線性滑軌、諧波減速機、機器人關節與人形機器人","7月營收26.82億元，年增33.94%，創48個月新高；元大目標價510元"],
+["1597","直得","上市","滑軌螺桿",3,"微型線性滑軌、滾珠螺桿、微型機械手臂模組","1–5月營收年增44.13%"],
+["4540","全球傳動","上市","滑軌螺桿",3,"滾珠螺桿、線性滑軌、驅動元件","8/7 宇樹掛牌行情強攻"],
+["8374","羅昇","上市","整合結構",2,"傳動元件代理與自動化系統整合",""],
+["1536","和大","上市","減速機",3,"行星齒輪減速機，經盟英供應 Optimus、Apptronik 相關案","Q1稅後淨損1.46億元；6月營收年增3.82%"],
+["4583","台灣精銳","上市","減速機",3,"精密行星減速機、諧波減速機","川普機器人政策傳聞時領漲"],
+["4571","鈞興-KY","上市","減速機",2,"精密齒輪、減速機，關節模組零件",""],
+["2233","宇隆","上市","減速機",2,"精密傳動零件、諧波減速器概念",""],
+["1590","亞德客-KY","上市","馬達驅動",2,"氣動控制與執行元件，用於手臂運動控制","1月營收年增66.81%"],
+["4576","大銀微系統","上市","馬達驅動",3,"線性馬達、力矩馬達、精密定位平台與驅動器","人形機器人峰會受惠股"],
+["1504","東元","上市","馬達驅動",2,"伺服馬達、控制器、驅動系統","人形機器人峰會受惠股"],
+["2308","台達電","上市","馬達驅動",3,"關節模組（整合感測器、馬達、減速機、驅動器）與大小腦，不做整機","發表內建力量感測器的關節元件"],
+["1503","士林電機","上市","馬達驅動",1,"伺服馬達",""],
+["6215","和椿","上市","馬達驅動",1,"伺服馬達、自動化設備",""],
+["7750","新代","上市","控制大腦",2,"CNC 與運動控制、機器人控制器",""],
+["2395","研華","上市","控制大腦",2,"工業電腦，與 NVIDIA 合作 Jetson Thor 機器人平台","元大目標價760元"],
+["6166","凌華","上市","控制大腦",2,"工業電腦、邊緣 AI 控制",""],
+["8234","新漢","上櫃","控制大腦",2,"EtherCAT 控制、機器人平台生態系（集結29家夥伴）","子公司創博營收將破4億元"],
+["2359","所羅門","上市","視覺感測",3,"3D AI 視覺、跨手臂整合，布局人形機器人 VLA 模型","2025年營收年增21.27%、轉盈"],
+["6658","聯策","上市","視覺感測",1,"AI 機器視覺檢測與自動化設備",""],
+["2365","昆盈","上市","視覺感測",1,"AI 影像辨識與系統整合",""],
+["5371","中光電","上櫃","視覺感測",1,"機器視覺與光學元件",""],
+["7547","碩網","上櫃","視覺感測",1,"AI 語音與語意辨識","8/7 漲停"],
+["4585","達明","上市","整機手臂",3,"內建視覺 AI 協作機器人，規劃人形機器人 TM Xplore","2025 EPS 1.46元；打入德國車用電子產線"],
+["2382","廣達","上市","整機手臂",2,"達明母公司，導入廣達德國產線",""],
+["2317","鴻海","上市","整機手臂",2,"Computex 2026 展出結合 NVIDIA Isaac 的輪式人形機器人與協作機器人",""],
+["2464","盟立","上市","整機手臂",2,"自動化系統整合，經盟英布局減速機，與精確合資做整機","在手訂單約60億元"],
+["3162","精確","上櫃","整合結構",2,"精密零件加工，與盟立合資發展機器人整機",""],
+["6188","廣明","上櫃","整機手臂",2,"協作機器人與系統整合",""],
+["3379","彬台","上櫃","整合結構",1,"機器人系統整合","8/7 漲停"],
+["2354","鴻準","上市","整合結構",1,"機器人關鍵零組件",""],
+["8349","恒耀","上櫃","整合結構",1,"精密金屬零件，機器人結構件",""],
+["7915","廌家","興櫃","馬達驅動",1,"連接器、線纜與電池模組（低軌衛星、工業），市場歸入機器人電源題材",""],
+["7870","聯剛","興櫃","整機手臂",1,"自動化數位智能方案、邊緣運算設備",""]
+];
+const CN=[
+["688836","宇樹科技","科創板","整機",3,"人形與四足機器人，電機、減速器、控制器自研率逾九成","2026/8/19上市，發行價150.8元；H1營收11.52億元、年增48.54%，轉盈"],
+["9880","優必選","港股","整機",3,"全尺寸具身智能人形機器人 Walker 系列","H1營收12.7億元、年增104.2%，仍未盈利"],
+["688585","上緯新材","科創板","整機",2,"智元機器人系入主，啟元 Q1、T1 機器人","H1虧損1.67億元；預收款2.1億元，尚未批量出貨"],
+["002747","埃斯頓","深市","整機",2,"工業機器人跨界人形","2026H1 +2314%（多為公允價值收益，扣非約0.7億）"],
+["688165","埃夫特","科創板","整機",1,"工業機器人","2026H1 虧損"],
+["688017","綠的諧波","科創板","減速器",3,"國產諧波減速器龍頭、旋轉執行器，進入宇樹、優必選、智元供應鏈","2026H1 +31%"],
+["002472","雙環傳動","深市","減速器",3,"精密齒輪、RV 與行星減速器","2026H1 +1.65%"],
+["002896","中大力德","深市","減速器",2,"減速器、靈巧手研發","2026H1 −40%"],
+["000837","秦川機床","深市","減速器",2,"RV 減速器、工具機","2026H1 +4.83%"],
+["603728","鳴志電器","滬市","電機驅動",3,"空心杯電機（靈巧手），供應 Tesla","2026H1 +38%"],
+["002979","雷賽智能","深市","電機驅動",3,"關節模組、DH 系列 21 自由度靈巧手","2026H1 +63%"],
+["688160","步科股份","科創板","電機驅動",3,"無框力矩電機、伺服驅動","2026H1 +39%"],
+["300124","匯川技術","創業板","電機驅動",2,"伺服系統、工業機器人","2026H1 −5%"],
+["003021","兆威機電","深市","電機驅動",2,"微型傳動、20 自由度全直驅靈巧手（研發期）","2026H1 −34%"],
+["002664","信質集團","深市","電機驅動",2,"無框力矩電機、齒槽微電機，交付測試中","2025年淨利預增逾5倍"],
+["300503","昊志機電","創業板","電機驅動",2,"主軸、諧波減速器、關節模組","2026H1 +267%"],
+["601689","拓普集團","滬市","執行器絲槓",3,"線性與旋轉執行器","2026H1 −21%（汽車業務拖累）"],
+["002050","三花智控","深市","執行器絲槓",3,"機電執行器","2026H1 −3%（汽車業務拖累）"],
+["603667","五洲新春","滬市","執行器絲槓",2,"行星滾柱絲槓、軸承","2026H1 −19%"],
+["601100","恆立液壓","滬市","執行器絲槓",2,"絲槓、線性執行器","2026H1 +0.5%"],
+["688678","福立旺","科創板","執行器絲槓",2,"精密零件、絲槓","2026H1 扭虧為盈"],
+["603662","柯力傳感","滬市","感測器",3,"六維力感測器","2026H1 −24%（扣非 +24.89%）"],
+["688322","奧比中光","科創板","感測器",3,"3D 視覺感測器","2026H1 −31%"],
+["688400","凌雲光","科創板","感測器",2,"機器視覺","2026H1 +583%（多為非經常損益，扣非 +54.54%）"],
+["688582","芯動聯科","科創板","感測器",2,"MEMS 慣性感測器","2026H1 −76.36%"],
+["603893","瑞芯微","滬市","晶片大腦",2,"機器人 SoC 主控晶片","2026H1 +62%"],
+["603986","兆易創新","滬市","晶片大腦",1,"MCU、儲存晶片","2026H1 +1091%"],
+["300496","中科創達","創業板","晶片大腦",1,"機器人作業系統與 AI 軟體","2026H1 +55%"],
+["600699","均勝電子","滬市","晶片大腦",2,"大小腦控制器、頭部與胸腔總成，成立具身智能子公司",""],
+["002600","領益智造","深市","結構製造",3,"核心零件到整機一站式代工，國證機器人指數第一大權重","2026年 A+H 上市"],
+["002475","立訊精密","深市","結構製造",1,"精密製造、連接器","2026H1 +18%"],
+["002384","東山精密","深市","結構製造",1,"PCB、精密結構件","2026H1 +290%"],
+["603296","華勤技術","滬市","結構製造",1,"ODM 代工","2026H1 +59%"],
+["603305","旭升集團","滬市","結構製造",1,"輕量化鋁合金結構件","2026H1 +18%"],
+["688218","江蘇北人","科創板","結構製造",1,"機器人系統整合","2026H1 扭虧為盈"],
+["300607","拓斯達","創業板","結構製造",1,"工業機器人與自動化","2026H1 +263%"],
+["300748","金力永磁","創業板","稀土磁材",2,"釹鐵硼永磁（電機用）","2026H1 +52%"],
+["600366","寧波韻升","滬市","稀土磁材",1,"釹鐵硼永磁","2026H1 +154%"],
+["300224","正海磁材","創業板","稀土磁材",1,"釹鐵硼永磁","2026H1 +21%"],
+["000970","中科三環","深市","稀土磁材",1,"釹鐵硼永磁","2026H1 +12%"]
+];
+const SITE={"2049":"hiwin.tw","1597":"chieftek.com","4540":"tbimotion.com.tw","8374":"acepillar.com","1536":"hota.com.tw","4583":"apexdyna.com","4571":"khgears.com","2233":"turvo.com.tw","1590":"airtac.com","4576":"hiwinmikro.tw","1504":"teco.com.tw","2308":"deltaww.com","1503":"seec.com.tw","6215":"aurotek.com","7750":"syntecclub.com","2395":"advantech.com","6166":"adlinktech.com","8234":"nexcom.com.tw","2359":"solomon.com.tw","6658":"synpower.com.tw","2365":"kye.com.tw","5371":"coretronic.com","7547":"intumit.tw","4585":"tm-robot.com","2382":"quantatw.com","2317":"honhai.com","2464":"mirle.com.tw","3162":"al-alloy.com.tw","6188":"qsitw.com","3379":"taibeco.com","2354":"foxconntech.com.tw","8349":"qst.com.tw","7915":"u-leam.com","7870":"accordance.com.tw",
+"688836":"unitree.com","9880":"ubtrobot.com","688585":"swancor.com.cn","002747":"estun.com","688165":"efort.com.cn","688017":"leaderdrive.com","002472":"gearsnet.com","002896":"zd-motor.com","000837":"qinchuan.com","603728":"moons.com.cn","002979":"leisai.com","688160":"kinco.cn","300124":"inovance.com","003021":"szzhaowei.net","002664":"chinaxinzhi.com","300503":"haozhihs.com","601689":"tuopu.com","002050":"sanhuagroup.com","603667":"xcc-zxz.com","601100":"henglihydraulic.com","688678":"freewon.com.cn","603662":"kelichina.com","688322":"orbbec.com","688400":"lusterinc.com","688582":"numems.com","603893":"rock-chips.com","603986":"gigadevice.com","300496":"thundersoft.com","600699":"joyson.cn","002600":"lingyiitech.com","002475":"luxshare-ict.com","002384":"dsbj.com","603296":"huaqin.com","603305":"nbxus.com","688218":"br-robot.com","300607":"topstarltd.com","300748":"jlmag.com.cn","600366":"yunsheng.com","300224":"zhmag.com","000970":"sanhuan.com"};
+const ETF={tw:[
+{c:"00737",n:"國泰AI機器人",tag:"上市",idx:"納斯達克 CTA 全球人工智慧及機器人指數",sz:"8.74 億元",inv:"全球（以美股為主）",note:"台灣第一檔機器人主題 ETF，2018/6/11 上市；不配息，前幾大持股有 Symbotic、Synopsys、Palantir 等",pur:45,h:[]},
+{c:"00851",n:"台新全球AI",tag:"上市",idx:"SG 全球 AI 機器人精選指數",sz:"",inv:"全球",note:"選取業務受人工智慧、自動化與機器人發展正面影響的公司，屬 Smart Beta 指數",pur:35,h:[]},
+{c:"00762",n:"元大全球AI",tag:"上市",idx:"全球人工智慧相關公司",sz:"",inv:"全球",note:"以 AI 軟硬體為主，機器人占比偏低，只算題材相關",pur:15,h:[]},
+{c:"009837",n:"台新日本AI機器人",tag:"募集中",wait:1,idx:"彭博 TIP 日本 AI 機器人科技精選指數",sz:"發行價 10 元",inv:"日本東證",note:"12/14–12/18 募集，預計 2027 年 1 月上市；30 檔成分股、70% 布局機器人題材，單一持股上限 12%；季配息",pur:70,h:[]}
+],cn:[
+{c:"562500",n:"華夏機器人ETF",tag:"規模最大",hot:1,idx:"中證機器人指數 H30590",sz:"206.15 億元（2026/5/25）",inv:"滬市",note:"全市場規模最大的機器人 ETF；6 月指數調樣後人形機器人含量提升到 70% 以上",pur:70,h:["三花智控","恆立液壓"]},
+{c:"159530",n:"易方達機器人ETF",tag:"人形純度高",hot:1,idx:"國證機器人產業指數 980022",sz:"約 187 億元（2026/7/13）",inv:"深市",note:"指數聚焦人形本體與核心零部件，人形相關標的占比超過九成，宇樹概念含量近 20%",pur:90,h:["領益智造","雙環傳動","綠的諧波","埃斯頓","昊志機電"]},
+{c:"159770",n:"天弘機器人ETF",tag:"深市",idx:"中證機器人指數 H30590",sz:"50.59 億元（2026/10/15）",inv:"深市",note:"深市追蹤中證機器人指數規模第一；前五大成分股為匯川技術、三花智控、科大訊飛、大族激光、中控技術",pur:70,h:["匯川技術","三花智控","拓普集團","綠的諧波"]},
+{c:"159278",n:"鵬華機器人ETF",tag:"深市",idx:"國證機器人產業指數 980022",sz:"",inv:"深市",note:"與易方達追蹤同一指數；8/31 前十大權重合計 40.28%",pur:90,h:["領益智造","雙環傳動","綠的諧波","埃斯頓","昊志機電"]}
+]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={m:"tw",seg:"",q:"",mk:"",k:"lv",d:-1};
+try{const s=JSON.parse(localStorage.getItem("robotStocks")||"{}");if(s.m)st.m=s.m}catch(e){}
+const $=id=>document.getElementById(id);
+const data=()=>st.m==="tw"?TW:CN;
+const link=r=>{const c=r[0];if(st.m==="tw")return"https://tw.stock.yahoo.com/quote/"+c;if(r[2]==="港股")return"https://quote.eastmoney.com/hk/0"+c+".html";return"https://quote.eastmoney.com/"+(c[0]==="6"?"sh":"sz")+c+".html"};
+const colorDt=s=>esc(s).replace(/([+＋]\d[\d.,]*%|扭虧為盈|轉盈|年增[\d.]+%|創48個月新高)/g,'<span class="up">$1</span>').replace(/(−\d[\d.]*%|虧損[\d.]*億?元?|淨損[\d.]+億元)/g,'<span class="dn">$1</span>');
+function rail(){const segs=SEG[st.m],d=data();
+$("rail").innerHTML=[["","全部",d.length]].concat(segs.map(s=>[s,s,d.filter(r=>r[3]===s).length])).map(([v,t,n],i)=>`<button class="seg" data-v="${esc(v)}" aria-pressed="${st.seg===v}"><span class="k">${i?"環節 "+i:"供應鏈"}</span><span class="n num">${n}</span><span class="t">${esc(t)}</span></button>`).join("");
+const mks=[...new Set(d.map(r=>r[2]))];
+$("mf").innerHTML='<option value="">全部市場</option>'+mks.map(m=>`<option ${st.mk===m?"selected":""}>${esc(m)}</option>`).join("")}
+function table(){const segs=SEG[st.m];const q=st.q.trim().toLowerCase();
+let rows=data().filter(r=>(!st.seg||r[3]===st.seg)&&(!st.mk||r[2]===st.mk)&&(!q||r.join(" ").toLowerCase().includes(q)));
+const idx={code:0,name:1,mk:2,seg:3,lv:4,biz:5,dt:6}[st.k];
+rows=rows.slice().sort((a,b)=>{let x=a[idx],y=b[idx];if(st.k==="seg"){x=segs.indexOf(x);y=segs.indexOf(y)}
+const c=typeof x==="number"?x-y:String(x).localeCompare(String(y),"zh-Hant");if(c)return c*st.d;return segs.indexOf(a[3])-segs.indexOf(b[3])||(b[4]-a[4])||a[0].localeCompare(b[0])});
+$("body").innerHTML=rows.length?rows.map(r=>`<tr><td class="code num"><a href="${link(r)}" target="_blank" rel="noopener">${esc(r[0])}</a></td><td class="nm">${SITE[r[0]]?`<a class="web" href="https://www.${SITE[r[0]]}" target="_blank" rel="noopener" title="${esc(r[1])}官網">${esc(r[1])}<span aria-hidden="true">↗</span></a>`:esc(r[1])}</td><td><span class="mk${r[2]==="興櫃"?" e":""}">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td class="lv"><i style="background:${LV[r[4]][1]}"></i>${LV[r[4]][0]}</td><td class="biz">${esc(r[5])}</td><td class="dt">${colorDt(r[6])}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">沒有符合的股票，換個關鍵字試試</td></tr>';
+$("meta").textContent=`顯示 ${rows.length} / ${data().length} 檔`;
+document.querySelectorAll("thead th").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===st.k?(st.d<0?"descending":"ascending"):"none"))}
+function etfLink(e,m){if(e.wait)return null;return m==="tw"?"https://tw.stock.yahoo.com/quote/"+e.c:"https://quote.eastmoney.com/"+(e.c[0]==="5"?"sh":"sz")+e.c+".html"}
+function etfCards(m){const own=new Set(CN.map(r=>r[1]));return ETF[m].map(e=>{const l=etfLink(e,m);return `<article class="card"><div class="top">${l?`<a class="cd num" href="${l}" target="_blank" rel="noopener">${esc(e.c)}</a>`:`<span class="cd num off">${esc(e.c)}</span>`}<span class="nm2">${esc(e.n)}</span><span class="tag${e.hot?" hot":""}${e.wait?" wait":""}">${esc(e.tag)}</span></div><dl class="kv"><dt>追蹤指數</dt><dd>${esc(e.idx)}</dd><dt>投資市場</dt><dd>${esc(e.inv)}</dd>${e.sz?`<dt>規模</dt><dd>${esc(e.sz)}</dd>`:""}<dt>重點</dt><dd>${esc(e.note)}</dd><dt>機器人純度</dt><dd><div class="purity" title="約 ${e.pur}%"><i style="width:${e.pur}%"></i></div></dd></dl>${e.h.length?`<div class="chips">${e.h.map(x=>`<span${own.has(x)?"":' class="x"'}>${esc(x)}</span>`).join("")}</div>`:""}</article>`}).join("")}
+function render(){const isE=st.m==="etf";$("stockView").hidden=isE;$("etfView").hidden=!isE;$("tETF").setAttribute("aria-pressed",isE);$("cETF").textContent=ETF.tw.length+ETF.cn.length;if(isE){$("etfTW").innerHTML=etfCards("tw");$("etfCN").innerHTML=etfCards("cn")}$("tTW").setAttribute("aria-pressed",st.m==="tw");$("tCN").setAttribute("aria-pressed",st.m==="cn");$("cTW").textContent=TW.length;$("cCN").textContent=CN.length;if(!isE){rail();table()}try{localStorage.setItem("robotStocks",JSON.stringify({m:st.m}))}catch(e){}}
+$("tTW").onclick=()=>{st.m="tw";st.seg="";st.mk="";render()};
+$("tCN").onclick=()=>{st.m="cn";st.seg="";st.mk="";render()};
+$("tETF").onclick=()=>{st.m="etf";render()};
+$("rail").onclick=e=>{const b=e.target.closest(".seg");if(!b)return;st.seg=b.dataset.v;rail();table()};
+$("mf").onchange=e=>{st.mk=e.target.value;table()};
+$("q").oninput=e=>{st.q=e.target.value;table()};
+document.querySelector("thead").onclick=e=>{const th=e.target.closest("th");if(!th)return;const k=th.dataset.k;if(st.k===k)st.d=-st.d;else{st.k=k;st.d=k==="lv"?-1:1}table()};
+render();
+}
+</script>
+</body>
+</html>

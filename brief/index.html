@@ -1,0 +1,325 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>財經晨報 2026-12-11</title>
+<meta name="claude:search" content="每日財經晨報，黑底網頁，整理隔夜美股、VIX 恐慌指數、日韓股、台股大盤與法人、台股個股新聞、國際市場與今日行事曆。以數字卡片、VIX 區間色條、個股新聞卡片與關聯族群表格呈現，漲紅跌綠。也可稱為盤前早報、財經早報。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a trading-desk morning sheet
+   IDEA the pre-open briefing board on a dealer's second monitor
+   PICTURE the VIX gauge strip right under the summary, then index tiles
+   COLOUR near-black ground, deep-grey cards, red up / green down, amber for alert
+   TYPE Inter Tight for figures + Noto Sans TC for text
+   LAYOUT summary + VIX side by side on laptop, stacked on phone; grids of tiles below */
+:root{color-scheme:dark;--bg:#0b0d10;--card:#15181d;--card2:#1b1f26;--line:#262b33;--ink:#e8eaed;--mute:#9aa3ad;--up:#ff5a5f;--dn:#2ecc71;--warn:#f5a524;--acc:#7cb7ff}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:28px 8px}
+h1{font:600 clamp(32px,5vw,48px)/1.05 "Inter Tight","Noto Sans TC",sans-serif;letter-spacing:-.02em;margin:0}
+.date{color:var(--mute);margin-top:6px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+nav a{color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:14px}
+nav a:hover{border-color:var(--acc)}
+section{padding-block:22px;scroll-margin-top:12px}
+h2{font-size:22px;margin:0 0 12px;line-height:1.3}
+h3{font-size:17px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.top{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.sum p{margin:0 0 10px}
+.sum p:last-child{margin:0}
+.sum b{color:#fff}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(11em,1fr))}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.tile .n{color:var(--mute);font-size:14px}
+.tile .v{font:600 clamp(22px,2.6vw,28px)/1.2 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;margin:4px 0 2px;white-space:nowrap}
+.tile .c{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tile .s{color:var(--mute);font-size:13px;margin-top:4px}
+.up{color:var(--up)}.dn{color:var(--dn)}.flat{color:var(--mute)}
+.vix{border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}
+.vixhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.vixnum{font:600 64px/1 "Inter Tight",sans-serif;color:var(--warn)}
+.zone{display:inline-block;background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn);border:1px solid var(--warn);border-radius:6px;padding:2px 10px;font-weight:700}
+.gauge{position:relative;margin:26px 0 8px;height:16px;border-radius:8px;display:flex;overflow:visible}
+.gauge span{height:100%}
+.marker{position:absolute;top:-10px;width:3px;height:36px;background:#fff;border-radius:2px;box-shadow:0 0 0 3px var(--bg)}
+.marker i{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-style:normal;font-size:13px;color:#fff;white-space:nowrap}
+.prev{position:absolute;top:-4px;width:2px;height:24px;background:var(--mute)}
+.scale{display:flex;justify-content:space-between;color:var(--mute);font-size:13px}
+.zl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:13px;color:var(--mute);margin-top:4px;text-align:center}
+ul.pts{margin:0;padding-left:1.2em}
+ul.pts li{margin-bottom:6px}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.news{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.news{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.nh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.nh b{font-size:17px}
+.tag{font-size:13px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--mute);white-space:nowrap}
+.mkt{font-size:13px;color:var(--acc)}
+.nc p{margin:0}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:auto}
+.meta a{color:var(--acc)}
+.bias{font-weight:700;white-space:nowrap}
+.b-up{color:var(--up)}.b-dn{color:var(--dn)}.b-n{color:var(--mute)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:640px;background:var(--card)}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{color:var(--mute);font-weight:500;background:var(--card2)}
+tr:last-child td{border-bottom:0}
+.note{color:var(--mute);font-size:14px;margin-top:8px}
+footer{padding-block:24px 40px;border-top:1px solid var(--line);margin-top:16px}
+footer ol{padding-left:1.3em;font-size:14px;columns:2 320px;column-gap:32px}
+footer li{margin-bottom:4px;break-inside:avoid}
+footer a{color:var(--acc);overflow-wrap:anywhere}
+.disc{font-weight:700;color:#fff;margin-top:12px}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>每日財經晨報</h1>
+  <div class="date">2026 年 12 月 11 日（五）台北時間 08:30 整理｜美股為 12/10（四）收盤，台股為 12/10（四）收盤</div>
+  <nav>
+    <a href="#sum">摘要</a><a href="#us">美股</a><a href="#asia">日韓</a><a href="#tw">台股大盤</a><a href="#news">個股新聞</a><a href="#global">國際市場</a><a href="#link">關聯個股</a><a href="#today">今日關注</a><a href="#src">來源</a>
+  </nav>
+</header>
+
+<section id="sum">
+  <div class="top">
+    <div class="card sum">
+      <h2>重點摘要</h2>
+      <p><b>美股全面重挫：</b>道瓊跌 1,586 點（−3.13%），標普 −2.91%、那指 −3.03%、費半 −4.69%。Fed 前一天升息一碼並暗示 2027 年再升兩次，11 月 CPI 年增 3.7% 未能緩解升息疑慮。</p>
+      <p><b>AI 融資警訊：</b>Nscale 因籌資問題暫停西維吉尼亞州資料中心工程，加上輝達治理風波與黃仁勳國會閉門聽證，輝達跌 5.46%、台積電 ADR 跌 4.73%，僅博通逆勢收紅。</p>
+      <p><b>台股開盤壓力大：</b>台指期夜盤跌 1,273 點至 37,695 點（−3.3%），外資現貨連 5 賣、期貨淨空約 10 萬口。今天聚焦台積電、AI 伺服器、記憶體與設備股的承接力道，38,000 點整數關卡是第一道防線。</p>
+      <p><b>相對抗跌方向：</b>金融股（中信金傳併安泰銀、富邦金今日法說）與營收創新高的個股可能較有撐。</p>
+    </div>
+    <div class="card vix">
+      <h2>VIX 恐慌指數</h2>
+      <div class="vixhead"><span class="vixnum">26.23</span><span class="up" style="font-size:18px">▲ 5.50（+26.53%）</span></div>
+      <div style="margin-top:8px"><span class="zone">警戒區間 20–30</span></div>
+      <div class="gauge" id="gauge"></div>
+      <div class="scale"><span>10</span><span>15</span><span>20</span><span>30</span><span>40</span></div>
+      <div class="zl"><span>平靜</span><span>正常</span><span>警戒</span><span>恐慌</span></div>
+      <p style="margin:14px 0 0">前一日 20.73 還在正常區上緣，一夜跳升逾 26% 進入警戒區：市場正為升息與 AI 投資回報重新定價，短線波動會放大，但距 30 以上的恐慌區仍有距離。</p>
+      <p class="note">灰線為前一日收盤 20.73；Cboe 12/10 收盤。</p>
+    </div>
+  </div>
+</section>
+
+<section id="us">
+  <h2>美股（12/10 收盤）</h2>
+  <div class="grid" id="usIdx"></div>
+  <div class="two" style="margin-top:16px">
+    <div class="card">
+      <h3>重要個股</h3>
+      <div class="scroll" style="border:0"><table style="min-width:0"><tbody id="usStk"></tbody></table></div>
+      <p class="note">蘋果、特斯拉當日收黑，但查無可確認的收盤漲跌幅數字；特斯拉 12 月以來約跌 16%（與 SpaceX 合併談判破局）。</p>
+    </div>
+    <div class="card">
+      <h3>主要財經新聞</h3>
+      <ul class="pts">
+        <li><b>Fed：</b>12/9 一致通過升息一碼至 4.00%–4.25%，點陣圖預示 2027 年再升息兩次；川普批評利率政策「瘋狂」。</li>
+        <li><b>CPI：</b>11 月 CPI 年增 3.7%、月減 0.1%；核心 CPI 年增 2.9%、月增 0.2%，皆符合預期，但仍遠高於 2% 目標。</li>
+        <li><b>AI 融資：</b>Nscale 宣布「有序縮減」與 Anthropic 450 億美元算力合約相關的西維吉尼亞園區，CoreWeave 跌約 6–7%、開拓重工跌近 8%。</li>
+        <li><b>輝達：</b>補交延遲的 10-Q，揭露內控重大缺失與出口管制可能罰款；黃仁勳年薪降為 1 美元，赴眾議院情報委員會閉門說明並致歉。股價收 125.57 美元，幾乎回吐復職行情。</li>
+        <li><b>博通：</b>財報優於預期、上修 2027 財年 AI 營收展望，股價 +1.99%，為千億市值科技股中少數上漲者。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="asia">
+  <h2>日股・韓股（12/10 收盤，早於美股重挫）</h2>
+  <div class="grid" id="asiaIdx"></div>
+  <div class="two" style="margin-top:16px">
+    <div class="card"><h3>日本要聞</h3><ul class="pts">
+      <li>日經盤中一度重返 6 萬點，收在 59,814 點；軟銀 +4.79% 為主要推手，東京威力科創反成拖累。</li>
+      <li>日圓兌美元約 161，Fed 升息後貶至 7 月底以來新低。</li>
+      <li>市場消息稱日銀 12 月會議擬將政策利率由 1.25% 升至 1.5%，並準備 2027 年續升息。</li>
+    </ul></div>
+    <div class="card"><h3>韓國要聞</h3><ul class="pts">
+      <li>KOSPI 開高逾 3% 後收斂，收 5,351 點；三星電子 +2.47%（186,900 韓元）、SK 海力士 +3.17%。</li>
+      <li>外資仍賣超約 4,399 億韓元。野村下修韓企 2027–28 年獲利預估 6% 左右，目標區間調為 7,500–8,000 點。</li>
+      <li>注意：美股收盤後 SK 海力士 ADR 重挫 6.85%，今日韓股記憶體股恐承壓。</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="tw">
+  <h2>台股大盤（12/10 收盤）</h2>
+  <div class="grid" id="twIdx"></div>
+  <div class="card" style="margin-top:16px">
+    <h3>三大法人買賣超（集中市場，億元）</h3>
+    <div id="inst"></div>
+    <p class="note">外資連 5 賣，累計賣超約 1,209 億元；台指期外資淨空單重回約 10 萬口。台積電除息 7 元，開盤 2,160 元秒填息，終場收 2,110 元（−0.24%）；聯發科 +5.27% 撐盤。</p>
+  </div>
+</section>
+
+<section id="news">
+  <h2>台股個股新聞</h2>
+  <div class="news" id="newsList"></div>
+  <p class="note">收盤價與漲跌幅為 12/10 資料；未標示者為查無確切數字。</p>
+</section>
+
+<section id="global">
+  <h2>國際市場（12/10）</h2>
+  <div class="grid" id="glob"></div>
+  <p class="note">原油、黃金為期貨報價；比特幣為台北時間清晨價位，24 小時交易隨時變動。美債殖利率盤中一度升至 4.99%。</p>
+</section>
+
+<section id="link">
+  <h2>國際新聞對台股的影響與關聯個股</h2>
+  <div class="scroll"><table><thead><tr><th>族群</th><th>個股（代號）</th><th>關聯新聞</th><th>可能影響</th></tr></thead><tbody id="linkT"></tbody></table></div>
+</section>
+
+<section id="today">
+  <h2>今日關注（12/11）</h2>
+  <div class="two">
+    <div class="card"><h3>台灣</h3><ul class="pts">
+      <li><b>法說會：</b>富邦金（2881）、陽明（2609）、星宇航空（2646）、恆大（1325）、永記、麗臺、攸泰科技、福興</li>
+      <li><b>除權息：</b>百達-KY（2236，現金 0.63 元，參考價 87.4 元）、矽科宏晟、富威電力</li>
+      <li><b>股東臨時會：</b>華軒、寶德</li>
+      <li><b>處置股：</b>博智（8155）今起至 12/17 改 2 分鐘撮合</li>
+      <li><b>開盤觀察：</b>夜盤指向開低逾千點，看台積電能否守住 2,050–2,100 元區、外資期現貨動向</li>
+    </ul></div>
+    <div class="card"><h3>國際與後續</h3><ul class="pts">
+      <li>美股週五盤中：持續消化 AI 融資疑慮與輝達後續；查無今日已確認的重大美國經濟數據</li>
+      <li>12/14（一）美國公布 11 月 PPI</li>
+      <li>12/15（二）Anthropic 約 3 億股內部人持股解禁</li>
+      <li>12/16（三）中信金、安泰銀傳召開臨時董事會討論併購</li>
+      <li>日銀 12 月貨幣政策會議（市場預期升息至 1.5%）</li>
+    </ul></div>
+  </div>
+</section>
+
+<footer id="src">
+  <h2>資料來源</h2>
+  <ol id="srcList"></ol>
+  <p class="disc">以上為資訊整理，非投資建議。</p>
+</footer>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls=p=>p>0?'up':p<0?'dn':'flat';
+const arr=p=>p>0?'▲':p<0?'▼':'—';
+const fmt=(n,d=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const tile=t=>`<div class="tile"><div class="n">${esc(t.n)}</div><div class="v">${esc(t.v)}</div><div class="c ${cls(t.p)}">${t.c?arr(t.p)+' '+esc(t.c):''}</div>${t.s?`<div class="s">${esc(t.s)}</div>`:''}</div>`;
+const idx=(n,v,ch,p,s)=>({n,v:fmt(v),p,c:`${fmt(Math.abs(ch))}（${p>0?'+':''}${p.toFixed(2)}%）`,s});
+
+document.getElementById('usIdx').innerHTML=[
+ idx('道瓊工業',49148.59,-1586.58,-3.13,'11/5 以來最大單日跌幅'),
+ idx('標普 500',7046.57,-211.50,-2.91,'距歷史高點約 −9.9%'),
+ idx('那斯達克',23334.34,-729.04,-3.03,'今年以來僅 +0.4%'),
+ idx('費城半導體',8794.94,-433.20,-4.69,'前一日 +3.29% 全數回吐')
+].map(tile).join('');
+
+const us=[['輝達 NVDA','125.57',-5.46],['超微 AMD','—',-6.94],['美光 MU','—',-3.97],['英特爾 INTC','—',-7.42],['應用材料 AMAT','—',-8.92],['高通 QCOM','—',-5.60],['博通 AVGO','—',1.99],['台積電 ADR TSM','324.26',-4.73]];
+document.getElementById('usStk').innerHTML=us.map(r=>`<tr><td>${esc(r[0])}</td><td style="text-align:right;white-space:nowrap">${r[1]==='—'?'':esc(r[1])+' 美元'}</td><td class="${cls(r[2])}" style="text-align:right;white-space:nowrap">${arr(r[2])} ${r[2]>0?'+':''}${r[2].toFixed(2)}%</td></tr>`).join('');
+
+document.getElementById('asiaIdx').innerHTML=[
+ idx('日經 225',59814.04,459.05,0.77),
+ idx('東證指數 TOPIX',3894.61,23.72,0.61),
+ idx('韓國 KOSPI',5351.01,90.13,1.71),
+ {n:'美元兌日圓',v:'約 161',p:0,c:'',s:'日圓走弱'}
+].map(tile).join('');
+
+document.getElementById('twIdx').innerHTML=[
+ idx('加權指數',38880.12,246.83,0.64,'盤中高 39,600.83，回吐逾 700 點'),
+ idx('櫃買指數',310.27,8.14,2.69,'中小型股明顯較強'),
+ {n:'成交量',v:'7,313.8 億',p:0,c:'',s:'上市 5,825.1 億＋上櫃 1,488.7 億'},
+ {n:'台指期夜盤',v:'37,695',p:-3.3,c:'1,273（−3.3%）',s:'台積電期貨 −73 元'}
+].map(tile).join('');
+
+const inst=[['外資及陸資',-82.98],['投信',12.64],['自營商',-4.59],['合計',-74.92]];
+const mx=Math.max(...inst.map(i=>Math.abs(i[1])));
+document.getElementById('inst').innerHTML=inst.map(i=>`<div style="display:grid;grid-template-columns:7em minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin:8px 0"><span>${esc(i[0])}</span><span style="height:12px;background:var(--card2);border-radius:6px;overflow:hidden"><span style="display:block;height:100%;width:${Math.abs(i[1])/mx*100}%;background:var(--${i[1]>0?'up':'dn'})"></span></span><span class="${cls(i[1])}" style="text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums">${arr(i[1])} ${i[1]>0?'+':''}${fmt(i[1])}</span></div>`).join('');
+
+const news=[
+ {co:'台積電',id:'2330',ind:'晶圓代工',m:'上市',t:'11 月營收 5,619 億元，月減 4.3%、年增 63.5%，創同期新高；前 11 月逾 5 兆元。除息 7 元當天開盤秒填息，終場卻收黑。',px:'2,110',p:-0.24,b:'偏空',bc:'b-dn',why:'營收符合財測進度，但 ADR 重挫 4.73%，今日權值壓力大',u:'https://udn.com/news/story/7252/9932227'},
+ {co:'聯發科',id:'2454',ind:'IC 設計',m:'上市',t:'受同業博通財報與 AI 營收展望激勵大漲，成為撐盤主力；高盛重申 ASIC 成長動能、目標價 7,100 元。',px:'3,795',p:5.27,b:'中性',bc:'b-n',why:'ASIC 題材佳，但今日科技股普遍承壓',u:'https://money.udn.com/money/story/5607/9933486'},
+ {co:'台玻',id:'1802',ind:'玻纖布',m:'上市',t:'11 月營收 56.83 億元創單月新高，年增 57.58%，受惠 AI 伺服器高階玻纖布；持續擴產 Low DK、T-glass。爆量 24 萬張鎖漲停。',px:'64.6',p:9.97,b:'偏多',bc:'b-up',why:'基本面與題材兼具，留意追高後震盪',u:'https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%8E%BB11%E6%9C%88%E7%87%9F%E6%94%B656%E5%84%84%E5%89%B5%E5%90%8C%E6%9C%9F%E6%96%B0%E9%AB%98-%E5%B9%B4%E6%9C%88%E9%9B%99%E5%A2%9E-%E5%A4%96%E8%B3%87%E8%BD%89%E8%B2%B7%E4%BB%8A%E8%82%A1%E5%83%B9%E9%8E%96%E6%BC%B2%E5%81%9C-124420985.html'},
+ {co:'中信金／安泰銀',id:'2891／2849',ind:'金融',m:'上市',t:'傳中信金將以約 320 億元全現金併購安泰銀，採「同股不同價」，最快 12/16 臨董會後宣布；雙方發重訊不予評論，金管會稱未收到申請。',px:'',p:null,b:'中性',bc:'b-n',why:'安泰銀有收購價題材；中信金需留意雙重槓桿比率與審查',u:'https://www.ctee.com.tw/news/20261210701405-430304'},
+ {co:'信邦',id:'3023',ind:'連接線材',m:'上市',t:'半導體設備訂單強勁，人形機器人與無人載具新品放量；美系、歐系外資同步上調目標價至 365 元與 340 元，維持買進。',px:'',p:null,b:'偏多',bc:'b-up',why:'外資上修 2027–28 年獲利預估',u:'https://www.ctee.com.tw/news/20261210700963-430201'},
+ {co:'力積電',id:'6770',ind:'晶圓代工／記憶體',m:'上市',t:'11 月營收 83.11 億元，年增逾一倍，連 3 個月改寫新高，記憶體代工漲價效益持續。',px:'',p:null,b:'偏多',bc:'b-up',why:'營收動能強，但美光、SK 海力士 ADR 隔夜重挫',u:'https://money.udn.com/money/story/5607/9933428'},
+ {co:'緯創',id:'3231',ind:'AI 伺服器',m:'上市',t:'11 月營收 5,608.67 億元，月增 39.3%，AI 伺服器出貨放量。',px:'',p:null,b:'中性',bc:'b-n',why:'營收強勁，但輝達風波與 AI 融資疑慮壓抑評價',u:'https://news.cnyes.com/news/id/6687609'},
+ {co:'華電',id:'1603',ind:'電線電纜',m:'上市',t:'台電強韌電網計畫釋單，前 11 月營收年增 12.22%，股價盤中強拉漲停。',px:'',p:null,b:'偏多',bc:'b-up',why:'內需電網題材，與 AI 修正連動較低',u:'https://www.ctee.com.tw/news/20261210700963-430201'},
+ {co:'聖暉*',id:'5536',ind:'無塵室工程',m:'上櫃',t:'11 月營收年增 134.1% 創新高，開盤快速攻上漲停。',px:'',p:null,b:'偏多',bc:'b-up',why:'半導體擴廠工程認列',u:'https://www.ctee.com.tw/news/20261210700963-430201'},
+ {co:'信驊',id:'5274',ind:'IC 設計',m:'上櫃',t:'11 月營收刷新高，AI 伺服器需求與供應鏈擴產被視為明年成長雙引擎，股價彈升約 7% 重登 12,000 元。',px:'',p:null,b:'中性',bc:'b-n',why:'高價股易受費半大跌拖累',u:'https://www.ctee.com.tw/news/20261210700963-430201'},
+ {co:'博智',id:'8155',ind:'PCB',m:'上櫃',t:'最近 6 個營業日累積跌幅達 33.46%，櫃買中心公告 12/11 至 12/17 列入處置，改 2 分鐘撮合。',px:'',p:null,b:'偏空',bc:'b-dn',why:'交易受限、流動性降低',u:'https://finance.ettoday.net/news/3286771'}
+];
+document.getElementById('newsList').innerHTML=news.map(n=>`<article class="nc"><div class="nh"><b>${esc(n.co)}（${esc(n.id)}）</b><span><span class="tag">${esc(n.ind)}</span> <span class="mkt">${esc(n.m)}</span></span></div><p>${esc(n.t)}</p><p class="note" style="margin:0">${esc(n.why)}</p><div class="meta"><span>${n.px?`收 ${esc(n.px)} 元 <span class="${cls(n.p)}">${arr(n.p)} ${n.p>0?'+':''}${n.p.toFixed(2)}%</span>`:'<span class="flat">收盤價未查得</span>'}</span><span class="bias ${n.bc}">${esc(n.b)}</span><a href="${esc(n.u)}">來源</a></div></article>`).join('');
+
+document.getElementById('glob').innerHTML=[
+ idx('德國 DAX',25587.10,-414.96,-1.60),
+ idx('英國富時 100',10869.79,-108.38,-0.99),
+ idx('法國 CAC 40',8260.81,-114.97,-1.37),
+ idx('上證指數',3652.71,17.64,0.49),
+ idx('恒生指數',22424.43,-18.86,-0.08),
+ {n:'美元指數',v:'105.67',p:0.97,c:'+0.97%',s:'Fed 鷹派帶動美元走強'},
+ {n:'美債 10 年期',v:'約 4.93%',p:-0.16,c:'小幅回落',s:'盤中曾觸 4.99%'},
+ {n:'WTI 原油',v:'約 81.4 美元',p:-0.72,c:'−0.72%',s:'布蘭特約 89 美元'},
+ {n:'黃金',v:'約 3,716 美元',p:-2.25,c:'−2.25%',s:'跌破 3,800 美元'},
+ {n:'比特幣',v:'約 47,200 美元',p:-1,c:'跌破 4.8 萬',s:'前日曾回到 5 萬上方'},
+ {n:'新台幣兌美元',v:'33.008',p:0.02,c:'升 0.8 分',s:'央行銀行間收盤'}
+].map(tile).join('');
+
+const link=[
+ ['晶圓代工／封測','台積電（2330）、日月光投控（3711）、聯電（2303）','費半 −4.69%，台積電 ADR −4.73%、日月光 ADR −5.34%','偏空','b-dn'],
+ ['AI 伺服器組裝','鴻海（2317）、廣達（2382）、緯創（3231）','輝達治理風波、Nscale 暫停資料中心，市場憂 AI 資本支出放緩；鴻海 ADR −4.39%','偏空','b-dn'],
+ ['半導體設備','弘塑（3131）、辛耘（3583）、家登（3680）','應用材料 −8.92%，設備鏈跌幅最深','偏空','b-dn'],
+ ['記憶體','南亞科（2408）、華邦電（2344）、群聯（8299）','美光 −3.97%、SK 海力士 ADR −6.85%、SanDisk 走弱','偏空','b-dn'],
+ ['散熱／電源','奇鋐（3017）、雙鴻（3324）、台達電（2308）','資料中心建置延宕疑慮，連動 AI 伺服器供應鏈','偏空','b-dn'],
+ ['ASIC 設計服務','世芯-KY（3661）、創意（3443）、聯發科（2454）','博通逆勢 +1.99%，上修 AI 營收展望，客製晶片需求仍強','中性偏多','b-up'],
+ ['金融','國泰金（2882）、富邦金（2881）、中信金（2891）','升息延長利差有利、資金轉向防禦；中信金傳併安泰銀','中性偏多','b-up']
+];
+document.getElementById('linkT').innerHTML=link.map(r=>`<tr><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="bias ${r[4]}">${esc(r[3])}</td></tr>`).join('');
+
+const src=[
+ ['工商時報：道瓊崩 1,586 點 費半、台積電 ADR 挫近 5%','https://www.ctee.com.tw/news/20261211700392-430702'],
+ ['鉅亨網：美股盤後 黃仁勳國會致歉、AI 融資警報響','https://news.cnyes.com/news/id/6689822'],
+ ['Yahoo Finance：How major US stock indexes fared 12/10/2026','https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214633896.html'],
+ ['Yahoo Finance：Nvidia leads stock market sell-off','https://finance.yahoo.com/markets/article/stock-market-sell-off-wipes-1-trillion-off-wall-street-as-nvidia-slides-and-anthropic-jumps-175229173.html'],
+ ['Cboe：VIX Index Dashboard','https://www.cboe.com/us/indices/dashboard/vix/'],
+ ['AD HOC NEWS：VIX Closes at 26.23','https://www.ad-hoc-news.de/boerse/news/marktberichte/vix-closes-at-26-23-up-26-53-prozent-as-ai-fears-hit-stocks/70663989'],
+ ['經濟日報：台積電 ADR 大跌 5% 台指期大跌 1,273 點','https://udn.com/news/story/6811/9933511'],
+ ['鏡週刊：台指夜盤殺 1,273 點','https://www.mirrormedia.mg/external/setn_1953002'],
+ ['中央社：三大法人賣超台股 74.92 億元','https://www.cna.com.tw/news/afe/202612100174.aspx'],
+ ['方格子 Eagle Y：12/10 台股盤後（櫃買、成交值）','https://vocus.cc/article/6b1a658cfd89780001983648'],
+ ['MoneyDJ／Yahoo：日經收漲 0.77%','https://tw.stock.yahoo.com/news/%E6%97%A5%E8%82%A1-%E6%97%A5%E7%B6%93%E6%94%B6%E6%BC%B20-77-6%E8%90%AC%E9%BB%9E%E5%BE%97%E8%80%8C%E5%BE%A9%E5%A4%B1-081600814.html'],
+ ['澎湃新聞：亞太股市收盤（日銀升息消息）','https://www.thepaper.cn/newsDetail_forward_34668177'],
+ ['優分析：韓股收盤 KOSPI 漲 1.71%','https://uanalyze.com.tw/articles/3208963122'],
+ ['FX168：歐股 12/10 收盤','https://www.fx168news.com/express/fastnews/1483960'],
+ ['新浪：上證、恒指 12/10 收盤','https://portal.sina.com.hk/finance/sina/2026/12/10/2012343/'],
+ ['21 經濟網：美元指數 10 日大幅上漲','https://21jingji.com/article/20261211/herald/3fac2eaca8053569f84b7de625990bd1.html'],
+ ['Investing.com：12/10 NY 原油概況','https://jp.investing.com/news/forex-news/article-1786758'],
+ ['中央銀行：新臺幣/美元銀行間收盤匯率','https://www.cbc.gov.tw/tw/lp-645-1.html'],
+ ['經濟日報：台積電 11 月營收、除息','https://udn.com/news/story/7252/9932227'],
+ ['工商時報：12/10 盤中熱門焦點股','https://www.ctee.com.tw/news/20261210700963-430201'],
+ ['工商時報：中信金擬砸逾 300 億元娶安泰銀','https://www.ctee.com.tw/news/20261210701405-430304'],
+ ['ETtoday：12/10 處置股名單','https://finance.ettoday.net/news/3286771'],
+ ['鉅亨網：12/10 大型公司 11 月營收一覽','https://news.cnyes.com/news/id/6687609'],
+ ['經濟日報：12 月 11 日重要財經行事曆','https://money.udn.com/money/story/5607/9933486'],
+ ['CMoney：12/11 台股晨間報','https://www.cmoney.tw/notes/note-detail.aspx?nid=1307876']
+];
+document.getElementById('srcList').innerHTML=src.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('');
+
+// VIX gauge 10–40
+const g=document.getElementById('gauge');
+const lo=10,hi=40,pos=v=>(Math.min(Math.max(v,lo),hi)-lo)/(hi-lo)*100;
+const zones=[[10,15,'#2ecc71'],[15,20,'#a3c94a'],[20,30,'#f5a524'],[30,40,'#ff5a5f']];
+g.innerHTML=zones.map(z=>`<span style="width:${pos(z[1])-pos(z[0])}%;background:${z[2]};opacity:.85"></span>`).join('')+`<div class="prev" style="left:${pos(20.73)}%"></div><div class="marker" style="left:calc(${pos(26.23)}% - 1px)"><i>26.23</i></div>`;
+g.firstChild.style.borderRadius='8px 0 0 8px';g.children[3].style.borderRadius='0 8px 8px 0';
+const sc=document.querySelector('.scale');
+sc.innerHTML=[10,15,20,30,40].map(v=>`<span style="position:absolute;left:${pos(v)}%;transform:translateX(-50%)">${v}</span>`).join('');
+sc.style.position='relative';sc.style.height='18px';
+const zl=document.querySelector('.zl');
+zl.style.gridTemplateColumns=zones.map(z=>`${z[1]-z[0]}fr`).join(' ');
+}
+</script>
+
+</body></html>

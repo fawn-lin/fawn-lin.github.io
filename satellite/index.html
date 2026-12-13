@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>低軌衛星概念股</title>
+<meta name="claude:search" content="低軌衛星（LEO）概念股族群地圖：台股上市、上櫃、興櫃依供應鏈環節與衛星營收純度分類，另列美股、日股、陸股（A股）相關個股，以及台灣、美國、中國的低軌衛星與太空 ETF。可依市場、環節篩選、搜尋與排序。黑底研究筆記風格，類似券商產業報告的供應鏈地圖。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 冷靜的券商研究台，結論先行，分清楚真營收和題材
+   PICTURE: 供應鏈剖面——從太空端到地面端，每環節長度＝檔數
+   COLOUR: 黑底白字，橘紅標衛星純度，冰藍為輔 */
+:root{color-scheme:dark;--bg:#0a0a0b;--panel:#141416;--line:#26262a;--ink:#f2f2f0;--mute:#a3a3a8;--hot:#ff5a4e;--warm:#ff9a8f;--cool:#6fb6c9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Inter",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2{line-height:1.08;text-wrap:balance;margin:0 0 14px;font-weight:900}h2{font-size:clamp(22px,3vw,30px)}
+.n{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:6.5em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero h1{font-size:clamp(30px,4.6vw,50px);max-width:20ch}
+.lede{font-size:17px;color:#d6d6d3;max-width:68ch;margin:0}
+.orbit{position:absolute;right:-120px;top:-120px;width:460px;height:460px;border:1px solid #2a2a30;border-radius:50%;pointer-events:none}
+.orbit::before{content:"";position:absolute;inset:70px;border:1px dashed #2f2f36;border-radius:50%}
+.orbit::after{content:"";position:absolute;width:12px;height:12px;background:var(--hot);border-radius:50%;left:62px;top:118px;box-shadow:0 0 18px var(--hot)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);margin-top:26px;border:1px solid var(--line);position:relative}
+.kpi{background:var(--bg);padding:16px 18px}.kpi b{display:block;font:700 clamp(28px,4vw,40px)/1 Inter,sans-serif}.kpi span{font-size:14px;color:var(--mute)}
+.kpi b.h{color:var(--hot)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative}
+.jump a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-size:15px}
+.jump a:hover{border-color:var(--warm)}.jump a:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.orbit{display:none}}
+</style>
+<header class="band hero"><div class="orbit" aria-hidden="true"></div><div class="wrap">
+<p class="mute" style="margin:0 0 8px;font-size:14px;position:relative">全球族群地圖 · 資料截至 2026-12-11</p>
+<h1 style="position:relative">低軌衛星股很多，衛星營收過半的只有少數</h1>
+<p class="lede" style="position:relative">SpaceX 6/12 掛牌、FCC 11 月批准 Starmind 太空資料中心之後，低軌衛星從題材變成部分台廠的主力營收。這頁把台股上市、上櫃、興櫃依供應鏈環節和「衛星純度」分類，再列出美股、日股、陸股的對應族群。</p>
+<div class="kpis">
+<div class="kpi"><b class="n h" id="kA">0</b><span>台股高純度（衛星為主力）</span></div>
+<div class="kpi"><b class="n" id="kT">0</b><span>台股收錄個股</span></div>
+<div class="kpi"><b class="n" id="kO">0</b><span>美日陸收錄個股</span></div>
+<div class="kpi"><b class="n">1.3萬</b><span>2026 年全球低軌營運商在軌衛星（約）</span></div>
+</div>
+<nav class="jump" aria-label="章節"><a href="#chain">供應鏈剖面</a><a href="#tw">台股總表</a><a href="#global">美股・日股・陸股</a><a href="#etf">低軌衛星 ETF</a><a href="#risk">風險</a></nav>
+</div></header>
+
+<style>
+.ladder{display:grid;gap:10px;margin-top:20px}
+.rung{display:grid;grid-template-columns:12em minmax(0,1fr);gap:14px;align-items:center;cursor:pointer;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:6px 0;min-height:44px;width:100%}
+.rung:focus-visible{outline:2px solid var(--cool);outline-offset:3px}
+.rung .lab b{display:block;font-size:16px}.rung .lab small{color:var(--mute);font-size:13px}
+.track{position:relative;height:38px;background:var(--panel);border:1px solid var(--line)}
+.fill{position:absolute;inset:0 auto 0 0;display:flex;align-items:center;padding:0 12px;font:700 15px Inter,sans-serif;color:#0a0a0b;white-space:nowrap;transition:width .6s ease}
+.chips{position:absolute;inset:0 0 0 auto;display:flex;align-items:center;padding-right:10px;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;max-width:64%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+@media(max-width:640px){.rung{grid-template-columns:1fr;gap:4px}.chips{display:none}}
+</style>
+<section class="band" id="chain"><div class="wrap">
+<h2>供應鏈剖面：從太空端到你家屋頂</h2>
+<p class="mute" style="margin:0;max-width:68ch">台灣做不了整顆衛星和火箭，強項在衛星板、射頻元件和地面終端。顏色越紅，該環節裡衛星營收占比越高的公司越多。點任一環節可篩選下方台股總表。</p>
+<div class="ladder" id="ladder"></div>
+<div class="legend"><span><i style="background:var(--hot)"></i>環節內有高純度個股</span><span><i style="background:var(--warm)"></i>已出貨、占比中等</span><span><i style="background:var(--cool)"></i>多為驗證中或題材</span></div>
+</div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.bar button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px "Noto Sans TC",sans-serif;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:#0a0a0b;border-color:var(--ink)}
+.bar button:focus-visible,.q:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+.bar .lbl{color:var(--mute);font-size:14px}
+.q{min-height:44px;flex:1 1 220px;padding:0 14px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+a.lk{color:inherit;text-decoration:underline;text-decoration-color:#55555c;text-underline-offset:3px}a.lk:hover{text-decoration-color:var(--warm)}a.lk:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-left:6px;font-size:14px}
+.mk{display:inline-block;font-size:12px;padding:1px 7px;border:1px solid var(--line);white-space:nowrap}
+.mk.e{border-color:var(--warm);color:var(--warm)}.mk.x{border-color:var(--hot);color:var(--hot)}
+.dot{display:inline-flex;gap:3px;vertical-align:middle}.dot i{width:9px;height:9px;background:#2c2c31}.dot i.on{background:var(--hot)}
+.empty{padding:26px;text-align:center;color:var(--mute)}
+.cnt{color:var(--mute);font-size:14px;margin-left:auto}
+</style>
+<section class="band" style="padding-top:0" id="tw"><div class="wrap">
+<h2>台股總表：上市、上櫃、興櫃一次看</h2>
+<div class="bar" id="mkts"></div>
+<div class="bar"><input class="q" id="q" type="search" placeholder="搜尋代號、名稱或關鍵字，例如 SpaceX、濾波器、雷射" aria-label="搜尋台股個股"><span class="cnt" id="cnt"></span></div>
+<div class="bar" id="segs"></div>
+<div class="bar" id="sorts"><span class="lbl">排序</span><button data-k="def" aria-pressed="true">預設</button><button data-k="seg" aria-pressed="false">環節</button><button data-k="pur" aria-pressed="false">衛星純度</button></div>
+<table class="stack"><thead><tr><th>公司</th><th>市場</th><th>環節</th><th>衛星純度</th><th>低軌衛星布局</th><th>觀察重點</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="mute" style="font-size:13px;margin-top:12px">衛星純度三格：滿格＝衛星為主力營收或全球主要供應商；兩格＝已出貨、占比中等；一格＝驗證中、占比小或題材連動。公司名連到官網，官網不確定者連到 Yahoo 股市公司資料頁。市場別依公開報導整理，交易前請以公開資訊觀測站為準。</p>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tabs button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 16px "Noto Sans TC",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--hot);border-color:var(--hot);color:#0a0a0b}
+.tabs button:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+.note{background:var(--panel);border:1px solid var(--line);padding:14px 18px;margin:0 0 14px;font-size:15px;color:#d6d6d3;max-width:90ch}
+.note b{color:var(--warm)}
+</style>
+<section class="band" style="padding-top:0" id="global"><div class="wrap">
+<h2>美股・日股・陸股：營運商在美國，零件在台灣</h2>
+<p class="mute" style="margin:0;max-width:68ch">美股是星座營運商和火箭；日股多是電信夥伴和衛星新創；陸股是國家隊星座（星網、千帆）的供應鏈，與台廠幾乎不重疊。代號連到 Yahoo Finance 報價頁。</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<p class="note" id="gnote"></p>
+<div class="bar"><input class="q" id="gq" type="search" placeholder="搜尋代號、名稱或關鍵字" aria-label="搜尋海外個股"><span class="cnt" id="gcnt"></span></div>
+<table class="stack"><thead><tr><th>公司</th><th>交易所</th><th>角色</th><th>低軌衛星布局</th><th>觀察重點</th></tr></thead><tbody id="gb"></tbody></table>
+</div></section>
+
+<style>
+.risks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px}
+.risks div{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
+.risks b{display:block;font-size:17px;margin-bottom:6px;color:var(--warm)}.risks p{margin:0;font-size:15px;color:#cfcfcc}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+</style>
+<section class="band" style="padding-top:0" id="etf"><div class="wrap">
+<h2>低軌衛星 ETF：台股只有一檔，美股和陸股各有一整排</h2>
+<p class="mute" style="margin:0;max-width:68ch">不想挑個股，可以買一籃子。台灣能直接買到的只有 00910；美股 ETF 多為全球太空主題，陸股 ETF 則是 A 股衛星國家隊。代號連到報價頁。</p>
+<div class="tabs" role="tablist" id="etabs"></div>
+<p class="note" id="enote"></p>
+<table class="stack"><thead><tr><th>ETF</th><th>交易所</th><th>追蹤指數／類型</th><th>內容與特色</th><th>觀察重點</th></tr></thead><tbody id="eb"></tbody></table>
+<p class="mute" style="font-size:13px;margin-top:12px">規模、持股為公開報導當時數字，ETF 持股會定期調整，申購前請以投信或基金公司最新公告為準。日本目前沒有聚焦低軌衛星的主流 ETF，未列入。</p>
+</div></section>
+
+<section class="band" style="padding-top:0" id="risk"><div class="wrap">
+<h2>四個風險：題材跑得比營收快</h2>
+<div class="risks">
+<div><b>純度落差大</b><p>台光電、鴻海、奇鋐、群創的衛星營收占比很小，股價主要看 AI 本業；同族群一起漲，不代表一起吃到訂單。</p></div>
+<div><b>驗證不等於出貨</b><p>全訊的衛星 SSPA、璟德的衛星天線模組仍在驗證，稜研仍在虧損，量產時程可能延後。</p></div>
+<div><b>客戶高度集中</b><p>多數台廠的衛星營收來自 SpaceX 一家，星鏈換代（V3）或砍單時，營收波動會很大。</p></div>
+<div><b>下市與處置股</b><p>台揚（2314）淨值為負，預定 2026-12-21 終止上市；千金股如昇達科常被列處置，流動性要留意。</p></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">本頁為產業整理，不構成投資建議。資料來源：商業周刊、天下雜誌、經濟日報、自由財經、數位時代、鉅亨網、Goodinfo、Nasdaq 公告等公開報導，截至 2026-12-11。</div></footer>
+
+<script>
+{
+const Y=c=>`https://tw.stock.yahoo.com/quote/${c}/profile`;
+const SEG=[
+ ['pcb','PCB','衛星與地面站高可靠度板'],
+ ['ccl','銅箔基板','高頻低損耗材料'],
+ ['rf','射頻與天線','濾波器、功放、T/R、陣列天線'],
+ ['opt','光通訊／雷射鏈路','衛星間雷射通訊 LCT'],
+ ['gnd','地面終端與網通','用戶天線、路由器、閘道'],
+ ['sys','封裝與系統整合','模組封裝、立方衛星'],
+ ['pwr','電源與散熱','太陽能、電源、液冷']
+];
+// [代號,名稱,市場,環節,純度,網址,布局,觀察]
+const TW=[
+['3491','昇達科','上櫃','rf',3,'https://www.umt-tw.com','濾波器、雙工器等微波／毫米波元件，打入 SpaceX 與 Amazon Leo 供應鏈','2026 上半年衛星營收占比約 77%，台股純度最高；前三季 EPS 11.74 元'],
+['7717','萊德光電-KY','上櫃','opt',3,Y('7717'),'衛星雷射通訊（LCT）高功率光纖被動元件，已進美系衛星大廠供應鏈','Q3 衛星產品占營收 57%，前三季 EPS 6.68 元；泰國廠 2027 Q2 試產'],
+['2313','華通','上市','pcb',3,'https://www.compeq.com.tw','全球低軌衛星 PCB 龍頭，星鏈太空板市占約 9 成','衛星占營收比重有限但地位最關鍵，看星鏈 V3 板材升級'],
+['6285','啟碁','上市','gnd',3,'https://www.wnc.com.tw','星鏈用戶端天線、路由器主力供應商','客戶用戶數 2026 年預估破 1,600 萬，另有 800G 交換器動能'],
+['2367','燿華','上市','pcb',2,Y('2367'),'已切入美系兩大衛星客戶的 PCB','衛星板占比提升速度'],
+['2355','敬鵬','上市','pcb',1,'https://www.chinpoon.com','衛星地面設備與車用 PCB','衛星占比小，車用本業為主'],
+['2368','金像電','上市','pcb',1,'https://www.gce.com.tw','高難度 HDI 板切入衛星通訊模組','主力仍是 AI 伺服器板'],
+['2383','台光電','上市','ccl',1,'https://www.emctw.com','衛星端高頻、低損耗 CCL','AI 伺服器材料為主，衛星是加分'],
+['6274','台燿','上市','ccl',1,'https://www.tuc.com.tw','高頻 CCL，SpaceX 掛牌時連三根漲停','題材帶動大於營收'],
+['6271','同欣電','上市','rf',2,'https://www.theil.com','高頻陶瓷封裝切入 SpaceX 衛星本體射頻收發模組','陶瓷基板出貨量'],
+['3105','穩懋','上櫃','rf',1,'https://www.winfoundry.com','砷化鎵代工，涵蓋衛星間高頻連結與手機直連','手機直連衛星（D2C）放量時點'],
+['5222','全訊','上市','rf',1,'https://www.transcom.com.tw','軍規氮化鎵功放，衛星用 SSPA 模組','仍在驗證與量產測試'],
+['3152','璟德','上櫃','rf',1,'https://www.acxc.com.tw','LTCC 濾波器與天線模組，地面站濾波器已出貨','衛星天線模組仍在驗證'],
+['2455','全新','上市','rf',1,'https://www.vpec.com.tw','化合物半導體磊晶','「供應商的供應商」，跟著穩懋走'],
+['3138','耀登','上市','rf',1,'https://www.auden.com.tw','天線設計與衛星通訊天線','參展 Satellite 2026，看終端天線訂單'],
+['2485','兆赫','上市','rf',1,'https://www.zinwell.com.tw','衛星接收與射頻元件','股價先行，營收待驗證'],
+['6442','光聖','上市','opt',1,'https://www.ezconn.com','RF 連接器轉向低軌衛星等高毛利應用','主力是 AI 資料中心光纖產品'],
+['3450','聯鈞','上市','opt',1,Y('3450'),'光通訊元件與封裝','衛星題材連動，本業為光通訊'],
+['4979','華星光','上櫃','opt',1,'https://www.luxnetcorp.com.tw','光收發元件','衛星題材連動，本業為光通訊'],
+['4916','事欣科','上市','gnd',2,'https://www.parpro.com','SpaceX 星鏈計畫成員','衛星相關訂單比重'],
+['2419','仲琦','上市','gnd',1,Y('2419'),'網通設備，衛星數據機','終端出貨進度'],
+['6928','攸泰','上櫃','gnd',1,Y('6928'),'強固型裝置與衛星通訊終端，參展 Satellite 2026','國防與衛星終端訂單'],
+['6282','康舒','上市','gnd',1,'https://www.acbel.com','通訊設備電源與整合','衛星題材帶動，本業為電源'],
+['2312','金寶','上市','gnd',1,'https://www.kinpo.com.tw','代工組裝，SpaceX 掛牌時漲停','題材連動為主'],
+['2314','台揚','上市','gnd',1,Y('2314'),'衛星微波通訊設備','淨值為負，預定 2026-12-21 終止上市'],
+['3481','群創','上市','sys',1,'https://www.innolux.com','以 FOPLP 面板級封裝切入 SpaceX 供應鏈','面板本業仍是主體'],
+['2317','鴻海','上市','sys',1,'https://www.foxconn.com','與微軟合作低軌衛星，自主發射立方衛星','衛星占比極小'],
+['7812','稜研','上市（創新板）','sys',2,'https://www.tmytek.com','毫米波相位陣列 AESA，多軌道衛星終端與地面閘道','2026-09 轉創新板上市；2025 年每股虧 2.62 元'],
+['6980','鐳洋','興櫃','sys',2,Y('6980'),'衛星零組件、終端、地面站到 8U 立方衛星組裝（黑鳶系列）','合資 Asterforge 已有海外整測訂單；國家太空中心合作'],
+['6443','元晶','上市','pwr',2,'https://www.tsecpv.com','衛星用太陽能模組，已切入 SpaceX 供應鏈','太陽能本業低迷，衛星產品是轉機'],
+['2308','台達電','上市','pwr',1,'https://www.deltaww.com','衛星與軌道資料中心電源','占比極小，看 AI 電源'],
+['3324','雙鴻','上櫃','pwr',1,'https://www.auras.com.tw','水冷板、分歧管，太空資料中心散熱題材','太空算力 2028 年後才可能放量'],
+['3017','奇鋐','上市','pwr',1,'https://www.avc.com.tw','液冷散熱與 CDU 整合','同上，題材為主']
+];
+const G={
+us:{name:'美股',note:'<b>重點：</b>SpaceX（SPCX）2026-06-12 在 Nasdaq 掛牌，是最大的低軌衛星營運商，也是多數台廠的終端客戶。Amazon Leo 是第二大星座，台廠的第二條客戶線。',rows:[
+['SPCX','SpaceX','Nasdaq','營運商・火箭','Starlink 在軌逾萬顆、Starship 火箭；2026-11 FCC 批准 Starmind 太空資料中心','台廠供應鏈的總需求來源，看發射節奏與 V3 衛星','SPCX'],
+['AMZN','Amazon','Nasdaq','營運商','Amazon Leo（原 Project Kuiper）星座，並收購 Globalstar','部署進度，昇達科、啟碁的第二客戶','AMZN'],
+['ASTS','AST SpaceMobile','Nasdaq','營運商','手機直連衛星寬頻，合作 AT&T、Verizon、樂天','衛星發射數與商轉時程','ASTS'],
+['RKLB','Rocket Lab','Nasdaq','火箭・衛星製造','Electron／Neutron 火箭，承接美國太空發展局（SDA）低軌衛星合約','Neutron 首飛','RKLB'],
+['IRDM','Iridium','Nasdaq','營運商','老牌 66 顆低軌星座，衛星 IoT 與定位','直連衛星競爭壓力','IRDM'],
+['SATS','EchoStar','Nasdaq','頻譜・持股','頻譜賣給 SpaceX，換得 SpaceX 股權','被視為 SpaceX 的間接持股','SATS'],
+['VSAT','Viasat','Nasdaq','營運商','併購 Inmarsat，多軌道衛星通訊','債務與機載寬頻市占','VSAT'],
+['TSAT','Telesat','Nasdaq','營運商','Lightspeed 低軌星座，鎖定企業與政府','衛星發射時程','TSAT'],
+['MDA','MDA Space','TSX','衛星製造','製造 Telesat Lightspeed 與 Globalstar 衛星','數位衛星平台訂單','MDA.TO'],
+['PL','Planet Labs','NYSE','遙測營運商','數百顆對地觀測小衛星','國防影像合約','PL'],
+['FLY','Firefly Aerospace','Nasdaq','火箭','Alpha 小型火箭、月球登陸器','發射成功率','FLY'],
+['GILT','Gilat','Nasdaq','地面設備','衛星地面站與機載終端','多軌道終端訂單','GILT'],
+['TMUS','T-Mobile','Nasdaq','電信夥伴','T-Satellite 與 Starlink 手機直連服務','直連用戶數','TMUS']]},
+jp:{name:'日股',note:'<b>重點：</b>日本沒有自己的大型通訊星座，受惠者是跟 Starlink、AST 合作的電信商，以及 SAR 衛星新創。2026-04 NTT 與 JAXA 低軌衛星 MIMO 實證運用後，衛星資料股獲資金關注。',rows:[
+['9433','KDDI','東證','電信夥伴','日本 Starlink 主要夥伴，au 推出手機直連服務','直連用戶與企業方案','9433.T'],
+['9432','NTT','東證','電信・衛星','Space Compass，與 JAXA 低軌衛星 MIMO 物聯網實證','國策題材，營收占比小','9432.T'],
+['4755','楽天グループ','東證','電信夥伴','出資 AST SpaceMobile，樂天行動衛星直連','AST 商轉時程','4755.T'],
+['9412','スカパーJSAT','東證','營運商','亞洲最大衛星營運商之一，與低軌業者合作','低軌轉型與國防需求','9412.T'],
+['6503','三菱電機','東證','衛星製造','日本主要衛星製造商','國防衛星預算','6503.T'],
+['6701','NEC','東證','衛星・地面系統','衛星製造、地面系統與光通訊','國防與宇宙業務','6701.T'],
+['7011','三菱重工','東證','火箭','H3 火箭發射服務','發射頻率','7011.T'],
+['7013','IHI','東證','火箭・零件','小型火箭與衛星零件','宇宙業務獲利','7013.T'],
+['5595','QPS研究所','東證 Growth','遙測營運商','小型 SAR 雷達衛星星座','衛星數量與政府合約','5595.T'],
+['290A','Synspective','東證 Growth','遙測營運商','SAR 衛星 StriX 星座','仍在虧損，看發射數','290A.T'],
+['186A','Astroscale','東證 Growth','在軌服務','太空垃圾清除與在軌服務','低軌衛星越多需求越大','186A.T'],
+['9348','ispace','東證 Growth','月面探查','月球登陸與運輸（非低軌，太空題材連動）','任務成敗','9348.T']]},
+cn:{name:'陸股',note:'<b>重點：</b>核心星座營運商中國星網（GW 星座，規劃約 1.3 萬顆）、垣信衛星（千帆星座）、銀河航天都未上市，A 股受惠者是衛星製造與零組件國家隊。陸股與台廠供應鏈幾乎不重疊，屬不同市場。',rows:[
+['600118','中國衛星','上交所','衛星製造','航天五院旗下小衛星製造龍頭','星網二代招標','600118.SS'],
+['600879','航天電子','上交所','星載電子','測控通信與星載電子設備','國家隊訂單','600879.SS'],
+['601698','中國衛通','上交所','營運商','國內唯一自主可控商用通信衛星營運商','低軌轉型','601698.SS'],
+['688523','航天環宇','上交所科創板','零組件','衛星天線與結構件','2025-11 至 2026-01 漲幅逾 1 倍','688523.SS'],
+['002413','雷科防務','深交所','載荷','星載 SAR 與遙感處理','題材波動大','002413.SZ'],
+['300342','天銀機電','深交所創業板','零組件','星敏感器等姿態控制元件','單星價值量','300342.SZ'],
+['002151','北斗星通','深交所','導航','北斗導航晶片與模組','衛星互聯網延伸','002151.SZ'],
+['300762','上海瀚訊','深交所創業板','通信載荷','衛星通信載荷，千帆星座供應商','千帆發射節奏','300762.SZ'],
+['688387','信科移動','上交所科創板','通信系統','手機直連衛星與衛星互聯網系統','直連商用進度','688387.SS'],
+['688270','臻鐳科技','上交所科創板','射頻晶片','相控陣射頻與電源晶片','國產替代','688270.SS'],
+['688375','國博電子','上交所科創板','射頻模組','T/R 組件與射頻模組','星網招標','688375.SS'],
+['001270','鋮昌科技','深交所','射頻晶片','相控陣 T/R 晶片','訂單集中度','001270.SZ'],
+['002465','海格通信','深交所','終端','衛星通信與北斗終端','終端放量','002465.SZ'],
+['300045','華力創通','深交所創業板','終端','衛星導航與通信終端','手機直連晶片','300045.SZ']]}
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const segName=k=>SEG.find(s=>s[0]==k)[1];
+const segIdx=k=>SEG.findIndex(s=>s[0]==k);
+let st={m:'all',s:'all',q:'',sort:'def'};
+$('#kA').textContent=TW.filter(r=>r[4]==3).length;
+$('#kT').textContent=TW.length;
+$('#kO').textContent=Object.values(G).reduce((a,g)=>a+g.rows.length,0);
+const max=Math.max(...SEG.map(s=>TW.filter(r=>r[3]==s[0]).length));
+$('#ladder').innerHTML=SEG.map(s=>{const rs=TW.filter(r=>r[3]==s[0]);const top=Math.max(...rs.map(r=>r[4]));const col=top==3?'var(--hot)':top==2?'var(--warm)':'var(--cool)';
+return `<button class="rung" data-s="${s[0]}" aria-label="篩選 ${s[1]}"><span class="lab"><b>${s[1]}</b><small>${s[2]}</small></span><span class="track"><span class="fill" style="width:${Math.max(14,rs.length/max*100)}%;background:${col}">${rs.length} 檔</span><span class="chips">${rs.slice(0,5).map(r=>esc(r[1])).join('・')}</span></span></button>`}).join('');
+const mk=['all','上市','上櫃','興櫃'];
+$('#mkts').innerHTML='<span class="lbl">市場</span>'+mk.map(m=>`<button data-m="${m}" aria-pressed="${m=='all'}">${m=='all'?'全部':m}</button>`).join('');
+$('#segs').innerHTML='<span class="lbl">環節</span><button data-s="all" aria-pressed="true">全部</button>'+SEG.map(s=>`<button data-s="${s[0]}" aria-pressed="false">${s[1]}</button>`).join('');
+function render(){
+ let rs=TW.filter(r=>(st.m=='all'||r[2].startsWith(st.m))&&(st.s=='all'||r[3]==st.s));
+ const q=st.q.trim().toLowerCase();
+ if(q)rs=rs.filter(r=>[r[0],r[1],segName(r[3]),r[6],r[7]].join(' ').toLowerCase().includes(q));
+ if(st.sort=='seg')rs=[...rs].sort((a,b)=>segIdx(a[3])-segIdx(b[3])||b[4]-a[4]);
+ if(st.sort=='pur')rs=[...rs].sort((a,b)=>b[4]-a[4]||segIdx(a[3])-segIdx(b[3]));
+ $('#cnt').textContent=`${rs.length} / ${TW.length} 檔`;
+ $('#tb').innerHTML=rs.length?rs.map(r=>`<tr><td class="c"><a class="lk" href="${esc(r[5])}" target="_blank" rel="noopener"><b>${esc(r[1])}</b></a><span class="n">${esc(r[0])}</span></td><td><span class="mk${r[2]=='興櫃'?' e':''}">${esc(r[2])}</span></td><td>${esc(segName(r[3]))}</td><td><span class="dot" aria-label="純度 ${r[4]} 格">${[1,2,3].map(i=>`<i class="${i<=r[4]?'on':''}"></i>`).join('')}</span></td><td>${esc(r[6])}</td><td class="mute">${r[0]=='2314'?'<span class="mk x">即將下市</span> ':''}${esc(r[7])}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">沒有符合的個股</td></tr>`;
+ document.querySelectorAll('#mkts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==st.m));
+ document.querySelectorAll('#segs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==st.s));
+ document.querySelectorAll('#sorts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==st.sort));
+}
+$('#mkts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.m=b.dataset.m;render()}});
+$('#segs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.s=b.dataset.s;render()}});
+$('#sorts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.sort=b.dataset.k;render()}});
+$('#ladder').addEventListener('click',e=>{const b=e.target.closest('.rung');if(b){st.s=st.s==b.dataset.s?'all':b.dataset.s;render();$('#tw').scrollIntoView({behavior:'smooth'})}});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
+render();
+let reg='us',gq='';
+$('#tabs').innerHTML=Object.entries(G).map(([k,g])=>`<button role="tab" data-r="${k}" aria-selected="${k==reg}">${g.name} <span class="n">${g.rows.length}</span></button>`).join('');
+function grender(){
+ const g=G[reg];$('#gnote').innerHTML=g.note;
+ const q=gq.trim().toLowerCase();
+ const rs=g.rows.filter(r=>!q||r.slice(0,6).join(' ').toLowerCase().includes(q));
+ $('#gcnt').textContent=`${rs.length} / ${g.rows.length} 檔`;
+ $('#gb').innerHTML=rs.length?rs.map(r=>`<tr><td class="c"><a class="lk" href="https://finance.yahoo.com/quote/${encodeURIComponent(r[6])}" target="_blank" rel="noopener"><b>${esc(r[1])}</b></a><span class="n">${esc(r[0])}</span></td><td><span class="mk">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="mute">${esc(r[5])}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">沒有符合的個股</td></tr>`;
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r==reg));
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){reg=b.dataset.r;grender()}});
+$('#tabs').addEventListener('keydown',e=>{const ks=Object.keys(G);let i=ks.indexOf(reg);if(e.key=='ArrowRight')i=(i+1)%ks.length;else if(e.key=='ArrowLeft')i=(i+ks.length-1)%ks.length;else return;reg=ks[i];grender();$(`#tabs [data-r="${reg}"]`).focus()});
+$('#gq').addEventListener('input',e=>{gq=e.target.value;grender()});
+grender();
+const E={
+tw:{name:'台灣',note:'<b>重點：</b>00910 是台灣唯一的太空衛星 ETF，成分股以美股衛星公司為主，也納入啟碁、全新等台廠，一檔同時買到海外營運商和台灣供應鏈。',rows:[
+['00910','第一金太空衛星','台灣證交所','Solactive 太空衛星指數（等權重，約 30 檔）','前五大曾為 Planet Labs、Intuitive Machines、韓國 Satrec、AST SpaceMobile、Globalstar；台廠成分有啟碁、全新','規模約 73 億元（2026-08）；國外股票 ETF，不配息','https://tw.stock.yahoo.com/quote/00910']]},
+us:{name:'美國',note:'<b>重點：</b>SpaceX 6 月上市前，美國太空 ETF 一口氣多了六檔新發行。各檔是否已納入 SPCX、權重多少差很大，買之前先看最新持股。',rows:[
+['UFO','Procure Space','Nasdaq','S-Network Space Index（被動）','只收太空營收占比高的公司，衛星營運商與火箭比重高，如 EchoStar、Rocket Lab、AST','最老牌的純太空 ETF，規模約 11 億美元；費用率 0.75%','UFO'],
+['ARKX','ARK Space & Defense Innovation','Cboe','主動式','太空加國防，經理人自選持股','規模破 10 億美元；國防成分會稀釋衛星純度','ARKX'],
+['ROKT','SPDR S&P Kensho Final Frontiers','NYSE Arca','S&P Kensho Final Frontiers（被動）','太空加深海探索，最大持股為 Planet Labs','含非太空成分，純度較低','ROKT'],
+['MARS','Roundhill Space & Technology','Cboe','主動式','2026 年新發行的太空科技 ETF','規模仍小，流動性要注意','MARS'],
+['NASA','Tema Space Innovators','Nasdaq','主動式','2026 年新發行，因 SpaceX 曝險受到關注','SPCX 權重','NASA'],
+['ORBX','Global X Space Tech','Nasdaq','被動','2026 年新發行的太空科技 ETF','規模與追蹤誤差','ORBX'],
+['WARP','VanEck Space','Nasdaq','被動','2026 年新發行的太空 ETF','規模與追蹤誤差','WARP'],
+['DIPR','Corgi Space & Satellite Communications','Nasdaq','主動式','聚焦太空與衛星通訊','規模小、成交量低','DIPR']]},
+cn:{name:'中國',note:'<b>重點：</b>A 股衛星 ETF 2025 年起大量發行，主力 159206 規模已破百億人民幣。成分股多為航天國家隊，跟台股、美股的低軌供應鏈幾乎不重疊，台灣投資人須透過複委託或港股通管道。',rows:[
+['159206','卫星ETF永赢','深交所','國證商用衛星通信產業指數','市場首檔衛星 ETF（2025-03 成立），約 65% 權重在衛星製造；大權重股有航天電子、中國衛星、臻鐳科技','規模破百億人民幣，流動性最好','159206.SZ'],
+['563230','卫星ETF富国','上交所','中證衛星產業指數（50 檔）','涵蓋衛星製造、發射、通信、導航、遙感；前十大含中國衛通、中國衛星、航天電子、華測導航','規模約 32 億人民幣','563230.SS'],
+['159218','卫星产业ETF','深交所','中證衛星產業指數','同指數的另一檔','與 563230 比費用率與規模','159218.SZ'],
+['563530','卫星ETF易方达','上交所','中證衛星產業指數','同指數','規模約 13 億人民幣（2026-01）','563530.SS'],
+['512630','卫星ETF广发','上交所','中證衛星產業指數','同指數','規模約 15 億人民幣（2026-01）','512630.SS'],
+['158036','卫星ETF华夏','深交所','中證衛星產業指數','2026-10-15 成立，管理費 0.15%，同類最低之一','新基金，規模仍小','158036.SZ']]}
+};
+let ereg='tw';
+$('#etabs').innerHTML=Object.entries(E).map(([k,g])=>`<button role="tab" data-r="${k}" aria-selected="${k==ereg}">${g.name} <span class="n">${g.rows.length}</span></button>`).join('');
+function erender(){
+ const g=E[ereg];$('#enote').innerHTML=g.note;
+ $('#eb').innerHTML=g.rows.map(r=>{const u=r[6].startsWith('http')?r[6]:'https://finance.yahoo.com/quote/'+encodeURIComponent(r[6]);return `<tr><td class="c"><a class="lk" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(r[0])}</b></a><span class="n">${esc(r[1])}</span></td><td><span class="mk">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="mute">${esc(r[5])}</td></tr>`}).join('');
+ document.querySelectorAll('#etabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r==ereg));
+}
+$('#etabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ereg=b.dataset.r;erender()}});
+$('#etabs').addEventListener('keydown',e=>{const ks=Object.keys(E);let i=ks.indexOf(ereg);if(e.key=='ArrowRight')i=(i+1)%ks.length;else if(e.key=='ArrowLeft')i=(i+ks.length-1)%ks.length;else return;ereg=ks[i];erender();$(`#etabs [data-r="${ereg}"]`).focus()});
+erender();
+}
+</script>
+</body>
+</html>

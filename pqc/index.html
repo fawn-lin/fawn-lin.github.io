@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台股資安與PQC概念股</title>
+<meta name="claude:search" content="台股上市、上櫃、興櫃的資安概念股與後量子密碼（PQC）概念股分層整理頁。依技術實證程度分為七層，含代理國外與國內PQC方案的資安代理商，以及轉投資資安子公司的母公司，可依市場、層級篩選與搜尋。黑底研究筆記風格，類似券商產業報告的族群地圖。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 冷靜的券商研究台，結論先行，不吹題材
+   IDEA: 一張「信任鏈」剖面圖——從晶片到服務，越往下越接近真訂單
+   PICTURE: 六層堆疊梯，每層長度＝檔數，色深＝PQC實證度
+   COLOUR/TYPE: 黑底、白字、珊瑚紅標記實證；Noto Sans TC + Inter 數字
+   LAYOUT: 結論帶→信任鏈梯→時程→可篩選總表→轉投資表→風險 */
+:root{color-scheme:dark;--bg:#0a0a0b;--panel:#141416;--line:#26262a;--ink:#f2f2f0;--mute:#a3a3a8;--hot:#ff5a4e;--warm:#ff9a8f;--cool:#6fb6c9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Inter",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2{line-height:1.08;text-wrap:balance;margin:0 0 14px;font-weight:900}h2{font-size:clamp(22px,3vw,30px)}
+.n{font-family:Inter,sans-serif;font-variant-numeric:tabular-nums}.mute{color:var(--mute)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:6.5em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(30px,4.6vw,50px);max-width:20ch}
+.lede{font-size:17px;color:#d6d6d3;max-width:68ch;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);margin-top:26px;border:1px solid var(--line)}
+.kpi{background:var(--bg);padding:16px 18px}.kpi b{display:block;font:700 clamp(28px,4vw,40px)/1 Inter,sans-serif}.kpi span{font-size:14px;color:var(--mute)}
+.kpi b.h{color:var(--hot)}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band hero"><div class="wrap">
+<p class="mute" style="margin:0 0 8px;font-size:14px">台股族群地圖 · 資料截至 2026-12-08</p>
+<h1>資安股很多，真正吃得到 PQC 的不到十檔</h1>
+<p class="lede">12/2 美國 NSA 示警、八大科技巨頭聯合呼籲加速遷移後量子密碼後，台股資安族群 12/4 起出現漲停潮。這頁把上市、上櫃、興櫃的相關個股，依「離真訂單有多近」分成七層，含代理國內外 PQC 方案的業者，並另列持有資安子公司的母公司。</p>
+<div class="kpis">
+<div class="kpi"><b class="n h" id="kA">0</b><span>PQC 已有認證或產品</span></div>
+<div class="kpi"><b class="n" id="kB">0</b><span>PQC 布局中／間接受惠</span></div>
+<div class="kpi"><b class="n" id="kAll">0</b><span>本頁收錄個股</span></div>
+<div class="kpi"><b class="n">2027</b><span>美國國安系統新採購須符合 CNSA 2.0</span></div>
+</div>
+</div></header>
+
+<style>
+.ladder{display:grid;gap:10px;margin-top:20px}
+.rung{display:grid;grid-template-columns:13em minmax(0,1fr);gap:14px;align-items:center;cursor:pointer;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:6px 0;min-height:44px}
+.rung:focus-visible{outline:2px solid var(--cool);outline-offset:3px}
+.rung .lab b{display:block;font-size:16px}.rung .lab small{color:var(--mute);font-size:13px}
+.track{position:relative;height:38px;background:var(--panel);border:1px solid var(--line)}
+.fill{position:absolute;inset:0 auto 0 0;display:flex;align-items:center;padding:0 12px;font:700 15px Inter,sans-serif;color:#0a0a0b;white-space:nowrap;transition:width .6s ease}
+.chips{position:absolute;inset:0 0 0 auto;display:flex;align-items:center;gap:6px;padding-right:10px;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;max-width:62%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+@media(max-width:640px){.rung{grid-template-columns:1fr;gap:4px}.chips{display:none}}
+</style>
+<section class="band"><div class="wrap">
+<h2>信任鏈剖面：越上層，PQC 實證越硬</h2>
+<p class="mute" style="margin:0;max-width:68ch">PQC 的錢先流向晶片矽智財和硬體安全，再擴散到防火牆換機、遷移服務；一般資安服務和系統整合多半只是同族群連動。點任一層可篩選下方總表。</p>
+<div class="ladder" id="ladder"></div>
+<div class="legend"><span><i style="background:var(--hot)"></i>已有 NIST 認證或量產產品</span><span><i style="background:var(--warm)"></i>布局中、間接受惠</span><span><i style="background:var(--cool)"></i>資安本業，PQC 未證實</span><span><i style="background:#55555c"></i>題材連動</span></div>
+</div></section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:18px}
+.tl div{background:var(--panel);padding:18px}.tl b{display:block;font:700 22px Inter,sans-serif;color:var(--warm)}.tl h3{margin:6px 0;font-size:17px}.tl p{margin:0;font-size:15px;color:#cfcfcc}
+@media(max-width:760px){.tl{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>商機三波：誰先收到錢</h2>
+<div class="tl">
+<div><b>2026–27</b><h3>盤點與授權</h3><p>加密資產盤點、混合式 TLS，矽智財提前授權。受惠：力旺、普鴻、全景、中華資安。</p></div>
+<div><b>2027–29</b><h3>硬體汰換</h3><p>CNSA 2.0、歐盟 CRA 上路，HSM、防火牆、伺服器管理晶片更新。受惠：信驊、立端、合勤控、華邦電。</p></div>
+<div><b>2028–32</b><h3>終端量產</h3><p>PQC 原生 MCU、TPM、IoT 出貨，權利金放量。受惠：力旺權利金、通寶 QB7、新唐 TPM、晶心科。</p></div>
+</div>
+</div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.bar button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px "Noto Sans TC",sans-serif;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);color:#0a0a0b;border-color:var(--ink)}
+.bar button:focus-visible,#q:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+#q{min-height:44px;flex:1 1 220px;padding:0 14px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+th .sb{all:unset;cursor:pointer;color:var(--ink);font-weight:700;display:inline-flex;gap:6px;align-items:center;min-height:32px}th .sb small{color:var(--warm);font-weight:500;font-size:12px}th .sb:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+#sorts .lbl{color:var(--mute);font-size:14px;margin-right:2px}#sorts button small{font-size:12px;opacity:.8;margin-left:4px}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+a.lk{color:inherit;text-decoration:underline;text-decoration-color:#55555c;text-underline-offset:3px}a.lk span{font-size:12px;color:var(--mute)}a.lk:hover{text-decoration-color:var(--warm)}a.lk:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-left:6px;font-size:14px}
+.mk{display:inline-block;font-size:12px;padding:1px 7px;border:1px solid var(--line);white-space:nowrap}
+.mk.e{border-color:var(--warm);color:var(--warm)}
+.dot{display:inline-flex;gap:3px;vertical-align:middle}.dot i{width:9px;height:9px;background:#2c2c31}
+.dot i.on{background:var(--hot)}
+.empty{padding:26px;text-align:center;color:var(--mute)}
+#cnt{color:var(--mute);font-size:14px;margin-left:auto}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>總表：上市、上櫃、興櫃一次看</h2>
+<div class="bar" id="mkts"></div>
+<div class="bar"><input id="q" type="search" placeholder="搜尋代號、名稱或關鍵字，例如 PUF、HSM、防火牆" aria-label="搜尋個股"><span id="cnt"></span></div>
+<div class="bar" id="tiers"></div>
+<div class="bar" id="sorts"><span class="lbl">排序</span><button data-k="def" aria-pressed="true">預設</button><button data-k="tier" aria-pressed="false">層級<small></small></button><button data-k="pqc" aria-pressed="false">PQC 實證<small></small></button></div>
+<table class="stack"><thead><tr><th>公司</th><th>市場</th><th aria-sort="none" data-k="tier"><button class="sb" data-k="tier">層級 <small></small></button></th><th aria-sort="none" data-k="pqc"><button class="sb" data-k="pqc">PQC 實證 <small></small></button></th><th>資安／PQC 布局</th><th>觀察重點</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="mute" style="font-size:13px;margin-top:12px">PQC 實證三格：滿格＝已有 NIST CAVP／FIPS 認證或量產產品；兩格＝已公開產品或時程；一格＝間接受惠；空白＝未見 PQC 產品。市場別依公開報導整理，交易前請以公開資訊觀測站為準。</p>
+</div></section>
+
+<style>
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
+.card .p{font-size:14px;color:var(--mute)}.card .p b{color:var(--ink);font-size:16px}
+.card .arrow{font:700 14px Inter,sans-serif;color:var(--warm);margin:6px 0}
+.card .s{font-weight:700;font-size:17px}.card p{margin:6px 0 0;font-size:14.5px;color:#cfcfcc}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>代理 PQC：賺的是導入與維運財</h2>
+<div class="risk">
+<div><h3>代理國外品牌</h3><p>邁達特（Keyfactor 台灣官方代理，PQC-ready PKI 與加密盤點）最明確；零壹賣 Palo Alto 支援 PQC 的防火牆；IBM Quantum Safe 這條線有中菲（Guardium 量子安全模組）與北祥科服（興櫃）。</p></div>
+<div><h3>代理國內品牌</h3><p>精誠子公司智慧資安與池安量子資安（已通過 NIST CAVP）簽戰略合作；創泓鎖定金融業 PQC 合規，但代理哪家 PQC 方案尚未公開確認。金管會要求金融業建立 CBOM，是最近的需求來源。</p></div>
+<div><h3>未上市的國外品牌代理</h3><p>Thales 由亞利安科技代理、DigiCert 由寰宇數位代理；IBM 台灣總代群環（3074）已下市、只是公開發行公司。三家都無法在市場買賣，不列入總表。</p></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="etf"><div class="wrap">
+<h2>資安 ETF：不想挑個股的做法</h2>
+<p class="mute" style="margin:0;max-width:68ch">台股只有一檔純資安 ETF：00875，而且持有的是全球資安公司，不是本頁的台股。美股選擇較多。目前沒有任何 ETF 專門投資 PQC，想押後量子題材仍得靠個股。</p>
+<table class="stack" style="margin-top:16px"><thead><tr><th>ETF</th><th>掛牌</th><th>追蹤指數／風格</th><th>規模與費用</th><th>跟本頁的關係</th></tr></thead><tbody>
+<tr><td class="c"><b>國泰網路資安</b><span class="n">00875</span></td><td>台股（新台幣）</td><td>納斯達克 ISE 全球網路資安指數，每季調整；偏中小型股，前十大含 Netskope、Rubrik、BlackBerry、趨勢科技、Check Point、CrowdStrike</td><td class="mute">約 10.9 億元；經理費 0.9%、總費用率約 1.57%；不配息</td><td class="mute">不持有台股；但含零壹代理的 Palo Alto 同業、創泓代理的 Check Point</td></tr>
+<tr><td class="c"><b>First Trust Nasdaq Cybersecurity</b><span class="n">CIBR</span></td><td>美股</td><td>Nasdaq CTA Cybersecurity，大型廣基型，約 44–52 檔</td><td class="mute">規模最大（約 130–180 億美元）；費用率 0.58%</td><td class="mute">重壓 CrowdStrike、Palo Alto 等龍頭</td></tr>
+<tr><td class="c"><b>Amplify Cybersecurity</b><span class="n">HACK</span></td><td>美股</td><td>Nasdaq ISE Cyber Security Select，2014 年成立最老牌，約 22 檔，含硬體、軟體與服務</td><td class="mute">約 20–37 億美元；費用率 0.60%</td><td class="mute">集中純網安型</td></tr>
+<tr><td class="c"><b>Global X Cybersecurity</b><span class="n">BUG</span></td><td>美股</td><td>Indxx Cybersecurity，約 30–32 檔，小型股比重較高</td><td class="mute">約 9–12 億美元；費用率約 0.50%</td><td class="mute">交易最活絡</td></tr>
+<tr><td class="c"><b>iShares Cybersecurity and Tech</b><span class="n">IHAK</span></td><td>美股</td><td>資安與科技公司</td><td class="mute">見發行商公告</td><td class="mute">常與上列三檔一起比較</td></tr>
+<tr><td class="c"><b>WisdomTree Cybersecurity</b><span class="n">WCBR</span></td><td>美股</td><td>雲端資安為主</td><td class="mute">費用率低於 BUG</td><td class="mute">偏軟體訂閱商業模式</td></tr>
+</tbody></table>
+<p class="mute" style="font-size:13px;margin-top:12px">00875 跟台股資安股的差別：台股多是代理、系統整合和硬體平台，00875 持有的是發明這些產品的國外原廠。一個賺代理價差，一個賺品牌訂閱，可以互補。美股 ETF 需複委託或海外券商下單。規模與費用率會變動，以發行商公告為準。</p>
+</div></section>
+
+<section class="band" style="padding-top:0" id="hw"><div class="wrap">
+<h2>硬體資安：把防線做進晶片與設備</h2>
+<p class="mute" style="margin:0;max-width:68ch">軟體可以更新，硬體一旦出貨就得用十年，所以 PQC 最早落地的就是硬體信任根、安全記憶體和 HSM。法人預估 2027–2029 年 HSM、防火牆與伺服器管理晶片迎來汰換潮。下表依「做進哪一層」分類。</p>
+<div class="bar" id="hwc"></div>
+<table class="stack" style="margin-top:12px"><thead><tr><th>類別</th><th>公司</th><th>硬體資安產品</th><th>PQC</th></tr></thead><tbody id="hwtb"></tbody></table>
+<p class="mute" style="font-size:13px;margin-top:12px">未上市的硬體資安公司：熄碼（力旺子公司，PUF＋PQC IP）、匯智（工研院技轉，國內首款通用型後量子安全晶片）、振生（PUF＋PQC 晶片，和碩投資）、智能資安 IIST（力特轉投資）。想關注它們，只能透過母公司或合作夥伴。</p>
+</div></section>
+
+<section class="band" style="padding-top:0" id="vert"><div class="wrap">
+<h2>依產業客群看：誰在幫政府、銀行、企業顧資安</h2>
+<p class="mute" style="margin:0;max-width:68ch">同一檔資安股，客戶是誰決定了它的生意穩不穩。政府案看標案與驗收，銀行看法規（PQC 遷移最先從金融開始），企業看資安預算。航空、旅遊、餐飲目前多是「買資安的一方」，直接受惠的上市櫃公司很少。</p>
+<div class="bar" id="vertc"></div>
+<table class="stack" style="margin-top:12px"><thead><tr><th>產業</th><th>公司</th><th>為這個產業做什麼</th><th>PQC</th></tr></thead><tbody id="verttb"></tbody></table>
+<p class="mute" style="font-size:13px;margin-top:12px">旅遊業 2026 年接連出事：五福旅遊約 20 萬份護照影像外洩被罰 100 萬、易遊網逾 69 萬人個資外洩、鳳凰旅遊遭駭；觀光署第三季稽查 24 家旅行社，79% 個資風險評估不合格。航空方面，長榮航空、長榮航太 2026/9 發資安重訊。這些公司是資安的買方，不是資安概念股；需求會流向做系統整合、身分認證與 SOC 監控的業者。</p>
+</div></section>
+
+<section class="band" style="padding-top:0" id="edge"><div class="wrap">
+<h2>邊緣運算 × 資安：AI 下放到現場，防護也要跟著下放</h2>
+<p class="mute" style="margin:0;max-width:68ch">工廠、路口、機器人把 AI 推論放在現場設備上，設備一連網就成了攻擊入口，AI 模型本身也可能被偷或被改。重點看三件事：硬體信任根（TPM／fTPM）、模型保護、IEC 62443 認證。真正碰到 PQC 的仍是少數。</p>
+<table class="stack" style="margin-top:16px"><thead><tr><th>角色</th><th>公司</th><th>邊緣資安做了什麼</th><th>PQC 交集</th></tr></thead><tbody id="edgetb"></tbody></table>
+<p class="mute" style="font-size:13px;margin-top:12px">威力工業（ORing）在 COMPUTEX 2026 主打邊緣 AI＋OT 資安＋零信任，但查不到股票代號，未列入。艾訊、安勤、宸曜目前只見邊緣 AI 硬體，未見自有資安功能，列為題材連動。</p>
+</div></section>
+
+<section class="band" style="padding-top:0" id="robot"><div class="wrap">
+<h2>機器人 × 資安：當機器人連上網</h2>
+<p class="mute" style="margin:0;max-width:68ch">機器人連網後會被駭、被冒用，所以要做身分驗證和工控資安認證。歐盟 CRA 2027 年底上路，IEC 62443 正變成機器人與工控設備的出口門檻。目前多數屬合規題材，真正帶 PQC 的只有邊緣運算平台。</p>
+<table class="stack" style="margin-top:16px"><thead><tr><th>角色</th><th>公司</th><th>做了什麼</th><th>PQC 交集</th></tr></thead><tbody id="robtb"></tbody></table>
+<p class="mute" style="font-size:13px;margin-top:12px">2026 資安大會「可信賴機器人」示範：東佑達、博鈞做機器人，東擎提供邊緣 AI 平台，匯智提供 PQC 安全晶片，歐生全提供 PQC 指紋金鑰，竣盟負責 AI 監控。匯智、歐生全、竣盟、博鈞都未上市。</p>
+</div></section>
+
+<section class="band" style="padding-top:0" id="idauth"><div class="wrap">
+<h2>身分認證概念股：誰在幫你證明「你是你」</h2>
+<p class="mute" style="margin:0;max-width:68ch">FIDO 無密碼登入、行動自然人憑證、金融 eKYC 是三條主線。身分認證和 PQC 的交集在憑證與金鑰：憑證要換成後量子簽章，金鑰要放進安全晶片。</p>
+<table class="stack" style="margin-top:16px"><thead><tr><th>類型</th><th>公司</th><th>角色</th><th>PQC 交集</th></tr></thead><tbody id="idtb"></tbody></table>
+<p class="mute" style="font-size:13px;margin-top:12px">臺灣網路認證（TWCA）是金融憑證與 FIDO 身分識別的核心業者，但未上市，不列入。</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>轉投資資安：母公司持有的資安子公司</h2>
+<p class="mute" style="margin:0;max-width:68ch">子公司營收對母公司的貢獻通常很小，母公司股價主要仍看本業。真正的純度在子公司本身。</p>
+<div class="inv" id="inv"></div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="us"><div class="wrap">
+<h2>美股：PUF 與 PQC 相關</h2>
+<p class="mute" style="margin:0;max-width:68ch">美國 CNSA 2.0 規定 2027 年起國安系統新採購要支援 PQC，晶片和 IP 廠先受惠，網路和雲端廠靠軟體升級跟進。實證分數的標準和台股總表相同。</p>
+<div class="bar" id="usc" style="margin-top:14px"></div>
+<table class="stack"><thead><tr><th>公司</th><th>交易所</th><th>類別</th><th>PQC／PUF 實證</th><th>布局</th><th>觀察重點</th></tr></thead><tbody id="ustb"></tbody></table>
+<div class="risk" style="margin-top:18px"><div><h3>ETF：國泰網路資安（00875，上市）</h3><p>追蹤納斯達克 ISE 全球網路資安指數，持有全球資安軟體與服務商，不配息，總管理費用率約 1.57%。前十大以 Netskope、Rubrik、BlackBerry、趨勢科技、SentinelOne、Check Point、CrowdStrike、Cloudflare 等為主（2026/11/10）。和上表重疊的只有 Cloudflare、Palo Alto 等網路／雲端股，PQC 晶片與 IP 廠（SEALSQ、Lattice、Synopsys）都不在裡面，屬於「資安大盤」而非 PQC 主題。</p></div></div>
+<p class="mute" style="font-size:13px;margin-top:12px">SEALSQ（瑞士）、NXP（荷蘭）為外國公司在美掛牌。Infineon、Thales 等僅在美國 OTC 交易，未列入。</p>
+</div></section>
+
+<style>
+.risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:10px}
+.risk h3{font-size:17px;margin:0 0 6px}.risk p{margin:0;color:#cfcfcc;font-size:15px}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer a{color:var(--cool)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>判讀重點</h2>
+<div class="risk">
+<div><h3>營收有時間差</h3><p>力旺估計 2026–27 年定案的晶片要到 2028–30 年才量產；現在的股價反映的是預期，不是當期營收。</p></div>
+<div><h3>同族群連動</h3><p>12/4 一天十多檔資安股同時漲停，多數沒有 PQC 產品。對岸 A 股同題材已有公司公告「抗量子產品尚未形成收入」。</p></div>
+<div><h3>看得到的指標</h3><p>NIST CAVP 認證、客戶導入公告、月營收、資安營收占比。沒有這些，就只是概念。</p></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p style="margin:0 0 8px">本頁整理公開報導，不構成投資建議。主要來源：力旺 2026Q3 法說、數位時代資安概念股整理、鴻觀投資 PQC 概念股整理、經濟日報、工商時報、鉅亨網、iThome。</p>
+<p style="margin:0">公司名稱可點開官網（網址取自公司登記與公開資訊）。轉投資關係與市場別可能隨時變動，請以公司公告為準。</p>
+</div></footer>
+
+<script>
+{
+const T=[
+ {k:'A',n:'PQC 硬核',d:'晶片／IP，已有認證或產品',c:'var(--hot)'},
+ {k:'B',n:'PQC 布局中',d:'產品發表、時程或間接受惠',c:'var(--warm)'},
+ {k:'P',n:'代理／導入 PQC',d:'代理他牌方案、合作導入',c:'#e6b3ad'},
+ {k:'C',n:'資安本業',d:'資安營收占比高',c:'var(--cool)'},
+ {k:'D',n:'系統整合與代理',d:'資安占營收一部分',c:'#4f8a99'},
+ {k:'E',n:'轉投資母公司',d:'持有資安子公司',c:'#7d7d85'},
+ {k:'F',n:'題材連動',d:'PQC 未見實證',c:'#55555c'}
+];
+const S=[
+ ['3529','力旺','上櫃','A',3,'子公司熵碼 PUF＋PQC 矽智財，FIPS 203/204/205、SP 800-208 全數取得；PUFrt 獲 Arm Neoverse CSS V3 採用','PUF 安全 IP 占 Q3 營收 14.5%；權利金要等 2028 年後量產'],
+ ['2344','華邦電','上市','A',3,'W77Q 安全 NOR Flash 內建 LMS 後量子簽章，W75F 達 CC EAL5+','記憶體本業景氣仍主導股價'],
+ ['2337','旺宏','上市','F',0,'ArmorFlash 安全 NOR Flash（硬體加密引擎、金鑰管理、PUF 唯一 ID）與 ArmorBoot 安全開機，因應歐盟 CRA；車用 MX78 依 ISO/SAE 21434 開發','自有硬體資安產品，但未見 PQC；同業華邦電已在 NOR Flash 整合 LMS 後量子簽章'],
+ ['5274','信驊','上櫃','A',3,'新一代信任根晶片 AST1080 等 3 款支援 ML-KEM、ML-DSA；BMC 導入 Caliptra 2.x','量產時程未公布；大摩點名可能最早採用力旺 PUF-PQC'],
+ ['2379','瑞昱','上市','A',2,'嵌入式控制器 RTS5916、硬體信任根 RealSecuriTEE 2.0 通過 NIST 演算法驗證','未見客戶導入或量產消息'],
+ ['7913','通寶','興櫃','A',3,'QB7 系列 SoC 通過 NIST CAVP；PQC 晶片洽談美日客戶，2027Q1 開案、QB7 2027 下半年量產','獲 Arm 投資；已通過申請創新板上市'],
+ ['6590','普鴻','上櫃','A',3,'13 項演算法通過 CAVP；PQC6000 加解密卡、HSM、密碼資產盤點','4–5 家非金融客戶已下單，目標 2028 年 PQC 貢獻一半獲利'],
+ ['6526','達發','上市','A',2,'寬頻閘道器、網通晶片 PQC 安全啟動','PQC 占比未揭露'],
+ ['8272','全景軟體','上櫃','A',2,'網銀憑證、身分認證；持有 PQC 相關專利，布局晶片供應鏈安全','安全認證占上半年營收 41%'],
+ ['6231','系微','上櫃','A',2,'全球筆電 BIOS 龍頭；2026/6 在 InsydeH2O 韌體的安全快閃、膠囊更新、韌體驗證整合 ML-DSA，OpenBMC 平台 Supervyse OPF 加入 PQC 加密套件，TapRUUT 信任根提供抗量子韌體驗證','自有產品已導入，但未見 NIST CAVP 證書；伺服器 BMC 與信驊 AST2700 搭配，筆電占營收已降至約 55%'],
+ ['7765','中華資安','上市','B',2,'資安營收 100%；規劃 2027Q1 推出 PQC 遷移服務','中華電子公司，12/4 創上市新高'],
+ ['2412','中華電','上市','B',1,'研究院已實作 NIST 演算法並做軟硬整合；持有中華資安','資安占集團營收比重小'],
+ ['3704','合勤控','上市','B',2,'子公司勤晁展示 PQC 演算法升級、Air Gap 單向傳輸；兆勤防火牆、黑貓 MDR','國防標案與網通本業為主'],
+ ['6416','瑞祺電通','上市','B',1,'工業電腦／網安硬體平台廠，網路安全占前三季營收 66%；PQC 新品布局中，與國內生態系夥伴洽談合作','樺漢子公司；10 月營收年增約 127%，PQC 產品細節未公開'],
+ ['3564','其陽','上櫃','C',0,'網通資安硬體平台 ODM（防火牆、UTM 等白牌設備），網路安全平台約占 86%，美洲客戶近半；另做 AI 伺服器與雙相液冷','法人點名為 PQC 換機直接受惠的資安設備 ODM，但公司本身未發表 PQC 產品；同業立端、瑞祺電通已有 PQC 動作'],
+ ['3022','威強電','上市','C',0,'工業電腦廠，網通（防火牆硬體）占 2026Q1 營收約 21%、邊緣運算約 37%；大型防火牆專案量產，爭取資料中心 400G 防火牆（2027–2028 量產）','Q3 EPS 2.42；資安是硬體平台需求，未見 PQC'],
+ ['8050','廣積','上櫃','C',0,'工業電腦廠，高階網通與資安設備是最大營收來源（2026 上半年網通約 51.6%），替 ODM 大客戶做硬體平台；另布局邊緣 AI、AMD 機器人電腦','Q3 營收年增 87.6% 但毛利率降至約 15%；資安是硬體平台需求，未見 PQC'],
+ ['6263','普萊德','上櫃','B',2,'工業網通設備廠，已推出後量子資安閘道器，鎖定政府、軍事、關鍵基礎設施','商用與出貨進度待觀察'],
+ ['8234','新漢','上櫃','B',2,'MWC 2026 發表 PQC-ready 平台，鎖定電信與工業客戶','營收貢獻未公開'],
+ ['7710','東擎','上市','B',2,'華擎旗下工業電腦廠；iEP-5010G-DCN 取得全球首張主機型工業電腦 IEC 62443-4-2 SL3，內建匯智 PQC-ready 硬體信任根（FIPS 203／204）；台灣首家 FDO 認證','PQC 晶片來自匯智，東擎做整合；PQC 機種營收占比未揭露'],
+ ['2395','研華','上市','F',0,'工業電腦龍頭；2026/9 取得 IEC 62443-4-1、4-2 認證，與 AI EdgeLabs 合作邊緣執行期資安；全球代理 SecEdge 韌體 TPM，IGX Thor 平台整合 AI-TRUST 模型保護','邊緣資安是產品加值，因應歐盟 CRA；TPM 與模型保護不等於 PQC'],
+ ['6414','樺漢','上市','F',0,'工業數位化集團，業務含工業物聯網、軟體、資安、系統整合；2026Q2 營收 483 億創新高','資安題材主要來自子公司瑞祺電通（約 27%）'],
+ ['3454','晶睿','上市','F',0,'台達集團安控廠，IP 攝影機內建趨勢科技防入侵，聚焦 IoT／OT 資安','2026 停產機種被揭 CVSS 9.3 漏洞，資安也是風險面'],
+ ['6922','宸曜','上櫃','F',0,'邊緣 AI 電腦占營收約 42%，軍工與無人載具；2026Q1 EPS 2.60','屬邊緣 AI 題材，未見自有資安產品'],
+ ['3088','艾訊','上櫃','F',0,'IP67 Jetson Orin 邊緣 AI 系統，交通與公共安全；2026Q2 EPS 2.25','屬邊緣 AI 題材，未見自有資安產品'],
+ ['3479','安勤','上櫃','F',0,'Xeon 6 Edge HPC、醫療與工業推論平台','屬邊緣 AI 題材，未見自有資安產品'],
+ ['6166','凌華','上市','F',0,'邊緣運算工業電腦；2026/7 通過 IEC 62443-4-1 產品安全開發流程認證','屬合規認證，不是資安產品；未見 PQC'],
+ ['4585','達明','上市','F',0,'廣明轉投資的協作機器人廠；TM AI Cobot S 系列取得全球首張 IEC 62443-4-2 SL2 工控資安認證（DEKRA）','資安是產品合規與差異化，不是資安產品；半導體應用逾三成，股價主要看機器人與 Physical AI；未見 PQC'],
+ ['5289','宜鼎','上櫃','F',0,'工控儲存與邊緣 AI；全產品線通過 IEC 62443-4-1 安全開發流程認證；子公司安提做 Jetson Thor 邊緣 AI 系統','流程認證屬合規門檻；股價主要看記憶體與邊緣 AI，2026 營收暴增；未見 PQC'],
+ ['7942','東佑達','興櫃','F',0,'直線傳動模組、多軸機器手、人形機器人關節零件；2026 資安大會「可信賴機器人」示範機台由其製造','只是機器人本體，PQC 與資安由東擎、匯智等夥伴提供；本業看半導體設備；未見自有資安產品'],
+ ['6188','廣明','上市','F',0,'廣達集團光碟機起家，現為達明機器人母公司','透過達明連動機器人資安題材，本身無資安業務；未見 PQC'],
+ ['6245','立端','上櫃','B',2,'推出後量子版 SD-WAN，售價比一般機種高約 130%–150%；公司預期網通客戶換機潮','客戶已索取樣機並啟動換機；PQC 訂單未單獨揭露'],
+ ['8054','安國','上櫃','B',2,'與振生半導體合作 PUF-based PQC 方案，已取得 FIPS 203／204 等 NIST 演算法認證；整合進 Arm CSS V3 架構 CPU 平台 Mobius100','神盾子公司；CPU 產品時程曾延後，PQC 營收未見'],
+ ['6533','晶心科','上市','B',1,'RISC-V 處理器 IP，提供振生後量子安全晶片所用 CPU 核心','漲勢多由 AI／RISC-V 推動'],
+ ['4919','新唐','上市','B',2,'2026 年 11 月取得 ML-KEM、ML-DSA 硬體實作演算法驗證；TPM 晶片；華邦電子公司','對應產品未公布'],
+ ['6690','安碁資訊','上櫃','C',0,'SOC 監控、滲透測試、數位鑑識，資安服務占 88%','宏碁集團；是否新增密碼治理服務未明'],
+ ['7714','創泓','上櫃','P',1,'資安營收 100% 的代理商（Check Point、F5 等）；後量子資安產業聯盟成員，聚焦金融業 PQC 合規與系統升級','PQC 代理品牌與訂單未公開確認；今年另有反無人機、AI 無人載具業務'],
+ ['7823','奧義賽博-KY','創新板','C',0,'自主 AI 資安平台、AI 防火牆','10 月營收年減 0.84%'],
+ ['7974','數聯資安','興櫃','C',0,'遠傳子公司，資安本業：整合防護 44%、專業服務 27%、SOC 營運管理 22%、自研 AI 平台 7%','2025 年營收 9.48 億、EPS 5.11 元；2026 上半年 EPS 2.07 元，營收集中在 Q4；12/1 登興櫃，參考價 65 元；未見 PQC 產品或代理'],
+ ['6902','Gogolook','上市','C',0,'Whoscall 防詐平台，消費者、企業防詐與金融科技三條線','Q2 EPS 1.69 元創單季新高，企業端收入年增 59%；屬防詐資安，與 PQC 無關'],
+ ['7943','鴻璟科技','興櫃','C',0,'深度封包檢測（DPI）技術 IP 授權、病毒與駭客特徵碼訂閱、次世代防火牆設備','8 月登興櫃；2025 年 EPS 1.26 元，毛利率高，未見 PQC 產品'],
+ ['6752','叡揚','上櫃','C',0,'資訊治理與資安產品','資安占比未揭露'],
+ ['6865','偉康','上櫃','C',1,'自研 OETH 零信任身分平台（FIDO 無密碼認證），已導入半導體、金融、政府；對外稱布局 PQC、協助客戶 PQC Ready','PQC 只有宣示，未見 NIST CAVP 驗證或正式產品發表；10 月營收年減 11.27%，11/2 曾漲停'],
+ ['3029','零壹','上市','P',1,'【國外】銷售 Palo Alto 新世代防火牆，新機種支援 TLS 1.3 與 PQC 流量解密；代理逾 60 個品牌','網路與資安韌性占前三季 47%；10 月營收年增 91%'],
+ ['5403','中菲','上櫃','P',1,'【國外】導入 IBM Guardium 逾 10 年，與台灣 IBM 合推 Guardium 的 Quantum Safe 模組給金融業；最大進貨商為 IBM 總代群環','金融資服為主；近四季 EPS 約 8.5 元、殖利率高，PQC 營收未揭露'],
+ ['7785','北祥科服','興櫃','P',1,'【國外】IBM 長期代理商；關係企業北祥資訊協助企業規劃 IBM Quantum Safe 加密盤點與遷移','PQC 營收未揭露；規劃申請上櫃'],
+ ['6112','邁達特','上市','P',2,'【國外】Keyfactor 台灣官方代理：EJBCA 等 PKI 平台支援 NIST PQC 演算法、加密資產盤點；另將 PQC 納入 AI 資安模組規劃','資安僅占營收 5.4%，PQC 貢獻未揭露'],
+ ['6214','精誠','上市','P',1,'【國內】子公司智慧資安與池安量子資安簽戰略合作，提供加密資產盤點、金鑰憑證治理、混合加密導入','合作對象未具名；代理經銷占比高、毛利偏低'],
+ ['6163','華電網','上櫃','D',1,'政府標案系統整合大廠，資安應用服務約占 6.5%；子公司開啟資安做 AI 資安；2026/10 斥資 8,000 萬成立子公司碩維，結合 PQC 人才導入量子加密防護儲存設備','PQC 只是儲存設備的產品規劃，未見驗證或營收；2025 年得標近 83 億元，10 月營收年增 289%'],
+ ['2468','華經','上市','D',0,'網路及資安產品，占 4%','純度低'],
+ ['8099','大世科','上櫃','D',0,'大同集團 SI，主力轉向 AI 算力、現代化資料中心、軟體技術服務；資安監控與維運是附加服務','通訊協作／網路／資安合計僅 8.9%；2026 前三季 EPS 2.53 元、年增 66%，成長來自 AI 資料中心而非資安；未見 PQC'],
+ ['6148','驊宏資','上櫃','D',0,'政府與企業資訊系統','看得標與驗收'],
+ ['2453','凌群','上市','D',0,'政府、金融資訊服務與系統整合','查不到 PQC 相關發表；資安屬整合服務的一部分，看維運收入'],
+ ['2480','敦陽科','上市','D',0,'企業 IT 架構、雲端與資安；代理 IBM、HP 伺服器與 Check Point 等網安硬體','未見 PQC 專案公告'],
+ ['6486','互動','上櫃','D',0,'電信暨寬頻網路、無線傳輸、雲端資訊系統服務；佳世達集團（仲琦子公司）','10 月營收年增 77%；資安占比未揭露，未見 PQC 產品'],
+ ['6689','伊雲谷','上櫃','D',0,'多雲託管服務（AWS、Azure、GCP），旗下雲璽科技做雲端資安、MSSP','營業利益率低（約 0.35%），資安非主要營收；未見 PQC'],
+ ['2471','資通','上市','D',0,'應用套裝軟體、系統整合，聯華神通集團','資安占比未揭露，未見 PQC'],
+ ['6697','東捷資訊','上櫃','D',0,'SAP ERP 與雲端整合為主；推廣零信任、AI 資安、SOC 資安服務，並擴編資安團隊','資安是新增主軸、占比未揭露；11 月一週漲 46% 創新高 80.6 元，前三季 EPS 2.50 元，股價已反映題材；未見 PQC'],
+ ['3147','大綜','上櫃','D',0,'伺服器與資料中心系統整合（SI），兼做資安、雲端、SAP ERP','資安、軟體、雲端合計約占營收 4%；主力是 AI 伺服器，未見 PQC 布局'],
+ ['6811','宏碁資訊','上市','D',0,'宏碁集團 B2B 雲端與資訊服務，資安加值服務占比提升','未見 PQC 產品或代理；主要客戶為宏碁、和碩'],
+ ['3570','大塚','上櫃','D',0,'3D CAD／PLM 軟體代理，副業代理資安產品，保護研發設計資料','資安只是附加業務、占比未揭露；未見 PQC'],
+ ['4953','緯致','上櫃','D',0,'緯創集團軟體外包（原名緯軟，2026/7 更名），曾被歸類資安股','未見 PQC；2026/10 自身發生資安事件，營運未受重大影響'],
+ ['6183','關貿','上市','D',0,'財政部持股資服商，政府系統整合（SI）與電子資料交換（ASP）各半；AI、資安列為雙成長引擎，提供網站到端點的資安防護服務；曾是政府資安服務共同供應契約得標廠商（110 年評鑑 SOC 監控、社交工程演練 B 級）','2026 上半年 EPS 2.41 元、年增 33%，前 10 月營收年增 12.58%；資安營收未單獨揭露，未見 PQC'],
+ ['6614','資拓宏宇','上市','D',0,'中華電持股約 44.5% 的政府資服商，營收五成來自政府、兩成來自國營與金融；健保查詢、戶政、機場通關系統都出自其團隊；2026/1 取得勞保局 6 年 24.6 億元案，含強化資安韌性','2025/11 由興櫃轉上市；資安是政府系統案的一部分，未單獨揭露，未見 PQC'],
+ ['8114','振樺電','上市','F',0,'全球前五大 POS 品牌（Posiflex），零售與餐飲是最大應用，另有自助點餐機、KIOSK、AI 測試設備','POS 是交易終端，不是資安產品；餐飲業資安需求的間接受惠，未見 PQC'],
+ ['8416','實威','上櫃','F',0,'SOLIDWORKS 3D CAD／CAM／CAE 軟體代理','未見資安或 PQC 業務，僅因資服股連動'],
+ ['7868','聖育','興櫃','D',0,'ICT 系統整合：資料中心與伺服器建置、雲端、資安服務、AI 訂閱服務，另有中華電移工儲值卡代售','未見 PQC 產品或代理；股東含聯強子公司群環、撼訊、技嘉子公司技剛'],
+ ['2454','聯發科','上市','E',1,'子公司達發的 50G-PON 閘道器平台支援 PQC；天璣晶片已有傳統演算法 NIST CAVP 驗證，PQC 版本未公開','PQC 占營收微乎其微，股價看手機與 AI ASIC'],
+ ['4904','遠傳','上市','E',0,'持有數聯資安（興櫃 7974）','子公司營收對母公司占比小'],
+ ['2353','宏碁','上市','E',0,'集團布局安碁資訊','本業為 PC'],
+ ['4938','和碩','上市','E',0,'旗下和鼎創投領投振生半導體（PUF＋PQC 晶片，未上市）','屬創投持股，非合併子公司'],
+ ['3051','力特','上市','E',2,'偏光板本業；持股約 38.9% 轉投資智能資安科技（IIST），做 PUF 安全晶片並布局 PUF＋PQC','IIST 獲數產署後量子資安產業聯盟獎章；未見 NIST CAVP 驗證，PQC 營收貢獻未揭露；11 月營收年減 23.6%'],
+ ['5490','同亨','上櫃','F',0,'電子金融交易終端機（刷卡機）、交易資料安全保護設備、智慧卡讀寫機；子公司只有蘇州廠和美國研發 ZAKUS，沒有資安轉投資','未見 PQC 產品或發表；支付終端未來須跟進 PCI 加密規範，屬間接題材'],
+ ['6277','宏正','上市','F',0,'全球最大 KVM 切換器廠；自有 Secure KVM（符合 NIAP PSD PP v4.0，硬體 Air-Gapped 隔離）賣給政府、國防、金融，全數位 KVM over IP 採 FIPS 140-3 認證加密傳輸；另有航管塔台（ATC）專用 KVM','Secure KVM 美國政府專案出貨是加分，但營收主力是 KVM、Pro AV 與 AI 機房機櫃；未見 PQC'],
+ ['6423','億而得','上櫃','F',0,'嵌入式非揮發性記憶體（eNVM／OTP、MTP）矽智財，靠晶圓權利金收入','和力旺同屬 eNVM IP，常被拿來比價，但未見 PUF 或 PQC 產品；2026/1 由創新板轉上櫃，本益比高、波動大'],
+ ['7721','微程式','上市','F',0,'電子支付讀卡設備與平台（YouBike、停車場）、智慧單車 IoT、半導體製程感測；技術核心含嵌入式與雲端安全加密','安全加密只是支付系統的基本功能，未見 PQC 產品或資安本業；股東有巨大、威剛、Intel Capital'],
+ ['6465','威潤','上櫃','F',0,'車用衛星定位監控器（GPS Tracker）占營收八成以上，車隊管理、資產追蹤、ADAS','查不到資安產品或 PQC 布局，與資安題材關聯很低'],
+ ['6816','捷智商訊','興櫃','F',0,'普鴻持股約六成的子公司；金融監理科技（RegTech）：法規報表、洗錢防制（AML）、法遵管理系統，客戶為銀行、壽險、證券','屬金融法遵軟體，不是資安產品；PQC 由母公司普鴻負責，捷智未見相關布局，股價常跟著普鴻連動'],
+ ['6791','虎門科技','上櫃','F',0,'CAE 工程模擬分析、SAP ERP 導入、工業 4.0 系統整合','2026 年通過的 ISO 27001 是公司自身資安管理認證，不是對外資安產品；未見資安業務或 PQC；每年配息約 3.5 元'],
+ ['7767','仁大資訊','上櫃','D',0,'SI 與維運，七成銀行是客戶；OT 資安大廠 TXOne 最大代理商，切入半導體廠','資安以代理為主、占比未揭露；股價波動大，11 月曾從漲停摜到跌停；未見 PQC'],
+ ['7950','盛大資訊','興櫃','F',0,'資訊委外、系統整合、維運服務、軟體開發','2026/9 登興櫃，查不到資安產品或 PQC；股權集中，千張大戶持股逾七成'],
+ ['6925','意藍','上櫃','F',0,'AI 語意分析、搜尋引擎、輿情大數據 SaaS，客戶含政府、情報安全、金融','屬 AI 軟體股，情報安全是應用客群而非資安產品；未見 PQC'],
+ ['5410','國眾','上櫃','D',0,'老牌系統整合商，轉型「落地 AI 服務商」，聚焦醫療、金融、教育、製造','2025 年 EPS 2.35 元、配息 2.1 元；查不到資安產品或 PQC 布局'],
+ ['7547','碩網','上櫃','F',0,'AI 語意與智能客服軟體、企業數位轉型系統','屬 AI 軟體股，未見資安產品或 PQC'],
+ ['8932','智通','上櫃','F',0,'原宏大拉鍊，轉型資服：併購馬來西亞 ERP 軟體商 GLN、跨足印度小額放貸金融科技；拉鍊與軟體約各半','與資安無關，股價題材是轉型與金融科技；未見 PQC'],
+ ['6565','物聯','興櫃','F',0,'物聯智慧（ThroughTek）：Kalay IoT 雲端連線平台與 SDK，用在網路攝影機、智慧家庭裝置，外銷比重逾八成','提供裝置連線與傳輸加密，但不是資安產品；未見 PQC；興櫃股價今年從高點腰斬'],
+ ['6221','晉泰','上櫃','D',0,'ICT 系統整合，代理 Cisco、Fortinet、HPE、NetApp 等；電子商務安全產品及自有軟體約占 6%；自有 MES 與維運代管','資安以代理為主；2026 前三季 EPS 1.65 元；未見 PQC'],
+ ['6140','訊達','上櫃','D',0,'系統整合商，賣伺服器、PC、網路與防火牆等資安設備；轉向 AI 地端整合','網路產品僅約 7%；2026 前三季 EPS 1.03 元轉虧為盈；未見 PQC'],
+ ['3297','杭特','上櫃','F',0,'安控網路攝影機 OEM／ODM（約八成營收），AI 人臉、車牌辨識','屬實體安防不是資安；2026/8 自己遭網路攻擊發資安重訊；未見 PQC'],
+ ['2312','金寶','上市','F',0,'金仁寶集團 EMS；與美國 SEEQC 合作開發超導量子電腦的室溫量子位元控制系統，2026 下半年推測試版','這是量子電腦題材，不是 PQC：量子電腦是威脅來源，PQC 是防禦方；量子控制系統測試期估 1 到 3 年'],
+ ['6282','康舒','上市','F',0,'伺服器、資料中心、電信電源與燃料電池；車用電源規劃 2026Q3 取得 ISO/SAE 21434 車用網路安全流程驗證','21434 是車用產品的資安開發流程認證，不是資安產品；股價題材是 AI 電源與燃料電池；未見 PQC'],
+ ['6462','神盾','上櫃','E',0,'指紋辨識晶片、FIDO 認證產品；副總經理張心玲任 FIDO 聯盟台灣分會會長；持有安國、乾瞻','身分認證題材的領頭羊，但近年轉向 IP／Chiplet，本業虧損；PQC 透過子公司安國'],
+ ['3458','凌網','上櫃','D',0,'系統整合；台灣首家協助政府導入 FIDO，曾為內政部建置 TW FidO、為國泰世華導入 FIDO','身分認證是專案收入，占比未揭露；未見 PQC'],
+ ['3555','博士旺','上櫃','D',0,'威剛集團旗下區塊鏈公司：企業私鑰管理與託管、RWA 代幣化、白牌交易所、DID 去中心化身分；另賣記憶體與遊戲主機','銀行客戶含凱基、國泰世華、聯邦、中信；營收大宗仍是記憶體與消費娛樂；私鑰管理長期要面對量子威脅，但未見 PQC 布局'],
+ ['5203','訊連','上市','F',0,'FaceMe AI 臉部辨識，金融 eKYC 證件核身、活體防偽，NIST FRVT 評比名列前段','本業是影音軟體，FaceMe 占營收比重小；未見 PQC'],
+ ['7737','凱鈿','興櫃','F',0,'點點簽 DottedSign 電子簽章，2026/3 整合行動自然人憑證（TW FIDO）','屬數位簽章應用端，營收年減；未見 PQC'],
+ ['6874','倍力','上櫃','D',0,'代理 Oracle、SAP、IBM、Quest 等國際軟體（約 90% 營收）；資安方面總代理以柔資訊營業秘密防護、新代理澳洲零信任品牌 Mamori.io；自有合併財報系統與碳管家','資安代理是新增項目、占比小；2026 上半年 EPS 3.10 元、年增 53%；未見 PQC'],
+ ['6419','京晨科','上櫃','F',0,'網路攝影機監控系統（NUUO 品牌），屬實體安控，非網路加密','未見 PQC 產品；今年多次因漲幅過大列注意股'],
+ ['6218','豪勉','上櫃','F',0,'電腦網路系統整合，另代理半導體、光電設備；常被歸入資安股','未見 PQC 產品；9 月高點 61.6 元回落至 30 多元，波動大'],
+ ['1416','廣豐','上市','F',0,'紡織、營建本業，轉投資資訊軟體與數位理財平台，市場稱低價資安股','未見 PQC 產品；10 月營收年增 45%，主要來自數位科技'] 
+];
+const INV=[
+ ['中華電','2412','中華資安','7765 上市','持股約 62%；資安營收 100%，2027Q1 推 PQC 遷移服務'],
+ ['遠傳','4904','數聯資安','7974 興櫃','12/1 登興櫃；2025 年營收 9.48 億、年增 28%'],
+ ['宏碁','2353','安碁資訊','6690 上櫃','SOC 監控龍頭之一，資安服務占 88%'],
+ ['力旺','3529','熵碼科技','未上市','PUF＋PQC 安全 IP，力旺的資安成長引擎'],
+ ['華邦電','2344','新唐','4919 上市','TPM 安全晶片；母公司本身也有 PQC Flash'],
+ ['合勤控','3704','兆勤、黑貓、勤晁','皆未上市','防火牆、MDR 檢測、PQC 加解密，集團內完整一條龍'],
+ ['聯發科','2454','達發','6526 上市','達發把 PQC 寫入網通閘道器與安全啟動，是聯發科體系最直接的 PQC 布局'],
+ ['神盾','6462','安國','8054 上櫃','安國與振生合作 PUF-PQC，放進 Arm 架構伺服器 CPU 平台'],
+ ['樺漢','6414','瑞祺電通','6416 上市','持股約 27%；瑞祺是網安硬體平台廠，PQC 新品布局中'],
+ ['和碩','4938','振生半導體','未上市','經和鼎創投持有；振生累計募資 2,800 萬美元，與晶心科合作'],
+ ['力特','3051','智能資安科技 IIST（約 38.9%）','未上市','陽明交大衍生、竹科 PUF 安全晶片公司，展示 PUF＋PQC、抗旁通道方案；力特目標 2027 年轉投資收益占 20%']
+];
+const URL={'2337':'https://www.macronix.com','6614':'https://www.iisigroup.com','8114':'https://www.posiflex.com','6277':'https://www.aten.com','6183':'https://www.tradevan.com.tw','6231':'https://www.insyde.com','8050':'https://www.ibase.com.tw','3022':'https://www.ieiworld.com','6414':'https://www.ennoconn.com','3454':'https://www.vivotek.com','6922':'https://www.neousys-tech.com','3088':'https://www.axiomtek.com','3479':'https://www.avalue.com.tw','4585':'https://www.tm-robot.com','5289':'https://www.innodisk.com','7942':'https://www.toyorobot.com','6188':'https://www.qsitw.com','7710':'https://www.asrockind.com','2395':'https://www.advantech.com','6166':'https://www.adlinktech.com','3564':'https://www.caswell.com.tw','2312':'https://www.kinpo.com.tw','6282':'https://www.acbel.com.tw','6221':'https://www.genesis.com.tw','6140':'http://www.dimension.com.tw','3297':'http://www.hunt.com.tw','6565':'https://www.throughtek.com.tw','5410':'https://www.leosys.com','7547':'https://www.intumit.tw','8932':'https://wiselink.tw','7950':'https://www.sndaits.com','6925':'https://www.eland.com.tw','6791':'https://www.cadmen.com','6816':'https://www.metaedge.com.tw','3555':'https://i-baas.com','6462':'https://www.egistec.com','5203':'https://www.cyberlink.com','7737':'https://www.kdanmobile.com','6465':'https://www.atrack.com.tw','7868':'https://www.inforcom.com.tw/','3147':'https://www.jetwell.com.tw','3570':'https://www.oitc.com.tw','4953':'https://www.wits.com/tw/','3529':'https://www.ememory.com.tw','2344':'https://www.winbond.com','5274':'https://www.aspeedtech.com','2379':'https://www.realtek.com','7913':'https://www.qbitsemi.com','6590':'https://www.provision.com.tw','6526':'https://www.airoha.com','8272':'https://www.changingtec.com','7765':'https://www.chtsecurity.com','2412':'https://www.cht.com.tw','3704':'https://www.zyxelgroup.com','8234':'https://www.nexcom.com.tw','6416':'https://www.caswell.com.tw','6245':'https://www.lannerinc.com','8054':'https://www.alcormicro.com','6533':'https://www.andestech.com','4919':'https://www.nuvoton.com','7714':'https://www.uniforce.com.tw','6112':'https://www.metaage.com.tw','3029':'https://www.zerone.com.tw','5403':'https://www.ddsc.com.tw','7785':'https://www.pershing.com.tw','6214':'https://www.systex.com','6690':'https://www.acercsi.com','7823':'https://www.cycraft.com','7974':'https://www.issdu.com.tw','6752':'https://www.gss.com.tw','6865':'https://www.webcomm.com.tw','6163':'https://www.hwacom.com','2468':'https://www.fis.com.tw','8099':'https://www.etatung.com','6148':'https://www.azion.com.tw','2453':'https://www.syscom.com.tw','2480':'https://www.sti.com.tw','6697':'https://www.itts.com.tw','4904':'https://www.fetnet.net','2353':'https://www.acer.com','4938':'https://www.pegatroncorp.com','6462':'https://www.egistec.com','6414':'https://www.ennoconn.com','3051':'https://www.optimax.com.tw','5490':'https://www.xac.com.tw','6874':'https://www.mpinfo.com.tw','6218':'https://www.hauman.com.tw','1416':'https://www.kfic.com.tw','7943':'https://www.lionic.com/zh-tw/','6486':'https://www.idtech.com.tw','2454':'https://www.mediatek.com','6419':'https://www.nuuo.com','6263':'https://www.planet.com.tw','6902':'https://www.gogolook.com','6689':'https://www.ecloudvalley.com','2471':'https://www.ares.com.tw'};
+const nm=(c,n)=>URL[c]?`<a class="lk" href="${URL[c]}" target="_blank" rel="noopener">${esc(n)} <span aria-hidden="true">↗</span></a>`:esc(n);
+const tc=k=>T.find(t=>t.k===k);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let fT='all',fM='全部',q='',sk='def',sd=1;
+const TI=k=>T.findIndex(t=>t.k===k);
+const lab=()=>sk==='tier'?(sd===1?'核心→題材':'題材→核心'):sk==='pqc'?(sd===-1?'強→弱':'弱→強'):'';
+const setSort=k=>{if(k==='def'){sk='def';sd=1}else if(sk===k){sd=-sd}else{sk=k;sd=k==='pqc'?-1:1}draw()};
+const max=Math.max(...T.map(t=>S.filter(s=>s[3]===t.k).length));
+document.getElementById('ladder').innerHTML=T.map(t=>{const L=S.filter(s=>s[3]===t.k);return `<button class="rung" data-t="${t.k}" aria-label="篩選${esc(t.n)}"><span class="lab"><b>${esc(t.n)}</b><small>${esc(t.d)}</small></span><span class="track"><span class="fill" style="width:0;background:${t.c}" data-w="${Math.max(14,L.length/max*100)}">${L.length} 檔</span><span class="chips">${L.slice(0,5).map(s=>esc(s[1])).join('・')}${L.length>5?'…':''}</span></span></button>`}).join('');
+requestAnimationFrame(()=>document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'));
+const MK=['全部','上市','上櫃','興櫃','創新板'];
+const mk=document.getElementById('mkts'),ti=document.getElementById('tiers');
+const drawBtns=()=>{mk.innerHTML=MK.map(m=>`<button data-m="${m}" aria-pressed="${m===fM}">${m}${m==='全部'?'':' '+S.filter(s=>s[2]===m).length}</button>`).join('');ti.innerHTML=`<button data-t="all" aria-pressed="${fT==='all'}">全部層級</button>`+T.map(t=>`<button data-t="${t.k}" aria-pressed="${fT===t.k}">${esc(t.n)}</button>`).join('')};
+const dots=v=>`<span class="dot" aria-label="實證 ${v}/3">${[1,2,3].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</span>`;
+const draw=()=>{const L=S.filter(s=>(fT==='all'||s[3]===fT)&&(fM==='全部'||s[2]===fM)&&(!q||s.join(' ').toLowerCase().includes(q)));
+ if(sk==='tier')L.sort((a,b)=>(TI(a[3])-TI(b[3]))*sd||b[4]-a[4]);
+ else if(sk==='pqc')L.sort((a,b)=>(a[4]-b[4])*sd||TI(a[3])-TI(b[3]));
+ document.querySelectorAll('#sorts button').forEach(b=>{const on=b.dataset.k===sk;b.setAttribute('aria-pressed',on);const m=b.querySelector('small');if(m)m.textContent=on?lab():''});
+ document.querySelectorAll('th[data-k]').forEach(th=>{const on=th.dataset.k===sk;th.setAttribute('aria-sort',on?((sk==='tier'?sd===1:sd===1)?'ascending':'descending'):'none');th.querySelector('small').textContent=on?lab():'⇅'});
+ document.getElementById('cnt').textContent=`顯示 ${L.length} / ${S.length} 檔`;
+ document.getElementById('tb').innerHTML=L.length?L.map(s=>{const t=tc(s[3]);return `<tr><td class="c"><b>${nm(s[0],s[1])}</b><span class="n">${esc(s[0])}</span></td><td><span class="mk ${s[2]==='興櫃'?'e':''}">${esc(s[2])}</span></td><td style="white-space:nowrap;color:${t.c}">${esc(t.n)}</td><td>${dots(s[4])}</td><td>${esc(s[5])}</td><td class="mute">${esc(s[6])}</td></tr>`}).join(''):`<tr><td colspan="6" class="empty">沒有符合的個股，試試清除搜尋或改選「全部」</td></tr>`;
+ drawBtns()};
+mk.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fM=b.dataset.m;draw()});
+ti.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fT=b.dataset.t;draw()});
+document.getElementById('sorts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSort(b.dataset.k)});
+document.querySelector('thead').addEventListener('click',e=>{const b=e.target.closest('.sb');if(b)setSort(b.dataset.k)});
+document.getElementById('ladder').addEventListener('click',e=>{const b=e.target.closest('.rung');if(!b)return;fT=fT===b.dataset.t?'all':b.dataset.t;draw();document.getElementById('q').scrollIntoView({behavior:'smooth',block:'center'})});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();draw()});
+
+const US=[
+ ['LAES','SEALSQ','Nasdaq','晶片／IP',3,'Quantum Shield QS7001 安全晶片內建 NIST PQC，另有 QVault TPM；支援 ECC／RSA 與 ML-DSA 混合模式','純度最高但營收規模小；公司稱 PQC 晶片 2026 年底開始有營收，2027 年放量','https://www.sealsq.com'],
+ ['LSCC','萊迪思 Lattice','Nasdaq','晶片／IP',3,'MachXO5-NX TDQ、Mach-N2 FPGA 硬體支援完整 CNSA 2.0 PQC（ML-KEM、ML-DSA、LMS、XMSS）','業界第一款 CNSA 2.0 安全控制 FPGA，已出貨；伺服器信任根、資料中心換機受惠','https://www.latticesemi.com'],
+ ['SNPS','新思 Synopsys','Nasdaq','晶片／IP',3,'併購 Intrinsic ID 取得 SRAM PUF IP，另賣 Agile PQC 公鑰加速器 IP','PUF＋PQC 都有的 IP 大廠；占營收比重小，股價主要看 EDA','https://www.synopsys.com'],
+ ['RMBS','Rambus','Nasdaq','晶片／IP',2,'Quantum Safe IP 引擎，支援 NIST FIPS 203 等 PQC 與 CNSA 演算法','授權收入，量小；主業是記憶體介面晶片','https://www.rambus.com'],
+ ['NXPI','恩智浦 NXP','Nasdaq','晶片／IP',2,'參與設計 NIST PQC 標準，把 PQC 放進 MCU 硬體信任根做安全開機；部分 MCU 用 PUF 存金鑰','車用、工控 MCU 龍頭，PQC 是產品規格升級，不是獨立營收','https://www.nxp.com'],
+ ['MCHP','微芯 Microchip','Nasdaq','晶片／IP',2,'推出 PQC-ready 嵌入式控制器與安全 IC，Trust Platform 安全金鑰佈建','PQC 是產品功能之一，營收貢獻未揭露','https://www.microchip.com'],
+ ['SLAB','芯科 Silicon Labs','Nasdaq','晶片／IP',2,'Secure Vault High 用 PUF 包裝金鑰，第一家拿到 PSA Certified Level 3 的晶片商','PUF 實證明確；PQC 時程未明','https://www.silabs.com'],
+ ['NET','Cloudflare','NYSE','網路／雲端',3,'全網預設混合式 PQC TLS；Cloudflare One 成為第一個全平台支援 PQC 的 SASE','PQC 已大規模上線，是差異化賣點而非單獨收費','https://www.cloudflare.com'],
+ ['IBM','IBM','NYSE','網路／雲端',3,'研究團隊參與設計 NIST 採用的 ML-KEM、ML-DSA 等演算法；Quantum Safe 顧問與工具','台灣由中菲、北祥科服等代理 Quantum Safe 方案','https://www.ibm.com'],
+ ['PANW','Palo Alto Networks','Nasdaq','網路／雲端',2,'防火牆 PAN-OS 支援 PQC VPN 與混合金鑰交換','聯邦 PQC 加速消息帶動資安股上漲；台灣代理商零壹','https://www.paloaltonetworks.com'],
+ ['CSCO','思科 Cisco','Nasdaq','網路／雲端',1,'網通設備逐步加入 PQC 支援','和 PANW 一起被市場視為 PQC 換機受惠股，實際時程待觀察','https://www.cisco.com'],
+ ['ARQQ','Arqit','Nasdaq','網路／雲端',1,'軟體產生對稱金鑰，主打不用換硬體的量子安全加密','不是 NIST PQC 演算法路線；營收很小，波動大','https://www.arqit.uk']
+];
+let uC='全部';
+const drawUS=()=>{const cs=['全部','晶片／IP','網路／雲端'];
+ document.getElementById('usc').innerHTML=cs.map(c=>`<button data-c="${c}" aria-pressed="${c===uC}">${c}</button>`).join('');
+ const L=US.filter(u=>uC==='全部'||u[3]===uC).sort((a,b)=>b[4]-a[4]);
+ document.getElementById('ustb').innerHTML=L.map(u=>`<tr><td class="c"><b><a class="lk" href="${u[7]}" target="_blank" rel="noopener">${esc(u[1])} <span aria-hidden="true">↗</span></a></b><span class="n">${esc(u[0])}</span></td><td><span class="mk">${esc(u[2])}</span></td><td style="white-space:nowrap">${esc(u[3])}</td><td>${dots(u[4])}</td><td>${esc(u[5])}</td><td class="mute">${esc(u[6])}</td></tr>`).join('')};
+document.getElementById('usc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;uC=b.dataset.c;drawUS()});
+drawUS();
+
+const ID=[
+ ['憑證／PKI','8272','全景軟體','網路銀行憑證、身分認證元件，FIDO 聯盟台灣會員','有 PQC 專利，憑證換後量子簽章直接受惠'],
+ ['憑證／PKI','2412','中華電','經營政府與企業憑證服務','研究院已實作 NIST PQC 演算法'],
+ ['FIDO 平台','6865','偉康','自研 OETH 無密碼身分認證，台灣晶技、正新等導入','宣示 PQC Ready，未見驗證'],
+ ['FIDO 平台','3458','凌網','政府與銀行 FIDO 系統建置','未見'],
+ ['生物辨識硬體','6462','神盾','指紋辨識晶片、FIDO 認證產品，主導 FIDO 台灣分會','透過子公司安國做 PUF-PQC'],
+ ['生物辨識硬體','8054','安國','神盾子公司，安全控制晶片','與振生合作 PUF-PQC，已取得 NIST 演算法認證'],
+ ['臉部辨識 eKYC','5203','訊連','FaceMe 臉部辨識，金融開戶核身與活體防偽','未見'],
+ ['DID 數位身分','3555','博士旺','區塊鏈 DID 去中心化身分驗證平台、企業私鑰託管','未見'],
+ ['電子簽章','7737','凱鈿','點點簽整合行動自然人憑證','未見'],
+ ['防詐身分辨識','6902','Gogolook','Whoscall 來電與詐騙辨識','未見']
+];
+document.getElementById('idtb').innerHTML=ID.map(r=>`<tr><td style="white-space:nowrap;color:var(--warm)">${esc(r[0])}</td><td class="c"><b>${nm(r[1],r[2])}</b><span class="n">${esc(r[1])}</span></td><td>${esc(r[3])}</td><td class="mute">${esc(r[4])}</td></tr>`).join('');
+
+const HW=[
+ ['安全 IP／PUF','3529','力旺','子公司熄碼 PUFrt 信任根、PUFhsm、PUFPQC 矽智財','有：FIPS 203／204／205、SP 800-208'],
+ ['安全 IP／PUF','6533','晶心科','RISC-V CPU 核心，用在振生後量子安全晶片','間接'],
+ ['信任根晶片','5274','信驊','伺服器平台信任根 AST1080／1040／1840，全球首家把 Caliptra 整合進管理晶片','有：ML-KEM、ML-DSA'],
+ ['信任根晶片','4919','新唐','TPM 可信賴平台模組晶片','有：硬體實作演算法驗證'],
+ ['信任根晶片','2379','瑞昱','嵌入式控制器 RTS5916、RealSecuriTEE 2.0','有：NIST 演算法驗證'],
+ ['信任根晶片','7913','通寶','QB7 系列安全 SoC','有：NIST CAVP'],
+ ['信任根晶片','8054','安國','與振生合作 PUF-PQC，放進 Arm 架構 CPU 平台','有：FIPS 203／204'],
+ ['信任根晶片','6526','達發','網通閘道器晶片安全啟動','有：PQC 安全啟動'],
+ ['安全記憶體','2344','華邦電','W77Q 安全 NOR Flash（單價約傳統產品 3–4 倍）、W75F 達 CC EAL5+','有：LMS 後量子簽章'],
+ ['安全記憶體','2337','旺宏','ArmorFlash 安全 NOR Flash（硬體加密、PUF 唯一 ID）、ArmorBoot 安全開機；車用 MX78 符合 ISO/SAE 21434','未見'],
+ ['HSM／加解密卡','6590','普鴻','金融 HSM、PQC6000 後量子加解密卡','有：13 項演算法通過 CAVP'],
+ ['安全韌體','6231','系微','InsydeH2O BIOS、TapRUUT 平台信任根','有：整合 ML-DSA'],
+ ['網安硬體平台','6245','立端','防火牆、SD-WAN 硬體平台','有：後量子版 SD-WAN'],
+ ['網安硬體平台','8234','新漢','電信與工業網安平台','有：PQC-ready 平台'],
+ ['網安硬體平台','6263','普萊德','工業網通設備','有：後量子資安閘道器'],
+ ['網安硬體平台','7710','東擎','工業電腦內建匯智 PQC 硬體信任根','有：FIPS 203／204'],
+ ['網安硬體平台','6416','瑞祺電通','網安平台、LAN Bypass','布局中'],
+ ['網安硬體平台','3564','其陽','防火牆、UTM 白牌設備 ODM','未見'],
+ ['網安硬體平台','3022','威強電','大型防火牆專案、400G 防火牆','未見'],
+ ['網安硬體平台','8050','廣積','網通與資安設備硬體平台','未見'],
+ ['實體隔離','6277','宏正','NIAP 認證 Secure KVM、單向資料流、不可重寫韌體','未見'],
+ ['實體隔離','3704','合勤控','子公司勤晁 Air Gap 單向傳輸、兆勤防火牆','有：PQC 演算法升級'],
+ ['生物辨識','6462','神盾','指紋辨識晶片、FIDO 認證產品','間接：子公司安國']
+];
+let hc='全部';
+const HC=['全部',...new Set(HW.map(r=>r[0]))];
+function drawHw(){document.getElementById('hwc').innerHTML=HC.map(c=>`<button data-h="${esc(c)}" aria-pressed="${c===hc}">${esc(c)}</button>`).join('');document.getElementById('hwtb').innerHTML=HW.filter(r=>hc==='全部'||r[0]===hc).map(r=>`<tr><td style="white-space:nowrap;color:var(--warm)">${esc(r[0])}</td><td class="c"><b>${nm(r[1],r[2])}</b><span class="n">${esc(r[1])}</span></td><td>${esc(r[3])}</td><td class="mute">${esc(r[4])}</td></tr>`).join('');}
+document.getElementById('hwc').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;hc=b.dataset.h;drawHw();});
+drawHw();
+const VERT=[
+ ['政府','6614','資拓宏宇','中華電持股約 44.5% 的政府資服龍頭，營收五成來自政府；2026/1 拿下勞保局 6 年 24.6 億元案，含強化資安韌性','未見'],
+ ['政府','6183','關貿','財政部持股，服務逾 100 個政府機關；EZway 串接關務署；自有 SOC，曾是政府資安共契廠商，提供 SOC 監控與社交工程演練','未見'],
+ ['政府','6163','華電網','政府標案系統整合大廠，2025 年得標近 83 億元；子公司開啟資安做 AI 資安','規劃中：子公司碩維做 PQC 儲存設備'],
+ ['政府','2453','凌群','政府、金融資服；名列資安署首度「政府委外資服廠商資安聯合稽核」業者','未見'],
+ ['政府','3458','凌網','台灣首家協助政府導入 FIDO，曾為內政部建置 TW FidO','未見'],
+ ['政府','7765','中華資安','中華電子公司，政府與關鍵基礎設施 SOC、資安檢測','有：2027Q1 推 PQC 遷移服務'],
+ ['航空／機場','6614','資拓宏宇','機場通關等國家級資訊系統出自其團隊','未見'],
+ ['航空／機場','6277','宏正','有航管塔台（ATC）專用 KVM 產品線（KE9950ATC、CS1924ATC）與光纖 KVM 延長器，搭配 NIAP 認證 Secure KVM 做實體隔離','未見（FIPS 140-3 是傳統加密）'],
+ ['政府','6277','宏正','Secure KVM 符合 NIAP PSD PP v4.0，美國政府專案出貨；政府、國防、金融機密網路實體隔離','未見'],
+ ['銀行／金融','6590','普鴻','金融 HSM、PQC6000 加解密卡，已有金融場域實證並接單','有：13 項演算法通過 CAVP'],
+ ['銀行／金融','8272','全景軟體','網銀憑證、金融身分認證；無密碼登入完成後量子簽章整合實測','有：PQC 簽章整合測試'],
+ ['銀行／金融','5403','中菲','與台灣 IBM 推 Guardium Quantum Safe 模組給金融業','代理：IBM Quantum Safe'],
+ ['銀行／金融','7785','北祥科服','IBM 代理，協助企業做 Quantum Safe 加密盤點與遷移','代理：IBM Quantum Safe'],
+ ['銀行／金融','7767','仁大資訊','七成客戶是銀行；OT 資安 TXOne 最大代理商','未見'],
+ ['銀行／金融','6816','捷智商訊','銀行、壽險、證券的洗錢防制與法遵系統（普鴻子公司）','未見（由母公司普鴻負責）'],
+ ['銀行／金融','3555','博士旺','銀行私鑰管理與託管（凱基、國泰世華、中信等）','未見'],
+ ['銀行／金融','5203','訊連','FaceMe 金融 eKYC 證件核身、活體防偽','未見'],
+ ['餐飲／零售','8114','振樺電','全球前五大 POS 品牌，零售與餐飲是最大應用；POS、自助點餐機','未見（非資安產品）'],
+ ['餐飲／零售','5490','同亨','刷卡機與交易資料安全保護設備','未見'],
+ ['餐飲／零售','7721','微程式','電子支付讀卡設備（YouBike、停車場），內建安全加密','未見'],
+ ['企業','3029','零壹','代理逾 60 個資安品牌，Palo Alto 新機種支援 PQC 流量解密','代理：Palo Alto'],
+ ['企業','6112','邁達特','Keyfactor 台灣代理，PKI 平台支援 NIST PQC 演算法','代理：Keyfactor'],
+ ['企業','7714','創泓','Check Point、F5 代理，資安營收 100%','聯盟成員，代理品牌未確認'],
+ ['企業','6214','精誠','子公司與池安量子資安合作加密資產盤點、混合加密','合作導入'],
+ ['企業','6690','安碁資訊','SOC 監控、滲透測試，資安服務占 88%','未見'],
+ ['企業','7974','數聯資安','遠傳子公司，整合防護、SOC 營運管理','未見'],
+ ['企業','6865','偉康','FIDO 無密碼、零信任平台，客戶含半導體、金融、政府','宣示 PQC Ready，未見驗證'],
+ ['企業','6752','叡揚','資訊治理與資安產品','未見']
+];
+let vc='全部';
+const VC=['全部',...new Set(VERT.map(r=>r[0]))];
+function drawVert(){document.getElementById('vertc').innerHTML=VC.map(c=>`<button data-v="${esc(c)}" aria-pressed="${c===vc}">${esc(c)}</button>`).join('');document.getElementById('verttb').innerHTML=VERT.filter(r=>vc==='全部'||r[0]===vc).map(r=>`<tr><td style="white-space:nowrap;color:var(--warm)">${esc(r[0])}</td><td class="c"><b>${nm(r[1],r[2])}</b><span class="n">${esc(r[1])}</span></td><td>${esc(r[3])}</td><td class="mute">${esc(r[4])}</td></tr>`).join('');}
+document.getElementById('vertc').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;vc=b.dataset.v;drawVert();});
+drawVert();
+const EDGE=[
+ ['網安邊緣平台','6245','立端','AstraEdge 邊緣 AI 平台；主攻 GPU 資安平台與關鍵基礎設施，取得 IEC 62443-4-1／4-2','有：後量子版 SD-WAN'],
+ ['邊緣 AI 平台','7710','東擎','安全邊緣 AI 平台 NUC-358H，另有 Ai FDO 設備上線與 AiSafeguard 資安方案','有：整合匯智 PQC 硬體信任根'],
+ ['網安硬體','6416','瑞祺電通','LAN Bypass 與 DPPU，用於邊緣資安閘道；6 月營收年增 58.61%','布局中：PQC 新品未公開細節'],
+ ['工業電腦龍頭','2395','研華','代理 SecEdge 韌體 TPM，替 Arm 邊緣設備補硬體信任根；Jetson 平台 CRA-ready；IGX Thor 整合 AI-TRUST 模型保護','未見（TPM 與模型保護，非 PQC）'],
+ ['工業數位化集團','6414','樺漢','業務含 IIoT、軟體、資安與系統整合；持有瑞祺電通約 27%','間接：經瑞祺'],
+ ['邊緣 AI／儲存','5289','宜鼎','子公司安提做邊緣 AI 工作站；全產品線 IEC 62443-4-1','未見'],
+ ['安控邊緣','3454','晶睿','IP 攝影機內建趨勢科技防入侵；聚焦 IoT／OT 資安；但 2026 舊機種曝 CVSS 9.3 漏洞','未見'],
+ ['網安硬體','3022','威強電','防火牆硬體平台與邊緣運算伺服器，以 Secure-by-Design 平台應對歐盟 CRA 換機','未見'],
+ ['網安硬體','8050','廣積','網通／資安設備硬體平台占營收約五成；邊緣 AI 板卡內建獨立 TPM','未見'],
+ ['邊緣 AI 電腦','6922','宸曜','邊緣 AI 電腦占營收約 42%，軍工、無人載具、智慧城市','未見自有資安'],
+ ['邊緣 AI 電腦','3088','艾訊','IP67 Jetson Orin 邊緣 AI 系統，鎖定交通與公共安全','未見自有資安'],
+ ['邊緣 HPC','3479','安勤','Xeon 6 Edge HPC、醫療與工業推論平台','未見自有資安']
+];
+document.getElementById('edgetb').innerHTML=EDGE.map(r=>`<tr><td style="white-space:nowrap;color:var(--warm)">${esc(r[0])}</td><td class="c"><b>${nm(r[1],r[2])}</b><span class="n">${esc(r[1])}</span></td><td>${esc(r[3])}</td><td class="mute">${esc(r[4])}</td></tr>`).join('');
+const ROB=[
+ ['機器人大腦','7710','東擎','邊緣 AI 平台通過 IEC 62443-4-1／4-2，可信賴機器人用其平台與 PQC 晶片做設備認證','有：整合匯智 PQC 硬體信任根'],
+ ['機器人本體','4585','達明','協作機器人取得全球首張 IEC 62443-4-2 SL2','未見'],
+ ['機器人本體','7942','東佑達','製造資安大會可信賴機器人示範機台','未見（由夥伴提供）'],
+ ['邊緣 AI／儲存','5289','宜鼎','全產品線通過 IEC 62443-4-1，子公司安提做機器人用邊緣 AI 系統','未見'],
+ ['工業電腦','2395','研華','取得 IEC 62443-4-1／4-2，合作 AI EdgeLabs 執行期資安','未見'],
+ ['母公司','6188','廣明','達明機器人母公司','未見']
+];
+document.getElementById('robtb').innerHTML=ROB.map(r=>`<tr><td style="white-space:nowrap;color:var(--warm)">${esc(r[0])}</td><td class="c"><b>${nm(r[1],r[2])}</b><span class="n">${esc(r[1])}</span></td><td>${esc(r[3])}</td><td class="mute">${esc(r[4])}</td></tr>`).join('');
+document.getElementById('inv').innerHTML=INV.map(i=>`<div class="card"><div class="p"><b>${nm(i[1],i[0])}</b> <span class="n">${esc(i[1])}</span></div><div class="arrow">持有 ↓</div><div class="s">${esc(i[2])} <span class="mute" style="font-weight:400;font-size:13px">${esc(i[3])}</span></div><p>${esc(i[4])}</p></div>`).join('');
+document.getElementById('kA').textContent=S.filter(s=>s[3]==='A').length;
+document.getElementById('kB').textContent=S.filter(s=>s[3]==='B').length;
+document.getElementById('kAll').textContent=S.length;
+draw();
+}
+</script>
+</body>
+</html>
