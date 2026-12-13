@@ -1,0 +1,82 @@
+<div class="wrap">
+<header>
+  <h1><small>TWSE · TPEx · 近 12 個月股利</small>台股殖利率排行</h1>
+  <div class="stamp">
+    <div>股價基準 <b id="mPdate"></b> 收盤（興櫃為成交均價）</div>
+    <div>股利期間 <b id="mWin"></b> 除權息</div>
+    <div>季線 <b>60 日均價</b>・季報至 <b id="mQtr"></b>・月營收至 <b id="mRevm"></b></div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" id="tabs"></nav>
+
+<div class="summary" id="summary"></div>
+
+<div class="ctl">
+  <div class="views" id="views" role="group" aria-label="欄位檢視"><button type="button" data-v="div" aria-pressed="true">股利</button><button type="button" data-v="ops" aria-pressed="false">營運</button><button type="button" data-v="all" aria-pressed="false">全部</button></div>
+  <input type="search" id="q" placeholder="搜尋代號或名稱" aria-label="搜尋代號或名稱">
+  <label>成交量
+    <select id="vol">
+      <option value="0">不限</option>
+      <option value="10">≥ 10 張</option>
+      <option value="100">≥ 100 張</option>
+      <option value="1000">≥ 1,000 張</option>
+    </select>
+  </label>
+  <label>季線
+    <select id="ma">
+      <option value="all">全部</option>
+      <option value="above">站上季線</option>
+      <option value="below">跌破季線</option>
+      <option value="near">±3% 內</option>
+    </select>
+  </label>
+  <label id="indWrap">產業 <select id="ind"><option value="">全部產業</option></select></label>
+  <label id="growWrap"><input type="checkbox" id="grow"> 月營收年增 &gt; 0</label>
+  <label id="turnWrap"><input type="checkbox" id="turn"> 只看 EPS 轉正</label>
+  <label id="flagWrap"><input type="checkbox" id="hideFlag" checked> 排除類分割配股、面額變更</label>
+  <div class="legend" id="legend"><span><i style="background:var(--cash)"></i>現金殖利率</span><span><i style="background:var(--stock)"></i>股票股利換算殖利率</span><span><i style="background:var(--turn)"></i>最新季 EPS 由負轉正</span></div>
+</div>
+
+<details class="indsec" id="indSec" open>
+  <summary><span>產業分布</span><span class="mute" id="indCount"></span><span class="mute hint">點產業列可篩選，再點一次取消</span></summary>
+  <div class="indbox"><table id="indTbl"></table></div>
+</details>
+<p class="hnote" id="hiddenNote" hidden></p>
+<div class="tbox"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+<div class="more"><button id="more" type="button">顯示更多</button></div>
+
+<section class="method">
+  <div>
+    <h2>股票股利怎麼換算</h2>
+    <p>股票股利是用面額計價。面額 10 元時，股票股利 1 元代表每股配 0.1 股，也就是每張（1,000 股）配 100 股。配到的股票再乘上目前股價，就是這筆股票股利的市值。</p>
+    <div class="formula">
+      <div>配股數(股/股) = <span class="s">股票股利(元)</span> ÷ 面額</div>
+      <div>股票股利換算價值(元/股) = 配股數 × 股價</div>
+      <div>合計殖利率 = (<span class="c">現金股利</span> + <span class="s">股票股利換算價值</span>) ÷ 股價</div>
+      <div class="mute">= 現金殖利率 + 配股數 × 100%</div>
+    </div>
+    <p style="margin-top:10px">例：股價 16.8 元，現金 1.5 元、股票 1.5 元（面額 10 元）。配股 0.15 股/股＝每張 150 股，價值 0.15 × 16.8 = 2.52 元；合計殖利率 (1.5 + 2.52) ÷ 16.8 = 23.93%。若把股票股利 1.5 元直接當現金加總，會得到 17.86%，表格中「未換算」欄就是這個數字，證交所公布的殖利率也是這種算法。</p>
+  </div>
+  <div>
+    <h2>資料與注意事項</h2>
+    <ul>
+      <li>股利金額來自公開資訊觀測站「股利分派公告資料彙總表」，含盈餘及公積發放的現金與配股，依除權息交易日落在期間內者加總，一年多次配發會合計。</li>
+      <li>ETF 配息取自證交所與櫃買中心「除權除息計算結果表」的息值，近 12 個月合計。掛牌未滿一年或年配一次的 ETF，次數會較少。</li>
+      <li>股價為除權息後的現價，代表「現在買進、明年配發相同股利」的估算殖利率，不保證未來配發。當天無成交者以最近一次成交價計算。</li>
+      <li>配股率 50% 以上（多半是公積轉增資，接近股票分割）及期間內變更面額的公司，換算結果會失真，預設排除，可取消勾選查看。</li>
+      <li>季報取自公開資訊觀測站「綜合損益表彙總」，單季數字由累計數相減而得。少數尚未公布或延遲申報 Q3 者仍顯示 Q2。興櫃公司多半只公布半年報，顯示上半年（H1）與去年上半年比較，沒有季增。</li>
+      <li>月營收取自公開資訊觀測站「營業收入統計表」。<span id="mRevnote"></span>「月份」欄標示各公司資料所屬月份。</li>
+      <li>距季線 = (股價 − 近 60 個交易日平均收盤價) ÷ 60 日均價。均價未還原除權息，剛除息的高股息標的會偏低。興櫃以每日成交均價計算，無成交日不計入。</li>
+      <li>產業別取自公開資訊觀測站月營收統計表的官方產業分類，「金融業」併入「金融保險業」。「全部市場」分頁合併上市、上櫃、興櫃個股（不含 ETF）。</li>
+      <li>紫色標示的列為最新一季 EPS 由負轉正（較前一季或較去年同期，滑鼠移到「EPS轉正」標籤可看是哪一種）。點股票名稱可開啟玩股網技術分析頁。</li>
+      <li>淨利、EPS 由虧轉盈或由盈轉虧時不計算百分比，改標「轉盈」「轉虧」。金融業的營收為淨收益，波動通常比一般產業大。</li>
+      <li>興櫃股票成交量低，均價可能偏離實際可成交價格。</li>
+      <li>本頁為資料整理，不構成投資建議。</li>
+    </ul>
+    <p class="mute" id="mUpd" style="margin:0 0 6px;font-size:12px"></p>
+    <p class="src" style="margin-top:10px">來源：公開資訊觀測站（<a href="https://mopsov.twse.com.tw/mops/web/t108sb27" target="_blank" rel="noopener">股利</a>、<a href="https://mopsov.twse.com.tw/mops/web/t163sb04" target="_blank" rel="noopener">季報</a>、<a href="https://mopsov.twse.com.tw/mops/web/t21sc04_ifrs" target="_blank" rel="noopener">月營收</a>）、<a href="https://www.twse.com.tw/zh/announcement/ex-right/twt49u.html" target="_blank" rel="noopener">臺灣證券交易所</a>、<a href="https://www.tpex.org.tw/" target="_blank" rel="noopener">證券櫃檯買賣中心</a></p>
+  </div>
+</section>
+</div>
+<script src="data.js"></script>

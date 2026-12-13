@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>台股殖利率排行</title>
@@ -143,9 +142,9 @@ td.indc{white-space:nowrap}
 <header>
   <h1><small>TWSE · TPEx · 近 12 個月股利</small>台股殖利率排行</h1>
   <div class="stamp">
-    <div>股價基準 <b>2026/12/11（五）</b> 收盤（興櫃為成交均價）</div>
-    <div>股利期間 <b>2025/12/12 – 2026/12/11</b> 除權息</div>
-    <div>季線 <b>60 日均價</b>・季報至 <b>2026 Q3</b>・月營收至 <b>2026/11</b></div>
+    <div>股價基準 <b id="mPdate"></b> 收盤（興櫃為成交均價）</div>
+    <div>股利期間 <b id="mWin"></b> 除權息</div>
+    <div>季線 <b>60 日均價</b>・季報至 <b id="mQtr"></b>・月營收至 <b id="mRevm"></b></div>
   </div>
 </header>
 
@@ -207,7 +206,7 @@ td.indc{white-space:nowrap}
       <li>股價為除權息後的現價，代表「現在買進、明年配發相同股利」的估算殖利率，不保證未來配發。當天無成交者以最近一次成交價計算。</li>
       <li>配股率 50% 以上（多半是公積轉增資，接近股票分割）及期間內變更面額的公司，換算結果會失真，預設排除，可取消勾選查看。</li>
       <li>季報取自公開資訊觀測站「綜合損益表彙總」，單季數字由累計數相減而得。少數尚未公布或延遲申報 Q3 者仍顯示 Q2。興櫃公司多半只公布半年報，顯示上半年（H1）與去年上半年比較，沒有季增。</li>
-      <li>月營收取自公開資訊觀測站「營業收入統計表」。11 月營收已截止申報，極少數未申報者顯示 10 月。「月份」欄標示各公司資料所屬月份。</li>
+      <li>月營收取自公開資訊觀測站「營業收入統計表」。<span id="mRevnote"></span>「月份」欄標示各公司資料所屬月份。</li>
       <li>距季線 = (股價 − 近 60 個交易日平均收盤價) ÷ 60 日均價。均價未還原除權息，剛除息的高股息標的會偏低。興櫃以每日成交均價計算，無成交日不計入。</li>
       <li>產業別取自公開資訊觀測站月營收統計表的官方產業分類，「金融業」併入「金融保險業」。「全部市場」分頁合併上市、上櫃、興櫃個股（不含 ETF）。</li>
       <li>紫色標示的列為最新一季 EPS 由負轉正（較前一季或較去年同期，滑鼠移到「EPS轉正」標籤可看是哪一種）。點股票名稱可開啟玩股網技術分析頁。</li>
@@ -215,12 +214,15 @@ td.indc{white-space:nowrap}
       <li>興櫃股票成交量低，均價可能偏離實際可成交價格。</li>
       <li>本頁為資料整理，不構成投資建議。</li>
     </ul>
+    <p class="mute" id="mUpd" style="margin:0 0 6px;font-size:12px"></p>
     <p class="src" style="margin-top:10px">來源：公開資訊觀測站（<a href="https://mopsov.twse.com.tw/mops/web/t108sb27" target="_blank" rel="noopener">股利</a>、<a href="https://mopsov.twse.com.tw/mops/web/t163sb04" target="_blank" rel="noopener">季報</a>、<a href="https://mopsov.twse.com.tw/mops/web/t21sc04_ifrs" target="_blank" rel="noopener">月營收</a>）、<a href="https://www.twse.com.tw/zh/announcement/ex-right/twt49u.html" target="_blank" rel="noopener">臺灣證券交易所</a>、<a href="https://www.tpex.org.tw/" target="_blank" rel="noopener">證券櫃檯買賣中心</a></p>
   </div>
 </section>
 </div>
 <script src="data.js"></script>
 <script>
+const META=window.META||{};
+for(const [id,k] of [['mPdate','pdate'],['mWin','win'],['mRevm','revm'],['mRevnote','revnote'],['mUpd','updated'],['mQtr','qtr']]){const e=document.getElementById(id); if(e) e.textContent=META[k]||'';}
 const MK=['全部','上市','上櫃','興櫃','ETF'];
 const SRC=['上市','上櫃','興櫃','ETF'];
 const st={tab:'全部',view:'div',sort:'ty',dir:-1,q:'',vol:0,hide:true,ma:'all',ind:'',grow:false,turn:false,limit:100,hidden:new Set()};
@@ -272,7 +274,7 @@ const C={
  last:{t:'最近除權息',sort:'last',r:x=>`<span class="mute">${x.last}</span>`},
  v:{t:'成交量',sub:'張',sort:'v',r:x=>`<span class="${x.v<10?'mute':''}">${fmt(x.v,0)}</span>`},
  per:{t:'季別',sort:'per',cls:'sep',r:x=>x.per?`<span class="per">${x.per}</span>`:NA},
- eps:{t:'EPS',sub:'本期 元',sort:'eps',r:x=>x.turn?`<span class="tposv">${fmt(x.eps)}</span><span class="tag turn">轉盈</span>`:epsCell(x.eps,x.per==='26H1'?x.epsL:x.epsP)},
+ eps:{t:'EPS',sub:'本期 元',sort:'eps',r:x=>x.turn?`<span class="tposv">${fmt(x.eps)}</span><span class="tag turn">轉盈</span>`:epsCell(x.eps,/H1|FY/.test(x.per||'')?x.epsL:x.epsP)},
  epsP:{t:'前季',sub:'EPS',sort:'epsP',r:x=>epsCell(x.epsP)},
  epsL:{t:'去年同期',sub:'EPS',sort:'epsL',r:x=>epsCell(x.epsL)},
  rQ:{t:'營收',sub:'季增',sort:'rQ',r:x=>pct(x.rQ)},
@@ -394,6 +396,4 @@ $('#tbl tbody').addEventListener('click',e=>{const b=e.target.closest('button.in
 $('#more').addEventListener('click',()=>{st.limit+=200;render();});
 render();
 </script>
-</body></html>
-
 </body></html>
