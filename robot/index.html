@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>台股陸股機器人概念股</title>
-<meta name="claude:search" content="黑底機器人概念股整理頁，分台股（上市、上櫃、興櫃）與陸股（A股及港股優必選）兩個分頁。依減速機、馬達驅動、滑軌螺桿、感測視覺、大腦晶片、整機等供應鏈環節分類，可搜尋、篩選、排序，附行情與公司官網連結。另有相關 ETF 分頁，整理台灣掛牌的全球與日本機器人 ETF，以及 A 股追蹤中證、國證機器人指數的 ETF。人形機器人供應鏈、Optimus 概念股清單。">
+<meta name="claude:search" content="黑底機器人概念股整理頁，分台股（上市、上櫃、興櫃）與陸股（A股及港股優必選）兩個分頁。依減速機、馬達驅動、滑軌螺桿、感測視覺、大腦晶片、整機等供應鏈環節分類，可搜尋、篩選、排序，附行情、公司官網與玩股網技術分析連結。另有相關 ETF 分頁，整理台灣掛牌的全球與日本機器人 ETF，以及 A 股追蹤中證、國證機器人指數的 ETF。人形機器人供應鏈、Optimus 概念股清單。">
 <style>
 /* VOICE 冷靜的研究員筆記，黑底
    IDEA 機器人關節拆解圖：一條供應鏈從上游零件到整機
@@ -83,6 +83,7 @@ tbody tr:hover{background:#0b1112}
 .nm{font-weight:700;white-space:nowrap}.nm a.web{color:var(--ink);text-decoration:none;border-bottom:1px dotted #5d6668}.nm a.web:hover{color:var(--acc);border-color:var(--acc)}.nm a.web span{font-size:11px;color:var(--mute);margin-left:3px}
 .mk{font-size:12px;padding:2px 7px;border-radius:5px;border:1px solid var(--line);white-space:nowrap;color:var(--mute)}
 .mk.e{color:var(--hot);border-color:#5a2a1f}
+.ta a{display:inline-block;white-space:nowrap;font-size:13px;font-weight:700;text-decoration:none;padding:3px 8px;border:1px solid #1d4a45;border-radius:6px;background:#0f2422}.ta a:hover{background:var(--acc);color:#000}
 .lv{white-space:nowrap;font-size:13px;font-weight:700}
 .lv i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 .biz{color:#c9d1d2}
@@ -99,7 +100,7 @@ tbody tr:hover{background:#0b1112}
 <div class="wrap">
   <table class="stack" id="tb">
     <thead><tr>
-      <th data-k="code">代號</th><th data-k="name">公司</th><th data-k="mk">市場</th><th data-k="seg">環節</th><th data-k="lv">關聯度</th><th data-k="biz">機器人相關業務</th><th data-k="dt">2026 動能／備註</th>
+      <th data-k="code">代號</th><th data-k="name">公司</th><th data-k="mk">市場</th><th>技術面</th><th data-k="seg">環節</th><th data-k="lv">關聯度</th><th data-k="biz">機器人相關業務</th><th data-k="dt">2026 動能／備註</th>
     </tr></thead>
     <tbody id="body"></tbody>
   </table>
@@ -125,6 +126,7 @@ tbody tr:hover{background:#0b1112}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-size:13px;padding:3px 9px;border-radius:999px;background:#0f2422;color:var(--acc);border:1px solid #1d4a45}
 .chips span.x{background:transparent;color:var(--mute);border-color:var(--line)}
+.card .wg{align-self:flex-start;font-size:13px;font-weight:700;text-decoration:none;padding:3px 9px;border:1px solid #1d4a45;border-radius:6px;background:#0f2422}.card .wg:hover{background:var(--acc);color:#000}
 .purity{height:6px;background:#1a1f20;border-radius:3px;overflow:hidden}
 .purity i{display:block;height:100%;background:var(--acc)}
 </style>
@@ -149,7 +151,7 @@ tbody tr:hover{background:#0b1112}
     <li>宇樹科技發行價 150.8 元，上市首日開盤 1,100 元，之後股價回檔；上緯新材市值押注智元入主，上半年仍虧損 1.67 億元，尚未批量出貨。</li>
     <li>台股「關聯度」為依公開報導的整理判斷，非公司揭露的營收占比。台股市場別已逐檔對照公開資料（2026/12/10）。</li>
     <li>ETF 卡片的「機器人純度」是依各檔官方說明的人形或機器人含量粗估（例：易方達標示人形相關超過九成），不是精確持股比例；A 股 13 檔機器人 ETF 在 2026/5/25 總規模約 574 億元人民幣。</li>
-    <li>點代號開啟行情頁（台股連 Yahoo 股市，陸股連東方財富）；點公司名稱開啟官網。本頁僅供研究，不構成投資建議。</li>
+    <li>點代號開啟行情頁（台股連 Yahoo 股市，陸股連東方財富）；點公司名稱開啟官網；台股「K線」連到玩股網技術分析頁（玩股網沒有 A 股個股頁，陸股不提供）。本頁僅供研究，不構成投資建議。</li>
   </ul>
 </section>
 
@@ -265,11 +267,11 @@ let rows=data().filter(r=>(!st.seg||r[3]===st.seg)&&(!st.mk||r[2]===st.mk)&&(!q|
 const idx={code:0,name:1,mk:2,seg:3,lv:4,biz:5,dt:6}[st.k];
 rows=rows.slice().sort((a,b)=>{let x=a[idx],y=b[idx];if(st.k==="seg"){x=segs.indexOf(x);y=segs.indexOf(y)}
 const c=typeof x==="number"?x-y:String(x).localeCompare(String(y),"zh-Hant");if(c)return c*st.d;return segs.indexOf(a[3])-segs.indexOf(b[3])||(b[4]-a[4])||a[0].localeCompare(b[0])});
-$("body").innerHTML=rows.length?rows.map(r=>`<tr><td class="code num"><a href="${link(r)}" target="_blank" rel="noopener">${esc(r[0])}</a></td><td class="nm">${SITE[r[0]]?`<a class="web" href="https://www.${SITE[r[0]]}" target="_blank" rel="noopener" title="${esc(r[1])}官網">${esc(r[1])}<span aria-hidden="true">↗</span></a>`:esc(r[1])}</td><td><span class="mk${r[2]==="興櫃"?" e":""}">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td class="lv"><i style="background:${LV[r[4]][1]}"></i>${LV[r[4]][0]}</td><td class="biz">${esc(r[5])}</td><td class="dt">${colorDt(r[6])}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">沒有符合的股票，換個關鍵字試試</td></tr>';
+$("body").innerHTML=rows.length?rows.map(r=>`<tr><td class="code num"><a href="${link(r)}" target="_blank" rel="noopener">${esc(r[0])}</a></td><td class="nm">${SITE[r[0]]?`<a class="web" href="https://www.${SITE[r[0]]}" target="_blank" rel="noopener" title="${esc(r[1])}官網">${esc(r[1])}<span aria-hidden="true">↗</span></a>`:esc(r[1])}</td><td><span class="mk${r[2]==="興櫃"?" e":""}">${esc(r[2])}</span></td><td class="ta">${st.m==="tw"?`<a href="https://www.wantgoo.com/stock/${encodeURIComponent(r[0])}/technical-chart" target="_blank" rel="noopener" title="${esc(r[1])} 玩股網技術分析">K線↗</a>`:""}</td><td>${esc(r[3])}</td><td class="lv"><i style="background:${LV[r[4]][1]}"></i>${LV[r[4]][0]}</td><td class="biz">${esc(r[5])}</td><td class="dt">${colorDt(r[6])}</td></tr>`).join(""):'<tr><td colspan="8" class="empty">沒有符合的股票，換個關鍵字試試</td></tr>';
 $("meta").textContent=`顯示 ${rows.length} / ${data().length} 檔`;
 document.querySelectorAll("thead th").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===st.k?(st.d<0?"descending":"ascending"):"none"))}
 function etfLink(e,m){if(e.wait)return null;return m==="tw"?"https://tw.stock.yahoo.com/quote/"+e.c:"https://quote.eastmoney.com/"+(e.c[0]==="5"?"sh":"sz")+e.c+".html"}
-function etfCards(m){const own=new Set(CN.map(r=>r[1]));return ETF[m].map(e=>{const l=etfLink(e,m);return `<article class="card"><div class="top">${l?`<a class="cd num" href="${l}" target="_blank" rel="noopener">${esc(e.c)}</a>`:`<span class="cd num off">${esc(e.c)}</span>`}<span class="nm2">${esc(e.n)}</span><span class="tag${e.hot?" hot":""}${e.wait?" wait":""}">${esc(e.tag)}</span></div><dl class="kv"><dt>追蹤指數</dt><dd>${esc(e.idx)}</dd><dt>投資市場</dt><dd>${esc(e.inv)}</dd>${e.sz?`<dt>規模</dt><dd>${esc(e.sz)}</dd>`:""}<dt>重點</dt><dd>${esc(e.note)}</dd><dt>機器人純度</dt><dd><div class="purity" title="約 ${e.pur}%"><i style="width:${e.pur}%"></i></div></dd></dl>${e.h.length?`<div class="chips">${e.h.map(x=>`<span${own.has(x)?"":' class="x"'}>${esc(x)}</span>`).join("")}</div>`:""}</article>`}).join("")}
+function etfCards(m){const own=new Set(CN.map(r=>r[1]));return ETF[m].map(e=>{const l=etfLink(e,m);return `<article class="card"><div class="top">${l?`<a class="cd num" href="${l}" target="_blank" rel="noopener">${esc(e.c)}</a>`:`<span class="cd num off">${esc(e.c)}</span>`}<span class="nm2">${esc(e.n)}</span><span class="tag${e.hot?" hot":""}${e.wait?" wait":""}">${esc(e.tag)}</span></div>${m==="tw"&&!e.wait?`<a class="wg" href="https://www.wantgoo.com/stock/etf/${encodeURIComponent(e.c)}/technical-chart" target="_blank" rel="noopener">玩股網技術面 K線↗</a>`:""}<dl class="kv"><dt>追蹤指數</dt><dd>${esc(e.idx)}</dd><dt>投資市場</dt><dd>${esc(e.inv)}</dd>${e.sz?`<dt>規模</dt><dd>${esc(e.sz)}</dd>`:""}<dt>重點</dt><dd>${esc(e.note)}</dd><dt>機器人純度</dt><dd><div class="purity" title="約 ${e.pur}%"><i style="width:${e.pur}%"></i></div></dd></dl>${e.h.length?`<div class="chips">${e.h.map(x=>`<span${own.has(x)?"":' class="x"'}>${esc(x)}</span>`).join("")}</div>`:""}</article>`}).join("")}
 function render(){const isE=st.m==="etf";$("stockView").hidden=isE;$("etfView").hidden=!isE;$("tETF").setAttribute("aria-pressed",isE);$("cETF").textContent=ETF.tw.length+ETF.cn.length;if(isE){$("etfTW").innerHTML=etfCards("tw");$("etfCN").innerHTML=etfCards("cn")}$("tTW").setAttribute("aria-pressed",st.m==="tw");$("tCN").setAttribute("aria-pressed",st.m==="cn");$("cTW").textContent=TW.length;$("cCN").textContent=CN.length;if(!isE){rail();table()}try{localStorage.setItem("robotStocks",JSON.stringify({m:st.m}))}catch(e){}}
 $("tTW").onclick=()=>{st.m="tw";st.seg="";st.mk="";render()};
 $("tCN").onclick=()=>{st.m="cn";st.seg="";st.mk="";render()};
