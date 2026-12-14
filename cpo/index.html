@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>台日韓美 CPO 光通訊概念股</title>
-<meta name="claude:search" content="黑底網頁，整理台灣、日本、韓國、美國的 CPO 共同封裝光學與光通訊概念股：光源磊晶、光引擎晶片、被動耦光元件、光模組封測、交換器、設備測試。可依市場與類別篩選、搜尋、點欄位排序，代號連到技術線圖，公司名連到官網。">
+<title>台日韓美陸 CPO 光通訊概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台灣、日本、韓國、美國、中國 A 股的 CPO 共同封裝光學與光通訊概念股：光源磊晶、光引擎晶片、被動耦光元件、光模組封測、交換器、設備測試。可依市場與類別篩選、搜尋、點欄位排序，代號連到技術線圖，公司名連到官網。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#000;--ink:#ececec;--dim:#9a9a9a;--line:#262626;--card:#0d0d0d;--acc:#35e0a1;--tw:#4ea3ff;--jp:#ff5d6c;--kr:#ffc23d;--us:#b98bff}
+:root{color-scheme:dark;--bg:#000;--ink:#ececec;--dim:#9a9a9a;--line:#262626;--card:#0d0d0d;--acc:#35e0a1;--tw:#4ea3ff;--jp:#ff5d6c;--kr:#ffc23d;--us:#b98bff;--cn:#ff7a45}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
@@ -55,7 +55,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <body>
 <div class="wrap">
 <header>
-<h1>台日韓美 CPO 光通訊概念股</h1>
+<h1>台日韓美陸 CPO 光通訊概念股</h1>
 <p class="sub">CPO（共同封裝光學）把光引擎從交換器前面板搬到交換晶片或 GPU 旁邊，省掉長銅線與 DSP，功耗可降三到五成。依產業鏈分六類：光源與磊晶、光引擎與晶片、被動耦光元件、光模組與封測、交換器與系統、設備與測試。資料整理日 2026-12-14。</p>
 <div class="chain" id="chain"></div>
 </header>
@@ -80,6 +80,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <button class="chip" data-g="m" data-v="jp" aria-pressed="false">日本</button>
 <button class="chip" data-g="m" data-v="kr" aria-pressed="false">韓國</button>
 <button class="chip" data-g="m" data-v="us" aria-pressed="false">美國</button>
+<button class="chip" data-g="m" data-v="cn" aria-pressed="false">陸股</button>
 <span class="sep"></span>
 <button class="chip" data-g="c" data-v="all" aria-pressed="true">全部類別</button>
 <button class="chip" data-g="c" data-v="src" aria-pressed="false">光源・磊晶</button>
@@ -105,11 +106,11 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <tbody id="tb"></tbody>
 </table>
 </div>
-<footer>台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，公司名連到官網（查不到官網者不加連結）。興櫃股票無漲跌幅限制、成交量小，股價波動大。不少公司的 CPO 產品仍在研發、送樣或驗證階段，尚未貢獻明顯營收，請以各公司最新法說與公告為準。資料取自 2026 年新聞與法人報告，不含即時股價，僅供研究參考，不構成投資建議。</footer>
+<footer>台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，陸股代號連到東方財富，公司名連到官網（查不到官網者不加連結）。興櫃股票無漲跌幅限制、成交量小，股價波動大。不少公司的 CPO 產品仍在研發、送樣或驗證階段，尚未貢獻明顯營收，請以各公司最新法說與公告為準。資料取自 2026 年新聞與法人報告，不含即時股價，僅供研究參考，不構成投資建議。</footer>
 </div>
 
 <script>
-const M={tw:['台灣','var(--tw)'],jp:['日本','var(--jp)'],kr:['韓國','var(--kr)'],us:['美國','var(--us)']};
+const M={tw:['台灣','var(--tw)'],jp:['日本','var(--jp)'],kr:['韓國','var(--kr)'],us:['美國','var(--us)'],cn:['陸股','var(--cn)']};
 const C={src:['光源・磊晶','#ff9f43','聯亞、Lumentum、三菱電機'],eng:['光引擎・晶片','#35e0a1','台積電 COUPE、博通、輝達'],pas:['被動耦光元件','#4ea3ff','上詮、大立光、Fujikura'],mod:['光模組・封測','#ff6fb1','眾達、聯鈞、Fabrinet'],sys:['交換器・系統','#b98bff','智邦、Arista、Ciena'],eq:['設備・測試','#c9c9c9','旺矽、Advantest、santec']};
 const D=[
 // 台灣
@@ -175,6 +176,32 @@ const D=[
 ['kr','064290','Intekplus','KOSDAQ','eq','光元件檢測設備','光半導體檢測',''],
 ['kr','025320','Sinopex','KOSDAQ','eng','持股 Ayar Labs','間接參與光學 I/O 晶片新創（題材性質）',''],
 // 美國
+// 陸股
+['cn','300308','中際旭創','創業板','mod','800G／1.6T 光模組','全球光模組龍頭，輝達主要供應商；股價與市值一度超越貴州茅台','https://www.innolight.com'],
+['cn','300502','新易盛','創業板','mod','光模組、LPO、NPO、XPO','全球第二大高速光模組廠；3 月發表 6.4T NPO、12.8T XPO，但 CPO 相關收入目前很少','https://www.eoptolink.com'],
+['cn','002281','光迅科技','深主板','mod','光晶片、光元件、光模組','央企背景，晶片到模組垂直整合','https://www.accelink.com'],
+['cn','000988','華工科技','深主板','mod','光模組、矽光子','旗下華工正源為大陸光模組主力供應商之一','https://www.hgtech.com.cn'],
+['cn','603083','劍橋科技','滬主板','mod','光模組、LPO／CPO','2026 年第 1 季淨利年增 276%',''],
+['cn','002384','東山精密','深主板','mod','光晶片、光模組','收購索爾思光電，光晶片與模組一體化','https://www.dsbj.com'],
+['cn','002475','立訊精密','深主板','mod','光電封裝、高速互連','LPO／CPO 光引擎整合與組裝','https://www.luxshare-ict.com'],
+['cn','600584','長電科技','滬主板','mod','光電晶片封測','矽光子異質整合封裝','https://www.jcetglobal.com'],
+['cn','688498','源杰科技','科創板','src','雷射晶片、大功率 CW 光源','大陸光晶片龍頭；第 1 季淨利年增逾 11 倍，4 月股價觸及 1,460 元成 A 股股王',''],
+['cn','688313','仕佳光子','科創板','src','CW 光源、AWG 晶片、MT 插芯','大功率 CW 光源與 AWG 量產',''],
+['cn','688048','長光華芯','科創板','src','雷射晶片、EML','100G EML 量產',''],
+['cn','300394','天孚通信','創業板','eng','光引擎、FAU、ELS','輝達光引擎核心供應商；第 2 季起 CPO 配套 FAU 正式出貨','https://www.tfcsz.com'],
+['cn','300620','光庫科技','創業板','pas','AWG、薄膜鈮酸鋰、插芯','收購插芯廠延伸到精密連接',''],
+['cn','300570','太辰光','創業板','pas','MPO 高密度連接器','CPO 板間互連的光纖連接',''],
+['cn','920045','蘅東光','北交所','pas','光被動元件、光引擎、FAU','北交所光被動元件與光引擎廠',''],
+['cn','688195','騰景科技','科創板','pas','精密光學元件','光引擎用光學元件',''],
+['cn','688127','藍特光學','科創板','pas','微透鏡陣列','矽光子 CPO 耦光元件',''],
+['cn','601869','長飛光纖','滬主板','pas','光纖、保偏光纖','全球光纖龍頭，保偏光纖用於 CPO 外部光源','https://www.yofc.com'],
+['cn','600487','亨通光電','滬主板','pas','光纖光纜、MPO','光纖光纜大廠，布局光子整合','https://www.hengtonggroup.com'],
+['cn','600522','中天科技','滬主板','pas','光纖、MPO 跳線','光纜到連接器垂直整合','https://www.chinaztt.com'],
+['cn','601138','工業富聯','滬主板','sys','AI 伺服器、交換器代工','鴻海旗下，承接輝達 CPO 交換器組裝','https://www.fii-foxconn.com'],
+['cn','000938','紫光股份','深主板','sys','新華三交換器','自研 CPO 交換器方案',''],
+['cn','000063','中興通訊','深主板','sys','光引擎、交換器','光電共封裝技術研發','https://www.zte.com.cn'],
+['cn','300757','羅博特科','創業板','eq','ficonTEC 光電耦合設備','旗下 ficonTEC 為 CPO 耦合與測試設備大廠',''],
+['cn','688808','聯訊儀器','科創板','eq','光模組、CPO 測試設備','光電性能測試設備，5 月股價突破 1,361 元',''],
 ['us','NVDA','輝達 NVIDIA','NASDAQ','sys','Quantum-X／Spectrum-X Photonics','CPO 交換器採台積電 COUPE 與外部光源；投資 Lumentum、Coherent 各 20 億美元','https://www.nvidia.com'],
 ['us','AVGO','博通 Broadcom','NASDAQ','eng','Tomahawk CPO 交換晶片、EML','CPO 先驅，102.4T CPO 交換器已出貨；也是 EML 與 CW 雷射大廠','https://www.broadcom.com'],
 ['us','MRVL','Marvell','NASDAQ','eng','光 DSP、PAM4、光學 I/O','收購 Celestial AI 布局光學互連；參與 Open CPX MSA','https://www.marvell.com'],
@@ -198,10 +225,11 @@ const K=['m','code','name','ex','c','prod','note','url'];
 const R=D.map(a=>Object.fromEntries(K.map((k,i)=>[k,a[i]])));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const chart=r=>{if(r.m==='tw')return['https://www.wantgoo.com/stock/'+r.code+'/technical-chart','玩股網技術線圖'];
+ if(r.m==='cn')return['https://quote.eastmoney.com/'+(r.ex==='北交所'?'bj':r.code[0]==='6'?'sh':'sz')+r.code+'.html','東方財富走勢'];
  const s=r.m==='jp'?r.code+'.T':r.m==='kr'?r.code+(r.ex==='KOSDAQ'?'.KQ':'.KS'):r.code;return['https://finance.yahoo.com/quote/'+s,'Yahoo Finance 走勢']};
 document.getElementById('chain').innerHTML=Object.values(C).map(v=>`<div style="--c:${v[1]}"><b>${v[0]}</b><span>${v[2]}</span></div>`).join('');
 let fm='all',fc='all',q='',sk='',sd=1;
-const order={tw:0,jp:1,kr:2,us:3},corder={src:0,eng:1,pas:2,mod:3,sys:4,eq:5};
+const order={tw:0,jp:1,kr:2,us:3,cn:4},corder={src:0,eng:1,pas:2,mod:3,sys:4,eq:5};
 function draw(){
  let L=R.filter(r=>(fm==='all'||r.m===fm)&&(fc==='all'||r.c===fc)&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
  if(sk)L.sort((a,b)=>{let x=a[sk],y=b[sk];if(sk==='m'){x=order[x];y=order[y]}if(sk==='c'){x=corder[x];y=corder[y]}return(x>y?1:x<y?-1:0)*sd});
