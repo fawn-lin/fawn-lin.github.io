@@ -80,6 +80,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <button class="chip" data-g="m" data-v="jp" aria-pressed="false">日本</button>
 <button class="chip" data-g="m" data-v="kr" aria-pressed="false">韓國</button>
 <button class="chip" data-g="m" data-v="us" aria-pressed="false">美國</button>
+<button class="chip" data-g="m" data-v="emg" aria-pressed="false">只看興櫃</button>
 <span class="sep"></span>
 <button class="chip" data-g="c" data-v="all" aria-pressed="true">全部類別</button>
 <button class="chip" data-g="c" data-v="ccl" aria-pressed="false">CCL 銅箔基板</button>
@@ -104,7 +105,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <tbody id="tb"></tbody>
 </table>
 </div>
-<footer>台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，公司名連到官網（查不到官網者不加連結）。新光電氣（6967）已於 2025 年 6 月被 JIC 收購下市，未列入。資料取自 2026 年新聞與法人報告，不含即時股價，僅供研究參考，不構成投資建議。</footer>
+<footer>興櫃股票成交量小、價格波動大，且興櫃名單變動快，仍請以櫃買中心公告為準。亞智科技預計 2027 年 6 月登錄興櫃，尚未列入。台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，公司名連到官網（查不到官網者不加連結）。新光電氣（6967）已於 2025 年 6 月被 JIC 收購下市，未列入。資料取自 2026 年新聞與法人報告，不含即時股價，僅供研究參考，不構成投資建議。</footer>
 </div>
 
 <script>
@@ -144,6 +145,10 @@ const D=[
 ['tw','6727','亞泰金屬','上櫃','eq','CCL 壓合設備','獲台光電、台燿、聯茂、斗山追單，在手訂單約 150 億元',''],
 ['tw','3563','牧德','上市','eq','PCB／載板 AOI','PCB 與載板光學檢測設備','https://www.machvision.com.tw'],
 ['tw','6438','迅得','上市','eq','PCB 自動化設備','PCB 廠自動化搬運，產能滿載',''],
+['tw','3485','敍豐','上櫃','eq','ABF 載板濕製程設備','2026 年 5 月由興櫃轉上櫃；九成營收來自載板廠，訂單看到 2027 年',''],
+['tw','7932','昱鐳應材','興櫃','mat','高階 CCL 樹脂（mPPO）','2026 年 8 月 28 日登錄興櫃；第一大客戶台光電占營收約九成，M7 樹脂已量產',''],
+['tw','7763','崇舜','興櫃','mat','BMI 樹脂用胺類固化劑','證交所已核准上市，預計今年底至明年初掛牌；高頻高速 CCL 的上游原料','https://www.johnson-fine.com'],
+['tw','3644','凌嘉科','興櫃','eq','真空濺鍍、電漿蝕刻設備','2026 年 6 月 15 日登錄興櫃；主力是 EMI 屏蔽濺鍍，並延伸到先進載板與高階 PCB',''],
 // 日本
 ['jp','4062','Ibiden 揖斐電','東證 Prime','sub','AI GPU／CPU IC 載板','今年度純益預估二度上修至 890 億日圓；宣布約 2 兆日圓長期擴產','https://www.ibiden.com'],
 ['jp','7911','TOPPAN','東證 Prime','sub','FC-BGA 載板','印刷集團旗下的高階載板事業','https://www.holdings.toppan.com'],
@@ -191,7 +196,7 @@ document.getElementById('chain').innerHTML=Object.values(C).map(v=>`<div style="
 let fm='all',fc='all',q='',sk='',sd=1;
 const order={tw:0,jp:1,kr:2,us:3},corder={ccl:0,mat:1,pcb:2,sub:3,eq:4};
 function draw(){
- let L=R.filter(r=>(fm==='all'||r.m===fm)&&(fc==='all'||r.c===fc)&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
+ let L=R.filter(r=>(fm==='all'||(fm==='emg'?r.ex==='興櫃':r.m===fm))&&(fc==='all'||r.c===fc)&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
  if(sk)L.sort((a,b)=>{let x=a[sk],y=b[sk];if(sk==='m'){x=order[x];y=order[y]}if(sk==='c'){x=corder[x];y=corder[y]}return(x>y?1:x<y?-1:0)*sd});
  document.getElementById('tb').innerHTML=L.map(r=>{const [u,t]=chart(r);
   const nm=r.url?`<a href="${r.url}" target="_blank" rel="noopener" title="開啟 ${esc(r.name)} 官網">${esc(r.name)}</a>`:esc(r.name);
