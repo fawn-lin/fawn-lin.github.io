@@ -17,7 +17,7 @@ header{padding:40px 0 20px;border-bottom:1px solid var(--line)}
 h1{font-size:clamp(30px,5vw,50px);line-height:1.08;margin:0 0 10px;font-weight:900}
 h2{font-size:20px;margin:30px 0 12px}
 .sub{color:var(--dim);margin:0;max-width:72ch}
-.chain{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:24px 0 8px}
+.chain{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:24px 0 8px}
 .chain div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-top:3px solid var(--c)}
 .chain b{display:block;font-size:15px}
 .chain span{color:var(--dim);font-size:13px}
@@ -58,7 +58,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <div class="wrap">
 <header>
 <h1>台日韓美陸 CPO 光通訊概念股</h1>
-<p class="sub">CPO（共同封裝光學）把光引擎從交換器前面板搬到交換晶片或 GPU 旁邊，省掉長銅線與 DSP，功耗可降三到五成。依產業鏈分六類：光源與磊晶、光引擎與晶片、被動耦光元件、光模組與封測、交換器與系統、設備與測試。資料整理日 2026-12-14。</p>
+<p class="sub">CPO（共同封裝光學）把光引擎從交換器前面板搬到交換晶片或 GPU 旁邊，省掉長銅線與 DSP，功耗可降三到五成。依產業鏈分六類：光源與磊晶、光引擎與晶片、被動耦光元件、光模組與封測、交換器與系統、設備與測試，另把跨進光通訊的 LED 與光學鏡頭廠獨立成一類。資料整理日 2026-12-14。</p>
 <div class="chain" id="chain"></div>
 </header>
 
@@ -91,6 +91,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <button class="chip" data-g="c" data-v="mod" aria-pressed="false">光模組・封測</button>
 <button class="chip" data-g="c" data-v="sys" aria-pressed="false">交換器・系統</button>
 <button class="chip" data-g="c" data-v="eq" aria-pressed="false">設備・測試</button>
+<button class="chip" data-g="c" data-v="led" aria-pressed="false">LED・光學跨界</button>
 <input id="q" type="search" placeholder="搜尋代號、公司、產品…" aria-label="搜尋">
 <span id="cnt"></span>
 </div>
@@ -114,12 +115,12 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <thead><tr><th>市場</th><th>代號</th><th>名稱</th><th>交易所</th><th>投資方向</th><th>重點</th></tr></thead>
 <tbody id="eb"></tbody>
 </table></div>
-<footer>台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，陸股（含港股）代號連到東方財富，公司名連到官網（查不到官網者不加連結）。興櫃股票無漲跌幅限制、成交量小，股價波動大。不少公司的 CPO 產品仍在研發、送樣或驗證階段，尚未貢獻明顯營收，請以各公司最新法說與公告為準。資料取自 2026 年新聞與法人報告，不含即時股價，僅供研究參考，不構成投資建議。</footer>
+<footer>台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，陸股（含港股）代號連到東方財富，公司名連到官網（查不到官網者不加連結）。興櫃股票無漲跌幅限制、成交量小，股價波動大。標「（題材）」者是市場常一起炒作、但查不到 CPO 具體產品的公司。不少公司的 CPO 產品仍在研發、送樣或驗證階段，尚未貢獻明顯營收，請以各公司最新法說與公告為準。資料取自 2026 年新聞與法人報告，不含即時股價，僅供研究參考，不構成投資建議。</footer>
 </div>
 
 <script>
 const M={tw:['台灣','var(--tw)'],jp:['日本','var(--jp)'],kr:['韓國','var(--kr)'],us:['美國','var(--us)'],cn:['陸股','var(--cn)']};
-const C={src:['光源・磊晶','#ff9f43','聯亞、Lumentum、三菱電機'],eng:['光引擎・晶片','#35e0a1','台積電 COUPE、博通、輝達'],pas:['被動耦光元件','#4ea3ff','上詮、大立光、Fujikura'],mod:['光模組・封測','#ff6fb1','眾達、聯鈞、Fabrinet'],sys:['交換器・系統','#b98bff','智邦、Arista、Ciena'],eq:['設備・測試','#c9c9c9','旺矽、Advantest、santec']};
+const C={src:['光源・磊晶','#ff9f43','聯亞、Lumentum、三菱電機'],eng:['光引擎・晶片','#35e0a1','台積電 COUPE、博通、輝達'],pas:['被動耦光元件','#4ea3ff','上詮、大立光、Fujikura'],mod:['光模組・封測','#ff6fb1','眾達、聯鈞、Fabrinet'],sys:['交換器・系統','#b98bff','智邦、Arista、Ciena'],eq:['設備・測試','#c9c9c9','旺矽、高明鐵、Advantest'],led:['LED・光學跨界','#9be15d','富采、亞光、中揚光']};
 const D=[
 // 台灣
 ['tw','3081','聯亞','上櫃','src','InP 磊晶片、CW 雷射','與住友電工簽 2026～2030 年 InP 基板長約；2027 年主軸是矽光子與 CPO 外部光源，3.2T 產品驗證中',''],
@@ -153,6 +154,20 @@ const D=[
 ['tw','7928','合聖','興櫃','pas','FAU 光纖陣列、ELS 外部光源','光聖轉投資，6 月 26 日登錄興櫃、首日大漲；以雙超穎透鏡做可插拔 2D FAU，竹南產線第 4 季試產',''],
 ['tw','7966','璦司柏','興櫃','pas','金屬化陶瓷基板','11 月 17 日登錄興櫃；陶瓷與玻璃基板切入矽光子與高速光通訊',''],
 ['tw','7917','源傑科技','興櫃','mod','光收發模組、AOC、矽光子','聯鈞持股 54.23%，7 月 29 日登錄興櫃；800G 量產驗證中，開發 1.6T DR8，目標 2027 年投產 ELSFP',''],
+['tw','4573','高明鐵','上櫃','eq','CPO 主動對準、FAU 鍵合設備','通過全球前十大光通訊品牌廠認證，1.6T 耦光設備已交機；光通訊占營收約 75%',''],
+['tw','5297','廣化','興櫃','eq','Lens Bond、Fiber Mount 光學封裝設備','原做固晶機，與上詮合作切入 CPO 光學封裝前段設備',''],
+['tw','7825','和亞智慧','上櫃','eq','光學主動對位、AOI 檢測','台亞集團子公司，光學影像技術延伸到矽光子光學耦合封裝檢測',''],
+['tw','4537','旭東','上櫃','eq','自動化產線、AOI 檢量測','主力是 AI 伺服器自動化產線與探針卡檢測，未見 CPO 具體產品（題材）',''],
+['tw','2466','冠西電','上市','mod','光耦合器、800G 光模組','原做光耦合器與繼電器，宜蘭新廠切入 800G 光模組並通過客戶驗證',''],
+['tw','4903','聯光通','上櫃','pas','光纖、規劃 MPO／FAU','取得 Fujikura 技術授權，規劃在台自產光纖並建 MPO、FAU 新廠；營收主力已轉向儲能與工程',''],
+['tw','3714','富采','上市','led','InP 磊晶、VCSEL、CW-DFB、Micro LED','LED 磊晶大廠跨入光通訊，與友達、鼎元合作 Micro LED CPO 方案',''],
+['tw','2426','鼎元','上市','led','光接收器 PD','光通訊業務第 2 季起放量，與友達、富采整合資源',''],
+['tw','3019','亞光','上市','led','奈米壓印超穎透鏡','開發 CPO 用透鏡陣列加稜鏡一體化元件，規劃年底送樣',''],
+['tw','6668','中揚光','上市','led','模造玻璃光纖耦合鏡頭','已小量送樣美國通訊大廠，順利的話明年下半年量產',''],
+['tw','3504','揚明光','上市','led','FAU 元件（對接 MT 插芯）','CPO 元件已完成第一階段送樣',''],
+['tw','6915','美強光','興櫃','led','光學鏡頭','未見 CPO 產品，上半年營收年減近五成（題材）',''],
+['tw','6787','晶瑞光','興櫃','led','光學元件、無人機鏡頭','主軸是無人機 AI 視覺與算力出租，未見 CPO 產品（題材）',''],
+['tw','6559','研晶','興櫃','led','UV／IR 不可見光 LED','LED 封裝廠，未見 CPO 產品（題材）',''],
 // 日本
 ['jp','6503','三菱電機','東證','src','200G EML、PIN-PD','高速光元件量產與送樣','https://www.mitsubishielectric.com'],
 ['jp','5802','住友電工','東證','src','InP 基板、雷射、光纖陣列','開發 CPO 用光纖陣列與外部光源，並供應聯亞 InP 基板','https://sumitomoelectric.com'],
@@ -258,7 +273,7 @@ const chart=r=>{if(r.m==='tw')return['https://www.wantgoo.com/stock/'+r.code+'/t
  const s=r.m==='jp'?r.code+'.T':r.m==='kr'?r.code+(r.ex==='KOSDAQ'?'.KQ':'.KS'):r.code;return['https://finance.yahoo.com/quote/'+s,'Yahoo Finance 走勢']};
 document.getElementById('chain').innerHTML=Object.values(C).map(v=>`<div style="--c:${v[1]}"><b>${v[0]}</b><span>${v[2]}</span></div>`).join('');
 let fm='all',fc='all',q='',sk='',sd=1;
-const order={tw:0,jp:1,kr:2,us:3,cn:4},corder={src:0,eng:1,pas:2,mod:3,sys:4,eq:5};
+const order={tw:0,jp:1,kr:2,us:3,cn:4},corder={src:0,eng:1,pas:2,mod:3,sys:4,eq:5,led:6};
 function draw(){
  let L=R.filter(r=>(fm==='all'||r.m===fm)&&(fc==='all'||r.c===fc)&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
  if(sk)L.sort((a,b)=>{let x=a[sk],y=b[sk];if(sk==='m'){x=order[x];y=order[y]}if(sk==='c'){x=corder[x];y=corder[y]}return(x>y?1:x<y?-1:0)*sd});
