@@ -36,6 +36,8 @@ h2{font-size:20px;margin:30px 0 12px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 th{position:sticky;top:var(--ctlh,58px);background:#0a0a0a;z-index:4;text-align:left;font-weight:700;color:#cfcfcf;padding:9px 8px;border-bottom:1px solid #333;white-space:nowrap;cursor:pointer;user-select:none}
 th[data-k="note"]{cursor:default}
+#etft th{position:static;cursor:default}
+.scroll{overflow-x:auto}
 td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:hover td{background:#0b0b0b}
 .mk{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:4px;color:#000}
@@ -106,6 +108,12 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <tbody id="tb"></tbody>
 </table>
 </div>
+<h2 id="etf">相關 ETF</h2>
+<p class="sub">目前沒有只追蹤台股光通訊的 ETF，日本也沒有找到；以下是各地掛牌、光通訊或 CPO 權重較高的 ETF。主動型 ETF 持股會變動，權重以各基金最新公告為準。</p>
+<div class="scroll"><table id="etft">
+<thead><tr><th>市場</th><th>代號</th><th>名稱</th><th>交易所</th><th>投資方向</th><th>重點</th></tr></thead>
+<tbody id="eb"></tbody>
+</table></div>
 <footer>台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，陸股（含港股）代號連到東方財富，公司名連到官網（查不到官網者不加連結）。興櫃股票無漲跌幅限制、成交量小，股價波動大。不少公司的 CPO 產品仍在研發、送樣或驗證階段，尚未貢獻明顯營收，請以各公司最新法說與公告為準。資料取自 2026 年新聞與法人報告，不含即時股價，僅供研究參考，不構成投資建議。</footer>
 </div>
 
@@ -225,6 +233,24 @@ const D=[
 const K=['m','code','name','ex','c','prod','note','url'];
 const R=D.map(a=>Object.fromEntries(K.map((k,i)=>[k,a[i]])));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const E=[
+['tw','00877','復華中國5G','台灣','陸股 5G 通訊','台灣掛牌陸股 ETF 中光通訊權重最高，中際旭創約 11%'],
+['tw','00639','富邦深證100','台灣','深交所前 100 大','中際旭創約 10.6%，另含新易盛等'],
+['tw','006207','復華滬深300','台灣','滬深 300','中際旭創約 5%，光通訊占比較低'],
+['us','LAZR','Tema Photonics & Optical','NYSE Arca','全球光子與光學（主動）','前幾大持股含 AXT、聯亞'],
+['us','LYTE','Roundhill Photonics & Optics','Cboe BZX','全球光模組、矽光子、雷射（主動）','2026 年 8 月 6 日掛牌'],
+['us','LUMA','KraneShares Photonic and Optical','NYSE Arca','全球光互連，含未上市公司','2026 年 7 月 15 日成立，費用率 1%'],
+['us','FOTO','Tuttle Capital Pure Play Photonics','NYSE Arca','純光子公司（主動）','持股須有五成以上營收來自光子，排除輝達、博通、台積電；規模很小'],
+['kr','0173Y0','KODEX 美國AI光通訊網路','KOSPI','美股光通訊','以 Lumentum、Coherent 為核心，3 月 31 日上市，費用率 0.55%'],
+['kr','0219B0','KoAct 光通訊&衛星網路主動','KOSPI','韓股光通訊與低軌衛星（主動）','7 月 14 日上市，含 CPO 相關韓股'],
+['hk','2811','惠理光通訊主動型 ETF','港交所','全球光通訊產業鏈（主動）','9 月 25 日上市，亞洲首檔光通訊主動 ETF'],
+['cn','159583','通信ETF富國','深交所','中證通信設備指數','光模組（CPO）相關權重逾 56%，前三大為新易盛、中際旭創、天孚通信'],
+['cn','515880','通信ETF國泰','上交所','中證全指通信設備','規模最大的通信 ETF，光模組權重逾 45%'],
+['cn','515050','5G通信ETF華夏','上交所','中證 5G 通信主題','光模組、光晶片、光纖都有'],
+];
+const EM={tw:['台灣','var(--tw)'],us:['美國','var(--us)'],kr:['韓國','var(--kr)'],hk:['港股','var(--cn)'],cn:['陸股','var(--cn)']};
+const eurl=e=>{const[m,c]=e;if(m==='tw')return'https://www.wantgoo.com/stock/etf/'+c+'/technical-chart';if(m==='us')return'https://finance.yahoo.com/quote/'+c;if(m==='kr')return'https://finance.naver.com/item/main.naver?code='+c;if(m==='hk')return'https://quote.eastmoney.com/hk/0'+c+'.html';return'https://quote.eastmoney.com/'+(c[0]==='5'?'sh':'sz')+c+'.html'};
+document.getElementById('eb').innerHTML=E.map(e=>`<tr><td data-l="市場"><span class="mk" style="background:${EM[e[0]][1]}">${EM[e[0]][0]}</span></td><td data-l="代號" class="code"><a href="${eurl(e)}" target="_blank" rel="noopener" title="走勢">${esc(e[1])}</a></td><td data-l="名稱">${esc(e[2])}</td><td data-l="交易所" class="ex">${esc(e[3])}</td><td data-l="投資方向">${esc(e[4])}</td><td data-l="重點" class="note">${esc(e[5])}</td></tr>`).join('');
 const chart=r=>{if(r.m==='tw')return['https://www.wantgoo.com/stock/'+r.code+'/technical-chart','玩股網技術線圖'];
 
  if(r.ex==='港股')return['https://quote.eastmoney.com/hk/0'+r.code+'.html','東方財富走勢'];
