@@ -128,6 +128,14 @@ td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-l
 </div>
 </div></section>
 
+<section class="band" style="padding-top:0" id="asia"><div class="wrap">
+<h2>日股、陸股、韓股：亞洲的 PQC 與資安概念股</h2>
+<p class="mute" style="margin:0;max-width:68ch">12 月美國 NSA 示警後，日、陸、韓 PQC 概念股同步急漲。三地共同點：政府都訂了 2035 年前後完成遷移的時程，但多數公司 PQC 營收仍極小。陸股另走國密標準，2028 年國密抗量子標準落地前，多屬預研與試點。</p>
+<div class="bar" id="asc"></div>
+<table class="stack" style="margin-top:12px"><thead><tr><th>市場</th><th>公司</th><th>類別</th><th>PQC 實證</th><th>布局</th><th>觀察重點</th></tr></thead><tbody id="astb"></tbody></table>
+<p class="mute" style="font-size:13px;margin-top:12px">日股代號為東證、陸股為滬深（6 開頭上交所、0／3 開頭深交所）、韓股為 KOSPI／KOSDAQ。未上市的韓國 Penta Security、韓國量子計算（Korea Quantum Computing）未列入。</p>
+</div></section>
+
 <section class="band" style="padding-top:0" id="etf"><div class="wrap">
 <h2>資安 ETF：不想挑個股的做法</h2>
 <p class="mute" style="margin:0;max-width:68ch">台股只有一檔純資安 ETF：00875，而且持有的是全球資安公司，不是本頁的台股。美股選擇較多。目前沒有任何 ETF 專門投資 PQC，想押後量子題材仍得靠個股。</p>
@@ -417,6 +425,38 @@ const ID=[
 ];
 document.getElementById('idtb').innerHTML=ID.map(r=>`<tr><td style="white-space:nowrap;color:var(--warm)">${esc(r[0])}</td><td class="c"><b>${nm(r[1],r[2])}</b>${cd(r[1])}</td><td>${esc(r[3])}</td><td class="mute">${esc(r[4])}</td></tr>`).join('');
 
+const AS=[
+ ['日股','4498','サイバートラスト Cybertrust','憑證／PKI',2,'發行 PQC 對應樣本憑證，推鍵管理服務 Cybertrust KMS 因應遷移','12/4 漲停；憑證商受惠演算法換代'],
+ ['日股','3788','GMO グローバルサイン HD','憑證／PKI',2,'電子認證局大廠，2025 年起發行採 NIST 標準演算法的 PQC 測試憑證','全球憑證業務，PQC 正式憑證時程看 CA/B 論壇'],
+ ['日股','3040','ソリトンシステムズ Soliton','認證／資安',1,'國產認證與資安大廠，中期計畫把 PQC 早期因應列為成長機會','PQC 為規劃，尚未見產品營收'],
+ ['日股','4493','サイバーセキュリティクラウド','雲端 WAF',1,'2026/8 啟動雲端 WAF「攻擊遮斷くん」PQC 對應技術驗證','驗證階段'],
+ ['日股','4395','アクリート Accrete','PQC 裝置代理',2,'透過合資公司在日本獨家銷售符合美國 NSA 標準的 PQC 裝置，與 SKY Perfect JSAT 做衛星通訊實證','12/3–4 連兩天漲停，小型股波動大'],
+ ['日股','4288','アズジェント Asgent','代理',1,'日本代理 Check Point，R82 版本已支援 PQC','類似台股創泓；市值小'],
+ ['日股','3858','ユビキタスAI','嵌入式軟體',1,'嵌入式安全軟體，被歸入 PQC 題材','12 月連日漲停，PQC 營收貢獻需看公司揭露'],
+ ['日股','338A','ZenmuTech','秘密分散',1,'秘密分散技術 ZENMU-AONT 讓資料不靠金鑰也能無意義化，與 PQC 不同路線','量子時代資料保護題材'],
+ ['日股','4704','トレンドマイクロ 趨勢科技','資安大廠',1,'全球端點與雲端資安大廠，00875 成分股','PQC 營收未單獨揭露'],
+ ['日股','6701','NEC','QKD／PQC',2,'日本少數 QKD 設備商（BB84 與 CV-QKD 兩種），同時布局 PQC','綜合電機大廠，量子安全占比小'],
+ ['陸股','688489','三未信安','密碼晶片／HSM',3,'從密碼晶片、板卡、整機到系統的全系列抗量子產品；取得 FIPS 140-3，模組原生完成 NIST 全套 PQC 演算法驗證','前三季 PQC 營收僅百萬人民幣級；12 月股價數日翻倍'],
+ ['陸股','603232','格尔软件','PKI／遷移',2,'與國泰海通、海光推出抗量子平滑遷移方案，已在國泰海通網上交易系統完成生產級部署','公司稱 PQC 業務仍在推廣初期、收入占比極小'],
+ ['陸股','003029','吉大正元','PKI／身分認證',2,'推進抗量子密碼遷移研究，從演算法到應用全棧布局','12 月連板，已發表全系列 PQC 產品'],
+ ['陸股','688027','国盾量子','QKD／PQC',2,'量子保密通訊龍頭，完整產業鏈支撐後量子密碼商業化','QKD 為主，PQC 為延伸'],
+ ['陸股','002268','电科网安','密碼／資安',1,'中國電科旗下密碼與資安國家隊，被列為 PQC 布局公司','12 月數日股價翻倍'],
+ ['陸股','002212','天融信','防火牆',1,'防火牆與資安大廠，被列為 PQC 布局公司','PQC 進度未細揭露'],
+ ['陸股','688262','国芯科技','密碼晶片',2,'抗量子密碼晶片、抗量子車用 AI MCU 送樣中，抗量子金融 POS 晶片與密碼卡推廣初期','PQC 晶片收入不到營收 1%'],
+ ['陸股','300579','数字认证','憑證／PKI',1,'電子認證服務，隨 PQC 概念上漲','PQC 營收未揭露'],
+ ['陸股','600198','大唐电信','密碼晶片',0,'市場炒作抗量子晶片','公司公告抗量子密碼晶片仍在預研、尚未產品化'],
+ ['陸股','688030','山石网科','防火牆',0,'防火牆廠，被歸入 PQC 題材','公司表示 PQC 產品尚未形成收入'],
+ ['韓股','456010','ICTK 아이씨티케이','PUF／PQC 晶片',3,'保安晶片 G5N、G5Q 與 qTrustNet、PQC KMS、CA 已導入 ML-KEM、ML-DSA；以自家 VIA PUF 當根金鑰保護 PQC 私鑰','主導韓國 70 億韓元量子整合保安晶片國家計畫（KT 為需求方）；韓版力旺＋熵碼'],
+ ['韓股','203650','드림시큐리티 DreamSecurity','PKI／認證',2,'Magic MFA 演進至 PQC 與無密碼；獲選國產量子技術補助供應商','韓國 PQC 試點遷移參與者'],
+ ['韓股','053800','안랩 AhnLab','資安大廠',0,'韓國最大資安軟體公司','PQC 布局未見具體產品'],
+ ['韓股','017670','SK텔레콤 SK Telecom','電信／QKD',1,'持有量子密碼公司 IDQ 股權，推 QKD 與 PQC 網路','電信本業為主'],
+ ['韓股','005930','삼성전자 三星電子','安全晶片',2,'推出內建 PQC 的安全元件晶片','占營收微乎其微，股價看記憶體']
+];
+let ac='全部';
+const ACS=['全部','日股','陸股','韓股'];
+function drawAs(){document.getElementById('asc').innerHTML=ACS.map(c=>`<button data-a="${c}" aria-pressed="${c===ac}">${c}</button>`).join('');document.getElementById('astb').innerHTML=AS.filter(r=>ac==='全部'||r[0]===ac).map(r=>`<tr><td style="white-space:nowrap;color:var(--warm)">${esc(r[0])}</td><td class="c"><b>${esc(r[2])}</b><span class="n">${esc(r[1])}</span></td><td style="white-space:nowrap">${esc(r[3])}</td><td>${dots(r[4])}</td><td>${esc(r[5])}</td><td class="mute">${esc(r[6])}</td></tr>`).join('');}
+document.getElementById('asc').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;ac=b.dataset.a;drawAs();});
+drawAs();
 const HW=[
  ['安全 IP／PUF','3529','力旺','子公司熄碼 PUFrt 信任根、PUFhsm、PUFPQC 矽智財','有：FIPS 203／204／205、SP 800-208'],
  ['安全 IP／PUF','6533','晶心科','RISC-V CPU 核心，用在振生後量子安全晶片','間接'],
