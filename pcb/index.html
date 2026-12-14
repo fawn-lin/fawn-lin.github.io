@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>台日韓美 PCB 概念股</title>
-<meta name="claude:search" content="黑底網頁，整理台灣、日本、韓國、美國的 PCB 印刷電路板產業鏈概念股：銅箔基板 CCL、玻纖布銅箔樹脂材料、PCB 板廠、IC 載板 ABF、設備耗材化學。可依市場與類別篩選、搜尋、點欄位排序，代號連到技術線圖，公司名連到官網。">
+<title>台日韓美陸 PCB 概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台灣、中國、日本、韓國、美國的 PCB 印刷電路板產業鏈概念股：銅箔基板 CCL、玻纖布銅箔樹脂材料、PCB 板廠、IC 載板 ABF、設備耗材化學。可依市場與類別篩選、搜尋、點欄位排序，代號連到技術線圖，公司名連到官網。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#000;--ink:#ececec;--dim:#9a9a9a;--line:#262626;--card:#0d0d0d;--acc:#35e0a1;--tw:#4ea3ff;--jp:#ff5d6c;--kr:#ffc23d;--us:#b98bff}
+:root{color-scheme:dark;--bg:#000;--ink:#ececec;--dim:#9a9a9a;--line:#262626;--card:#0d0d0d;--acc:#35e0a1;--tw:#4ea3ff;--jp:#ff5d6c;--kr:#ffc23d;--us:#b98bff;--cn:#ff8a3d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
@@ -55,7 +55,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <body>
 <div class="wrap">
 <header>
-<h1>台日韓美 PCB 概念股</h1>
+<h1>台日韓美陸 PCB 概念股</h1>
 <p class="sub">依產業鏈分五類：銅箔基板 CCL、上游材料（玻纖布・銅箔・樹脂）、PCB 板廠、IC 載板、設備耗材與化學。AI 伺服器與 800G／1.6T 交換器推動層數、材料等級與載板面積同步升級，是這一輪的主線。資料整理日 2026-12-14。</p>
 <div class="chain" id="chain"></div>
 </header>
@@ -65,7 +65,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <div><b>CCL 缺貨：</b>台光電、台燿擴產速度跟不上 PCB 擴產，法人預期 CCL 持續短缺、價格續漲；韓國斗山供應輝達 compute tray 的 CCL，廠房稼動率已破 100%。</div>
 <div><b>玻纖布卡關：</b>日東紡掌握約九成的高階 Low-CTE／Low-Loss 玻纖布，新產能要到 2027 下半年才大量開出，台玻、富喬、建榮、南亞被視為替代來源。</div>
 <div><b>ABF 載板：</b>法人預估 ABF 連三年供不應求，2027 年再漲 15～20%；Ibiden 宣布約 2 兆日圓的長期擴產，韓國七家中型載板廠今年合計投資約 2.8 兆韓元。</div>
-<div><b>鑽孔成瓶頸：</b>AI 板層數多、板材硬，鑽針消耗量翻 4～5 倍，背鑽精度要求也變高；鑽針（尖點、凱崴、Union Tool）、鑽孔機（大量、東台）、墊板（鉅橡）同步吃緊。</div>
+<div><b>鑽孔成瓶頸：</b>AI 板層數多、板材硬，鑽針消耗量翻 4～5 倍，背鑽精度要求也變高；鑽針（尖點、凱崴、Union Tool）、鑽孔機（大量、東台、達航、大族數控）、墊板（鉅橡）同步吃緊。</div>
 <div><b>設備交期拉長：</b>台灣 PCB 設備上半年產值年增近 28%，部分關鍵設備交期長達 30 個月；大量的背鑽機、群翊的壓膜塗佈設備訂單都看到 2027～2028 年。</div>
 </div>
 
@@ -78,6 +78,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <div class="ctl" id="ctl">
 <button class="chip" data-g="m" data-v="all" aria-pressed="true">全部市場</button>
 <button class="chip" data-g="m" data-v="tw" aria-pressed="false">台灣</button>
+<button class="chip" data-g="m" data-v="cn" aria-pressed="false">中國</button>
 <button class="chip" data-g="m" data-v="jp" aria-pressed="false">日本</button>
 <button class="chip" data-g="m" data-v="kr" aria-pressed="false">韓國</button>
 <button class="chip" data-g="m" data-v="us" aria-pressed="false">美國</button>
@@ -107,11 +108,11 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <tbody id="tb"></tbody>
 </table>
 </div>
-<footer>興櫃股票成交量小、價格波動大，且興櫃名單變動快，仍請以櫃買中心公告為準。亞智科技預計 2027 年 6 月登錄興櫃，尚未列入。台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，公司名連到官網（查不到官網者不加連結）。新光電氣（6967）已於 2025 年 6 月被 JIC 收購下市，未列入。資料取自 2026 年新聞與法人報告，不含即時股價，僅供研究參考，不構成投資建議。</footer>
+<footer>陸股為 A 股，可用陸股通或複委託交易，代號連到 Yahoo Finance。勝宏科技、大族數控另有港股掛牌。興櫃股票成交量小、價格波動大，且興櫃名單變動快，仍請以櫃買中心公告為準。亞智科技預計 2027 年 6 月登錄興櫃，尚未列入。台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，公司名連到官網（查不到官網者不加連結）。新光電氣（6967）已於 2025 年 6 月被 JIC 收購下市，未列入。資料取自 2026 年新聞與法人報告，不含即時股價，僅供研究參考，不構成投資建議。</footer>
 </div>
 
 <script>
-const M={tw:['台灣','var(--tw)'],jp:['日本','var(--jp)'],kr:['韓國','var(--kr)'],us:['美國','var(--us)']};
+const M={tw:['台灣','var(--tw)'],cn:['中國','var(--cn)'],jp:['日本','var(--jp)'],kr:['韓國','var(--kr)'],us:['美國','var(--us)']};
 const C={ccl:['CCL 銅箔基板','#35e0a1','台光電、台燿、斗山'],mat:['玻纖布・銅箔・樹脂','#ff9f43','日東紡、味之素 ABF'],pcb:['PCB 板廠','#4ea3ff','金像電、TTM、Meiko'],sub:['IC 載板','#ff6fb1','欣興、Ibiden、三星電機'],eq:['設備・耗材・化學','#c9c9c9','大量、尖點、MKS']};
 const D=[
 // 台灣
@@ -143,6 +144,7 @@ const D=[
 ['tw','8021','尖點','上市','eq','PCB 鑽針','AI 板更厚更硬，一支鑽針可打的孔數從約 3,000 孔降到 600 孔；台灣市占過半，泰國廠擴產','https://www.topoint.com.tw'],
 ['tw','5498','凱崴','上櫃','eq','鑽針、雷射／機械鑽孔代工','鑽針供不應求又遇鎢價高漲；擴產目標 2027 年鑽針月產能 4,000 萬支',''],
 ['tw','4526','東台','上市','eq','CCD 高精度 PCB 鑽孔機','工具機廠轉型，電子與半導體業務占比升到約四成；部分 PCB 鑽孔機訂單看到 2028 年上半年，但上半年仍每股虧損 1.02 元','https://www.tongtai.com.tw'],
+['tw','4577','達航科技','上櫃','eq','雷射／機械鑽孔機、鑽孔代工、高速主軸','台灣最大雷射加工服務商；2026 前三季營收年增近五成並由虧轉盈，目標 2027 年載板業務占營收逾 75%',''],
 ['tw','8074','鉅橡','上櫃','eq','鑽孔墊板、蓋板','PCB／載板鑽孔墊板龍頭，多家 ABF 載板廠的唯一墊板供應商；新產線延到 2027 年第一季試車','https://www.aurona.com.tw'],
 ['tw','6664','群翊','上市','eq','壓膜、塗佈、烘烤設備','訂單看到 2028 年，楊梅新廠 2027 年 1 月動工、2028 年底投產',''],
 ['tw','2467','志聖','上市','eq','壓膜、烘烤、先進封裝設備','PCB 與先進封裝設備，產能滿載','https://www.csun.com.tw'],
@@ -150,9 +152,30 @@ const D=[
 ['tw','3563','牧德','上市','eq','PCB／載板 AOI','PCB 與載板光學檢測設備','https://www.machvision.com.tw'],
 ['tw','6438','迅得','上市','eq','PCB 自動化設備','PCB 廠自動化搬運，產能滿載',''],
 ['tw','3485','敍豐','上櫃','eq','ABF 載板濕製程設備','2026 年 5 月由興櫃轉上櫃；九成營收來自載板廠，訂單看到 2027 年',''],
+['tw','3585','聯致','興櫃','ccl','CCL、PP、壓合代工、PCB 化學品','欣興持股 24.35% 的轉投資；營收仍以傳統 PCB 材料為主，正布局面板級封裝材料，2025 上半年仍虧損',''],
 ['tw','7932','昱鐳應材','興櫃','mat','高階 CCL 樹脂（mPPO）','2026 年 8 月 28 日登錄興櫃；第一大客戶台光電占營收約九成，M7 樹脂已量產',''],
 ['tw','7763','崇舜','興櫃','mat','BMI 樹脂用胺類固化劑','證交所已核准上市，預計今年底至明年初掛牌；高頻高速 CCL 的上游原料','https://www.johnson-fine.com'],
 ['tw','3644','凌嘉科','興櫃','eq','真空濺鍍、電漿蝕刻設備','2026 年 6 月 15 日登錄興櫃；主力是 EMI 屏蔽濺鍍，並延伸到先進載板與高階 PCB',''],
+// 中國（陸股）
+['cn','300476','勝宏科技','深交所','pcb','AI 伺服器板、高階 HDI','輝達運算托盤 PCB 主要供應商；高多層、高階 HDI 訂單排到 2028 年',''],
+['cn','002463','滬電股份','深交所','pcb','交換器板、伺服器板','輝達交換器托盤 PCB 主供；2026 年第一季淨利預增約 55～65%',''],
+['cn','002916','深南電路','深交所','sub','PCB、IC 載板、封裝','內資 PCB 龍頭；2025 年營收 236 億人民幣，淨利年增 73%',''],
+['cn','002938','鵬鼎控股','深交所','pcb','軟板、HDI、AI 伺服器板','連續九年全球最大 PCB 廠；19 座廠房在建，高階產能 2027 年起陸續投產',''],
+['cn','001389','廣合科技','深交所','pcb','伺服器 CPU 主板 PCB','全球伺服器 CPU 主板 PCB 第三；2026 上半年營收年增約 81%',''],
+['cn','603228','景旺電子','上交所','pcb','車用 PCB、光模組板','全球最大車用 PCB 廠，切入 800G／1.6T 光模組板',''],
+['cn','688183','生益電子','上交所','pcb','伺服器、通訊 PCB','生益科技旗下 PCB 廠',''],
+['cn','002384','東山精密','深交所','pcb','軟板 FPC','大型軟板廠',''],
+['cn','002579','中京電子','深交所','pcb','HDI、軟硬結合板','2026 年 11 月股價走出五連板',''],
+['cn','002436','興森科技','深交所','sub','IC 載板、樣板','布局 ABF／BT 載板',''],
+['cn','600183','生益科技','上交所','ccl','CCL','陸系 CCL 龍頭；與台光電同為輝達交換器托盤 CCL 供應商',''],
+['cn','603186','華正新材','上交所','ccl','CCL','高速 CCL 廠',''],
+['cn','688519','南亞新材','上交所','ccl','CCL','高速 CCL 廠',''],
+['cn','002080','中材科技','深交所','mat','玻纖、電子布','旗下泰山玻纖生產電子級玻纖布',''],
+['cn','603256','宏和科技','上交所','mat','電子級玻纖布','極薄、低介電電子布',''],
+['cn','301217','銅冠銅箔','深交所','mat','電解銅箔（HVLP）','高階 PCB 銅箔',''],
+['cn','301511','德福科技','深交所','mat','電解銅箔','電路與鋰電銅箔',''],
+['cn','301200','大族數控','深交所','eq','PCB 鑽孔機、背鑽機','陸系 PCB 鑽孔設備龍頭，與大量競爭背鑽機',''],
+['cn','301377','鼎泰高科','深交所','eq','PCB 鑽針','全球主要鑽針廠，2025 年股價漲約十倍',''],
 // 日本
 ['jp','4062','Ibiden 揖斐電','東證 Prime','sub','AI GPU／CPU IC 載板','今年度純益預估二度上修至 890 億日圓；宣布約 2 兆日圓長期擴產','https://www.ibiden.com'],
 ['jp','7911','TOPPAN','東證 Prime','sub','FC-BGA 載板','印刷集團旗下的高階載板事業','https://www.holdings.toppan.com'],
@@ -191,15 +214,15 @@ const D=[
 ['us','ESI','Element Solutions','NYSE','eq','MacDermid Alpha 化學','PCB 製程化學與焊材','https://www.elementsolutions.com'],
 ['us','KLAC','KLA','NASDAQ','eq','Orbotech PCB AOI／直描','PCB 與載板檢測、直接成像','https://www.kla.com']
 ];
-const DR=new Set(['tw3167','tw8021','tw5498','tw4526','tw8074','jp6278','usMKSI']);
+const DR=new Set(['tw3167','tw8021','tw5498','tw4526','tw8074','jp6278','usMKSI','tw4577','cn301200','cn301377']);
 const K=['m','code','name','ex','c','prod','note','url'];
 const R=D.map(a=>Object.fromEntries(K.map((k,i)=>[k,a[i]])));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const chart=r=>{if(r.m==='tw')return['https://www.wantgoo.com/stock/'+r.code+'/technical-chart','玩股網技術線圖'];
- const s=r.m==='jp'?r.code+'.T':r.m==='kr'?r.code+(r.ex==='KOSDAQ'?'.KQ':'.KS'):r.code;return['https://finance.yahoo.com/quote/'+s,'Yahoo Finance 走勢']};
+ const s=r.m==='cn'?r.code+(r.ex==='上交所'?'.SS':'.SZ'):r.m==='jp'?r.code+'.T':r.m==='kr'?r.code+(r.ex==='KOSDAQ'?'.KQ':'.KS'):r.code;return['https://finance.yahoo.com/quote/'+s,'Yahoo Finance 走勢']};
 document.getElementById('chain').innerHTML=Object.values(C).map(v=>`<div style="--c:${v[1]}"><b>${v[0]}</b><span>${v[2]}</span></div>`).join('');
 let fm='all',fc='all',q='',sk='',sd=1;
-const order={tw:0,jp:1,kr:2,us:3},corder={ccl:0,mat:1,pcb:2,sub:3,eq:4};
+const order={tw:0,cn:1,jp:2,kr:3,us:4},corder={ccl:0,mat:1,pcb:2,sub:3,eq:4};
 function draw(){
  let L=R.filter(r=>(fm==='all'||(fm==='emg'?r.ex==='興櫃':r.m===fm))&&(fc==='all'||(fc==='drill'?DR.has(r.m+r.code):r.c===fc))&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
  if(sk)L.sort((a,b)=>{let x=a[sk],y=b[sk];if(sk==='m'){x=order[x];y=order[y]}if(sk==='c'){x=corder[x];y=corder[y]}return(x>y?1:x<y?-1:0)*sd});
