@@ -65,6 +65,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <div><b>CCL 缺貨：</b>台光電、台燿擴產速度跟不上 PCB 擴產，法人預期 CCL 持續短缺、價格續漲；韓國斗山供應輝達 compute tray 的 CCL，廠房稼動率已破 100%。</div>
 <div><b>玻纖布卡關：</b>日東紡掌握約九成的高階 Low-CTE／Low-Loss 玻纖布，新產能要到 2027 下半年才大量開出，台玻、富喬、建榮、南亞被視為替代來源。</div>
 <div><b>ABF 載板：</b>法人預估 ABF 連三年供不應求，2027 年再漲 15～20%；Ibiden 宣布約 2 兆日圓的長期擴產，韓國七家中型載板廠今年合計投資約 2.8 兆韓元。</div>
+<div><b>鑽孔成瓶頸：</b>AI 板層數多、板材硬，鑽針消耗量翻 4～5 倍，背鑽精度要求也變高；鑽針（尖點、凱崴、Union Tool）、鑽孔機（大量、東台）、墊板（鉅橡）同步吃緊。</div>
 <div><b>設備交期拉長：</b>台灣 PCB 設備上半年產值年增近 28%，部分關鍵設備交期長達 30 個月；大量的背鑽機、群翊的壓膜塗佈設備訂單都看到 2027～2028 年。</div>
 </div>
 
@@ -88,6 +89,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <button class="chip" data-g="c" data-v="pcb" aria-pressed="false">PCB 板廠</button>
 <button class="chip" data-g="c" data-v="sub" aria-pressed="false">IC 載板</button>
 <button class="chip" data-g="c" data-v="eq" aria-pressed="false">設備・耗材・化學</button>
+<button class="chip" data-g="c" data-v="drill" aria-pressed="false">⚙ 鑽孔相關</button>
 <input id="q" type="search" placeholder="搜尋代號、公司、產品…" aria-label="搜尋">
 <span id="cnt"></span>
 </div>
@@ -138,8 +140,10 @@ const D=[
 ['tw','3189','景碩','上市','sub','ABF／BT 載板','純載板廠，2026 年資本支出 235 億元','https://www.kinsus.com.tw'],
 ['tw','7795','長廣','上市','eq','ABF 真空壓膜機','長興分割出的設備廠；下半年出貨為上半年數倍、全產品漲價約 20%',''],
 ['tw','3167','大量','上市','eq','CCD 背鑽機、內層量測','在手訂單逾 75 億元，月產能 2027 年朝 500 台以上；TM4 量測機具獨家地位',''],
-['tw','8021','尖點','上市','eq','PCB 鑽針','AI 板鑽針消耗量大增，台灣市占過半，泰國廠擴產','https://www.topoint.com.tw'],
-['tw','5498','凱崴','上櫃','eq','鑽針、鑽孔代工','法人點名的鑽針受惠股',''],
+['tw','8021','尖點','上市','eq','PCB 鑽針','AI 板更厚更硬，一支鑽針可打的孔數從約 3,000 孔降到 600 孔；台灣市占過半，泰國廠擴產','https://www.topoint.com.tw'],
+['tw','5498','凱崴','上櫃','eq','鑽針、雷射／機械鑽孔代工','鑽針供不應求又遇鎢價高漲；擴產目標 2027 年鑽針月產能 4,000 萬支',''],
+['tw','4526','東台','上市','eq','CCD 高精度 PCB 鑽孔機','工具機廠轉型，電子與半導體業務占比升到約四成；部分 PCB 鑽孔機訂單看到 2028 年上半年，但上半年仍每股虧損 1.02 元','https://www.tongtai.com.tw'],
+['tw','8074','鉅橡','上櫃','eq','鑽孔墊板、蓋板','PCB／載板鑽孔墊板龍頭，多家 ABF 載板廠的唯一墊板供應商；新產線延到 2027 年第一季試車','https://www.aurona.com.tw'],
 ['tw','6664','群翊','上市','eq','壓膜、塗佈、烘烤設備','訂單看到 2028 年，楊梅新廠 2027 年 1 月動工、2028 年底投產',''],
 ['tw','2467','志聖','上市','eq','壓膜、烘烤、先進封裝設備','PCB 與先進封裝設備，產能滿載','https://www.csun.com.tw'],
 ['tw','6727','亞泰金屬','上櫃','eq','CCL 壓合設備','獲台光電、台燿、聯茂、斗山追單，在手訂單約 150 億元',''],
@@ -187,6 +191,7 @@ const D=[
 ['us','ESI','Element Solutions','NYSE','eq','MacDermid Alpha 化學','PCB 製程化學與焊材','https://www.elementsolutions.com'],
 ['us','KLAC','KLA','NASDAQ','eq','Orbotech PCB AOI／直描','PCB 與載板檢測、直接成像','https://www.kla.com']
 ];
+const DR=new Set(['tw3167','tw8021','tw5498','tw4526','tw8074','jp6278','usMKSI']);
 const K=['m','code','name','ex','c','prod','note','url'];
 const R=D.map(a=>Object.fromEntries(K.map((k,i)=>[k,a[i]])));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -196,7 +201,7 @@ document.getElementById('chain').innerHTML=Object.values(C).map(v=>`<div style="
 let fm='all',fc='all',q='',sk='',sd=1;
 const order={tw:0,jp:1,kr:2,us:3},corder={ccl:0,mat:1,pcb:2,sub:3,eq:4};
 function draw(){
- let L=R.filter(r=>(fm==='all'||(fm==='emg'?r.ex==='興櫃':r.m===fm))&&(fc==='all'||r.c===fc)&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
+ let L=R.filter(r=>(fm==='all'||(fm==='emg'?r.ex==='興櫃':r.m===fm))&&(fc==='all'||(fc==='drill'?DR.has(r.m+r.code):r.c===fc))&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
  if(sk)L.sort((a,b)=>{let x=a[sk],y=b[sk];if(sk==='m'){x=order[x];y=order[y]}if(sk==='c'){x=corder[x];y=corder[y]}return(x>y?1:x<y?-1:0)*sd});
  document.getElementById('tb').innerHTML=L.map(r=>{const [u,t]=chart(r);
   const nm=r.url?`<a href="${r.url}" target="_blank" rel="noopener" title="開啟 ${esc(r.name)} 官網">${esc(r.name)}</a>`:esc(r.name);
