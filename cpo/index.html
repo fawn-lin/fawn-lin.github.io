@@ -106,7 +106,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <tbody id="tb"></tbody>
 </table>
 </div>
-<footer>台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，陸股代號連到東方財富，公司名連到官網（查不到官網者不加連結）。興櫃股票無漲跌幅限制、成交量小，股價波動大。不少公司的 CPO 產品仍在研發、送樣或驗證階段，尚未貢獻明顯營收，請以各公司最新法說與公告為準。資料取自 2026 年新聞與法人報告，不含即時股價，僅供研究參考，不構成投資建議。</footer>
+<footer>台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，陸股（含港股）代號連到東方財富，公司名連到官網（查不到官網者不加連結）。興櫃股票無漲跌幅限制、成交量小，股價波動大。不少公司的 CPO 產品仍在研發、送樣或驗證階段，尚未貢獻明顯營收，請以各公司最新法說與公告為準。資料取自 2026 年新聞與法人報告，不含即時股價，僅供研究參考，不構成投資建議。</footer>
 </div>
 
 <script>
@@ -195,6 +195,7 @@ const D=[
 ['cn','688195','騰景科技','科創板','pas','精密光學元件','光引擎用光學元件',''],
 ['cn','688127','藍特光學','科創板','pas','微透鏡陣列','矽光子 CPO 耦光元件',''],
 ['cn','601869','長飛光纖','滬主板','pas','光纖、保偏光纖','全球光纖龍頭，保偏光纖用於 CPO 外部光源','https://www.yofc.com'],
+['cn','6869','長飛光纖 H 股','港股','pas','光纖、保偏光纖','與 A 股 601869 同一家公司，港股掛牌','https://www.yofc.com'],
 ['cn','600487','亨通光電','滬主板','pas','光纖光纜、MPO','光纖光纜大廠，布局光子整合','https://www.hengtonggroup.com'],
 ['cn','600522','中天科技','滬主板','pas','光纖、MPO 跳線','光纜到連接器垂直整合','https://www.chinaztt.com'],
 ['cn','601138','工業富聯','滬主板','sys','AI 伺服器、交換器代工','鴻海旗下，承接輝達 CPO 交換器組裝','https://www.fii-foxconn.com'],
@@ -225,6 +226,8 @@ const K=['m','code','name','ex','c','prod','note','url'];
 const R=D.map(a=>Object.fromEntries(K.map((k,i)=>[k,a[i]])));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const chart=r=>{if(r.m==='tw')return['https://www.wantgoo.com/stock/'+r.code+'/technical-chart','玩股網技術線圖'];
+
+ if(r.ex==='港股')return['https://quote.eastmoney.com/hk/0'+r.code+'.html','東方財富走勢'];
  if(r.m==='cn')return['https://quote.eastmoney.com/'+(r.ex==='北交所'?'bj':r.code[0]==='6'?'sh':'sz')+r.code+'.html','東方財富走勢'];
  const s=r.m==='jp'?r.code+'.T':r.m==='kr'?r.code+(r.ex==='KOSDAQ'?'.KQ':'.KS'):r.code;return['https://finance.yahoo.com/quote/'+s,'Yahoo Finance 走勢']};
 document.getElementById('chain').innerHTML=Object.values(C).map(v=>`<div style="--c:${v[1]}"><b>${v[0]}</b><span>${v[2]}</span></div>`).join('');
