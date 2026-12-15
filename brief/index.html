@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>財經晨報 2026-12-14</title>
+<title>財經晨報 2026-12-15</title>
 <meta name="claude:search" content="每日財經晨報，給台股投資人的黑底早盤摘要頁。包含美股、VIX 恐慌指數、日韓股、台股大盤與法人、台股個股新聞卡片、國際市場、國際新聞對台股族群影響表與今日行事曆。類似券商盤前早報或財經日報。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,7 @@
 <style>
 /* VOICE work: 券商盤前早報，密而有序
    IDEA 交易室晨會的紙本早報，黑底終端機配色
-   PICTURE 首屏「12/11 全球指數漲跌」發散長條，一眼看出亞洲重挫、美股反彈
+   PICTURE 首屏「12/14 全球指數漲跌」發散長條，一眼看出亞洲收紅、美股科技重挫
    COLOUR 近黑底 #0b0d10、深灰卡 #15181d、上漲紅、下跌綠、琥珀做重點
    TYPE Noto Sans TC 900 標題 + Noto Sans TC 內文
    LAYOUT 桌機：摘要左、全球漲跌圖右；手機：標題、摘要、圖依序堆疊 */
@@ -91,7 +91,7 @@ footer li{margin-bottom:4px;overflow-wrap:anywhere}
 
 <header class="band"><div class="wrap">
 <h1>每日財經晨報</h1>
-<div class="date">2026 年 12 月 14 日（一）台北時間 08:20 整理｜美、歐、日、韓、台、陸港市場最後交易日均為 12/11（五）</div>
+<div class="date">2026 年 12 月 15 日（二）台北時間 08:20 整理｜各市場最後交易日均為 12/14（一）</div>
 <nav>
 <a href="#sum">重點</a><a href="#vix">VIX</a><a href="#us">美股</a><a href="#jk">日韓</a><a href="#tw">台股大盤</a><a href="#news">個股新聞</a><a href="#global">國際市場</a><a href="#link">關聯個股</a><a href="#today">今日關注</a><a href="#src">來源</a>
 </nav>
@@ -102,104 +102,104 @@ footer li{margin-bottom:4px;overflow-wrap:anywhere}
 <div class="card sum">
 <h2>重點摘要</h2>
 <ol>
-<li>上週五（12/11）亞股「黑色星期五」：Fed 升息後 AI 融資疑慮擴散，台股重挫 <b class="dn num">2,065.73 點（-5.31%）</b>，史上第六大跌點，週跌 10.13%；KOSPI 跌 5.36%、日經跌 3.76%。</li>
-<li>美股週五止跌：費半大漲 <b class="up num">4.24%</b>，博通 +8.72%、美光 +6.62%，台積電 ADR +2.07%；但道瓊仍收黑，AI 雲端與伺服器下游（戴爾、CoreWeave）續跌。</li>
-<li>台指期夜盤上漲 <b class="up num">779 點收 37,301</b>，今天台股可望跌深反彈。焦點在 37,000 點能否站穩、台積電與 IC 設計能否帶量承接。</li>
-<li>風險仍在：外資台指期淨空單 96,653 口、新台幣貶至 33.096；本週有 12/16 台指期結算、12/17 央行理監事會、12/17–18 日銀會議。</li>
+<li>美股開高走低：AI 融資疑慮再起，加上一起波及約 80 個美國政府機關的 AI 網攻事件，拖累科技與銀行股。道瓊跌 <b class="dn num">▼ 494 點（-1.01%）</b>，標普失守 7,000 點，費半重挫 <b class="dn num">▼ 3.07%</b>；輝達 -3.07%，回到黃仁勳回任前的價位，台積電 ADR -2.35%。</li>
+<li>台股昨天早盤一度大漲近千點，終場只剩 <b class="up num">▲ 213.78 點（+0.58%）</b>，收 37,028；外資結束連 6 賣，轉買超 249 億，櫃買卻收黑 1.28%，656 家下跌，市場廣度偏弱。</li>
+<li>台指期夜盤跌 <b class="dn num">▼ 474 點收 36,630</b>，今天台股開低的壓力大，焦點在 37,000 點與台積電 2,000 元能否守住。VIX 升到約 24.6，仍在警戒區。</li>
+<li>亮點：甲骨文雲端成長優於預期，盤後上漲；AI 網攻題材帶動資安股；友達賣地給元太，入帳約 17.5 億。本週還有 12/16 台指期結算、12/17 台灣央行理監事會，以及美光財報（台灣 12/18 清晨）。</li>
 </ol>
 </div>
 <div class="card">
-<h2>12/11 全球指數漲跌<small>%</small></h2>
+<h2>12/14 全球指數漲跌<small>%</small></h2>
 <div class="bars" id="bars"></div>
-<div class="cap">左側綠色為下跌、右側紅色為上漲；亞洲收盤在美股反彈之前。</div>
+<div class="cap">左側綠色為下跌、右側紅色為上漲；亞洲收盤在美股下跌之前，夜盤已反映美股跌勢。</div>
 </div>
 </div>
 
 <div class="card vix" id="vix">
 <div>
-<div class="n" style="color:var(--mute);font-size:14px">VIX 恐慌指數｜12/11 收盤</div>
-<div class="vbig num">23.25</div>
-<div class="dn num" style="font-weight:700">▼ 2.98（-11.36%）</div>
+<div class="n" style="color:var(--mute);font-size:14px">VIX 恐慌指數｜12/14 收盤</div>
+<div class="vbig num">24.61</div>
+<div class="up num" style="font-weight:700">▲ 約 1.36（+5.85%）</div>
 </div>
 <div>
 <div style="position:relative">
-<div class="mark" style="left:51.7%">目前 23.25 · 警戒</div>
+<div class="mark" style="left:54.7%">目前 24.61 · 警戒</div>
 <div class="zones">
 <div style="background:#2ecc71">平靜</div><div style="background:#b5d33d">正常</div><div style="background:#f5a623">警戒</div><div style="background:#ff4d4f">恐慌</div>
 </div>
 </div>
 <div class="zl"><span>0</span><span>15</span><span>20</span><span>30　45+</span></div>
-<p style="margin:12px 0 0;font-size:15px">從週四 26.23 明顯回落，但仍在 20–30 警戒區：選擇權市場預期未來一個月波動仍大，反彈期間避險需求未消，追高宜控管部位。</p>
+<p style="margin:12px 0 0;font-size:15px">從上週五 23.25 回升，仍落在 20–30 警戒區：美股跌勢再起，避險需求升溫，短線反彈容易被賣壓打斷。各來源報的收盤值在 24.50–24.91 之間，這裡取 24.61。</p>
 </div>
 </div>
 </div></section>
 
 <section class="band" id="us"><div class="wrap">
-<h2>美股<small>12/11（五）收盤</small></h2>
+<h2>美股<small>12/14（一）收盤</small></h2>
 <div class="grid" id="usg"></div>
 <div class="stocks" id="uss"></div>
 <ul class="news">
-<li><b>Fed 升息 1 碼</b>（週三）至 4.00%–4.25%，並暗示 2027 年可能再升息兩次；理事庫克稱通膨仍高、還需升息兩到三次，華勒也說點陣圖偏鷹。</li>
-<li><b>通膨黏著</b>：11 月 CPI 年增 3.7%，壓抑轉鬆期待。</li>
-<li><b>AI 融資疑慮</b>：英國 AI 雲端業者 Nscale 暫停西維吉尼亞州資料中心施工；IREN -12%、CoreWeave -7%、Nebius -6.6%、戴爾 -8.85%，資金「買上游晶片、賣下游算力」。</li>
-<li><b>油價重挫</b>：美眾院投票限制伊朗戰事、以色列總理更迭，布蘭特原油跌 6%，能源類股 -4.9%；航空股大漲，聯合航空 +10.8%。</li>
-<li>週線：道瓊 -3.5%、標普 -3.2%、那斯達克 -2.5%，道瓊與標普連二週收黑。</li>
+<li><b>AI 融資疑慮</b>：輝達上週在遲交的文件中揭露 AI 融資風險，輝達投資的 Nscale 也因資金問題暫停西維吉尼亞資料中心工程。賣壓在尾盤加重，三大指數開高走低。</li>
+<li><b>AI 網攻</b>：新型態 AI 驅動攻擊利用微軟軟體漏洞，入侵 NASA、能源部等約 80 個聯邦與地方機關，市場擔心金融體系安全。微軟 -2.66%、Meta -4.03%（旗下服務大當機）。</li>
+<li><b>銀行股續弱</b>：標普銀行指數 -2.3%，上週五已進入熊市；摩根大通 -2.91%、美銀 -2.36%、富國 -2.21%。</li>
+<li><b>Fed 偏鷹</b>：Fed 上週升息 1 碼，點陣圖暗示明年再升兩次；聖路易 Fed 總裁穆薩勒姆表示可能還需「再升幾次」。川普在邁阿密 G20 批評 Fed 不降息。</li>
+<li><b>財報</b>：甲骨文雲端成長優於預期，常規盤 +1.46%、盤後再漲約 3–4%；Anthropic 今天（12/15）IPO 閉鎖期到期，約 3 億股可賣出。美光週四公布財報。</li>
 </ul>
 </div></section>
 
 <section class="band" id="jk"><div class="wrap">
 <div class="two">
 <div class="card">
-<h2>日股<small>12/11 收盤</small></h2>
+<h2>日股<small>12/14 收盤</small></h2>
 <div class="grid">
-<div class="tile"><div class="n">日經 225</div><div class="v">57,564.61</div><div class="c dn">▼ 2,249.43（-3.76%）</div></div>
-<div class="tile"><div class="n">東證指數</div><div class="v">3,779.24</div><div class="c dn">▼ 115.37（-2.96%）</div></div>
+<div class="tile"><div class="n">日經 225</div><div class="v">58,683.56</div><div class="c up">▲ +1.94%</div></div>
+<div class="tile"><div class="n">東證指數</div><div class="v">3,815.36</div><div class="c up">▲ +0.96%</div></div>
 </div>
 <ul class="news" style="margin-top:12px">
-<li>AI 與半導體股遭拋售，愛德萬、東京威力科創下跌，33 類股 31 類收黑，日經約兩週來首度跌破 58,000。</li>
-<li>日圓兌美元約 161，處 7 月底以來弱勢區，市場留意官方干預。</li>
-<li>日銀 12/17–18 會議幾近確定升息 1 碼至 1.5%（31 年新高）；今日公布短觀報告。</li>
+<li>半導體股反彈，軟銀集團大漲 5.85% 至 3,512 日圓，鎧俠 +0.80%。</li>
+<li>日銀短觀報告：大型製造業景氣信心升至 1991 年以來最高，支持日銀升息。</li>
+<li>美元兌日圓約 161.4，日圓仍處弱勢區；日銀 12/18 公布利率決策，市場預期升息 1 碼至 1.50%，但富國銀行認為會按兵不動。</li>
 </ul>
 </div>
 <div class="card">
-<h2>韓股<small>12/11 收盤</small></h2>
+<h2>韓股<small>12/14 收盤</small></h2>
 <div class="grid">
-<div class="tile"><div class="n">KOSPI</div><div class="v">5,064.32</div><div class="c dn">▼ 286.77（-5.36%）</div></div>
-<div class="tile"><div class="n">三星電子</div><div class="v">175,900</div><div class="c dn">▼ 5.89%</div></div>
-<div class="tile"><div class="n">SK 海力士</div><div class="v">1,165,000</div><div class="c dn">▼ 8.12%</div></div>
+<div class="tile"><div class="n">KOSPI</div><div class="v">5,131.25</div><div class="c up">▲ +1.32%</div></div>
+<div class="tile"><div class="n">三星電子</div><div class="v">175,500</div><div class="c dn">▼ 0.23%</div></div>
+<div class="tile"><div class="n">SK 海力士</div><div class="v">1,191,000</div><div class="c up">▲ 2.23%</div></div>
 </div>
 <ul class="news" style="margin-top:12px">
-<li>開盤 7 分鐘即觸發賣出 sidecar，外資賣超約 2.69 兆韓元、機構賣超約 0.54 兆，市值前十大全數收黑。</li>
-<li>韓國 12/1–10 半導體出口年增逾兩倍，基本面與股價背離，市場視本週為關鍵。</li>
+<li>上週五重挫 5.36% 後技術性反彈，SK 海力士領漲。</li>
+<li>高盛維持 SK 海力士買進、目標價 200 萬韓元；摩根大通將目標價從 290 萬下修至 195 萬韓元，仍維持加碼。公司約 20 兆韓元的庫藏股計畫接近完成。</li>
 </ul>
 </div>
 </div>
 </div></section>
 
 <section class="band" id="tw"><div class="wrap">
-<h2>台股大盤<small>12/11（五）</small></h2>
+<h2>台股大盤<small>12/14（一）</small></h2>
 <div class="grid">
-<div class="tile"><div class="n">加權指數</div><div class="v">36,814.39</div><div class="c dn">▼ 2,065.73（-5.31%）</div></div>
-<div class="tile"><div class="n">櫃買指數</div><div class="v">290.70</div><div class="c dn">▼ 19.57（-6.31%）</div></div>
-<div class="tile"><div class="n">上市成交值</div><div class="v">5,761.73 億</div><div class="c" style="color:var(--mute)">138 檔跌停</div></div>
-<div class="tile"><div class="n">台指期夜盤（12/12 凌晨）</div><div class="v">37,301</div><div class="c up">▲ 779（+2.13%）</div></div>
+<div class="tile"><div class="n">加權指數</div><div class="v">37,028.17</div><div class="c up">▲ 213.78（+0.58%）</div></div>
+<div class="tile"><div class="n">櫃買指數</div><div class="v">286.98</div><div class="c dn">▼ 3.72（-1.28%）</div></div>
+<div class="tile"><div class="n">上市成交值</div><div class="v">6,153.70 億</div><div class="c" style="color:var(--mute)">上櫃 1,329.66 億</div></div>
+<div class="tile"><div class="n">台指期夜盤（12/15 凌晨）</div><div class="v">36,630</div><div class="c dn">▼ 474（-1.28%）</div></div>
 </div>
 <div class="grid" style="margin-top:12px">
-<div class="tile"><div class="n">三大法人合計</div><div class="v dn">-707.90 億</div></div>
-<div class="tile"><div class="n">外資及陸資</div><div class="v dn">-501.88 億</div><div class="c" style="color:var(--mute)">連 6 賣</div></div>
-<div class="tile"><div class="n">投信</div><div class="v dn">-97.52 億</div></div>
-<div class="tile"><div class="n">自營商</div><div class="v dn">-108.50 億</div></div>
+<div class="tile"><div class="n">三大法人合計（上市）</div><div class="v up">+219.96 億</div></div>
+<div class="tile"><div class="n">外資及陸資</div><div class="v up">+249.07 億</div><div class="c" style="color:var(--mute)">終結連 6 賣</div></div>
+<div class="tile"><div class="n">投信</div><div class="v dn">-30.66 億</div></div>
+<div class="tile"><div class="n">自營商</div><div class="v up">+1.55 億</div></div>
 </div>
-<p class="cap" style="font-size:14px">12 月台指期日盤收 36,554（-2,414），逆價差 260 點；外資期貨淨空單 96,653 口（較前日減 3,348 口）。台積電收 2,010 元（-4.74%），聯發科 3,485 元（-8.17%）、台達電 955 元（-8.61%）。</p>
+<p class="cap" style="font-size:14px">加權指數盤中最高 37,811.58，漲幅回吐近八成；上市 354 家上漲、656 家下跌。櫃買三大法人合計買超 43.60 億（外資 +41.14 億）。台積電收 2,050 元（+1.99%），但 ADR 下跌 2.35%，折合台股約 2,135.71 元。新台幣收 33.04，升 5.6 分。</p>
 </div></section>
 
 <section class="band" id="news"><div class="wrap">
-<h2>台股個股新聞<small>12/11 盤後至今晨</small></h2>
+<h2>台股個股新聞<small>12/14 盤後至今晨</small></h2>
 <div class="cards" id="nc"></div>
 </div></section>
 
 <section class="band" id="global"><div class="wrap">
-<h2>國際市場<small>12/11 收盤</small></h2>
+<h2>國際市場<small>12/14 收盤或今晨最新</small></h2>
 <div class="grid" id="gg"></div>
 </div></section>
 
@@ -214,24 +214,24 @@ footer li{margin-bottom:4px;overflow-wrap:anywhere}
 <section class="band" id="today"><div class="wrap">
 <div class="two">
 <div class="card">
-<h2>今日關注 12/14（一）</h2>
+<h2>今日關注 12/15（二）</h2>
 <ul class="news cal">
-<li><b>日本</b>：日銀短觀報告。</li>
-<li><b>法說會</b>：卜蜂、台榮、茂生農經、駿吉-KY、世豐、輔信、承啟、瑞軒、皇昌、志信、雅茗-KY、正達、致和證、九豪、智基、弘煜科、惠光、矽科宏晟。</li>
-<li><b>除權息</b>：主動摩根台灣鑫收。</li>
-<li><b>處置股</b>：力特（3051）、力旺（3529）今起處置至 12/18。</li>
-<li><b>美股盤後</b>：甲骨文財報（AI 資本支出風向）。</li>
-<li><b>國際</b>：邁阿密 G20 峰會登場。</li>
+<li><b>中國</b>：11 月工業生產、零售銷售、固定資產投資、房價。</li>
+<li><b>歐洲</b>：英國就業數據、德國 12 月 ZEW；歐洲議會預定表決 ECB 新任總裁人選。</li>
+<li><b>美國（約 21:30）</b>：生產者物價指數（PPI）、12 月紐約州製造業指數。</li>
+<li><b>除權息</b>：群聯（8299）、台新永續高息中小、台新美國非投等債。</li>
+<li><b>法說會</b>：天仁、黑松、川寶、國賓、豪展、宏齊、亞弘電、雍智科技、德勝、全達、瑞穎。</li>
+<li><b>處置股</b>：浩鼎（4174）、普鴻（6590）、易威（1799）、偉康科技（6865）今起處置至 12/21。</li>
+<li><b>其他</b>：竹科 46 周年園慶；邁阿密 G20 峰會第二天；Anthropic IPO 閉鎖期到期。</li>
 </ul>
 </div>
 <div class="card">
 <h2>本週後續</h2>
 <ul class="news cal">
-<li><b>12/15</b>　美國對部分量子與半導體技術新增出口許可要求，留意供應鏈影響。</li>
-<li><b>12/16（三）</b>　台指期 12 月合約結算。</li>
-<li><b>12/17（四）</b>　台灣央行理監事會。</li>
-<li><b>12/17–18</b>　日銀利率決策會議，市場預期升息至 1.5%。</li>
-<li><b>12/18</b>　美國消費者信心數據。</li>
+<li><b>12/16（三）</b>　台指期 12 月合約結算；美國 11 月零售銷售、各國 12 月 PMI 初值。</li>
+<li><b>12/17（四）</b>　台灣央行理監事會；歐洲央行（預期升息 1 碼）、英國央行利率決策；美國商務部長盧特尼克出席輝達晶片流向中國聽證。</li>
+<li><b>12/18（五）清晨</b>　美光財報（HBM、記憶體報價與財測）。</li>
+<li><b>12/18（五）</b>　日銀利率決策、日本 11 月 CPI；美股季度四巫日。</li>
 </ul>
 </div>
 </div>
@@ -240,7 +240,7 @@ footer li{margin-bottom:4px;overflow-wrap:anywhere}
 <footer class="band" id="src"><div class="wrap">
 <h2 style="color:var(--ink)">資料來源</h2>
 <ol id="srcl"></ol>
-<p>查不到的數值不估計：部分個股前一交易日收盤價未能取得者，卡片中已略去。日、韓、陸港盤勢以 12/11 收盤為準，今日開盤前尚無新數據。</p>
+<p>查不到的數值不估計：個股卡片中前一交易日收盤價未能確認者，已註明「未查得」。VIX 收盤各來源略有出入（24.50–24.91）；特斯拉漲幅只有單一來源；美元指數、原油、黃金為今晨報價。</p>
 <div class="disc">以上為資訊整理，非投資建議。</div>
 </div></footer>
 
@@ -250,76 +250,79 @@ const pct=v=>(v>0?'▲ +':'▼ ')+Math.abs(v).toFixed(2)+'%';
 const cls=v=>v>0?'up':'dn';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const mk=[['費城半導體',4.24],['那斯達克',1.09],['標普 500',0.28],['道瓊',-0.31],['法國 CAC',-0.37],['上證',-0.65],['英國 FTSE',-0.79],['恆生',-0.88],['德國 DAX',-1.13],['東證',-2.96],['日經 225',-3.76],['台灣加權',-5.31],['KOSPI',-5.36],['櫃買',-6.31]];
-const M=7;
+const mk=[['日經 225',1.94],['KOSPI',1.32],['東證',0.96],['台灣加權',0.58],['恆生',0.47],['德國 DAX',0.17],['上證',0.10],['法國 CAC',-0.17],['英國 FTSE',-0.31],['道瓊',-1.01],['標普 500',-1.15],['那斯達克',-1.18],['櫃買',-1.28],['台指期夜盤',-1.28],['費城半導體',-3.07]];
+const M=3.5;
 document.getElementById('bars').innerHTML=mk.map(([n,v])=>{const w=Math.abs(v)/M*50;const pos=v>=0?`left:50%;width:${w}%;background:var(--up)`:`right:50%;width:${w}%;background:var(--dn)`;return `<span class="lab">${esc(n)}</span><div class="track"><div class="bar" style="${pos}"></div></div><span class="num ${cls(v)}">${pct(v)}</span>`}).join('');
 
-const us=[['道瓊工業','48,993.88','▼ 154.71',-0.31],['標普 500','7,066.17','▲ 19.60',0.28],['那斯達克','23,587.96','▲ 253.62',1.09],['費城半導體','9,167.84','▲ 372.89',4.24]];
+const us=[['道瓊工業','48,499.55','▼ 494.33',-1.01],['標普 500','6,984.58','▼ 81.59',-1.15],['那斯達克','23,308.75','▼ 279.21',-1.18],['費城半導體','8,886.08','▼ 281.76',-3.07]];
 document.getElementById('usg').innerHTML=us.map(([n,v,p,c])=>`<div class="tile"><div class="n">${n}</div><div class="v">${v}</div><div class="c ${cls(c)}">${p}（${c>0?'+':''}${c.toFixed(2)}%）</div></div>`).join('');
 
-const ss=[['台積電 ADR',2.07],['輝達',1.56],['超微 AMD',3.69],['美光',6.62],['博通',8.72],['蘋果',-0.81],['特斯拉',0.37],['Meta',5.85],['戴爾',-8.85]];
+const ss=[['台積電 ADR',-2.35],['輝達',-3.07],['超微 AMD',-2.80],['美光',-2.26],['蘋果',-1.77],['特斯拉',3.84],['博通',-0.76],['甲骨文',1.46],['Meta',-4.03],['高通',-4.69],['應用材料',-4.07],['微軟',-2.66]];
 document.getElementById('uss').innerHTML=ss.map(([n,v])=>`<div>${n}<br><b class="num ${cls(v)}">${pct(v)}</b></div>`).join('');
 
-const gl=[['德國 DAX','25,315.60',-1.13],['英國 FTSE 100','10,790.92',-0.79],['法國 CAC 40','8,230.29',-0.37],['上證指數','3,629.10',-0.65],['恆生指數','22,227.41',-0.88],['美元指數','105.51',-0.15],['美債 10 年','4.88%','▼ 約 5 個基點'],['WTI 原油','77.20 美元',-5.75],['布蘭特原油','84.77 美元',-6.00],['黃金（2 月期）','3,743.70 美元',-0.06],['比特幣','約 46,700 美元','▼ 約 1.5%（24h）'],['新台幣/美元','33.096','貶 8.8 分']];
-document.getElementById('gg').innerHTML=gl.map(([n,v,c])=>{const t=typeof c==='number'?`<div class="c ${cls(c)}">${pct(c)}</div>`:`<div class="c dn">${c}</div>`;return `<div class="tile"><div class="n">${n}</div><div class="v" style="font-size:21px">${v}</div>${t}</div>`}).join('');
+const gl=[['德國 DAX','25,358.32',0.17],['英國 FTSE 100','10,757.71',-0.31],['法國 CAC 40','8,216.08',-0.17],['上證指數','3,632.59',0.10],['恆生指數','22,332.37',0.47],['美元指數','105.90',0.39],['美債 10 年','4.850%','▼ 約 3 個基點'],['WTI 原油','78.06 美元',1.11],['布蘭特原油','85.23 美元',0.54],['黃金現貨','3,663.64 美元',-0.07],['比特幣','約 46,400 美元','▼ 約 3%（24h）'],['新台幣/美元','33.04','升 5.6 分',1]];
+document.getElementById('gg').innerHTML=gl.map(([n,v,c,u])=>{const t=typeof c==='number'?`<div class="c ${cls(c)}">${pct(c)}</div>`:`<div class="c ${u?'up':'dn'}">${c}</div>`;return `<div class="tile"><div class="n">${n}</div><div class="v" style="font-size:21px">${v}</div>${t}</div>`}).join('');
 
 const B={p:['p','偏多'],m:['m','偏空'],z:['z','中性']};
 const nc=[
-['台積電（2330）','上市｜晶圓代工','伯恩斯坦示警美國新出口管制恐使第四季營收落後財測中值，週五股價回測 2,000 元；但小摩、大摩、花旗、高盛等外資仍維持買進，目標價區間 3,088–4,410 元。','12/11 收 2,010 元，-4.74%；ADR 週五 +2.07%','p','https://www.ftnn.com.tw/news/604897'],
-['聯發科（2454）','上市｜IC 設計','11 月營收創同期高仍遭殺，週五重挫逾 8%；博通財報後大漲 8.72%，AI ASIC 族群比價效應可望帶動評價修復。','12/11 收 3,485 元，-8.17%','p','https://vocus.cc/article/6b1f24defd89780001bd3995'],
-['世芯-KY（3661）','上市｜ASIC 設計服務','與博通同屬客製化晶片，避開 GPU 審查風波，法人點名為今日反彈領頭候選；週五成交值居第四。','12/11 收 3,765 元，-9.50%','p','https://winvest.tw/News/Detail/100614'],
-['南亞科（2408）','上市｜DRAM','11 月營收 473.28 億元，年增 365.4%，連 13 個月創新高；台新投顧估今明年 EPS 75.63、119.26 元，目標價 470 元。美光週五 +6.62% 助攻，但韓系記憶體股週五重挫。','前一交易日收盤價未查得','p','https://wantrich.chinatimes.com/news/20261204900090-420101'],
-['瑞昱（2379）','上市｜網通 IC 設計','供應鏈傳台積電下季成熟製程報價漲約一成，IC 設計將轉嫁成本，瑞昱被點名為調價代表；公司不評論價格。','前一交易日收盤價未查得','z','https://udn.com/news/story/7240/9937893'],
-['智邦（2345）、中磊（5388）、合勤控（3704）','上市｜網通設備','集邦指出美國 NSA 要求網通設備支援後量子密碼，2027 年起新採購納管、2030 年底前汰換舊機，台系網通廠 ASP 與毛利率可望受惠；啟碁、立端、普萊德也在名單內。','前一交易日收盤價未查得','p','https://news.cnyes.com/news/id/6691309'],
-['凱崴（5498）','上櫃｜PCB 鑽針','繼尖點後也擬籌資因應資本支出，規劃現增 1.2 萬張，2027 年鑽針月產能目標 4,000 萬支，因應 AI 伺服器高階板耗針量。擴產利多、股本稀釋並存。','前一交易日收盤價未查得','z','https://www.cnyes.com/twstock'],
-['華通（2313）','上市｜PCB','美國太空法規鬆綁、火箭與衛星發展加速，華通、事欣科、啟碁等太空元件出貨受關注；但週五跌停，外資連 4 賣。','12/11 收 203.5 元，-9.96%（跌停）','z','https://money.udn.com/money/story/5607/9938092'],
-['中信金（2891）','上市｜金融','11 月營收年減逾三成，外資連 3 賣，週五外資、投信合計賣超約 2 萬張；Fed 偏鷹與美銀行股回落亦不利金融股評價。','12/11 收 57 元，-5.47%','m','https://winvest.tw/News/Detail/100614'],
-['力旺（3529）、力特（3051）','上櫃／上市｜矽智財、偏光板','力旺短線 6 日漲幅 28%、價差 500 元，處置未出關又再遭處置；力特 6 日漲 32.8%。兩檔今起至 12/18 每 2 分鐘撮合。奇鋐、旺矽等 52 檔列注意股。','處置期間流動性下降','m','https://stock.ltn.com.tw/article/6fyg6q3lxcxc']
+['友達（2409）、元太（8069）','上市／上櫃｜面板、電子紙','友達將桃園龜山華亞段約 4,147 坪土地以 27.37 億元賣給承租的元太，認列處分利益約 17.53 億元，華亞廠處分全部完成；今年友達處分不動產累計約 762.9 億元。','前一交易日收盤價未查得','p','https://udn.com/news/story/7240/9939969'],
+['南亞科（2408）','上市｜DRAM','11 月營收 473.28 億元，年增 365.4%，記憶體漲價效益持續；但美光昨夜跌 2.26%，週四美光財報是短線關鍵。','前一交易日收盤價未查得','p','https://news.cnyes.com/news/id/6693608'],
+['中華電（2412）','上市｜電信','11 月營收 233.44 億元，年增 8.81%；昨天逆勢收 169 元，創收盤歷史新高，防禦型資金進駐。','12/14 收 169 元，+0.29%','p','https://udn.com/news/story/7251/9939281'],
+['中華資安（7765）','上市｜資安','AI 網攻疑慮帶動資安族群，昨天亮燈漲停；應主管機關要求公布 11 月自結營收 2.32 億元，年增約 30%。資通、資拓宏宇、訊連等同步漲停。','12/14 收 457.5 元，漲停','p','https://tw.stock.yahoo.com/news/%E8%B3%87%E5%AE%89-%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%A1%8C%E6%9D%90%E7%99%BC%E5%A8%81-%E4%B8%AD%E8%8F%AF%E8%B3%87%E5%AE%89%E9%80%86%E5%8B%A2%E7%BF%BB%E7%B4%85%E7%9B%B4%E8%A1%9D%E6%BC%B2%E5%81%9C-%E9%80%99%E6%AA%94-11%E6%9C%88%E7%87%9F%E6%94%B6%E5%B9%B4%E5%A2%9E225-063000338.html'],
+['達運光電（8045）','上市｜網通、智慧安防','11 月營收 1.57 億元，月增 41%、年增 225.74%，前 11 月年增 43.73%；資安與無人機題材加持，昨天漲停。','12/14 漲停（價位未查得）','p','https://tw.stock.yahoo.com/news/%E8%B3%87%E5%AE%89-%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%A1%8C%E6%9D%90%E7%99%BC%E5%A8%81-%E4%B8%AD%E8%8F%AF%E8%B3%87%E5%AE%89%E9%80%86%E5%8B%A2%E7%BF%BB%E7%B4%85%E7%9B%B4%E8%A1%9D%E6%BC%B2%E5%81%9C-%E9%80%99%E6%AA%94-11%E6%9C%88%E7%87%9F%E6%94%B6%E5%B9%B4%E5%A2%9E225-063000338.html'],
+['技嘉（2376）','上市｜AI 伺服器、板卡','傳出 GB300 伺服器轉運疑慮，昨天重挫；輝達昨夜再跌 3%，美國對輝達晶片流向中國的聽證本週登場，短線仍承壓。','12/14 收 209 元，-7.52%','m','https://tw.stock.yahoo.com/news/%E8%B3%87%E5%AE%89-%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%A1%8C%E6%9D%90%E7%99%BC%E5%A8%81-%E4%B8%AD%E8%8F%AF%E8%B3%87%E5%AE%89%E9%80%86%E5%8B%A2%E7%BF%BB%E7%B4%85%E7%9B%B4%E8%A1%9D%E6%BC%B2%E5%81%9C-%E9%80%99%E6%AA%94-11%E6%9C%88%E7%87%9F%E6%94%B6%E5%B9%B4%E5%A2%9E225-063000338.html'],
+['台積電（2330）','上市｜晶圓代工','昨天上漲近 2% 撐盤；SemiAnalysis 估 2030 年 CoWoS-L 在 2.5D 先進封裝市占率達 77%。但 ADR 昨夜跌 2.35%，今天開盤先面對費半 -3% 的壓力。','12/14 收 2,050 元，+1.99%','z','https://money.udn.com/money/story/5607/9940244'],
+['南亞（1303）、華通（2313）、臻鼎-KY（4958）','上市｜塑化材料、PCB','昨天大盤收紅，這幾檔卻大跌：南亞盤中觸及跌停價，華通近跌停，臻鼎跌逾 7%，顯示資金從前波強勢的 AI 材料、PCB 撤出。','南亞 201.5 元 -9.44%；華通 -9.83%；臻鼎 -7.58%','m','https://www.pocket.tw/school/articles/article-mxmx8afj/'],
+['聯電（2303）','上市｜晶圓代工','高盛維持中立評等，目標價 99 元；成熟製程報價調漲題材仍在，但半導體昨夜重挫，短線跟隨大盤。','12/14 收 82.5 元，-1.08%','z','https://tw.stock.yahoo.com/news/%E8%B3%87%E5%AE%89-%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%A1%8C%E6%9D%90%E7%99%BC%E5%A8%81-%E4%B8%AD%E8%8F%AF%E8%B3%87%E5%AE%89%E9%80%86%E5%8B%A2%E7%BF%BB%E7%B4%85%E7%9B%B4%E8%A1%9D%E6%BC%B2%E5%81%9C-%E9%80%99%E6%AA%94-11%E6%9C%88%E7%87%9F%E6%94%B6%E5%B9%B4%E5%A2%9E225-063000338.html'],
+['華航（2610）、長榮航（2618）','上市｜航空','上週油價大跌帶動航空股，昨天華航 +7.51%、長榮航 +5.04%；但油價昨夜反彈約 1%，追高要小心。','華航 +7.51%；長榮航 +5.04%','z','https://www.pocket.tw/school/articles/article-mxmx8afj/'],
+['浩鼎（4174）、普鴻（6590）、易威（1799）、偉康科技（6865）','上櫃／上市｜生技、電子','4 檔今起列處置股至 12/21，每 2 分鐘撮合一次。浩鼎 90 天大漲 364%、6 天漲 41.87%；普鴻 6 天漲 58.92%。','處置期間流動性下降','m','https://tech.tvbs.com.tw/money/4065241']
 ];
 document.getElementById('nc').innerHTML=nc.map(([n,i,t,px,b,u])=>`<article class="nc"><div class="tags"><span class="tag">${esc(i)}</span><span class="b ${B[b][0]}">${B[b][1]}</span></div><h3>${esc(n)}</h3><p>${esc(t)}</p><div class="px">${esc(px)}</div><a href="${u}">新聞來源</a></article>`).join('');
 
 const lt=[
-['AI ASIC／IC 設計','世芯-KY（3661）、聯發科（2454）、創意（3443）','博通財報後大漲 8.72%，ASIC 需求獲確認','p'],
-['晶圓代工','台積電（2330）','費半 +4.24%、ADR +2.07%；但美國出口管制疑慮未解','p'],
-['記憶體','南亞科（2408）、華邦電（2344）','美光 +6.62%；韓國三星、SK 海力士週五重挫','p'],
-['AI 伺服器組裝','鴻海（2317）、廣達（2382）、緯創（3231）','戴爾 -8.85%、CoreWeave -7%、Nscale 資料中心停工，資金賣下游算力','m'],
-['航空','華航（2610）、長榮航（2618）','原油重挫約 6%，美航空股大漲（聯合航空 +10.8%）','p'],
-['煉油石化','台塑化（6505）','油價跌至 8 月來低點，美能源類股 -4.9%','m'],
-['網通資安','智邦（2345）、中磊（5388）、合勤控（3704）','美 NSA 推後量子密碼標準，帶動換機潮','p'],
-['金融','中信金（2891）、國泰金（2882）','Fed 偏鷹，標普銀行指數 -0.8%；新台幣貶值對壽險匯損有利','z'],
-['工具機／出口對日競爭','上銀（2049）','日圓弱至 161 附近，日系同業報價較具優勢','m']
+['晶圓代工','台積電（2330）、聯電（2303）','費半 -3.07%、台積電 ADR -2.35%','m'],
+['AI 伺服器組裝','鴻海（2317）、廣達（2382）、技嘉（2376）','輝達 -3.07%；AI 融資疑慮、Nscale 資料中心停工；輝達晶片流向中國聽證','m'],
+['半導體設備','弘塑（3131）、辛耘（3583）','應用材料 -4.07%，設備股領跌','m'],
+['記憶體','南亞科（2408）、華邦電（2344）','美光 -2.26%；週四美光財報將定調 HBM 與報價','z'],
+['雲端資料中心','緯穎（6669）、廣達（2382）','甲骨文雲端成長優於預期、盤後上漲，緩和 AI 資本支出疑慮','p'],
+['資安','中華資安（7765）、資通（2471）、資拓宏宇（6614）','AI 網攻入侵約 80 個美國政府機關，資安支出需求升溫','p'],
+['特斯拉供應鏈','貿聯-KY（3665）、和大（1536）','特斯拉逆勢上漲約 3.8%（單一來源）','p'],
+['金融','國泰金（2882）、富邦金（2881）','美國銀行股進入熊市；國內 11 家金控 11 月獲利月減 37%','m'],
+['航空','華航（2610）、長榮航（2618）','原油昨夜反彈約 1%','z'],
+['軍工無人機','雷虎（8033）、中光電（5371）','國防部無人機採購招標約 321.94 億元、2,299 套','p']
 ];
 document.getElementById('lt').innerHTML=lt.map(([a,b,c,d])=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td><td><span class="b ${B[d][0]}">${B[d][1]}</span></td></tr>`).join('');
 
 const src=[
-['自由財經：美股收盤》費半勁揚 4.24%','https://ec.ltn.com.tw/article/breakingnews/5670520'],
-['優分析：美股收盤／費半反彈 4.2%','https://uanalyze.com.tw/articles/2141863356'],
-['STL.News：Stock Market Closing Report Dec 11, 2026','https://www.stl.news/stock-market-closing-report-december-11-2026/'],
-['InsiderFinance：VIX Today','https://www.insiderfinance.io/vix'],
-['Kavi Market Brief：Dec 11, 2026','https://kavimarketbrief.substack.com/p/market-brief-dec-11-2026-oil-gave'],
-['新華財經：東京股市大幅下跌','https://www.cnfin.com/gs-lb/detail/20261211/4508025_1.html'],
-['MoneyDJ：逾 9 成專家預期日銀 12 月升息','https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=58a70797-59eb-49cc-b29c-9e0b23092b3f'],
-['Ajunews：코스피 5.36% 급락','https://www.ajunews.com/view/20261211153840200'],
-['Yahoo 股市：加權指數','https://tw.stock.yahoo.com/quote/^TWII'],
-['vocus 888 機器人：1211 盤後法人動向','https://vocus.cc/article/6b1be7e7fd897800011d11aa'],
-['HiStock：台股大盤三大法人','https://histock.tw/%E5%8F%B0%E8%82%A1%E5%A4%A7%E7%9B%A4'],
-['經濟日報：12 月 11 日期交所夜盤行情','https://money.udn.com/money/story/11112/9935540'],
-['Win 投資：12/11 盤後熱門股','https://winvest.tw/News/Detail/100614'],
-['工商時報：12/11 盤中熱門焦點股','https://www.ctee.com.tw/news/20261211700890-430201'],
-['ARMENPRESS：European Stocks 11-12-26','https://armenpress.am/en/article/1268158'],
-['新浪香港：12.11 ETF 綜述（恆指、上證）','https://portal.sina.com.hk/finance/sina/2026/12/11/2013554/'],
-['Investrade：Market Review Dec 11, 2026（原油、黃金）','https://investrade.com/market-review-december-11-2026/'],
-['Closing Look：Friday, December 11, 2026（美元、殖利率、比特幣）','https://closinglook.substack.com/p/friday-december-11-2026'],
-['中央社：新台幣貶 8.8 分收 33.096 元','https://www.cna.com.tw/news/afe/202612110165.aspx'],
-['TradingKey：AMD moved up 3.69% on Dec 11','https://www.tradingkey.com/news/market-movers/262346159-market-movers-amd-20261211'],
-['柚子 AI：2026-12-11 美股復盤（蘋果、特斯拉）','https://stock.objie.com/us-market/2026-12-11'],
-['經濟日報：12 月 14 日重要財經行事曆','https://money.udn.com/money/story/5607/9938166'],
-['經濟日報：12 月 14 日五件財經大事','https://money.udn.com/money/story/5607/9938092'],
-['鉅亨網：集邦點名智邦、中磊、合勤控','https://news.cnyes.com/news/id/6691309'],
-['自由財經：力旺等 4 檔 12/14 起處置','https://ec.ltn.com.tw/article/breakingnews/5670304'],
-['FTNN：台積電外資目標價','https://www.ftnn.com.tw/news/604897'],
-['旺得富：南亞科 11 月營收','https://wantrich.chinatimes.com/news/20261204900090-420101'],
-['聯合新聞網：晶圓代工、IC 設計報價明年 Q1 還會漲','https://udn.com/news/story/7240/9937893']
+['自由財經：美股收盤》科技股重摔 費半重挫逾 3%','https://ec.ltn.com.tw/article/breakingnews/5672827'],
+['鉅亨網：〈美股盤後〉科技股、銀行股雙殺','https://news.cnyes.com/news/id/6692871'],
+['聯合新聞網：美股收盤／三大指數跌 1% 費半重挫 3%','https://udn.com/news/story/6811/9940335'],
+['中央社：費半跌逾 3% 台積電 ADR 下挫','https://www.cna.com.tw/news/afe/202612150016.aspx'],
+['PChome／中央社：台積電 ADR 折台股 2,135.71 元','https://news.pchome.com.tw/finance/cna_business/20261215/index-17972847833713522003.html'],
+['經濟日報：台指期夜盤跌 474 點','https://money.udn.com/money/story/123398/9940341'],
+['中時新聞網：道瓊重挫 494 點、台指期夜盤跌 474 點','https://www.chinatimes.com/realtimenews/20261215000972-260410'],
+['tafs.uz：US Stocks Fell More Than 1%（VIX、特斯拉、比特幣）','https://tafs.uz/en/2026/12/15/us-stocks-fell-more-than-1-amid-tech-sector-sell-off'],
+['CryptoTicker：VIX at 25, Bitcoin $46,409','https://cryptoticker.io/en/crypto-news-vix-25-wall-street-sell-off-bitcoin/'],
+['Vista Partners：Daily Market Summary Dec 14, 2026','https://vistapglobal.com/stocks-reverse-hard-as-tech-and-banks-drag-with-oracle-earnings-and-the-fed-rate-path-in-focus-daily-market-summary-for-monday-december-14-2026-amc-ant-eprx-googl-meta-modd-mu-orcl-ser/'],
+['HK MoneyClub：Japan, South Korea Stocks Close Higher','https://www.hkmoneyclub.com/en/2026/12/14/japan-south-korea-stocks-close-higher-kospi-gains-1-32-nikkei-225-rises-nearly-2-softbank-jumps-nearly-6/'],
+['優分析：日股收盤／日經漲 1.9%','https://uanalyze.com.tw/articles/7266563449'],
+['株探：東京為替 ドル・円 161 円台','https://kabutan.jp/news/marketnews/?b=n202612140241'],
+['新浪財經：國際金融要情 2026.12.15','https://k.sina.cn/article_5953189932_162d6782c0670568ka.html'],
+['MoneyDJ：歐股收黑 等 ECB 決策','https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=3a3a899c-d3ea-4f62-a149-6eac74467e07'],
+['口袋學堂：12/14 台股收盤 回吐近八成漲幅','https://www.pocket.tw/school/articles/article-mxmx8afj/'],
+['Yahoo 股市／中央社：櫃買盤後跌 3.72 點','https://tw.stock.yahoo.com/news/%E6%AB%83%E8%B2%B7%E7%9B%A4%E5%BE%8C-%E8%B7%8C3-72%E9%BB%9E-054938687.html'],
+['中央社：三大法人買超台股 219.96 億元','https://www.cna.com.tw/news/afe/202612140142.aspx'],
+['MoneyDJ：櫃買三大法人買超 43.60 億元','https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=678ba0e1-8de1-4620-853e-5179e8d3a5ad'],
+['中央社：新台幣升 5.6 分 收 33.04 元','https://www.cna.com.tw/news/afe/202612140169.aspx'],
+['聯合新聞網：友達桃園地 27 億賣給元太','https://udn.com/news/story/7240/9939969'],
+['鉅亨網：12/15 台股大型公司 11 月營收一覽','https://news.cnyes.com/news/id/6693608'],
+['聯合新聞網：中華電收盤價創歷史新高','https://udn.com/news/story/7251/9939281'],
+['FTNN／Yahoo：資安、無人機題材發威','https://tw.stock.yahoo.com/news/%E8%B3%87%E5%AE%89-%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%A1%8C%E6%9D%90%E7%99%BC%E5%A8%81-%E4%B8%AD%E8%8F%AF%E8%B3%87%E5%AE%89%E9%80%86%E5%8B%A2%E7%BF%BB%E7%B4%85%E7%9B%B4%E8%A1%9D%E6%BC%B2%E5%81%9C-%E9%80%99%E6%AA%94-11%E6%9C%88%E7%87%9F%E6%94%B6%E5%B9%B4%E5%A2%9E225-063000338.html'],
+['TVBS：新增 4 檔處置股','https://tech.tvbs.com.tw/money/4065241'],
+['經濟日報：12 月 15 日重要財經行事曆','https://money.udn.com/money/story/5607/9940324'],
+['經濟日報：12 月 15 日五件財經大事','https://money.udn.com/money/story/5607/9940244'],
+['MoneyDJ：總經放大鏡 12/14–12/18 全球經濟數據','https://tw.stock.yahoo.com/news/%E7%B8%BD%E7%B6%93%E6%94%BE%E5%A4%A7%E9%8F%A1-%E4%B8%8B%E9%80%B1-12-14-12-232400767.html'],
+['FXBrokerTrust：12 月 14 日至 18 日當週市場展望','https://fxbrokertrust.com/zh-tw/insights/10533']
 ];
 document.getElementById('srcl').innerHTML=src.map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('');
 }
