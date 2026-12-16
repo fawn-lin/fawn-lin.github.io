@@ -156,6 +156,7 @@ tbody tr:hover{background:#0b1112}
   <ul>
     <li>陸股「2026H1」為上半年歸母淨利年增率；埃斯頓、凌雲光的高成長主要來自股權公允價值變動，扣非後成長幅度小很多。</li>
     <li>宇樹科技發行價 150.8 元，上市首日開盤 1,100 元，之後股價回檔；上緯新材市值押注智元入主，上半年仍虧損 1.67 億元，尚未批量出貨。</li>
+    <li>台股另對照櫃買中心「產業價值鏈資訊平台」自動化產業鏈的機器人節點（工業型機器人、AGV 及 AMR、服務型及人型機器人）：列入的上市櫃、興櫃公司只有上銀、竹陞科技、聯剛，本頁都已收錄；該平台的公司分類由各公司自行登錄，所以名單不完整。</li>
     <li>台股「關聯度」為依公開報導的整理判斷，非公司揭露的營收占比。台股市場別已逐檔對照公開資料（2026/12/10）。</li>
     <li>ETF 卡片的「機器人純度」是依各檔官方說明的人形或機器人含量粗估（例：易方達標示人形相關超過九成），不是精確持股比例；A 股 13 檔機器人 ETF 在 2026/5/25 總規模約 574 億元人民幣。</li>
     <li>日、韓、美股代號連到 Yahoo Finance 走勢頁；韓股有幾家名稱沒有官網連結，是官網網址還沒查證。日韓美個股的「關聯度」同樣是依公開報導判斷。Boston Dynamics、Figure 與 ABB 機器人事業沒有單獨上市，以母公司或收購方代表。</li>
@@ -201,8 +202,9 @@ const TW=[
 ["3379","彬台","上櫃","整合結構",1,"機器人系統整合","8/7 漲停"],
 ["2354","鴻準","上市","整合結構",1,"機器人關鍵零組件",""],
 ["8349","恒耀","上櫃","整合結構",1,"精密金屬零件，機器人結構件",""],
+["6739","竹陞科技","上櫃","視覺感測",2,"半導體與面板廠 AI 自動化：GoBot 遠端操作機台、GoVision AI 即時影像檢測；櫃買產業價值鏈平台列入工業型機器人、AGV 及 AMR","2026Q2 營收年增 100%、EPS 7.54 元；Physical AI 占營收約 47%，資本支出投入機器人協作平台"],
 ["7915","廌家","興櫃","馬達驅動",1,"連接器、線纜與電池模組（低軌衛星、工業），市場歸入機器人電源題材",""],
-["7870","聯剛","興櫃","整機手臂",1,"自動化數位智能方案、邊緣運算設備",""]
+["7870","聯剛","興櫃","整機手臂",1,"自動化數位智能方案、邊緣運算設備；櫃買產業價值鏈平台列入工業型、AGV 及 AMR、服務型及人型機器人","櫃買平台三個機器人節點都有列入"]
 ];
 const CN=[
 ["688836","宇樹科技","科創板","整機",3,"人形與四足機器人，電機、減速器、控制器自研率逾九成","2026/8/19上市，發行價150.8元；H1營收11.52億元、年增48.54%，轉盈"],
@@ -246,7 +248,7 @@ const CN=[
 ["300224","正海磁材","創業板","稀土磁材",1,"釹鐵硼永磁","2026H1 +21%"],
 ["000970","中科三環","深市","稀土磁材",1,"釹鐵硼永磁","2026H1 +12%"]
 ];
-const SITE={"2049":"hiwin.tw","1597":"chieftek.com","4540":"tbimotion.com.tw","8374":"acepillar.com","1536":"hota.com.tw","4583":"apexdyna.com","4571":"khgears.com","2233":"turvo.com.tw","1590":"airtac.com","4576":"hiwinmikro.tw","1504":"teco.com.tw","2308":"deltaww.com","1503":"seec.com.tw","6215":"aurotek.com","7750":"syntecclub.com","2395":"advantech.com","6166":"adlinktech.com","8234":"nexcom.com.tw","2359":"solomon.com.tw","6658":"synpower.com.tw","2365":"kye.com.tw","5371":"coretronic.com","7547":"intumit.tw","4585":"tm-robot.com","2382":"quantatw.com","2317":"honhai.com","2464":"mirle.com.tw","3162":"al-alloy.com.tw","6188":"qsitw.com","3379":"taibeco.com","2354":"foxconntech.com.tw","8349":"qst.com.tw","7915":"u-leam.com","7870":"accordance.com.tw",
+const SITE={"2049":"hiwin.tw","1597":"chieftek.com","4540":"tbimotion.com.tw","8374":"acepillar.com","1536":"hota.com.tw","4583":"apexdyna.com","4571":"khgears.com","2233":"turvo.com.tw","1590":"airtac.com","4576":"hiwinmikro.tw","1504":"teco.com.tw","2308":"deltaww.com","1503":"seec.com.tw","6215":"aurotek.com","7750":"syntecclub.com","2395":"advantech.com","6166":"adlinktech.com","8234":"nexcom.com.tw","2359":"solomon.com.tw","6658":"synpower.com.tw","2365":"kye.com.tw","5371":"coretronic.com","7547":"intumit.tw","4585":"tm-robot.com","2382":"quantatw.com","2317":"honhai.com","2464":"mirle.com.tw","3162":"al-alloy.com.tw","6188":"qsitw.com","3379":"taibeco.com","2354":"foxconntech.com.tw","8349":"qst.com.tw","7915":"u-leam.com","7870":"accordance.com.tw","6739":"gutc.com.tw",
 "688836":"unitree.com","9880":"ubtrobot.com","688585":"swancor.com.cn","002747":"estun.com","688165":"efort.com.cn","688017":"leaderdrive.com","002472":"gearsnet.com","002896":"zd-motor.com","000837":"qinchuan.com","603728":"moons.com.cn","002979":"leisai.com","688160":"kinco.cn","300124":"inovance.com","003021":"szzhaowei.net","002664":"chinaxinzhi.com","300503":"haozhihs.com","601689":"tuopu.com","002050":"sanhuagroup.com","603667":"xcc-zxz.com","601100":"henglihydraulic.com","688678":"freewon.com.cn","603662":"kelichina.com","688322":"orbbec.com","688400":"lusterinc.com","688582":"numems.com","603893":"rock-chips.com","603986":"gigadevice.com","300496":"thundersoft.com","600699":"joyson.cn","002600":"lingyiitech.com","002475":"luxshare-ict.com","002384":"dsbj.com","603296":"huaqin.com","603305":"nbxus.com","688218":"br-robot.com","300607":"topstarltd.com","300748":"jlmag.com.cn","600366":"yunsheng.com","300224":"zhmag.com","000970":"sanhuan.com"};
 const ETF={tw:[
 {c:"00737",n:"國泰AI機器人",tag:"上市",idx:"納斯達克 CTA 全球人工智慧及機器人指數",sz:"8.74 億元",inv:"全球（以美股為主）",note:"台灣第一檔機器人主題 ETF，2018/6/11 上市；不配息，前幾大持股有 Symbotic、Synopsys、Palantir 等",pur:45,h:[]},
