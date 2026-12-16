@@ -40,7 +40,7 @@ h1,h2{line-height:1.08;text-wrap:balance;margin:0 0 14px;font-weight:900}h2{font
 @media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.orbit{display:none}}
 </style>
 <header class="band hero"><div class="orbit" aria-hidden="true"></div><div class="wrap">
-<p class="mute" style="margin:0 0 8px;font-size:14px;position:relative">全球族群地圖 · 資料截至 2026-12-14</p>
+<p class="mute" style="margin:0 0 8px;font-size:14px;position:relative">全球族群地圖 · 資料截至 2026-12-16</p>
 <h1 style="position:relative">低軌衛星股很多，衛星營收過半的只有少數</h1>
 <p class="lede" style="position:relative">SpaceX 6/12 掛牌、FCC 11 月批准 Starmind 太空資料中心之後，低軌衛星從題材變成部分台廠的主力營收。這頁把台股上市、上櫃、興櫃依供應鏈環節和「衛星純度」分類，再列出美股、日股、陸股的對應族群。</p>
 <div class="kpis">
@@ -87,6 +87,7 @@ a.wg{display:inline-block;font-size:13px;font-weight:700;color:var(--cool);text-
 a.cd{color:var(--cool);text-decoration:underline dotted;text-underline-offset:3px}a.cd:hover{color:var(--warm)}a.cd:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
 td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-left:6px;font-size:14px}
 .mk{display:inline-block;font-size:12px;padding:1px 7px;border:1px solid var(--line);white-space:nowrap}
+.mk.tp{border-color:var(--cool);color:var(--cool);text-decoration:none;margin-top:4px}.mk.tp:hover{background:var(--cool);color:#0a0a0b}
 .mk.e{border-color:var(--warm);color:var(--warm)}.mk.x{border-color:var(--hot);color:var(--hot)}
 .dot{display:inline-flex;gap:3px;vertical-align:middle}.dot i{width:9px;height:9px;background:#2c2c31}.dot i.on{background:var(--hot)}
 .empty{padding:26px;text-align:center;color:var(--mute)}
@@ -97,9 +98,10 @@ td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-l
 <div class="bar" id="mkts"></div>
 <div class="bar"><input class="q" id="q" type="search" placeholder="搜尋代號、名稱或關鍵字，例如 SpaceX、濾波器、雷射" aria-label="搜尋台股個股"><span class="cnt" id="cnt"></span></div>
 <div class="bar" id="segs"></div>
+<div class="bar"><button id="tpx" aria-pressed="false">只看櫃買產業鏈收錄</button><a class="mute" style="font-size:14px" href="https://ic.tpex.org.tw/introduce.php?ic=4100" target="_blank" rel="noopener">櫃買中心產業價值鏈平台：太空衛星科技 ↗</a></div>
 <div class="bar" id="sorts"><span class="lbl">排序</span><button data-k="def" aria-pressed="true">預設</button><button data-k="seg" aria-pressed="false">環節</button><button data-k="pur" aria-pressed="false">衛星純度</button></div>
 <table class="stack"><thead><tr><th>公司</th><th>市場</th><th>環節</th><th>衛星純度</th><th>低軌衛星布局</th><th>觀察重點</th></tr></thead><tbody id="tb"></tbody></table>
-<p class="mute" style="font-size:13px;margin-top:12px">衛星純度三格：滿格＝衛星為主力營收或全球主要供應商；兩格＝已出貨、占比中等；一格＝驗證中、占比小或題材連動。滑鼠移到公司名稱會提示並連結至官網（官網未確認者連到 Yahoo 股市公司資料頁）；移到股票代號會提示並連結到玩股網技術分析頁。市場別依公開報導整理，交易前請以公開資訊觀測站為準。</p>
+<p class="mute" style="font-size:13px;margin-top:12px">衛星純度三格：滿格＝衛星為主力營收或全球主要供應商；兩格＝已出貨、占比中等；一格＝驗證中、占比小或題材連動。「櫃買鏈」標籤＝櫃買中心產業價值鏈平台「太空衛星科技」產業鏈收錄的公司（共 19 家本國公司，2026-12-16 查詢）。滑鼠移到公司名稱會提示並連結至官網（官網未確認者連到 Yahoo 股市公司資料頁）；移到股票代號會提示並連結到玩股網技術分析頁。市場別依公開報導整理，交易前請以公開資訊觀測站為準。</p>
 </div></section>
 
 <style>
@@ -163,7 +165,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 </div>
 </div></section>
 
-<footer class="band"><div class="wrap">本頁為產業整理，不構成投資建議。資料來源：商業周刊、天下雜誌、經濟日報、自由財經、數位時代、鉅亨網、Goodinfo、Nasdaq 公告等公開報導，截至 2026-12-11。</div></footer>
+<footer class="band"><div class="wrap">本頁為產業整理，不構成投資建議。資料來源：商業周刊、天下雜誌、經濟日報、自由財經、數位時代、鉅亨網、Goodinfo、Nasdaq 公告、櫃買中心產業價值鏈資訊平台等公開資料，截至 2026-12-11。</div></footer>
 
 <script>
 {
@@ -175,7 +177,8 @@ const SEG=[
  ['opt','光通訊／雷射鏈路','衛星間雷射通訊 LCT'],
  ['gnd','地面終端與網通','用戶天線、路由器、閘道'],
  ['sys','封裝與系統整合','模組封裝、立方衛星'],
- ['pwr','電源與散熱','太陽能、電源、液冷']
+ ['pwr','電源與散熱','太陽能、電池、電源、液冷'],
+ ['svc','應用服務','通訊、遙測、導航軟體']
 ];
 // [代號,名稱,市場,環節,純度,網址,布局,觀察]
 const TW=[
@@ -211,8 +214,21 @@ const TW=[
 ['6443','元晶','上市','pwr',2,'https://www.tsecpv.com','衛星用太陽能模組，已切入 SpaceX 供應鏈','太陽能本業低迷，衛星產品是轉機'],
 ['2308','台達電','上市','pwr',1,'https://www.deltaww.com','衛星與軌道資料中心電源','占比極小，看 AI 電源'],
 ['3324','雙鴻','上櫃','pwr',1,'https://www.auras.com.tw','水冷板、分歧管，太空資料中心散熱題材','太空算力 2028 年後才可能放量'],
-['3017','奇鋐','上市','pwr',1,'https://www.avc.com.tw','液冷散熱與 CDU 整合','同上，題材為主']
+['3017','奇鋐','上市','pwr',1,'https://www.avc.com.tw','液冷散熱與 CDU 整合','同上，題材為主'],
+['7915','廌家','興櫃','pwr',2,'http://www.u-leam.com','低軌衛星電池模組與電池電路板，另有高頻高頻寬傳輸元件','2026-04-28 興櫃掛牌，衛星為主力產品'],
+['2352','佳世達','上市','gnd',1,'http://qisda.com.tw','櫃買產業鏈列入衛星天線／射頻基頻；本業為顯示器、投影機與醫療','衛星占比極小'],
+['3380','明泰','上市','gnd',1,'http://www.alphanetworks.com','網通與無線通信器材，櫃買產業鏈列入衛星天線／射頻基頻','衛星地面設備代工訂單'],
+['4909','新復興','上櫃','ccl',1,'http://www.nee.com.tw','高頻微波通訊用基板，櫃買產業鏈列入衛星多項零組件','高頻基板出貨'],
+['5457','宣德','上櫃','sys',1,'http://www.speedtech.com.tw','連接器、精密零組件與模組組裝，櫃買產業鏈列入衛星零組件','本業連接器為主'],
+['3227','原相','上櫃','sys',1,'https://www.pixart.com','影像感測晶片，櫃買產業鏈列入衛星感測器','衛星占比極小'],
+['3178','公準','上櫃','sys',1,'http://www.gongin.com.tw','高科技製程設備關鍵零組件與模具，櫃買產業鏈列入衛星金屬零組件','航太精密加工訂單'],
+['7886','科建','興櫃','sys',1,'https://www.kojem.com.tw','精密金屬、高分子與特殊材料零組件加工','2026-01-19 興櫃掛牌'],
+['7965','昆桐','興櫃','sys',1,'https://www.kuentong.com/tw/','精密金屬零組件，櫃買產業鏈列入衛星天線／射頻零組件','2026-10-29 興櫃掛牌'],
+['7879','益材科技','興櫃','sys',1,'https://www.amsys.com.tw','碳纖維複合氣瓶、鋁合金氣瓶與航太複合材料','2026-01-23 興櫃掛牌，航太材料'],
+['2453','凌群','上市','svc',1,'https://www.syscom.com.tw','系統整合軟體，櫃買產業鏈列入衛星通訊、影像遙測、導航定位服務','資訊服務本業為主'],
+['3632','研勤','上櫃','svc',1,'http://www.papagoinc.com','PAPAGO 導航電子地圖與行車記錄器，櫃買產業鏈列入導航定位','小型股，題材連動']
 ];
+const TPX=new Set(['2308','2314','2352','3380','6271','6285','3105','3491','4909','5457','6980','7886','7915','7965','3227','3178','7879','2453','3632']);
 const G={
 us:{name:'美股',note:'<b>重點：</b>SpaceX（SPCX）2026-06-12 在 Nasdaq 掛牌，是最大的低軌衛星營運商，也是多數台廠的終端客戶。Amazon Leo 是第二大星座，台廠的第二條客戶線。',rows:[
 ['SPCX','SpaceX','Nasdaq','營運商・火箭','Starlink 在軌逾萬顆、Starship 火箭；2026-11 FCC 批准 Starmind 太空資料中心','台廠供應鏈的總需求來源，看發射節奏與 V3 衛星','SPCX'],
@@ -279,7 +295,7 @@ const OS={SPCX:'spacex.com',AMZN:'aboutamazon.com',ASTS:'ast-science.com',RKLB:'
 const osc=(c,n,ys)=>`${OS[c]?nameL('https://www.'+OS[c],n):ys.startsWith('nv:')?`<b>${esc(n)}</b>`:nameL(yq(ys)+'/profile',n,'官網未確認，連結至 Yahoo Finance 公司資料')}<span class="n">${lnk(yq(ys),c,qtip(ys),'cd')}</span>`;
 const segName=k=>SEG.find(s=>s[0]==k)[1];
 const segIdx=k=>SEG.findIndex(s=>s[0]==k);
-let st={m:'all',s:'all',q:'',sort:'def'};
+let st={m:'all',s:'all',q:'',sort:'def',tp:false};
 $('#kA').textContent=TW.filter(r=>r[4]==3).length;
 $('#kT').textContent=TW.length;
 $('#kO').textContent=Object.values(G).reduce((a,g)=>a+g.rows.length,0);
@@ -290,13 +306,14 @@ const mk=['all','上市','上櫃','興櫃'];
 $('#mkts').innerHTML='<span class="lbl">市場</span>'+mk.map(m=>`<button data-m="${m}" aria-pressed="${m=='all'}">${m=='all'?'全部':m}</button>`).join('');
 $('#segs').innerHTML='<span class="lbl">環節</span><button data-s="all" aria-pressed="true">全部</button>'+SEG.map(s=>`<button data-s="${s[0]}" aria-pressed="false">${s[1]}</button>`).join('');
 function render(){
- let rs=TW.filter(r=>(st.m=='all'||r[2].startsWith(st.m))&&(st.s=='all'||r[3]==st.s));
+ let rs=TW.filter(r=>(st.m=='all'||r[2].startsWith(st.m))&&(st.s=='all'||r[3]==st.s)&&(!st.tp||TPX.has(r[0])));
+ $('#tpx').setAttribute('aria-pressed',st.tp);
  const q=st.q.trim().toLowerCase();
  if(q)rs=rs.filter(r=>[r[0],r[1],segName(r[3]),r[6],r[7]].join(' ').toLowerCase().includes(q));
  if(st.sort=='seg')rs=[...rs].sort((a,b)=>segIdx(a[3])-segIdx(b[3])||b[4]-a[4]);
  if(st.sort=='pur')rs=[...rs].sort((a,b)=>b[4]-a[4]||segIdx(a[3])-segIdx(b[3]));
  $('#cnt').textContent=`${rs.length} / ${TW.length} 檔`;
- $('#tb').innerHTML=rs.length?rs.map(r=>`<tr><td class="c">${twc(r)}</td><td><span class="mk${r[2]=='興櫃'?' e':''}">${esc(r[2])}</span></td><td>${esc(segName(r[3]))}</td><td><span class="dot" aria-label="純度 ${r[4]} 格">${[1,2,3].map(i=>`<i class="${i<=r[4]?'on':''}"></i>`).join('')}</span></td><td>${esc(r[6])}</td><td class="mute">${r[0]=='2314'?'<span class="mk x">即將下市</span> ':''}${esc(r[7])}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">沒有符合的個股</td></tr>`;
+ $('#tb').innerHTML=rs.length?rs.map(r=>`<tr><td class="c">${twc(r)}</td><td><span class="mk${r[2]=='興櫃'?' e':''}">${esc(r[2])}</span>${TPX.has(r[0])?' <a class="mk tp tip" href="https://ic.tpex.org.tw/introduce.php?ic=4100" target="_blank" rel="noopener" data-tip="櫃買中心產業價值鏈平台列入「太空衛星科技」">櫃買鏈</a>':''}</td><td>${esc(segName(r[3]))}</td><td><span class="dot" aria-label="純度 ${r[4]} 格">${[1,2,3].map(i=>`<i class="${i<=r[4]?'on':''}"></i>`).join('')}</span></td><td>${esc(r[6])}</td><td class="mute">${r[0]=='2314'?'<span class="mk x">即將下市</span> ':''}${esc(r[7])}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">沒有符合的個股</td></tr>`;
  document.querySelectorAll('#mkts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==st.m));
  document.querySelectorAll('#segs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==st.s));
  document.querySelectorAll('#sorts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==st.sort));
@@ -306,6 +323,7 @@ $('#segs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('#sorts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.sort=b.dataset.k;render()}});
 $('#ladder').addEventListener('click',e=>{const b=e.target.closest('.rung');if(b){st.s=st.s==b.dataset.s?'all':b.dataset.s;render();$('#tw').scrollIntoView({behavior:'smooth'})}});
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
+$('#tpx').addEventListener('click',()=>{st.tp=!st.tp;render()});
 render();
 const PSEG=[['cell','電池模組','疊層、量產線'],['mat','材料','傳輸層、封裝膠'],['eq','設備','塗佈、真空製程'],['test','檢測','光電轉換量測'],['heat','太空散熱','輻射散熱材料']];
 // [代號,名稱,市場,環節,關聯度,網址,布局,觀察]
