@@ -4,9 +4,9 @@
 Claude 頁面：https://claude.ai/artifact/2c3VBXRNJLuNQfWJTZq3bS（同樣兩個檔案）。
 
 資料抓取在使用者電腦上 Claude 桌面版的內建瀏覽器執行（工作區 shell 連不到證交所等網站）：
-1. mopsov 分頁執行 b_mops.js（股利、季報、月營收、產業別），完成後用 b_mops_out.js 依序輸出 codes、fin1、fin2、div、rev1、rev2、ind。
+1. mopsov 分頁執行 b_mops.js（股利、季報、資產負債表、現金流量表、月營收、產業別），完成後用 b_mops_out.js 依序輸出 codes、fin1、fin2、div、rev1、rev2、ind、bc1、bc2。
 2. twse 分頁執行 b_twse.js，完成後 b_twse_out.js → tw.txt。
 3. tpex 分頁執行 b_tpex.js（__CODES__ 填 codes 輸出），股價完成後 b_tpex_out.js → tp.txt，興櫃完成後 b_em_out.js → emma.json。
-4. 長輸出會被存成工具結果檔，用 `python3 ld.py 結果檔 輸出檔` 解出；fin、rev 兩段合併（第二段去掉第一行標題），去掉 # 開頭的填充行；ind 輸出去掉開頭 IND 與 # 填充後存成 ind.json；emma 只取第一行存成 emma.json。
+4. 長輸出會被存成工具結果檔，用 `python3 ld.py 結果檔 輸出檔` 解出；fin、rev、bc 各自兩段合併（第二段去掉第一行標題），bc 存成 bc.txt（沒有 bc.txt 時 calc.py 照跑，負債比與現金流留空），去掉 # 開頭的填充行；ind 輸出去掉開頭 IND 與 # 填充後存成 ind.json；emma 只取第一行存成 emma.json。
 5. `python3 calc.py 股價日 股利期間 營收月 營收說明 更新時間` → data.js（含 window.META）。
 6. 版面有改時才需要 `python3 build.py`（由 head.html、body.html、app.js 組出 index.html）。

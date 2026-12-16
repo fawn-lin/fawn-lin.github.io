@@ -1,4 +1,4 @@
-// b_mops.js 完成後（window._Y.done 為 true）執行。把 __PART__ 換成 fin1、fin2、div、rev1、rev2、ind、codes 其中之一，每個各執行一次。
+// b_mops.js 完成後（window._Y.done 為 true）執行。把 __PART__ 換成 fin1、fin2、div、rev1、rev2、ind、bc1、bc2、codes 其中之一，每個各執行一次。
 // 結果很長，會被存成檔案；用 ld.py 解出。
 (()=>{const W=window._Y; if(!W||!W.done) return 'notdone '+(W?W.log.length:'');
 if(!W.out){
@@ -34,6 +34,15 @@ if(!W.out){
  const div=Object.entries(agg).filter(([c,a])=>a.c||a.s);
  W.out={fin:out, div:div.map(([c,a])=>[c,a.n,a.m,+a.c.toFixed(4),+a.s.toFixed(4),a.f,a.k,a.last,a.fs.size].join(',')),
    rev:Object.values(W.rev).map(r=>r.join(',')), codes:div.filter(([c,a])=>a.m==='rotc').map(([c])=>c)};
+ // 負債比與現金流：每家公司取最新一期（今年 Q4→Q1，再來去年 Q4）
+ const bc=[], qk=[[Y,'04'],[Y,'03'],[Y,'02'],[Y,'01'],[Y-1,'04']], B=W.bs||{}, CF=W.cf||{};
+ const bcodes=new Set(); for(const k in B) for(const c in B[k]) bcodes.add(c);
+ for(const c of bcodes){ let b=null,bp='',f=null,fp='';
+  for(const T of ['sii','otc','rotc']) for(const [y,s] of qk){ const k=T+y+s;
+   if(!b&&B[k]?.[c]){b=B[k][c];bp=y+'Q'+(+s);} if(!f&&CF[k]?.[c]){f=CF[k][c];fp=y+'Q'+(+s);} }
+  if(!b) continue; const v=x=>x==null?'':x;
+  bc.push([c,bp,...b.map(v),fp,...(f||[null,null]).map(v)].join(',')); }
+ W.out.bc=bc;
 }
 const O=W.out, P='__PART__', pad='\n'+'#'.repeat(40000);
 if(P==='fin1') return 'FIN\n'+O.fin.slice(0,1200).join('\n')+pad;
@@ -41,6 +50,8 @@ if(P==='fin2') return 'FIN\n'+O.fin.slice(1200).join('\n')+pad;
 if(P==='div') return 'DIV\n'+O.div.join('\n')+pad;
 if(P==='rev1') return 'REV\n'+O.rev.slice(0,1200).join('\n')+pad;
 if(P==='rev2') return 'REV\n'+O.rev.slice(1200).join('\n')+pad;
+if(P==='bc1') return 'BC\n'+(O.bc||[]).slice(0,1200).join('\n')+pad;
+if(P==='bc2') return 'BC\n'+(O.bc||[]).slice(1200).join('\n')+pad;
 if(P==='ind') return 'IND'+JSON.stringify(W.ind)+pad;
 if(P==='codes') return O.codes.join(',');
 })()

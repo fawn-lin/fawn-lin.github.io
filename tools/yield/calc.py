@@ -26,6 +26,20 @@ for l in open('fin.txt').read().split('\n')[1:]:
     v=[num(x) for x in c[3:12]]
     fin[c[0]]=dict(per=c[2],rev=v[0:3],ni=v[3:6],eps=v[6:9])
 IND=json.load(open('ind.json'))
+# 負債比與現金流（bc.txt，可沒有）：代號,資產期別,資產總計,負債總計,流動資產,流動負債,現金流期別,營業現金流,投資現金流（仟元）
+import os
+BC={}
+if os.path.exists('bc.txt'):
+    for l in open('bc.txt').read().split('\n'):
+        c=l.split(',')
+        if len(c)<9 or not c[0] or c[0]=='BC': continue
+        A,L,CA,CL,O,I=[num(x) for x in (c[2],c[3],c[4],c[5],c[7],c[8])]
+        dr=round(L/A*100,1) if A and L is not None else None
+        cr=round(CA/CL*100) if CA and CL else None
+        ocf=round(O/1e5,2) if O is not None else None
+        fcf=round((O+I)/1e5,2) if O is not None and I is not None else None
+        def pl(p): return (str(int(p[:3])+1911)[2:]+p[3:]) if p and p[:3].isdigit() else ''
+        BC[c[0]]=[pl(c[1]),dr,ocf,fcf,cr,pl(c[6])]
 def chg(a,b):
     if a is None or b is None or b==0: return None
     return round((a-b)/abs(b)*100,1)
@@ -44,7 +58,7 @@ for l in open('div.txt').read().split('\n')[1:]:
     q=[perlab(f['per']), f['eps'][0], f['eps'][1], f['eps'][2], chg(*f['rev'][0:2]), chg(f['rev'][0],f['rev'][2]), chg(*f['ni'][0:2]), chg(f['ni'][0],f['ni'][2])] if f else None
     rr=[rv['m'],round(rv['r']/1e5,2) if rv['r'] is not None else None,rv['mom'],rv['yoy'],rv['cy']] if rv else None
     dist=round((P['p']-P['ma'])/P['ma']*100,2) if P['ma'] else None
-    out[P['mk']].append([c,P['n'],P['p'],P['v'],round(cash,4),round(stk,4),face,round(sh*1000,2),int(k),last,flag,'',dist,round(P['ma'],2) if P['ma'] else None,q,rr,IND.get(c,'')])
+    out[P['mk']].append([c,P['n'],P['p'],P['v'],round(cash,4),round(stk,4),face,round(sh*1000,2),int(k),last,flag,'',dist,round(P['ma'],2) if P['ma'] else None,q,rr,IND.get(c,''),BC.get(c)])
 etf=collections.defaultdict(lambda:{'v':0,'k':0,'last':''})
 for f in ('tw.txt','tp.txt'):
     for r in lines(f,'E'):
@@ -64,4 +78,4 @@ meta['qtr']=('20'+top[:2]+' '+top[2:]) if top else ''
 open('data.js','w').write('window.META='+json.dumps(meta,ensure_ascii=False)+';\nconst DATA='+s+';')
 print(len(s),{k:len(v) for k,v in out.items()})
 for k in out:
-    print(k,'q',sum(1 for r in out[k] if r[14]),'rev',sum(1 for r in out[k] if r[15]),'ma',sum(1 for r in out[k] if r[12] is not None),'ind',sum(1 for r in out[k] if r[16]))
+    print(k,'bc',sum(1 for r in out[k] if len(r)>17 and r[17]),'q',sum(1 for r in out[k] if r[14]),'rev',sum(1 for r in out[k] if r[15]),'ma',sum(1 for r in out[k] if r[12] is not None),'ind',sum(1 for r in out[k] if r[16]))

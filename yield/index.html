@@ -141,6 +141,7 @@ td.indc{white-space:nowrap}
 .hq.h4{color:var(--stock)} .hq.hl{color:var(--dim)}
 .hqnote{border:1px solid #4a3a14;background:#17130a;color:#d9cfb8;font-size:12.5px;padding:10px 14px;border-radius:4px;margin:0}
 .hqnote b{color:var(--stock)}
+.warnc{color:var(--warn)}
 </style>
 </head><body>
 <div class="wrap">
@@ -179,7 +180,13 @@ td.indc{white-space:nowrap}
   <label id="indWrap">產業 <select id="ind"><option value="">全部產業</option></select></label>
   <label id="growWrap"><input type="checkbox" id="grow"> 月營收年增 &gt; 0</label>
   <label id="turnWrap"><input type="checkbox" id="turn"> 只看 EPS 轉正</label>
-  <label id="hqWrap" title="獲利穩定、配息有獲利支撐、營收沒衰退、現金殖利率≥3%、上市櫃且成交量≥100張，五項全過"><input type="checkbox" id="hqf"> 股災體質 5/5</label>
+  <label id="hqWrap" title="七項：獲利穩定、配息有獲利支撐、營收沒衰退、現金殖利率≥3%、上市櫃且量≥100張、負債比≤60%、現金流為正">股災體質
+    <select id="hqf">
+      <option value="0">不限</option>
+      <option value="5">≥ 5 項</option>
+      <option value="6">≥ 6 項</option>
+      <option value="7">7 項全過</option>
+    </select></label>
   <label id="flagWrap"><input type="checkbox" id="hideFlag" checked> 排除類分割配股、面額變更</label>
   <div class="legend" id="legend"><span><i style="background:var(--cash)"></i>現金殖利率</span><span><i style="background:var(--stock)"></i>股票股利換算殖利率</span><span><i style="background:var(--turn)"></i>最新季 EPS 由負轉正</span></div>
 </div>
@@ -219,11 +226,11 @@ td.indc{white-space:nowrap}
       <li>紫色標示的列為最新一季 EPS 由負轉正（較前一季或較去年同期，滑鼠移到「EPS轉正」標籤可看是哪一種）。點股票名稱可開啟玩股網技術分析頁。</li>
       <li>淨利、EPS 由虧轉盈或由盈轉虧時不計算百分比，改標「轉盈」「轉虧」。金融業的營收為淨收益，波動通常比一般產業大。</li>
       <li>興櫃股票成交量低，均價可能偏離實際可成交價格。</li>
-      <li><b>股災體質</b>（「體質」欄，滿分 5）：① 獲利穩定：本期、前一季（興櫃為去年同期）與去年同期 EPS 皆為正；② 配息有獲利支撐：近 12 月現金股利 ≤ 本期 EPS 年化（季×4、半年×2，粗估）；③ 營收沒衰退：今年累計營收年增 ≥ 0（無累計資料時用最新季營收年增）；④ 現金殖利率 ≥ 3%；⑤ 流動性：上市櫃且成交量 ≥ 100 張。目前資料不含負債比與現金流，無法評估財務槓桿，請另行查核。勾選「股災體質 5/5」再把季線選「跌破季線」，可找出體質好但股價被拉回的標的。</li>
+      <li><b>股災體質</b>（「體質」欄，滿分 7）：① 獲利穩定：本期、前一季（興櫃為去年同期）與去年同期 EPS 皆為正；② 配息有獲利支撐：近 12 月現金股利 ≤ 本期 EPS 年化（季×4、半年×2，粗估）；③ 營收沒衰退：今年累計營收年增 ≥ 0（無累計資料時用最新季營收年增）；④ 現金殖利率 ≥ 3%；⑤ 流動性：上市櫃且成交量 ≥ 100 張；⑥ 負債比（負債總計 ÷ 資產總計）≤ 60%；⑦ 現金流為正：今年累計營業現金流 > 0，且自由現金流（營業＋投資活動現金流）> 0。金融保險業的負債以存款、保單為主，現金流也不適用一般產業的看法，⑥⑦ 對金融業不列入計分，直接算通過。資產負債與現金流取自公開資訊觀測站「資產負債表彙總」與「現金流量表彙總」的最新一期，現金流為年初至該季累計。「股災體質」選「7 項全過」再把季線選「跌破季線」，可找出體質好但股價被拉回的標的。</li>
       <li>本頁為資料整理，不構成投資建議。</li>
     </ul>
     <p class="mute" id="mUpd" style="margin:0 0 6px;font-size:12px"></p>
-    <p class="src" style="margin-top:10px">來源：公開資訊觀測站（<a href="https://mopsov.twse.com.tw/mops/web/t108sb27" target="_blank" rel="noopener">股利</a>、<a href="https://mopsov.twse.com.tw/mops/web/t163sb04" target="_blank" rel="noopener">季報</a>、<a href="https://mopsov.twse.com.tw/mops/web/t21sc04_ifrs" target="_blank" rel="noopener">月營收</a>）、<a href="https://www.twse.com.tw/zh/announcement/ex-right/twt49u.html" target="_blank" rel="noopener">臺灣證券交易所</a>、<a href="https://www.tpex.org.tw/" target="_blank" rel="noopener">證券櫃檯買賣中心</a></p>
+    <p class="src" style="margin-top:10px">來源：公開資訊觀測站（<a href="https://mopsov.twse.com.tw/mops/web/t108sb27" target="_blank" rel="noopener">股利</a>、<a href="https://mopsov.twse.com.tw/mops/web/t163sb04" target="_blank" rel="noopener">季報</a>、<a href="https://mopsov.twse.com.tw/mops/web/t21sc04_ifrs" target="_blank" rel="noopener">月營收</a>、<a href="https://mopsov.twse.com.tw/mops/web/t163sb05" target="_blank" rel="noopener">資產負債表</a>、<a href="https://mopsov.twse.com.tw/mops/web/t163sb20" target="_blank" rel="noopener">現金流量表</a>）、<a href="https://www.twse.com.tw/zh/announcement/ex-right/twt49u.html" target="_blank" rel="noopener">臺灣證券交易所</a>、<a href="https://www.tpex.org.tw/" target="_blank" rel="noopener">證券櫃檯買賣中心</a></p>
   </div>
 </section>
 </div>
@@ -233,22 +240,23 @@ const META=window.META||{};
 for(const [id,k] of [['mPdate','pdate'],['mWin','win'],['mRevm','revm'],['mRevnote','revnote'],['mUpd','updated'],['mQtr','qtr']]){const e=document.getElementById(id); if(e) e.textContent=META[k]||'';}
 const MK=['全部','上市','上櫃','興櫃','ETF'];
 const SRC=['上市','上櫃','興櫃','ETF'];
-const st={tab:'全部',view:'div',sort:'ty',dir:-1,q:'',vol:0,hide:true,ma:'all',ind:'',grow:false,turn:false,hq:false,limit:100,hidden:new Set()};
+const st={tab:'全部',view:'div',sort:'ty',dir:-1,q:'',vol:0,hide:true,ma:'all',ind:'',grow:false,turn:false,hq:0,limit:100,hidden:new Set()};
 try{const s=localStorage.getItem('twyield_tab'); if(MK.includes(s)) st.tab=s; const v=localStorage.getItem('twyield_view'); if(['div','ops','all'].includes(v)) st.view=v;}catch(e){}
 const roc=d=>{if(!d)return '';const p=d.split('/');return p.length===3?(+p[0]+1911)+'/'+p[1]+'/'+p[2]:d};
 const fmt=(n,d=2)=>n==null||isNaN(n)?'–':n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const trimz=n=>{const s=fmt(n,4);return s.replace(/\.?0+$/,'')||'0'};
 const NA='<span class="mute">–</span>';
-// row: [c,n,p,v,cash,stk,face,shk,k,last,flag,mk,dist,ma,q,rr,ind]
+// row: [c,n,p,v,cash,stk,face,shk,k,last,flag,mk,dist,ma,q,rr,ind,bc]  bc: [期別,負債比%,營業現金流億,自由現金流億,流動比%,現金流期別]
 // q: [per,eps,epsPrev,epsLY,revQoQ,revYoY,niQoQ,niYoY]  rr: [month,rev億,mom,yoy,cumYoY]
 const ROWS={};
 for(const m of SRC) ROWS[m]=DATA[m].map(r=>{
-  const [c,n,p,v,cash,stk,face,shk,k,last,flag,mk,dist,ma,q,rr,ind]=r;
+  const [c,n,p,v,cash,stk,face,shk,k,last,flag,mk,dist,ma,q,rr,ind,bc]=r;
   const sh=face?stk/face:0, sv=sh*p, tot=cash+sv;
   const o={mkt:m,ind:ind||'',c,n,p,v,cash,stk,face,shk,k,last:roc(last),flag,mk,dist,ma,sv,tot,
     cy:cash/p*100, sy:sh*100, ty:tot/p*100, ny:(cash+stk)/p*100, perLotCash:cash*1000};
   if(q){[o.per,o.eps,o.epsP,o.epsL,o.rQ,o.rY,o.nQ,o.nY]=q;}
   if(rr){[o.rm,o.rv,o.mom,o.yoy,o.cyoy]=rr;}
+  if(bc){[o.bper,o.dr,o.ocf,o.fcf,o.cr,o.cper]=bc;}
   o.turnQ=o.eps>0&&o.epsP!=null&&o.epsP<0; o.turnY=o.eps>0&&o.epsL!=null&&o.epsL<0; o.turn=o.turnQ||o.turnY;
   if(m!=='ETF'){
     const per=o.per||'', semi=/H1|FY/.test(per), mult=/H1/.test(per)?2:/FY/.test(per)?1:4;
@@ -258,7 +266,10 @@ for(const m of SRC) ROWS[m]=DATA[m].map(r=>{
       cash>0&&o.eps>0&&cash<=o.eps*mult,
       g!=null&&g>=0,
       o.cy>=3,
-      m!=='興櫃'&&v>=100];
+      m!=='興櫃'&&v>=100,
+      o.ind==='金融保險業'||(o.dr!=null&&o.dr<=60),
+      o.ind==='金融保險業'||(o.ocf!=null&&o.ocf>0&&o.fcf!=null&&o.fcf>0)];
+    o.fin=o.ind==='金融保險業';
     o.hq=o.hqc.filter(Boolean).length;
   }
   return o;
@@ -290,7 +301,7 @@ const C={
  bar:{t:'構成',sub:'現金｜股票',r:x=>{const max=window._max||12,w=v=>Math.min(100,v/max*100);return `<div class="bar" title="現金 ${fmt(x.cy)}%｜股票 ${fmt(x.sy)}%"><i class="bc" style="width:${w(x.cy)}%"></i><i class="bs" style="width:${Math.max(0,Math.min(100-w(x.cy),w(x.sy)))}%"></i></div>`}},
  ny:{t:'未換算',sub:'面額直加 %',sort:'ny',r:x=>`<span class="mute">${fmt(x.ny)}%</span>`},
  k:{t:'次數',sort:'k',r:x=>x.k},
- hq:{t:'體質',sub:'股災 /5',sort:'hq',r:x=>{if(x.hq==null)return NA;const L=['獲利穩定','配息有獲利支撐','營收沒衰退','現金殖利率≥3%','上市櫃且量≥100張'];const tip=L.map((s,i)=>(x.hqc[i]?'✓ ':'✗ ')+s).join('\n');return `<span class="hq ${x.hq===5?'h5':x.hq===4?'h4':x.hq<=2?'hl':''}" title="${tip}">${x.hq}/5</span>`;}},
+ hq:{t:'體質',sub:'股災 /7',sort:'hq',r:x=>{if(x.hq==null)return NA;const L=['獲利穩定','配息有獲利支撐','營收沒衰退','現金殖利率≥3%','上市櫃且量≥100張','負債比≤60%','營業與自由現金流為正'];const tip=L.map((s,i)=>(x.hqc[i]?'✓ ':'✗ ')+s+(x.fin&&i>=5?'（金融業不適用）':'')).join('\n');return `<span class="hq ${x.hq===7?'h5':x.hq===6?'h4':x.hq<=3?'hl':''}" title="${tip}">${x.hq}/7</span>`;}},
  last:{t:'最近除權息',sort:'last',r:x=>`<span class="mute">${x.last}</span>`},
  v:{t:'成交量',sub:'張',sort:'v',r:x=>`<span class="${x.v<10?'mute':''}">${fmt(x.v,0)}</span>`},
  per:{t:'季別',sort:'per',cls:'sep',r:x=>x.per?`<span class="per">${x.per}</span>`:NA},
@@ -301,6 +312,11 @@ const C={
  rY:{t:'營收',sub:'年增',sort:'rY',r:x=>pct(x.rY)},
  nQ:{t:'淨利',sub:'季增',sort:'nQ',r:x=>pct(x.nQ)},
  nY:{t:'淨利',sub:'年增',sort:'nY',r:x=>pct(x.nY)},
+ bper:{t:'期別',sort:'bper',cls:'sep',r:x=>x.bper?`<span class="per">${x.bper}</span>`:NA},
+ dr:{t:'負債比',sub:'%',sort:'dr',r:x=>x.dr==null?NA:x.fin?`<span class="mute" title="金融業不適用">${fmt(x.dr,1)}%</span>`:`<span class="${x.dr>60?'warnc':''}">${fmt(x.dr,1)}%</span>`},
+ cr:{t:'流動比',sub:'%',sort:'cr',r:x=>x.cr==null?NA:`<span class="${x.cr<100?'warnc':''}">${fmt(x.cr,0)}%</span>`},
+ ocf:{t:'營業現金流',sub:'累計 億',sort:'ocf',r:x=>x.ocf==null?NA:`<span class="${x.ocf<0?'dn':''}" title="${x.cper||''} 年初至今">${fmt(x.ocf)}</span>`},
+ fcf:{t:'自由現金流',sub:'累計 億',sort:'fcf',r:x=>x.fcf==null?NA:`<span class="${x.fcf<0?'dn':''}" title="營業＋投資活動現金流，${x.cper||''} 年初至今">${fmt(x.fcf)}</span>`},
  rm:{t:'月份',sort:'rm',cls:'sep',r:x=>x.rm?`<span class="per">${x.rm}</span>`:NA},
  rv:{t:'月營收',sub:'億元',sort:'rv',r:x=>x.rv==null?NA:fmt(x.rv)},
  mom:{t:'月增',sub:'MoM',sort:'mom',r:x=>pct(x.mom,2)},
@@ -312,15 +328,16 @@ for(const k of ['nQ','nY']){C[k].r=x=>{const ref=k==='nQ'?x.epsP:x.epsL; if(x.ep
 const G_DIV=['cash','stk','shk','sv','tot','cy','sy','bar','ny','k','last'];
 const G_Q=['per','eps','epsP','epsL','rQ','rY','nQ','nY'];
 const G_M=['rm','rv','mom','yoy','cyoy'];
+const G_B=['bper','dr','cr','ocf','fcf'];
 function layout(){
   if(st.tab==='ETF') return [{t:'',cols:['rk','c','p','dist','tyE','bar','cashE','perLot','k','last','v']}];
   const base={t:'',cols:st.indInline?['rk','c','p','dist','ty','hq']:['rk','c','ind','p','dist','ty','hq']}, tail={t:'',cols:['v']};
   if(st.view==='div') return [{t:'',cols:[...base.cols,...G_DIV,'v']}];
-  if(st.view==='ops') return [base,{t:'最新季報',cols:G_Q},{t:'月營收',cols:G_M},tail];
-  return [base,{t:'股利',cols:G_DIV},{t:'最新季報',cols:G_Q},{t:'月營收',cols:G_M},tail];
+  if(st.view==='ops') return [base,{t:'最新季報',cols:G_Q},{t:'月營收',cols:G_M},{t:'財務體質',cols:G_B},tail];
+  return [base,{t:'股利',cols:G_DIV},{t:'最新季報',cols:G_Q},{t:'月營收',cols:G_M},{t:'財務體質',cols:G_B},tail];
 }
 // 視窗不夠寬時依序隱藏的欄位（最先隱藏者在前）
-const HIDE=['ny','last','k','bar','sv','tot','shk','perLot','cyoy','epsL','nQ','rv','rm','sy','stk','rQ','nY','epsP','cy','mom','per','cash','cashE','v','rY','hq'];
+const HIDE=['ny','last','k','bar','sv','tot','shk','perLot','bper','cr','cyoy','ocf','epsL','nQ','rv','rm','sy','stk','rQ','nY','epsP','cy','mom','per','cash','cashE','v','rY','dr','fcf','hq'];
 const $=s=>document.querySelector(s);
 function filtered(){ return sortRows(base().filter(x=>(!st.ind||x.ind===st.ind))); }
 function base(){
@@ -329,7 +346,7 @@ function base(){
     && (st.ma==='all'||(x.dist!=null&&(st.ma==='above'?x.dist>=0:st.ma==='below'?x.dist<0:Math.abs(x.dist)<=3)))
     && (!st.grow||st.tab==='ETF'||(x.yoy!=null&&x.yoy>0))
     && (!st.turn||st.tab==='ETF'||x.turn)
-    && (!st.hq||st.tab==='ETF'||x.hq===5));
+    && (!st.hq||st.tab==='ETF'||x.hq>=st.hq));
 }
 function sortRows(r){
   const k=st.sort,d=st.dir;
@@ -391,7 +408,7 @@ function render(){
   const isE=st.tab==='ETF';
   $('#flagWrap').hidden=isE; $('#legend').hidden=isE||st.view==='ops'; $('#views').hidden=isE; $('#growWrap').hidden=isE; $('#turnWrap').hidden=isE; $('#hqWrap').hidden=isE;
   const hqOn=st.hq&&!isE; $('#hqNote').hidden=!hqOn;
-  if(hqOn) $('#hqNote').innerHTML=`<b>股災體質 5/5</b>：獲利穩定、配息有獲利支撐、營收沒衰退、現金殖利率 ≥ 3%、上市櫃且成交量 ≥ 100 張。${st.ma==='below'?'目前搭配「跌破季線」，列出體質好但股價已被拉回的標的。':'可再把季線選「跌破季線」，找體質好但股價被拉回的標的。'}資料不含負債比與現金流，進場前請另行查核；本頁不構成投資建議。`;
+  if(hqOn) $('#hqNote').innerHTML=`<b>股災體質 ${st.hq===7?'7 項全過':'≥ '+st.hq+' 項'}</b>（共 7 項）：獲利穩定、配息有獲利支撐、營收沒衰退、現金殖利率 ≥ 3%、上市櫃且成交量 ≥ 100 張、負債比 ≤ 60%、營業與自由現金流為正。${st.ma==='below'?'目前搭配「跌破季線」，列出體質好但股價已被拉回的標的。':'可再把季線選「跌破季線」，找體質好但股價被拉回的標的。'}滑鼠移到「體質」分數可看每一項結果；本頁不構成投資建議。`;
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));
   $('#tabs').innerHTML=MK.map(m=>`<button role="tab" type="button" aria-selected="${m===st.tab}" data-m="${m}">${m}<span>${ROWS[m].length}</span></button>`).join('');
   indUI();
@@ -410,7 +427,7 @@ $('#vol').addEventListener('change',e=>{st.vol=+e.target.value;render();});
 $('#ma').addEventListener('change',e=>{st.ma=e.target.value;st.limit=100;render();});
 $('#turn').addEventListener('change',e=>{st.turn=e.target.checked;st.limit=100;render();});
 $('#grow').addEventListener('change',e=>{st.grow=e.target.checked;st.limit=100;render();});
-$('#hqf').addEventListener('change',e=>{st.hq=e.target.checked;st.limit=100;render();});
+$('#hqf').addEventListener('change',e=>{st.hq=+e.target.value;st.limit=100;render();});
 $('#hideFlag').addEventListener('change',e=>{st.hide=e.target.checked;render();});
 const setInd=v=>{st.ind=st.ind===v&&v?'':v;st.limit=100;render();};
 $('#ind').addEventListener('change',e=>{st.ind=e.target.value;st.limit=100;render();});

@@ -34,6 +34,13 @@
   <label id="indWrap">產業 <select id="ind"><option value="">全部產業</option></select></label>
   <label id="growWrap"><input type="checkbox" id="grow"> 月營收年增 &gt; 0</label>
   <label id="turnWrap"><input type="checkbox" id="turn"> 只看 EPS 轉正</label>
+  <label id="hqWrap" title="七項：獲利穩定、配息有獲利支撐、營收沒衰退、現金殖利率≥3%、上市櫃且量≥100張、負債比≤60%、現金流為正">股災體質
+    <select id="hqf">
+      <option value="0">不限</option>
+      <option value="5">≥ 5 項</option>
+      <option value="6">≥ 6 項</option>
+      <option value="7">7 項全過</option>
+    </select></label>
   <label id="flagWrap"><input type="checkbox" id="hideFlag" checked> 排除類分割配股、面額變更</label>
   <div class="legend" id="legend"><span><i style="background:var(--cash)"></i>現金殖利率</span><span><i style="background:var(--stock)"></i>股票股利換算殖利率</span><span><i style="background:var(--turn)"></i>最新季 EPS 由負轉正</span></div>
 </div>
@@ -42,6 +49,7 @@
   <summary><span>產業分布</span><span class="mute" id="indCount"></span><span class="mute hint">點產業列可篩選，再點一次取消</span></summary>
   <div class="indbox"><table id="indTbl"></table></div>
 </details>
+<p class="hqnote" id="hqNote" hidden></p>
 <p class="hnote" id="hiddenNote" hidden></p>
 <div class="tbox"><table id="tbl"><thead></thead><tbody></tbody></table></div>
 <div class="more"><button id="more" type="button">顯示更多</button></div>
@@ -72,10 +80,11 @@
       <li>紫色標示的列為最新一季 EPS 由負轉正（較前一季或較去年同期，滑鼠移到「EPS轉正」標籤可看是哪一種）。點股票名稱可開啟玩股網技術分析頁。</li>
       <li>淨利、EPS 由虧轉盈或由盈轉虧時不計算百分比，改標「轉盈」「轉虧」。金融業的營收為淨收益，波動通常比一般產業大。</li>
       <li>興櫃股票成交量低，均價可能偏離實際可成交價格。</li>
+      <li><b>股災體質</b>（「體質」欄，滿分 7）：① 獲利穩定：本期、前一季（興櫃為去年同期）與去年同期 EPS 皆為正；② 配息有獲利支撐：近 12 月現金股利 ≤ 本期 EPS 年化（季×4、半年×2，粗估）；③ 營收沒衰退：今年累計營收年增 ≥ 0（無累計資料時用最新季營收年增）；④ 現金殖利率 ≥ 3%；⑤ 流動性：上市櫃且成交量 ≥ 100 張；⑥ 負債比（負債總計 ÷ 資產總計）≤ 60%；⑦ 現金流為正：今年累計營業現金流 > 0，且自由現金流（營業＋投資活動現金流）> 0。金融保險業的負債以存款、保單為主，現金流也不適用一般產業的看法，⑥⑦ 對金融業不列入計分，直接算通過。資產負債與現金流取自公開資訊觀測站「資產負債表彙總」與「現金流量表彙總」的最新一期，現金流為年初至該季累計。「股災體質」選「7 項全過」再把季線選「跌破季線」，可找出體質好但股價被拉回的標的。</li>
       <li>本頁為資料整理，不構成投資建議。</li>
     </ul>
     <p class="mute" id="mUpd" style="margin:0 0 6px;font-size:12px"></p>
-    <p class="src" style="margin-top:10px">來源：公開資訊觀測站（<a href="https://mopsov.twse.com.tw/mops/web/t108sb27" target="_blank" rel="noopener">股利</a>、<a href="https://mopsov.twse.com.tw/mops/web/t163sb04" target="_blank" rel="noopener">季報</a>、<a href="https://mopsov.twse.com.tw/mops/web/t21sc04_ifrs" target="_blank" rel="noopener">月營收</a>）、<a href="https://www.twse.com.tw/zh/announcement/ex-right/twt49u.html" target="_blank" rel="noopener">臺灣證券交易所</a>、<a href="https://www.tpex.org.tw/" target="_blank" rel="noopener">證券櫃檯買賣中心</a></p>
+    <p class="src" style="margin-top:10px">來源：公開資訊觀測站（<a href="https://mopsov.twse.com.tw/mops/web/t108sb27" target="_blank" rel="noopener">股利</a>、<a href="https://mopsov.twse.com.tw/mops/web/t163sb04" target="_blank" rel="noopener">季報</a>、<a href="https://mopsov.twse.com.tw/mops/web/t21sc04_ifrs" target="_blank" rel="noopener">月營收</a>、<a href="https://mopsov.twse.com.tw/mops/web/t163sb05" target="_blank" rel="noopener">資產負債表</a>、<a href="https://mopsov.twse.com.tw/mops/web/t163sb20" target="_blank" rel="noopener">現金流量表</a>）、<a href="https://www.twse.com.tw/zh/announcement/ex-right/twt49u.html" target="_blank" rel="noopener">臺灣證券交易所</a>、<a href="https://www.tpex.org.tw/" target="_blank" rel="noopener">證券櫃檯買賣中心</a></p>
   </div>
 </section>
 </div>

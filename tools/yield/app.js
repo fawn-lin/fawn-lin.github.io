@@ -2,23 +2,38 @@ const META=window.META||{};
 for(const [id,k] of [['mPdate','pdate'],['mWin','win'],['mRevm','revm'],['mRevnote','revnote'],['mUpd','updated'],['mQtr','qtr']]){const e=document.getElementById(id); if(e) e.textContent=META[k]||'';}
 const MK=['全部','上市','上櫃','興櫃','ETF'];
 const SRC=['上市','上櫃','興櫃','ETF'];
-const st={tab:'全部',view:'div',sort:'ty',dir:-1,q:'',vol:0,hide:true,ma:'all',ind:'',grow:false,turn:false,limit:100,hidden:new Set()};
+const st={tab:'全部',view:'div',sort:'ty',dir:-1,q:'',vol:0,hide:true,ma:'all',ind:'',grow:false,turn:false,hq:0,limit:100,hidden:new Set()};
 try{const s=localStorage.getItem('twyield_tab'); if(MK.includes(s)) st.tab=s; const v=localStorage.getItem('twyield_view'); if(['div','ops','all'].includes(v)) st.view=v;}catch(e){}
 const roc=d=>{if(!d)return '';const p=d.split('/');return p.length===3?(+p[0]+1911)+'/'+p[1]+'/'+p[2]:d};
 const fmt=(n,d=2)=>n==null||isNaN(n)?'–':n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const trimz=n=>{const s=fmt(n,4);return s.replace(/\.?0+$/,'')||'0'};
 const NA='<span class="mute">–</span>';
-// row: [c,n,p,v,cash,stk,face,shk,k,last,flag,mk,dist,ma,q,rr,ind]
+// row: [c,n,p,v,cash,stk,face,shk,k,last,flag,mk,dist,ma,q,rr,ind,bc]  bc: [期別,負債比%,營業現金流億,自由現金流億,流動比%,現金流期別]
 // q: [per,eps,epsPrev,epsLY,revQoQ,revYoY,niQoQ,niYoY]  rr: [month,rev億,mom,yoy,cumYoY]
 const ROWS={};
 for(const m of SRC) ROWS[m]=DATA[m].map(r=>{
-  const [c,n,p,v,cash,stk,face,shk,k,last,flag,mk,dist,ma,q,rr,ind]=r;
+  const [c,n,p,v,cash,stk,face,shk,k,last,flag,mk,dist,ma,q,rr,ind,bc]=r;
   const sh=face?stk/face:0, sv=sh*p, tot=cash+sv;
   const o={mkt:m,ind:ind||'',c,n,p,v,cash,stk,face,shk,k,last:roc(last),flag,mk,dist,ma,sv,tot,
     cy:cash/p*100, sy:sh*100, ty:tot/p*100, ny:(cash+stk)/p*100, perLotCash:cash*1000};
   if(q){[o.per,o.eps,o.epsP,o.epsL,o.rQ,o.rY,o.nQ,o.nY]=q;}
   if(rr){[o.rm,o.rv,o.mom,o.yoy,o.cyoy]=rr;}
+  if(bc){[o.bper,o.dr,o.ocf,o.fcf,o.cr,o.cper]=bc;}
   o.turnQ=o.eps>0&&o.epsP!=null&&o.epsP<0; o.turnY=o.eps>0&&o.epsL!=null&&o.epsL<0; o.turn=o.turnQ||o.turnY;
+  if(m!=='ETF'){
+    const per=o.per||'', semi=/H1|FY/.test(per), mult=/H1/.test(per)?2:/FY/.test(per)?1:4;
+    const g=o.cyoy!=null?o.cyoy:o.rY;
+    o.hqc=[
+      o.eps>0&&o.epsL!=null&&o.epsL>0&&(semi||o.epsP==null||o.epsP>0)&&(semi||o.epsP!=null),
+      cash>0&&o.eps>0&&cash<=o.eps*mult,
+      g!=null&&g>=0,
+      o.cy>=3,
+      m!=='興櫃'&&v>=100,
+      o.ind==='金融保險業'||(o.dr!=null&&o.dr<=60),
+      o.ind==='金融保險業'||(o.ocf!=null&&o.ocf>0&&o.fcf!=null&&o.fcf>0)];
+    o.fin=o.ind==='金融保險業';
+    o.hq=o.hqc.filter(Boolean).length;
+  }
   return o;
 });
 ROWS['全部']=[...ROWS['上市'],...ROWS['上櫃'],...ROWS['興櫃']];
@@ -48,6 +63,7 @@ const C={
  bar:{t:'構成',sub:'現金｜股票',r:x=>{const max=window._max||12,w=v=>Math.min(100,v/max*100);return `<div class="bar" title="現金 ${fmt(x.cy)}%｜股票 ${fmt(x.sy)}%"><i class="bc" style="width:${w(x.cy)}%"></i><i class="bs" style="width:${Math.max(0,Math.min(100-w(x.cy),w(x.sy)))}%"></i></div>`}},
  ny:{t:'未換算',sub:'面額直加 %',sort:'ny',r:x=>`<span class="mute">${fmt(x.ny)}%</span>`},
  k:{t:'次數',sort:'k',r:x=>x.k},
+ hq:{t:'體質',sub:'股災 /7',sort:'hq',r:x=>{if(x.hq==null)return NA;const L=['獲利穩定','配息有獲利支撐','營收沒衰退','現金殖利率≥3%','上市櫃且量≥100張','負債比≤60%','營業與自由現金流為正'];const tip=L.map((s,i)=>(x.hqc[i]?'✓ ':'✗ ')+s+(x.fin&&i>=5?'（金融業不適用）':'')).join('\n');return `<span class="hq ${x.hq===7?'h5':x.hq===6?'h4':x.hq<=3?'hl':''}" title="${tip}">${x.hq}/7</span>`;}},
  last:{t:'最近除權息',sort:'last',r:x=>`<span class="mute">${x.last}</span>`},
  v:{t:'成交量',sub:'張',sort:'v',r:x=>`<span class="${x.v<10?'mute':''}">${fmt(x.v,0)}</span>`},
  per:{t:'季別',sort:'per',cls:'sep',r:x=>x.per?`<span class="per">${x.per}</span>`:NA},
@@ -58,6 +74,11 @@ const C={
  rY:{t:'營收',sub:'年增',sort:'rY',r:x=>pct(x.rY)},
  nQ:{t:'淨利',sub:'季增',sort:'nQ',r:x=>pct(x.nQ)},
  nY:{t:'淨利',sub:'年增',sort:'nY',r:x=>pct(x.nY)},
+ bper:{t:'期別',sort:'bper',cls:'sep',r:x=>x.bper?`<span class="per">${x.bper}</span>`:NA},
+ dr:{t:'負債比',sub:'%',sort:'dr',r:x=>x.dr==null?NA:x.fin?`<span class="mute" title="金融業不適用">${fmt(x.dr,1)}%</span>`:`<span class="${x.dr>60?'warnc':''}">${fmt(x.dr,1)}%</span>`},
+ cr:{t:'流動比',sub:'%',sort:'cr',r:x=>x.cr==null?NA:`<span class="${x.cr<100?'warnc':''}">${fmt(x.cr,0)}%</span>`},
+ ocf:{t:'營業現金流',sub:'累計 億',sort:'ocf',r:x=>x.ocf==null?NA:`<span class="${x.ocf<0?'dn':''}" title="${x.cper||''} 年初至今">${fmt(x.ocf)}</span>`},
+ fcf:{t:'自由現金流',sub:'累計 億',sort:'fcf',r:x=>x.fcf==null?NA:`<span class="${x.fcf<0?'dn':''}" title="營業＋投資活動現金流，${x.cper||''} 年初至今">${fmt(x.fcf)}</span>`},
  rm:{t:'月份',sort:'rm',cls:'sep',r:x=>x.rm?`<span class="per">${x.rm}</span>`:NA},
  rv:{t:'月營收',sub:'億元',sort:'rv',r:x=>x.rv==null?NA:fmt(x.rv)},
  mom:{t:'月增',sub:'MoM',sort:'mom',r:x=>pct(x.mom,2)},
@@ -69,15 +90,16 @@ for(const k of ['nQ','nY']){C[k].r=x=>{const ref=k==='nQ'?x.epsP:x.epsL; if(x.ep
 const G_DIV=['cash','stk','shk','sv','tot','cy','sy','bar','ny','k','last'];
 const G_Q=['per','eps','epsP','epsL','rQ','rY','nQ','nY'];
 const G_M=['rm','rv','mom','yoy','cyoy'];
+const G_B=['bper','dr','cr','ocf','fcf'];
 function layout(){
   if(st.tab==='ETF') return [{t:'',cols:['rk','c','p','dist','tyE','bar','cashE','perLot','k','last','v']}];
-  const base={t:'',cols:st.indInline?['rk','c','p','dist','ty']:['rk','c','ind','p','dist','ty']}, tail={t:'',cols:['v']};
+  const base={t:'',cols:st.indInline?['rk','c','p','dist','ty','hq']:['rk','c','ind','p','dist','ty','hq']}, tail={t:'',cols:['v']};
   if(st.view==='div') return [{t:'',cols:[...base.cols,...G_DIV,'v']}];
-  if(st.view==='ops') return [base,{t:'最新季報',cols:G_Q},{t:'月營收',cols:G_M},tail];
-  return [base,{t:'股利',cols:G_DIV},{t:'最新季報',cols:G_Q},{t:'月營收',cols:G_M},tail];
+  if(st.view==='ops') return [base,{t:'最新季報',cols:G_Q},{t:'月營收',cols:G_M},{t:'財務體質',cols:G_B},tail];
+  return [base,{t:'股利',cols:G_DIV},{t:'最新季報',cols:G_Q},{t:'月營收',cols:G_M},{t:'財務體質',cols:G_B},tail];
 }
 // 視窗不夠寬時依序隱藏的欄位（最先隱藏者在前）
-const HIDE=['ny','last','k','bar','sv','tot','shk','perLot','cyoy','epsL','nQ','rv','rm','sy','stk','rQ','nY','epsP','cy','mom','per','cash','cashE','v','rY'];
+const HIDE=['ny','last','k','bar','sv','tot','shk','perLot','bper','cr','cyoy','ocf','epsL','nQ','rv','rm','sy','stk','rQ','nY','epsP','cy','mom','per','cash','cashE','v','rY','dr','fcf','hq'];
 const $=s=>document.querySelector(s);
 function filtered(){ return sortRows(base().filter(x=>(!st.ind||x.ind===st.ind))); }
 function base(){
@@ -85,7 +107,8 @@ function base(){
   return ROWS[st.tab].filter(x=>x.v>=st.vol && (!st.hide||!x.flag) && (!q||x.c.toLowerCase().includes(q)||x.n.toLowerCase().includes(q))
     && (st.ma==='all'||(x.dist!=null&&(st.ma==='above'?x.dist>=0:st.ma==='below'?x.dist<0:Math.abs(x.dist)<=3)))
     && (!st.grow||st.tab==='ETF'||(x.yoy!=null&&x.yoy>0))
-    && (!st.turn||st.tab==='ETF'||x.turn));
+    && (!st.turn||st.tab==='ETF'||x.turn)
+    && (!st.hq||st.tab==='ETF'||x.hq>=st.hq));
 }
 function sortRows(r){
   const k=st.sort,d=st.dir;
@@ -145,7 +168,9 @@ function indUI(){
 }
 function render(){
   const isE=st.tab==='ETF';
-  $('#flagWrap').hidden=isE; $('#legend').hidden=isE||st.view==='ops'; $('#views').hidden=isE; $('#growWrap').hidden=isE; $('#turnWrap').hidden=isE;
+  $('#flagWrap').hidden=isE; $('#legend').hidden=isE||st.view==='ops'; $('#views').hidden=isE; $('#growWrap').hidden=isE; $('#turnWrap').hidden=isE; $('#hqWrap').hidden=isE;
+  const hqOn=st.hq&&!isE; $('#hqNote').hidden=!hqOn;
+  if(hqOn) $('#hqNote').innerHTML=`<b>股災體質 ${st.hq===7?'7 項全過':'≥ '+st.hq+' 項'}</b>（共 7 項）：獲利穩定、配息有獲利支撐、營收沒衰退、現金殖利率 ≥ 3%、上市櫃且成交量 ≥ 100 張、負債比 ≤ 60%、營業與自由現金流為正。${st.ma==='below'?'目前搭配「跌破季線」，列出體質好但股價已被拉回的標的。':'可再把季線選「跌破季線」，找體質好但股價被拉回的標的。'}滑鼠移到「體質」分數可看每一項結果；本頁不構成投資建議。`;
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));
   $('#tabs').innerHTML=MK.map(m=>`<button role="tab" type="button" aria-selected="${m===st.tab}" data-m="${m}">${m}<span>${ROWS[m].length}</span></button>`).join('');
   indUI();
@@ -164,6 +189,7 @@ $('#vol').addEventListener('change',e=>{st.vol=+e.target.value;render();});
 $('#ma').addEventListener('change',e=>{st.ma=e.target.value;st.limit=100;render();});
 $('#turn').addEventListener('change',e=>{st.turn=e.target.checked;st.limit=100;render();});
 $('#grow').addEventListener('change',e=>{st.grow=e.target.checked;st.limit=100;render();});
+$('#hqf').addEventListener('change',e=>{st.hq=+e.target.value;st.limit=100;render();});
 $('#hideFlag').addEventListener('change',e=>{st.hide=e.target.checked;render();});
 const setInd=v=>{st.ind=st.ind===v&&v?'':v;st.limit=100;render();};
 $('#ind').addEventListener('change',e=>{st.ind=e.target.value;st.limit=100;render();});
