@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台美國防無人機概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台股（上市、上櫃、興櫃）與美股的國防無人機概念股與相關 ETF。依產業鏈層級分類，可篩選與排序，代號連到技術分析頁、公司名連到官網。類似概念股清單、族群地圖。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>台美國防無人機概念股</h1>
+<p class="sub">台灣《無人載具條例》6 年 2,400 億元預算已三讀，美國持續推 Drone Dominance 與非紅供應鏈。這頁把台股（上市／上櫃／興櫃）與美股的國防無人機相關公司，依產業鏈層級整理，附相關 ETF。</p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs"><a href="#tw">台股</a><a href="#us">美股</a><a href="#etf">相關 ETF</a><a href="#notes">背景與備註</a></nav>
+</div></header>
+
+<style>
+section{padding:28px 0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.chips button:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;font-weight:700;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.code a:hover,td.co a:hover{text-decoration:underline}
+td.co a{text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
+.hot{color:var(--warn)}
+td.desc{color:#cfd3d9;min-width:16em}
+@media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
+</style>
+<section id="tw"><div class="wrap">
+<h2>台股</h2>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網（游標停留會顯示提示）。<span class="hot">★</span> = 無人機國家隊（TEDIBOA）主席或協同主席。點欄位標題可排序。</p>
+<div class="chips" id="twChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">層級</button></th><th>無人機相關業務</th></tr></thead><tbody id="twBody"></tbody></table></div>
+</div></section>
+
+<section id="us"><div class="wrap">
+<h2>美股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。</p>
+<div class="chips" id="usChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">層級</button></th><th>無人機相關業務</th></tr></thead><tbody id="usBody"></tbody></table></div>
+</div></section>
+
+<section id="etf"><div class="wrap">
+<h2>相關 ETF</h2>
+<p class="hint">純無人機 ETF 目前都在美國掛牌；台灣唯一軍工主題 ETF 是 00965。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>特色</th></tr></thead><tbody id="etfBody"></tbody></table></div>
+</div></section>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>背景與備註</h2>
+<div class="notes">
+<div class="note"><h3>台灣政策</h3><p>2026/8/27 三讀「強化國防自主暨無人載具產業發展條例」：6 年 2,400 億元、每年約 400 億，涵蓋無人機、無人艇、水下與地面載具，優先採購國造並排除中港澳廠商。另有國防部約 4.9 萬架軍用商規無人機標案（2026–27 交貨）。</p></div>
+<div class="note"><h3>美國政策</h3><p>Pentagon 推 Drone Dominance 計畫，2027 財年預算申請中無人與反無人系統約 750 億美元；2026/8 起對進口無人機及零組件課關稅，台灣適用 15% 級距但需符合非紅來源條件。</p></div>
+<div class="note"><h3>代號異動</h3><p>中光電（5371）已於 2026/9/3 轉為「中光電投控（3718）」上櫃；經緯航太已終止興櫃交易、神耀科技未上市，兩家國家隊成員因此未列入。</p></div>
+<div class="note"><h3>關聯程度怎麼看</h3><p>描述寫明訂單、出貨或產品的，是有報導佐證；寫「依本業推估」的，是本業可用於無人機但未查到具體訂單；寫「具體業務待確認」的，只是被市場列入族群。</p></div>
+<div class="note"><h3>美股 EOS</h3><p>你清單中的 EOS 在美股是 Eaton Vance 的封閉式基金，與無人機無關，所以沒列。若要的是澳洲反無人機公司 Electro Optic Systems，它在澳洲掛牌（ASX: EOS）。</p></div>
+<div class="note"><h3>使用提醒</h3><p>多數台股零組件廠的無人機營收占比仍低，屬題材股，股價波動大；標案實際入帳多預估在 2027 年後。本頁為概念整理，非投資建議。</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">整理日期：2026-12-16。資料來源：數位時代、天下、經濟日報、工商時報、鉅亨網、三立新聞、證交所 ISIN 查詢、WTOP、Barchart、StockAnalysis 等公開報導。市場別以證交所資料為準。</div></footer>
+
+<script>
+{
+const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
+const Y=t=>`https://finance.yahoo.com/quote/${t}`;
+const CN=c=>`https://www.cnyes.com/twstock/${c}`;
+const YP=t=>`https://finance.yahoo.com/quote/${t}/profile`;
+// [code,name,mkt,layer,desc,site,star]
+const tw=[
+["2634","漢翔","上市","整機與系統","航太製造龍頭、無人機國家隊聯盟主席；軍用商規無人機系統整合，與雷虎合作 T-400 中大型無人直升機","https://www.aidc.com.tw",1],
+["8033","雷虎","上櫃","整機與系統","從遙控模型轉攻軍用無人直升機、攻擊型無人機與水面載具；Overkill FPV 自殺無人機通過美國 Blue UAS 認證","https://www.thundertiger.com",1],
+["3718","中光電投控","上櫃","整機與系統","旗下中光電智能機器人取得國防部微型、監偵型無人機標案，並拓展美國警消市場；原 5371 已轉投控","https://www.coretronic.com",1],
+["2645","長榮航太","上市","整機與系統","聚焦艦載與陸用監偵型無人機，已承接國防部艦載無人機標案","https://www.egat.com.tw",1],
+["2630","亞航","上市","整機與系統","軍機維修大廠，切入無人機組裝與維修，國家隊協同主席","https://www.airasia.com.tw",1],
+["2352","佳世達","上市","整機與系統","投資擎壤科技、翔隆航太，布局測繪、防災、巡檢無人機，國家隊協同主席","https://www.qisda.com",1],
+["5309","系統電","上櫃","整機與系統","強固型地面控制站（GCS）與飛控整合、工業電腦",""],
+["6928","攸泰科技","上市","整機與系統","強固型電腦與軍規裝置，無人機標案題材股",""],
+["5314","世紀*","上櫃","整機與系統","宣布參與國防無人機標案",""],
+["6753","龍德造船","上市","無人艇／水下","參與中科院無人艇載台、慧龍水下載具；自研黑潮攻擊無人艇與 9 公尺級水下載具","https://www.lungteh.com"],
+["2208","台船","上市","無人艇／水下","自研三胴體軍用無人艇「奮進魔鬼魚」，爭取海軍攻擊無人艇案","https://www.csbcnet.com.tw"],
+["2644","中信造船","興櫃","無人艇／水下","發表 16 公尺級智慧無人船「中信五號」",""],
+["7719","碳基","興櫃","結構與動力","航太級碳纖維複材與無人機機體製造，增資擴充無人載具產能",""],
+["7958","六俊","興櫃","結構與動力","電機儀具，無人機動力相關零組件",""],
+["7642","昶瑞機電","上櫃","結構與動力","由直流吊扇馬達跨足無人機與 eVTOL 動力模組",""],
+["6121","新普","上櫃","結構與動力","電池模組大廠，無人機電池","https://www.simplo.com.tw"],
+["4916","事欣科","上市","結構與動力","取得波音認證的高階零組件，切入軍工訂單",""],
+["6243","迅杰","上櫃","飛控與晶片","微控制器（MCU），飛控應用","https://www.ene.com.tw"],
+["6732","昇佳電子","上櫃","飛控與晶片","慣性感測（IMU），飛行姿態穩定","https://www.sensortek.com.tw"],
+["3213","茂訊","上櫃","飛控與晶片","強固型電腦，與系統電共同做系統整合",""],
+["4919","新唐","上市","飛控與晶片","MCU 可用於飛控等控制系統","https://www.nuvoton.com"],
+["6526","達發","上市","飛控與晶片","GPS 衛星定位晶片，切入無人機導航","https://www.airoha.com"],
+["2454","聯發科","上市","飛控與晶片","SoC 可做無人機運算與通訊核心","https://www.mediatek.com"],
+["2458","義隆電","上市","飛控與晶片","任務與自主運算晶片","https://www.emc.com.tw"],
+["6695","芯鼎","上市","飛控與晶片","AI 影像辨識晶片","https://www.icatchtek.com"],
+["7402","邑錡","上櫃","酬載與通訊","軍用影像處理，代理美國 SIONYX 軍規夜視鏡，與雷虎合作雙光相機",""],
+["3019","亞光","上市","酬載與通訊","光學鏡頭龍頭，供應無人機影像系統鏡頭","https://www.asia-optical.com"],
+["8249","菱光","上市","酬載與通訊","影像感測與酬載整合",""],
+["5222","全訊","上櫃","酬載與通訊","高頻功率放大器，產品主供國防飛彈與通訊系統",""],
+["2345","智邦","上市","酬載與通訊","網通設備，無人機通訊數據鏈","https://www.accton.com"],
+["2417","圓剛","上市","酬載與通訊","影像擷取與傳輸技術","https://www.avermedia.com"],
+["5474","聰泰","上櫃","酬載與通訊","影像擷取卡、視訊處理模組",""],
+["4541","晟田","上櫃","航太結構件","航太結構件與維修國產化供應鏈",""],
+["4572","駐龍","上市","航太結構件","航太零組件與維修供應鏈",""],
+["6245", "立端", "上市", "飛控與晶片", "網通安全與邊緣運算設備；依本業推估可用於無人機，未查到具體訂單", ""],
+["6477", "安集", "上市", "結構與動力", "媒體列為無人機動力供應鏈", ""],
+["6791", "虎門科技", "上櫃", "整機與系統", "CAE 模擬分析軟體，可用於機體與氣動設計；依本業推估可用於無人機，未查到具體訂單", ""],
+["1611", "中電", "上市", "結構與動力", "電線電纜；依本業推估可用於無人機，未查到具體訂單", ""],
+["2303", "聯電", "上市", "飛控與晶片", "非紅晶圓代工，晶片在地生產；依本業推估可用於無人機，未查到具體訂單", ""],
+["2360", "致茂", "上市", "通路與服務", "電池與電源測試設備；依本業推估可用於無人機，未查到具體訂單", ""],
+["2385", "群光", "上市", "酬載與通訊", "影像鏡頭模組，媒體列為無人機光學供應鏈", ""],
+["2395", "研華", "上市", "飛控與晶片", "工業電腦與邊緣 AI 平台，可做地面站與機載運算；依本業推估可用於無人機，未查到具體訂單", ""],
+["2421", "建準", "上市", "結構與動力", "微型馬達與風扇；依本業推估可用於無人機，未查到具體訂單", ""],
+["3008", "大立光", "上市", "酬載與通訊", "光學鏡頭龍頭；依本業推估可用於無人機，未查到具體訂單", ""],
+["3034", "聯詠", "上市", "飛控與晶片", "影像處理與顯示驅動 IC；依本業推估可用於無人機，未查到具體訂單", ""],
+["3036", "文曄", "上市", "通路與服務", "半導體零組件通路，無人機晶片、感測器採購的上游", ""],
+["3059", "華晶科", "上市", "酬載與通訊", "影像模組；依本業推估可用於無人機，未查到具體訂單", ""],
+["3306", "鼎天", "上櫃", "酬載與通訊", "GPS 與衛星天線；依本業推估可用於無人機，未查到具體訂單", ""],
+["3324", "雙鴻", "上櫃", "結構與動力", "散熱模組；依本業推估可用於無人機，未查到具體訂單", ""],
+["4536", "拓凱", "上市", "結構與動力", "碳纖維複材，輕量化機體材料", ""],
+["4938", "和碩", "上市", "整機與系統", "電子代工大廠；依本業推估可用於無人機，未查到具體訂單", ""],
+["4968", "立積", "上市", "酬載與通訊", "RF 射頻前端 IC；依本業推估可用於無人機，未查到具體訂單", ""],
+["6202", "盛群", "上市", "飛控與晶片", "MCU、2.4G RF 遙控與電池管理 IC，瞄準飛控與 BMS", ""],
+["6209", "今國光", "上市", "酬載與通訊", "光學鏡頭；依本業推估可用於無人機，未查到具體訂單", ""],
+["6231", "系微", "上櫃", "飛控與晶片", "BIOS 韌體與資安；依本業推估可用於無人機，未查到具體訂單", ""],
+["6284", "佳邦", "上櫃", "酬載與通訊", "天線與通訊元件，媒體列為無人機通訊供應鏈", ""],
+["6668", "中揚光", "上市", "酬載與通訊", "光學鏡片與模具；依本業推估可用於無人機，未查到具體訂單", ""],
+["8038", "長園科", "上櫃", "結構與動力", "電池模組，切入無人機電池", ""],
+["8383", "千附", "上櫃", "航太結構件", "精密加工與焊接，航太零件與高階機體結構", ""],
+["9917", "中保科", "上市", "通路與服務", "保全與安防服務；依本業推估可用於無人機，未查到具體訂單", ""],
+["2429", "銘旺科", "上市", "整機與系統", "無人機聯盟成員，表態投入國防無人機", ""],
+["3230", "錦明", "上櫃", "整機與系統", "自研 VIPER、SABER 軍用商規無人機平台，2026 年首季起交付國軍", ""],
+["2397", "友通", "上市", "飛控與晶片", "嵌入式主機板；依本業推估可用於無人機，未查到具體訂單", ""],
+["3416", "融程電", "上市", "飛控與晶片", "台灣最大無人機地面控制站（GCS）供應商，也生產機內抗干擾控制板", ""],
+["1515", "力山", "上市", "結構與動力", "電動工具與馬達；依本業推估可用於無人機，未查到具體訂單", ""],
+["3694", "海華", "上市", "酬載與通訊", "無線通訊模組，媒體列為無人機通訊供應鏈", ""],
+["3031", "佰鴻", "上市", "酬載與通訊", "LED 與光電元件；依本業推估可用於無人機，未查到具體訂單", ""],
+["2250", "IKKA-KY", "上市", "結構與動力", "精密塑膠與金屬零件；依本業推估可用於無人機，未查到具體訂單", ""],
+["2427", "三商電", "上市", "通路與服務", "資訊服務與系統整合；依本業推估可用於無人機，未查到具體訂單", ""],
+["3294", "英濟", "上櫃", "飛控與晶片", "發表全台製 AI 無人載具，負責飛控頭戴、操控裝置與 AI 視覺模組", ""],
+["3207", "耀勝", "上櫃", "結構與動力", "電池模組；依本業推估可用於無人機，未查到具體訂單", ""],
+["1810", "和成", "上市", "傳產跨界", "碳纖維無人機機殼供應多家系統商，另有抗彈陶瓷軍工產品", ""],
+["1584", "精剛", "上櫃", "傳產跨界", "列入市場無人機族群，具體業務待確認", ""],
+["1409", "新纖", "上市", "傳產跨界", "打造 InnovHUB 無人載具園區，與瑞士 JEDSY 合資醫療無人機", ""],
+["1449", "佳和", "上市", "傳產跨界", "列入市場無人機族群，具體業務待確認", ""],
+["1466", "聚隆", "上市", "傳產跨界", "耐熱耐燃紗線切入無人機套筒內裡與背袋，預計 2027 年發酵", ""],
+["8916", "光隆", "上櫃", "傳產跨界", "軍規機能服裝，參與國軍裝備標案（國防題材，非無人機本體）", ""],
+["4590", "富田-創", "上市", "結構與動力", "創新板；馬達；依本業推估可用於無人機，未查到具體訂單", ""],
+["5471", "松翰", "上櫃", "飛控與晶片", "SNIT20 低延遲數位圖傳晶片組，瞄準無人機影像回傳", ""],
+["5236", "凌陽創新", "上櫃", "飛控與晶片", "IC 設計；依本業推估可用於無人機，未查到具體訂單", ""],
+["2413", "環科", "上市", "通路與服務", "列入市場無人機族群，具體業務待確認", ""],
+["1723", "中碳", "上市", "傳產跨界", "碳材與電池材料；依本業推估可用於無人機，未查到具體訂單", ""],
+["3360", "尚立", "上櫃", "通路與服務", "列入市場無人機族群，具體業務待確認", ""],
+["4534", "慶騰", "上櫃", "航太結構件", "列入市場無人機族群，具體業務待確認", ""],
+["4566", "時碩工業", "上市", "航太結構件", "精密金屬零件；依本業推估可用於無人機，未查到具體訂單", ""],
+["6126", "信音", "上櫃", "酬載與通訊", "連接器；依本業推估可用於無人機，未查到具體訂單", ""],
+["5450", "南良", "上櫃", "傳產跨界", "列入市場無人機族群，具體業務待確認", ""],
+["5248", "景傳", "興櫃", "酬載與通訊", "列入市場無人機族群，具體業務待確認", ""],
+["5291", "邑昇", "上櫃", "結構與動力", "列入市場無人機族群，具體業務待確認", ""],
+["1336", "台翰", "上櫃", "結構與動力", "列入市場無人機族群，具體業務待確認", ""],
+["3704", "合勤控", "上市", "酬載與通訊", "無人機／無人艇資料鏈電台、軟體無線電與反無人機防禦系統", ""],
+["3669", "圓展", "上市", "酬載與通訊", "影像設備；依本業推估可用於無人機，未查到具體訂單", ""],
+["3491", "昇達科", "上櫃", "酬載與通訊", "微波與衛星通訊元件；依本業推估可用於無人機，未查到具體訂單", ""],
+["1326", "台化", "上市", "傳產跨界", "化工與材料；依本業推估可用於無人機，未查到具體訂單", ""],
+["6698", "旭暉應材", "上市", "傳產跨界", "列入市場無人機族群，具體業務待確認", ""],
+["6163", "華電網", "上櫃", "通路與服務", "網通設備通路；依本業推估可用於無人機，未查到具體訂單", ""],
+["1434", "福懋", "上市", "傳產跨界", "紡織；依本業推估可用於無人機，未查到具體訂單", ""],
+["1609", "大亞", "上市", "結構與動力", "無人機聯盟成員，表態投入國防無人機", ""],
+["2466", "冠西電", "上市", "通路與服務", "列入市場無人機族群，具體業務待確認", ""],
+["6133", "金橋", "上市", "通路與服務", "列入市場無人機族群，具體業務待確認", ""],
+["1101", "台泥", "上市", "結構與動力", "儲能與電池事業；依本業推估可用於無人機，未查到具體訂單", ""],
+["7714", "創泓科技", "上市", "通路與服務", "列入市場無人機族群，具體業務待確認", ""],
+["3004","豐達科","上市","航太結構件","航太扣件與結構件供應鏈",""]
+];
+// [ticker,name,exch,layer,desc,site]
+const us=[
+["AVAV","AeroVironment","NASDAQ","整機與系統","美軍小型無人機與 Switchblade 遊蕩彈藥主力供應商","https://www.avinc.com"],
+["KTOS","Kratos Defense","NASDAQ","整機與系統","XQ-58 Valkyrie「忠誠僚機」與靶機，Drone Dominance 主要受惠者","https://www.kratosdefense.com"],
+["AVEX","AEVEX","NYSE","整機與系統","Phoenix Ghost 單向攻擊無人機；2026/4 上市","https://www.aevex.com"],
+["AIRO","AIRO Group","NASDAQ","整機與系統","無人機、航電與訓練業務的國防航太集團","https://www.airogroup.com"],
+["TDY","Teledyne","NYSE","整機與系統","旗下 FLIR 的 Black Hornet 奈米無人機與熱像感測","https://www.teledyne.com"],
+["RCAT","Red Cat","NASDAQ","整機與系統","Teal Black Widow 小型偵察無人機，美陸軍 SRR 計畫","https://www.redcat.red"],
+["DPRO","Draganfly","NASDAQ","整機與系統","加拿大無人機系統商，近年轉向軍方訂單","https://www.draganfly.com"],
+["UAVS","AgEagle","NYSE American","整機與系統","eBee 定翼無人機，部分獲 Blue UAS 認證","https://www.ageagle.com"],
+["ONDS","Ondas","NASDAQ","反無人機／軟體","Iron Drone 攔截無人機與自主無人機站，2026 世足賽反無人機防護","https://www.ondas.com"],
+["SWMR","Swarmer","NASDAQ","反無人機／軟體","無人機蜂群自主軟體，烏克蘭實戰逾 10 萬次任務；2026/3 上市",""],
+["PDYN","Palladyne AI","NASDAQ","反無人機／軟體","無人機與機器人自主 AI 軟體","https://www.palladyneai.com"],
+["AXON","Axon","NASDAQ","反無人機／軟體","併購 Dedrone，反無人機偵測與空域安全","https://www.axon.com"],
+["UMAC","Unusual Machines","NYSE American","零組件","美國本土 NDAA 合規馬達、FPV 零組件（Fat Shark、Rotor Riot）","https://www.unusualmachines.com"],
+["KRMN","Karman","NYSE","零組件","飛彈與無人系統的推進、結構次系統",""],
+["NOC","Northrop Grumman","NYSE","國防大廠","RQ-4 Global Hawk、MQ-4C Triton 高空長航時無人機","https://www.northropgrumman.com"],
+["LMT","Lockheed Martin","NYSE","國防大廠","Stalker、Indago 無人機與無人系統整合","https://www.lockheedmartin.com"],
+["GD","General Dynamics","NYSE","國防大廠","無人潛航器（Bluefin）與指管系統","https://www.gd.com"],
+["TXT","Textron","NYSE","國防大廠","Aerosonde、Shadow 戰術無人機","https://www.textron.com"],
+["LHX","L3Harris","NYSE","國防大廠","無人機通訊、感測與反無人機系統","https://www.l3harris.com"],
+["RTX","RTX","NYSE","國防大廠","Coyote 攔截彈，反無人機主力","https://www.rtx.com"],
+["BA","Boeing","NYSE","國防大廠","MQ-25 艦載無人加油機、MQ-28 忠誠僚機","https://www.boeing.com"],
+["ESLT","Elbit Systems","NASDAQ","國防大廠","以色列 Hermes 系列無人機（美國掛牌）","https://www.elbitsystems.com"]
+];
+const etf=[
+["00965","元大全球航太與防衛科技","台股上市","台灣唯一軍工主題 ETF，成分含漢翔、長榮航太、全訊與美歐軍工大廠","https://www.wantgoo.com/stock/etf/00965/technical-chart"],
+["00910","第一金太空衛星","台股上市","太空與衛星供應鏈，與無人機通訊、導航相關","https://www.wantgoo.com/stock/etf/00910/technical-chart"],
+["00891","中信關鍵半導體","台股上市","半導體 ETF，涵蓋無人機晶片上游（間接）","https://www.wantgoo.com/stock/etf/00891/technical-chart"],
+["ARKX","ARK Space & Defense Innovation","美股","主動式太空與國防創新，持有 Kratos、AeroVironment 等",Y("ARKX")],
+["XAR","SPDR S&P Aerospace & Defense","美股","等權重航太國防，中小型無人機股權重較高",Y("XAR")],
+["DRNZ","REX Drone ETF","美股","純無人機 ETF，追蹤 VettaFi Drone Index，八成權重給純無人機公司",Y("DRNZ")],
+["JEDI","Defiance Drone & Modern Warfare","美股","無人機加上無人地面／海上載具、軍事 AI 軟體",Y("JEDI")],
+["SHLD","Global X Defense Tech","美股","約 50 檔國防科技股，規模最大",Y("SHLD")],
+["BZZ","Corgi Drones & Urban Air Mobility","美股","無人機加 eVTOL 空中交通",Y("BZZ")],
+["PPA","Invesco Aerospace & Defense","美股","傳統航太國防大型股，間接持有無人機",Y("PPA")],
+["ITA","iShares U.S. Aerospace & Defense","美股","美國航太國防龍頭",Y("ITA")]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const TWL=["整機與系統","無人艇／水下","結構與動力","飛控與晶片","酬載與通訊","航太結構件","傳產跨界","通路與服務"];
+const USL=["整機與系統","反無人機／軟體","零組件","國防大廠"];
+const MK={"上市":1,"上櫃":2,"興櫃":3};
+function setup(data,layers,bodyId,chipId,isTw){
+  let f="全部",sk=null,dir=1;
+  const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
+  chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
+  const draw=()=>{
+    let rows=data.filter(d=>f==="全部"||d[3]===f);
+    if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
+    body.innerHTML=rows.map(d=>{
+      const site=d[5]||(isTw?CN(d[0]):YP(d[0]));
+      const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
+      const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(d[0]))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]?' <span class="hot" title="無人機國家隊主席／協同主席">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}</td></tr>`}).join("");
+  };
+  chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
+  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3}[b.dataset.k];dir=sk===k?-dir:1;sk=k;draw()}));
+  draw();
+}
+setup(tw,TWL,"twBody","twChips",true);
+setup(us,USL,"usBody","usChips",false);
+document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${esc(e[1])}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
+const cnt=m=>tw.filter(d=>d[2]===m).length;
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[etf.length,"相關 ETF"],["2,400 億","台灣 6 年無人載具預算"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+}
+</script>
+</body>
+</html>
