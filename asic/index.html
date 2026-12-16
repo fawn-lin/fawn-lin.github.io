@@ -80,6 +80,8 @@ tbody tr:hover{background:#0f0f0f}
 .t-ic{border-color:#ffa36b;color:#ffa36b}
 .t-eda{border-color:#c9a3ff;color:#c9a3ff}
 .t-tr{border-color:#777;color:#bbb}
+.t-ch{border-color:#f2d16b;color:#f2d16b}
+.t-ot{border-color:#555;color:#888;border-style:dashed}
 .note{color:#cfcfcf;max-width:52ch}
 .empty{padding:30px;text-align:center;color:var(--dim)}
 </style>
@@ -99,6 +101,7 @@ footer ul{padding-left:1.2em;margin:8px 0}
 <footer><div class="wrap">
 <p>連結說明：台股代號連到玩股網技術線圖；日、韓、美股代號連到 Yahoo Finance 報價。公司名連到官網（查不到官網者不加連結）。</p>
 <ul>
+<li>「ASIC 供應鏈」為代工、封裝材料與 ASIC 伺服器組裝；「券商族群・待查」是券商看盤軟體 ASIC／IP 族群有列、但查不到明確 ASIC／IP 業務的公司。</li>
 <li>「轉型 ASIC」為原本做自有產品、近年切入設計服務的公司，訂單能否落地仍待觀察。</li>
 <li>EPS、目標價、合約金額取自 2026 年新聞與法人報告，數字會變動，僅供分類參考，非投資建議。</li>
 </ul>
@@ -107,7 +110,7 @@ footer ul{padding-left:1.2em;margin:8px 0}
 
 <script>
 {
-const C={asic:['ASIC 設計服務','t-asic'],ip:['矽智財 IP','t-ip'],ic:['IC 設計兼 ASIC','t-ic'],eda:['EDA＋IP','t-eda'],tr:['轉型 ASIC','t-tr']};
+const C={asic:['ASIC 設計服務','t-asic'],ip:['矽智財 IP','t-ip'],ic:['IC 設計兼 ASIC','t-ic'],eda:['EDA＋IP','t-eda'],tr:['轉型 ASIC','t-tr'],ch:['ASIC 供應鏈','t-ch'],ot:['券商族群・待查','t-ot']};
 const M={tw:['台灣','var(--tw)'],jp:['日本','var(--jp)'],kr:['韓國','var(--kr)'],us:['美國','var(--us)']};
 const D=[
 ['tw','3661','世芯-KY','https://www.alchip.com/','上市','asic','台灣 ASIC 純度最高，主攻 3～7 奈米先進製程，深度綁定 AWS Trainium；亞馬遜、聯發科都曾參與私募。2026 上半年 EPS 37.57 元。'],
@@ -119,14 +122,32 @@ const D=[
 ['tw','3228','金麗科','','上櫃','asic','HPC 相關晶片設計與 IP 次族群，中小型設計服務股。'],
 ['tw','2454','聯發科','https://www.mediatek.com/','上市','ic','手機晶片大廠切入雲端 AI ASIC，與 Google TPU 合作；輝達 8 月認購其 35 億美元海外可轉債。2026 上半年 EPS 30.44 元。'],
 ['tw','3034','聯詠','https://www.novatek.com.tw/','上市','ic','驅動 IC 大廠，「整合 IP 系統技術投入 ASIC」為四大營運方向之一。2026 上半年 EPS 16.59 元。'],
-['tw','6462','神盾','https://www.egistec.com/','上市','tr','併購 IC 設計同業，轉型 ASIC 與 AI 伺服器晶片；法人認為仍在產品轉型期。'],
+['tw','6462','神盾','https://www.egistec.com/','上櫃','tr','併購 IC 設計同業，轉型 ASIC 與 AI 伺服器晶片；法人認為仍在產品轉型期。'],
 ['tw','8054','安國','https://www.alcor.com.tw/','上櫃','tr','神盾集團成員，轉型 ASIC 設計服務，題材能否轉成訂單是關鍵。'],
-['tw','6695','芯鼎','https://www.icatchtek.com/','上櫃','tr','神盾集團影像處理晶片廠，轉型 ASIC 中。'],
-['tw','3529','力旺','https://www.ememory.com.tw/','上櫃','ip','eNVM（OTP／MTP）與 PUF 安全 IP 龍頭；PUFrt 打入輝達 Vera Rubin 平台，加入 Arm Total Design。法人估 2026 EPS 32.31 元，目標價 3,000 元。'],
+['tw','6695','芯鼎','https://www.icatchtek.com/','上市','tr','神盾集團影像處理晶片廠，轉型 ASIC 中。'],
+['tw','3529','力旺','https://www.ememory.com.tw/','上市','ip','eNVM（OTP／MTP）與 PUF 安全 IP 龍頭；PUFrt 打入輝達 Vera Rubin 平台，加入 Arm Total Design。法人估 2026 EPS 32.31 元，目標價 3,000 元。'],
 ['tw','6643','M31','https://www.m31tech.com/','上櫃','ip','高速介面 IP 與基礎元件 IP（標準元件庫、記憶體編譯器），啟動 2／3 奈米新專案；法人目標價 540 元。'],
 ['tw','6533','晶心科','https://www.andestech.com/','上市','ip','RISC-V CPU IP 供應商；法人估 2027 EPS 5.77 元，目標價 260 元。'],
 ['tw','6423','億而得','','上櫃','ip','eNVM IP（1T1C 專利，MTP 面積較小），毛利率約 99%；2026/1/22 由創新板轉上櫃，新熔絲 IP 下半年驗證。'],
 ['tw','7749','意騰-KY','','上市','ip','邊緣 AI 聲學與語音 IP 授權＋自有 ASIC 晶片雙軌，聯發科持股約 2 成；Switch 2 語音功能採用其晶片，並打入北美筆電、TWS 耳機、日陸系手機。法人估 2026 年 ASIC 營收占 55～60%。'],
+['tw','2330','台積電','https://www.tsmc.com/','上市','ch','幾乎所有 AI ASIC 的晶圓代工與 CoWoS 先進封裝；法人指其拿下 Google TPU v9 的 2 奈米訂單，預計 2028 年量產。'],
+['tw','2356','英業達','https://www.inventec.com/','上市','ch','長期供應 Google TPU 伺服器主機板（L6），傳接 L10～L11 組裝；預期 2026 年 ASIC 占其 AI 伺服器出貨五成，2027 年 GPU 與 ASIC 伺服器都看高雙位數成長。'],
+['tw','6531','愛普','https://www.apmemory.com/','上市','ch','S-SiCap 矽電容切入台積電與日月光 CoWoS 供應鏈，用於美系雲端 ASIC；也在協助英特爾 EMIB-T 封裝的矽電容供應。'],
+['tw','8299','群聯','https://www.phison.com/','上櫃','ic','NAND 控制晶片龍頭，2023 年推出 IMAGIN+ 平台提供 ASIC 設計服務；現轉型 AI 儲存與邊緣 AI 平台。'],
+['tw','2401','凌陽','https://www.sunplus.com/','上市','tr','以近 30 年累積的自有 IP 庫拓展 ASIC 設計服務與 IP 服務，配合台積電、聯電、中芯、格芯、華虹等晶圓廠（多為 2020～2021 年報導）。'],
+['tw','2388','威盛','https://www.via.com.tw/','上市','tr','老牌 IC 廠，將 ASIC 視為轉型重心，子公司威宏投入設計服務。'],
+['tw','3041','揚智','https://www.ali.com.tw/','上市','tr','機上盒 IC 廠，近年將 ASIC 列為重要轉型方向。'],
+['tw','2363','矽統','https://www.sis.com/','上市','tr','聯電集團觸控 IC 廠，收購同集團聯暻半導體，整合前後段設計拓展 ASIC；9 月外資買超約 1,600 張。'],
+['tw','6684','安格','','上櫃','tr','神盾集團成員，法人認為仍在產品轉型期，能否接到實際訂單是關鍵。'],
+['tw','6786','芯測','https://www.istart-tek.com/','興櫃','ip','亞洲少數專做記憶體測試與修復的 IP 與 EDA 廠（START、EZ-BIST），收入為 IP 授權、維護與權利金；毛利率近 99%，近四季仍虧損。'],
+['tw','5236','凌陽創新','https://www.sunplusit.com/','上市','ot','凌陽子公司，筆電鏡頭影像處理 ISP 晶片大廠，導入邊緣 AI；2026/7/16 上市。ASIC 關聯主要來自集團題材。'],
+['tw','2380','虹光','https://www.avision.com.tw/','上市','ot','掃描器與影像設備廠；券商列入此族群，未查到具體 ASIC／IP 業務。'],
+['tw','5222','全訊','','上市','ot','微波射頻 MMIC 元件廠；券商列入此族群，未查到具體 ASIC／IP 業務。'],
+['tw','5351','鈺創','https://www.etron.com/','上櫃','ot','利基型記憶體 IC 設計廠；券商列入此族群，未查到具體 ASIC／IP 業務。'],
+['tw','6189','豐藝','','上市','ot','半導體零組件通路商；券商列入此族群，未查到具體 ASIC／IP 業務。'],
+['tw','3312','弘憶股','','上市','ot','IC 通路商，近年轉往 AI 算力相關業務；券商列入此族群，ASIC 關聯未查證。'],
+['tw','5263','智崴','https://www.brogent.com/','上櫃','ot','飛行劇院與模擬體驗設備廠；券商列入此族群，未查到具體 ASIC／IP 業務。'],
+['tw','6842','瑞宇','','興櫃','ot','券商列入此族群，主營業務與 ASIC／IP 關聯皆未查證。'],
 ['jp','6526','Socionext','https://www.socionext.com/','東証プライム','asic','富士通與 Panasonic 系統 LSI 合併而來的客製 SoC 大廠；以台積電 A14 開發運算小晶片（2026/9 投片），8 月宣布採用 Intel 18A-P，並參與 Arm Total Design。'],
 ['jp','6875','MegaChips','https://www.megachips.co.jp/','東証プライム','asic','日本客製 ASIC 龍頭，業務含 ASIC、ASSP 與模組，拓展邊緣 AI 與美國市場。'],
 ['jp','3652','DMP','https://www.dmprof.com/','東証グロース','ip','GPU 與 AI 推論 IP 授權商（依公司業務分類，近期動態未查證）。'],
@@ -156,7 +177,7 @@ const qlink=r=>{if(!r.code)return'—';let u,t;
  return `<a href="${u}" target="_blank" rel="noopener" title="${t}">${esc(r.code)}</a>`};
 
 let fm='all',fc='all',q='',sk='m',sd=1;
-const order={m:{tw:0,jp:1,kr:2,us:3},cat:{asic:0,ic:1,tr:2,ip:3,eda:4}};
+const order={m:{tw:0,jp:1,kr:2,us:3},cat:{asic:0,ic:1,tr:2,ip:3,eda:4,ch:5,ot:6}};
 
 const ctl=document.getElementById('ctl');
 const mk=(g,v,l)=>`<button class="chip" data-g="${g}" data-v="${v}" aria-pressed="${v==='all'}">${l}</button>`;
