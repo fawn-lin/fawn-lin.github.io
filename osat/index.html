@@ -72,6 +72,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 
 <h2>各市場檔數</h2>
 <div class="bars" id="bars"></div>
+<p class="sub" style="margin-top:10px"><a href="#etf" style="color:var(--acc)">跳到相關 ETF（13 檔）↓</a>　台灣興櫃目前收 3 檔：景美科技、政美應用、凌嘉科；亞智科技規劃 2027 年 6 月登錄興櫃，登錄後再補。</p>
 <h2>個股清單</h2>
 </div>
 
@@ -91,6 +92,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <button class="chip" data-g="c" data-v="eq" aria-pressed="false">封裝設備</button>
 <button class="chip" data-g="c" data-v="teq" aria-pressed="false">測試設備・驗證</button>
 <button class="chip" data-g="c" data-v="mat" aria-pressed="false">載板・材料</button>
+<a class="chip" href="#etf" style="text-decoration:none">相關 ETF ↓</a>
 <input id="q" type="search" placeholder="搜尋代號、公司、產品…" aria-label="搜尋">
 <span id="cnt"></span>
 </div>
@@ -147,6 +149,7 @@ const D=[
 ['tw','6683','雍智科技','上櫃','test','測試載板、探針卡','與聯發科合作打入 Google TPU 測試鏈，從後段 FT 跨足前段 CP',''],
 ['tw','6217','中探針','上櫃','test','測試探針、連接器','探針卡族群跟漲股',''],
 ['tw','7856','漢測','上櫃','test','測試座、矽光子測試方案','興櫃股王，2026 年 9 月 22 日轉上櫃，搭上矽光子題材',''],
+['tw','7828','創新服務','上櫃','test','MEMS 探針卡植針、返修設備，銅柱模組','台灣最大自動化植針設備廠，Technoprobe 入股合作；2026 年 4 月由興櫃轉上櫃，銅柱模組與 TGV-ICP 基板驗證中',''],
 ['tw','7899','景美科技','興櫃','test','探針卡導板、ATE 補強板','2026 年 2 月登錄興櫃；垂直式與 MEMS 探針卡關鍵結構件，宜蘭三廠 2028 年投產',''],
 ['tw','3131','弘塑','上櫃','eq','濕製程設備、化學品','CoWoS 濕製程主力，新增美國 OSAT 與 HBM 客戶；訂單能見度到 2027 上半年','https://www.gptc.com.tw'],
 ['tw','3583','辛耘','上市','eq','濕製程設備、再生晶圓','CoWoS 自製設備；列入台積電首波 CoPoS 供應鏈','https://www.scientech.com.tw'],
@@ -164,6 +167,7 @@ const D=[
 ['tw','1560','中砂','上市','eq','鑽石碟、再生晶圓、研磨輪','先進封裝研磨耗材，SEMICON 2026 法人點名受惠','https://www.kinik.com.tw'],
 ['tw','3413','京鼎','上市','eq','半導體設備模組代工','應材供應鏈，前段與先進封裝設備模組',''],
 ['tw','6196','帆宣','上市','eq','廠務工程、設備代理','台積電先進封裝廠務與無塵室工程',''],
+['tw','3485','敍豐','上櫃','eq','ABF 載板濕製程設備','2026 年 5 月由興櫃轉上櫃；開發 TGV 玻璃基板蝕刻機與 FOPLP 設備',''],
 ['tw','7853','政美應用','興櫃','eq','AOI 檢測、2D／3D 量測','CoWoS、FOPLP、CPO 檢測量測；3DIC 先進封裝製造聯盟成員',''],
 ['tw','3644','凌嘉科','興櫃','eq','濺鍍、電漿蝕刻設備','2026 年 6 月登錄興櫃；EMI 屏蔽濺鍍占營收約九成，FOPLP 設備上半年首批交付',''],
 ['tw','7769','鴻勁','上市','teq','測試分選機、主動溫控、水冷板','2025 年 11 月轉上市；2026 前三季營收 407 億元、年增 93.9%，產能滿載部分訂單遞延至 2027','https://www.honprec.com'],
@@ -264,6 +268,7 @@ const E=[
 ['tw','00891','中信關鍵半導體','上市','台灣半導體','含日月光、京元電等封測股'],
 ['tw','00892','富邦台灣半導體','上市','台灣半導體','台積電、日月光為主要權重'],
 ['tw','00904','新光臺灣半導體30','上市','台灣半導體 30 檔','涵蓋封測與測試介面股'],
+['tw','00830','國泰費城半導體','上市','費城半導體指數','含 Amkor 以外的美國設備與測試大廠'],
 ['tw','00941','中信上游半導體','上市','半導體上游設備、材料','偏重設備與材料，含測試介面'],
 ['jp','2644','GX 半導體日本株','東證','日本半導體','含 Advantest、Disco、TOWA 等後段股'],
 ['kr','091160','KODEX 半導體','KRX','韓國半導體','含韓美半導體、ISC、Hana Micron'],
