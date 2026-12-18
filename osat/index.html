@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台日韓陸美封測概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台灣、日本、韓國、中國 A 股、美國的半導體封測概念股：封測代工、先進封裝、測試介面、封裝設備、測試設備與驗證、載板與材料。可依市場與類別篩選、搜尋、點欄位排序，代號連到技術線圖，公司名連到官網。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#ececec;--dim:#9a9a9a;--line:#262626;--card:#0d0d0d;--acc:#35e0a1;--tw:#4ea3ff;--jp:#ff5d6c;--kr:#ffc23d;--us:#b98bff;--cn:#ff7a45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+header{padding:40px 0 20px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.08;margin:0 0 10px;font-weight:900}
+h2{font-size:20px;margin:30px 0 12px}
+.sub{color:var(--dim);margin:0;max-width:72ch}
+.chain{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:24px 0 8px}
+.chain div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-top:3px solid var(--c)}
+.chain b{display:block;font-size:15px}
+.chain span{color:var(--dim);font-size:13px}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.pts b{color:var(--acc)}
+.bars{display:grid;gap:6px;max-width:520px;margin:8px 0 0}
+.bars div{display:grid;grid-template-columns:4.5em 1fr 2.5em;align-items:center;gap:10px;font-size:14px}
+.bars i{display:block;height:10px;border-radius:5px}
+.ctl{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.94);backdrop-filter:blur(6px);padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{background:#111;border:1px solid #333;color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink)}
+.sep{width:1px;height:22px;background:#333;margin:0 4px}
+#q{flex:1 1 180px;background:#111;border:1px solid #333;border-radius:8px;color:var(--ink);padding:6px 10px;font:inherit;font-size:14px}
+#cnt{color:var(--dim);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{position:sticky;top:var(--ctlh,58px);background:#0a0a0a;z-index:4;text-align:left;font-weight:700;color:#cfcfcf;padding:9px 8px;border-bottom:1px solid #333;white-space:nowrap;cursor:pointer;user-select:none}
+th[data-k="note"]{cursor:default}
+#etft th{position:static;cursor:default}
+.scroll{overflow-x:auto}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:#0b0b0b}
+.mk{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:4px;color:#000}
+.cat{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:4px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
+.code a{text-decoration:none;font-variant-numeric:tabular-nums;color:var(--acc)}
+.code a:hover,.nm a:hover{text-decoration:underline}
+.nm a{text-decoration:none}
+.nm small{display:block;color:var(--dim);font-size:12px}
+.note{color:#cfcfcf;font-size:14px}
+.ex{color:var(--dim);white-space:nowrap}
+footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid var(--line);margin-top:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media(max-width:900px){.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.pts{grid-template-columns:1fr}}
+@media(max-width:700px){table{font-size:13px}thead{display:none}tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:5.5em!important}td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--dim)}td:empty{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>台日韓陸美封測概念股</h1>
+<p class="sub">封測是晶圓做完之後的封裝與測試。AI 晶片愈做愈大，要把 GPU 與多顆 HBM 塞進同一個封裝，測試也得做更久更嚴，封測因此從產業鏈最後一棒變成產能最緊的環節。依產業鏈分六類：封測代工、先進封裝（CoWoS／SoIC／FOPLP）、測試介面、封裝設備、測試設備與驗證、載板與材料。資料整理日 2026-12-18。</p>
+<div class="chain" id="chain"></div>
+</header>
+
+<h2>產業重點</h2>
+<div class="pts">
+<div><b>CoWoS 續擴：</b>台積電 2026 年資本支出提高到 600～640 億美元，重點是 2 奈米與 CoWoS、SoIC；日月光同時有 15 座廠動工，仍趕不上需求，訂單外溢到 OSAT。</div>
+<div><b>下一代是方形：</b>CoPoS／FOPLP 把圓形晶圓改成方形面板。日月光 310mm 面板線預計 2027 年第一季投產，力成 AMD 專案 2027 年中量產，台積電 CoPoS 市場估 2028～2029 年。</div>
+<div><b>測試最吃香：</b>AI 晶片腳數破兩萬、封裝超過 150mm，測試時間大幅拉長。探針卡三雄與鴻勁營收年增五成到一倍，訂單看到 2027～2028 年。</div>
+<div><b>HBM 堆疊：</b>HBM 要把 DRAM 疊高並用 TSV 連接，帶動韓美半導體 TC 接合機、Disco 薄化與 Advantest 測試機；20 層以上可能改用混合鍵合，供應商競爭會變多。</div>
+</div>
+
+<h2>各市場檔數</h2>
+<div class="bars" id="bars"></div>
+<h2>個股清單</h2>
+</div>
+
+<div class="wrap">
+<div class="ctl" id="ctl">
+<button class="chip" data-g="m" data-v="all" aria-pressed="true">全部市場</button>
+<button class="chip" data-g="m" data-v="tw" aria-pressed="false">台灣</button>
+<button class="chip" data-g="m" data-v="jp" aria-pressed="false">日本</button>
+<button class="chip" data-g="m" data-v="kr" aria-pressed="false">韓國</button>
+<button class="chip" data-g="m" data-v="cn" aria-pressed="false">陸股</button>
+<button class="chip" data-g="m" data-v="us" aria-pressed="false">美國</button>
+<span class="sep"></span>
+<button class="chip" data-g="c" data-v="all" aria-pressed="true">全部類別</button>
+<button class="chip" data-g="c" data-v="osat" aria-pressed="false">封測代工</button>
+<button class="chip" data-g="c" data-v="adv" aria-pressed="false">先進封裝</button>
+<button class="chip" data-g="c" data-v="test" aria-pressed="false">測試介面</button>
+<button class="chip" data-g="c" data-v="eq" aria-pressed="false">封裝設備</button>
+<button class="chip" data-g="c" data-v="teq" aria-pressed="false">測試設備・驗證</button>
+<button class="chip" data-g="c" data-v="mat" aria-pressed="false">載板・材料</button>
+<input id="q" type="search" placeholder="搜尋代號、公司、產品…" aria-label="搜尋">
+<span id="cnt"></span>
+</div>
+<div>
+<table>
+<thead><tr>
+<th data-k="m" tabindex="0">市場 ↕</th>
+<th data-k="code" tabindex="0">代號 ↕</th>
+<th data-k="name" tabindex="0">公司 ↕</th>
+<th data-k="ex" tabindex="0">交易所 ↕</th>
+<th data-k="c" tabindex="0">類別 ↕</th>
+<th data-k="prod" tabindex="0">主要產品 ↕</th>
+<th data-k="note">重點</th>
+</tr></thead>
+<tbody id="tb"></tbody>
+</table>
+</div>
+<h2 id="etf">相關 ETF</h2>
+<p class="sub">目前沒有只追蹤封測的 ETF，以下是各地半導體 ETF 中封測、測試介面或設備權重較高的。持股會變動，權重以各基金最新公告為準。</p>
+<div class="scroll"><table id="etft">
+<thead><tr><th>市場</th><th>代號</th><th>名稱</th><th>交易所</th><th>投資方向</th><th>重點</th></tr></thead>
+<tbody id="eb"></tbody>
+</table></div>
+<footer>台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，陸股代號連到東方財富，公司名連到官網（查不到官網者不加連結）。興櫃股票無漲跌幅限制、成交量小，股價波動大。同一家公司可能橫跨封裝、測試與設備，這裡只依主要業務歸一類。FOPLP、CoPoS、玻璃基板多仍在試產或驗證，尚未貢獻明顯營收，請以各公司最新法說與公告為準。資料取自 2026 年新聞、法說會與財報，僅供研究整理，不構成投資建議。</footer>
+</div>
+
+<script>
+const M={tw:['台灣','var(--tw)'],jp:['日本','var(--jp)'],kr:['韓國','var(--kr)'],cn:['陸股','var(--cn)'],us:['美國','var(--us)']};
+const C={osat:['封測代工','#ff9f43','日月光、Amkor、長電'],adv:['先進封裝','#35e0a1','台積電 CoWoS、盛合晶微'],test:['測試介面','#4ea3ff','穎崴、旺矽、FormFactor'],eq:['封裝設備','#c9c9c9','弘塑、Disco、韓美半導體'],teq:['測試設備・驗證','#ff6fb1','鴻勁、Advantest、Teradyne'],mat:['載板・材料','#b98bff','欣興、Ibiden、味之素']};
+const D=[
+// 台灣
+['tw','3711','日月光投控','上市','osat','封裝、測試、EMS、LEAP 先進封裝','全球最大封測廠；2026 年 8 月營收 822 億元、年增 45.7%，15 座廠同時動工；310×310mm 面板級封裝線預計 2027 年第一季投產','https://www.aseglobal.com'],
+['tw','6239','力成','上市','osat','記憶體封測、FOPLP、CPO 光引擎','2026 年資本支出約 500 億元；AMD FOPLP 專案良率逾九成、2027 年中量產；光引擎 2026 年底小量生產','https://www.pti.com.tw'],
+['tw','2449','京元電子','上市','osat','晶圓測試、成品測試、燒機測試','AI GPU／ASIC 成品測試（FT）龍頭，自製 Burn-in 爐；頭份、楊梅、新加坡擴廠，2027 上半年新產能貢獻','https://www.kyec.com.tw'],
+['tw','6257','矽格','上市','osat','IC 測試、封裝','AI 與網通晶片測試需求成長，法人列為封測績優股','https://www.sigurd.com.tw'],
+['tw','3264','欣銓','上櫃','osat','晶圓測試','邏輯與車用晶圓測試，AI 帶動測試時間拉長',''],
+['tw','8150','南茂','上市','osat','驅動 IC 與記憶體封測','面板驅動 IC 與記憶體封測利基廠','https://www.chipmos.com'],
+['tw','6147','頎邦','上櫃','osat','金凸塊、COF 封裝、晶圓級封裝','驅動 IC 封裝龍頭，切入 FOPLP 與矽光子封裝','https://www.chipbond.com.tw'],
+['tw','2441','超豐','上市','osat','導線架封裝、測試','力成轉投資，傳統封裝與測試','https://www.greatek.com.tw'],
+['tw','8110','華東','上市','osat','記憶體封測','華新集團記憶體封裝與測試',''],
+['tw','8131','福懋科','上市','osat','記憶體封測','南亞科主要封測夥伴',''],
+['tw','2369','菱生','上市','osat','封裝、測試','傳統封裝，車用與感測元件',''],
+['tw','2329','華泰','上市','osat','記憶體封裝、EMS','記憶體封裝與電子代工',''],
+['tw','6271','同欣電','上市','osat','影像感測封裝、陶瓷基板、混合模組','車用 CMOS 影像感測器重組晶圓與封裝','https://www.tong-hsing.com'],
+['tw','3265','台星科','上櫃','osat','凸塊、晶圓級封裝、測試','凸塊與晶圓級封裝代工',''],
+['tw','6451','訊芯-KY','上市','osat','SiP 系統級封裝、光模組封裝','鴻海集團，切入 CPO 與矽光子封裝',''],
+['tw','6261','久元','上櫃','osat','IC 測試代工、LED 設備','測試代工與自製分選設備',''],
+['tw','2330','台積電','上市','adv','CoWoS、SoIC、InFO、CoPoS','2026 年資本支出 600～640 億美元，聚焦 2 奈米與 CoWoS、SoIC；CoPoS 試產線已建立，市場估 2028～2029 年量產','https://www.tsmc.com'],
+['tw','3481','群創','上市','adv','FOPLP 面板級封裝','用面板廠轉做扇出型面板級封裝，晶圓級測試與封裝約占營收 2%','https://www.innolux.com'],
+['tw','3374','精材','上櫃','adv','晶圓級封裝、TSV、晶圓測試','台積電轉投資，影像感測晶圓級封裝與 3D 感測','https://www.xintec.com.tw'],
+['tw','6515','穎崴','上市','test','測試座、MEMS 垂直探針卡','全球最大測試座廠；2026 前三季營收 110.6 億元、年增 96.67%；探針月產能 2027 年底擴至 2,400 萬支','https://www.winwayglobal.com'],
+['tw','6223','旺矽','上櫃','test','垂直式／MEMS 探針卡、測試設備','2026 年第三季營收 59.04 億元、連七季創高，毛利率 62%；垂直式探針卡全球市占第一','https://www.mpi.com.tw'],
+['tw','6510','中華精測','上櫃','test','探針卡、IC 測試載板','開發 65,000 針高階探針卡；新建三廠預計 2028 年完工','https://www.chpt.com'],
+['tw','6683','雍智科技','上櫃','test','測試載板、探針卡','與聯發科合作打入 Google TPU 測試鏈，從後段 FT 跨足前段 CP',''],
+['tw','6217','中探針','上櫃','test','測試探針、連接器','探針卡族群跟漲股',''],
+['tw','7856','漢測','上櫃','test','測試座、矽光子測試方案','興櫃股王，2026 年 9 月 22 日轉上櫃，搭上矽光子題材',''],
+['tw','7899','景美科技','興櫃','test','探針卡導板、ATE 補強板','2026 年 2 月登錄興櫃；垂直式與 MEMS 探針卡關鍵結構件，宜蘭三廠 2028 年投產',''],
+['tw','3131','弘塑','上櫃','eq','濕製程設備、化學品','CoWoS 濕製程主力，新增美國 OSAT 與 HBM 客戶；訂單能見度到 2027 上半年','https://www.gptc.com.tw'],
+['tw','3583','辛耘','上市','eq','濕製程設備、再生晶圓','CoWoS 自製設備；列入台積電首波 CoPoS 供應鏈','https://www.scientech.com.tw'],
+['tw','6187','萬潤','上櫃','eq','點膠、AOI、封裝自動化設備','打入日月光與台積電先進封裝供應鏈','https://www.allring-tech.com.tw'],
+['tw','6640','均華','上櫃','eq','黏晶機、挑揀機','G2C+ 聯盟成員，CoWoS 與 CoPoS 供應鏈',''],
+['tw','2467','志聖','上市','eq','烘烤、壓膜、貼膜設備','G2C+ 聯盟龍頭，光熱製程設備','https://www.csun.com.tw'],
+['tw','5443','均豪','上櫃','eq','研磨、檢測設備','G2C+ 聯盟成員，從面板設備轉型半導體',''],
+['tw','7734','印能科技','上市','eq','除泡、翹曲抑制設備','列入台積電首波 CoPoS 供應鏈，解決大尺寸封裝氣泡與翹曲',''],
+['tw','8027','鈦昇','上櫃','eq','雷射設備、TGV','雷射開孔與玻璃基板設備',''],
+['tw','6664','群翊','上櫃','eq','烘烤、塗佈設備','載板與先進封裝烘烤設備，卡位玻璃基板',''],
+['tw','8064','東捷','上櫃','eq','FOPLP 設備、雷射、AOI','群創 FOPLP 主要設備夥伴，涵蓋 RDL、TGV 切割與修補',''],
+['tw','3455','由田','上櫃','eq','AOI 光學檢測','載板與先進封裝外觀檢測',''],
+['tw','3563','牧德','上櫃','eq','AOI 光學檢測','PCB 與載板檢測，延伸半導體封裝',''],
+['tw','3680','家登','上櫃','eq','光罩盒、晶圓載具','先進封裝與 FOPLP 載具',''],
+['tw','1560','中砂','上市','eq','鑽石碟、再生晶圓、研磨輪','先進封裝研磨耗材，SEMICON 2026 法人點名受惠','https://www.kinik.com.tw'],
+['tw','3413','京鼎','上市','eq','半導體設備模組代工','應材供應鏈，前段與先進封裝設備模組',''],
+['tw','6196','帆宣','上市','eq','廠務工程、設備代理','台積電先進封裝廠務與無塵室工程',''],
+['tw','7853','政美應用','興櫃','eq','AOI 檢測、2D／3D 量測','CoWoS、FOPLP、CPO 檢測量測；3DIC 先進封裝製造聯盟成員',''],
+['tw','3644','凌嘉科','興櫃','eq','濺鍍、電漿蝕刻設備','2026 年 6 月登錄興櫃；EMI 屏蔽濺鍍占營收約九成，FOPLP 設備上半年首批交付',''],
+['tw','7769','鴻勁','上市','teq','測試分選機、主動溫控、水冷板','2025 年 11 月轉上市；2026 前三季營收 407 億元、年增 93.9%，產能滿載部分訂單遞延至 2027','https://www.honprec.com'],
+['tw','2360','致茂','上市','teq','SLT 系統級測試機、量測儀器','列入台積電首波 CoPoS 供應鏈','https://www.chromaate.com'],
+['tw','3587','閎康','上櫃','teq','材料分析、故障分析','先進製程與封裝驗證分析實驗室',''],
+['tw','3289','宜特','上櫃','teq','可靠度驗證、故障分析','晶片驗證與先進封裝分析',''],
+['tw','6830','汎銓','上櫃','teq','材料分析','先進製程與矽光子材料分析',''],
+['tw','3037','欣興','上市','mat','ABF 載板、HDI','AI GPU 與 ASIC 用 ABF 載板主力','https://www.unimicron.com'],
+['tw','8046','南電','上市','mat','ABF 載板、BT 載板','台塑集團 ABF 載板',''],
+['tw','3189','景碩','上市','mat','ABF 載板、BT 載板','ABF 與記憶體 BT 載板',''],
+['tw','6548','長科*','上櫃','mat','導線架','長華集團導線架',''],
+['tw','8070','長華*','上櫃','mat','封裝材料代理、導線架','封裝材料通路與導線架控股',''],
+['tw','2351','順德','上市','mat','導線架','車用與功率元件導線架',''],
+['tw','1717','長興','上市','mat','封裝膠材、乾膜','封裝用環氧樹脂與膠材',''],
+['tw','3010','華立','上市','mat','半導體材料代理','封裝材料與設備通路',''],
+['tw','5434','崇越','上市','mat','半導體材料代理、廠務','台積電材料與廠務供應商',''],
+['tw','4749','新應材','上櫃','mat','光阻周邊化學品','先進封裝用特化材料',''],
+['tw','8028','昇陽半導體','上市','mat','再生晶圓、晶圓薄化','晶圓薄化供 3D 堆疊與功率元件',''],
+// 日本
+['jp','6857','Advantest 愛德萬','東證','teq','SoC／記憶體測試機','FY2025 營收 7,797 億日圓、年增 60.3%，AI 與 HBM 測試需求急增','https://www.advantest.com'],
+['jp','6146','Disco','東證','eq','切割、研削、研磨設備','後段切磨拋全球龍頭，HBM 的 TSV 薄化關鍵設備','https://www.disco.co.jp'],
+['jp','6315','TOWA','東證','eq','封裝模壓、切割設備','模壓設備全球市占約六成，CMP 系列支援 320×320mm PLP','https://www.towajapan.co.jp'],
+['jp','6590','芝浦機電','東證','eq','覆晶接合機、混合鍵合','CoWoS 相關後段接合設備','https://www.shibaura.co.jp'],
+['jp','7729','東京精密','東證','eq','切割機、研磨機、探針台','晶圓切割與晶圓測試探針台','https://www.accretech.com'],
+['jp','7735','SCREEN','東證','eq','清洗、先進封裝曝光設備','列入台積電 CoPoS 首波國際供應鏈','https://www.screen.co.jp'],
+['jp','8035','東京威力科創','東證','eq','塗佈顯影、晶圓接合','參與 JOINT3 面板級中介層聯盟，列入 CoPoS 供應鏈','https://www.tel.com'],
+['jp','6871','Micronics Japan','東證','test','記憶體探針卡','DRAM 與 HBM 探針卡','https://www.mjc.co.jp'],
+['jp','6855','日本電子材料','東證','test','探針卡','邏輯與記憶體探針卡',''],
+['jp','4062','Ibiden 揖斐電','東證','mat','ABF 載板','輝達高階 GPU 載板主力；三年 5,000 億日圓擴產，2027 年度起陸續量產','https://www.ibiden.com'],
+['jp','4004','Resonac','東證','mat','封裝材料、銅箔基板','後段材料世界首位，主導 JOINT3 面板級有機中介層試產線','https://www.resonac.com'],
+['jp','4203','住友電木','東證','mat','封裝用環氧樹脂','封裝材料全球市占第一，2026 年 1 月併購京瓷封裝材料事業','https://www.sumibe.co.jp'],
+['jp','2802','味之素','東證','mat','ABF 增層膜','ABF 載板關鍵絕緣膜幾乎獨占','https://www.ajinomoto.com'],
+['jp','6966','三井High-tec','東證','mat','導線架','導線架與馬達鐵芯',''],
+['jp','6832','Aoi 電子','東證','osat','封裝代工、面板級封裝','與夏普合作三重廠先端面板封裝線，目標 2026 年稼動',''],
+['jp','4975','JCU','東證','mat','電鍍藥水','先進封裝與載板電鍍化學品',''],
+['jp','7912','大日本印刷','東證','mat','玻璃芯基板、封裝基板','開發玻璃芯載板','https://www.dnp.co.jp'],
+// 韓國
+['kr','042700','韓美半導體','KOSPI','eq','HBM TC 接合機、FC 接合機','HBM 用 TC Bonder 幾乎獨占，供 SK 海力士與美光；推出 TC Bonder 4 與 Wide TC Bonder','https://www.hanmisemi.com'],
+['kr','067310','Hana Micron','KOSDAQ','osat','記憶體封測','韓國最大 OSAT 之一，承接三星與 SK 海力士後段',''],
+['kr','036540','SFA 半導體','KOSDAQ','osat','記憶體封測','記憶體封裝與測試',''],
+['kr','131970','Doosan Tesna','KOSDAQ','osat','晶圓測試','三星系統 LSI 晶圓測試',''],
+['kr','061970','LB Semicon','KOSDAQ','osat','凸塊、驅動 IC 封測','凸塊與晶圓級封裝',''],
+['kr','033640','Nepes','KOSDAQ','osat','晶圓級／面板級封裝','韓國扇出型封裝代表廠',''],
+['kr','095340','ISC','KOSDAQ','test','矽膠測試座','AI 晶片與 HBM 測試座',''],
+['kr','058470','Leeno 工業','KOSDAQ','test','測試探針、測試座','測試探針龍頭',''],
+['kr','089030','Techwing','KOSDAQ','teq','記憶體分選機、HBM 檢測','2026 上半年營收年增 30.8%，HBM 檢測設備需求增加',''],
+['kr','031980','PSK Holdings','KOSDAQ','eq','除膠渣、回流設備','HBM 與先進封裝後段設備',''],
+['kr','039030','EO Technics','KOSDAQ','eq','雷射切割、雷射打標','HBM 雷射切割與開槽',''],
+['kr','009150','三星電機','KOSPI','mat','FC-BGA 載板、玻璃基板','AI 伺服器 FC-BGA 與玻璃基板開發','https://www.samsungsem.com'],
+['kr','222800','Simmtech','KOSDAQ','mat','記憶體載板、模組板','供應 SOCAMM2 基板，法人估 2026 年營業利益大增',''],
+['kr','353200','Daeduck 電子','KOSPI','mat','FC-BGA、記憶體載板','記憶體與 AI 用封裝載板',''],
+// 美國
+['us','AMKR','Amkor 艾克爾','Nasdaq','osat','封裝、測試、2.5D、HDFO','全球第二大 OSAT；2026 年資本支出 25～30 億美元，2.5D 與 HDFO 產能近三倍，亞利桑那建廠','https://amkor.com'],
+['us','ASX','日月光 ADR','NYSE','osat','封裝、測試','日月光投控美國存託憑證','https://www.aseglobal.com'],
+['us','TSM','台積電 ADR','NYSE','adv','CoWoS、SoIC','台積電美國存託憑證','https://www.tsmc.com'],
+['us','INTC','Intel','Nasdaq','adv','EMIB、Foveros 先進封裝','晶圓代工提供 EMIB／Foveros 封裝服務','https://www.intel.com'],
+['us','KLIC','Kulicke & Soffa','Nasdaq','eq','打線機、TCB、覆晶接合','打線接合龍頭，發展熱壓接合','https://www.kns.com'],
+['us','AMAT','Applied Materials','Nasdaq','eq','混合鍵合、先進封裝製程設備','列入台積電 CoPoS 首波國際供應鏈','https://www.appliedmaterials.com'],
+['us','KLAC','KLA','Nasdaq','eq','製程控制、封裝檢測','列入台積電 CoPoS 首波國際供應鏈','https://www.kla.com'],
+['us','ONTO','Onto Innovation','NYSE','eq','先進封裝微影、檢測量測','面板級封裝曝光與檢測','https://ontoinnovation.com'],
+['us','CAMT','Camtek','Nasdaq','eq','先進封裝與 HBM 檢測','HBM 與 CoWoS 檢測設備','https://www.camtek.com'],
+['us','NVMI','Nova','Nasdaq','eq','量測設備','先進封裝與 HBM 量測','https://www.novami.com'],
+['us','TER','Teradyne','Nasdaq','teq','SoC 測試機、SLT','與 Advantest 分食 CoWoS 後段測試機','https://www.teradyne.com'],
+['us','COHU','Cohu','Nasdaq','teq','分選機、測試介面','後段分選與測試座','https://www.cohu.com'],
+['us','AEHR','Aehr Test','Nasdaq','teq','晶圓級燒機測試','AI 處理器晶圓級 Burn-in','https://www.aehr.com'],
+['us','FORM','FormFactor','Nasdaq','test','探針卡、探針台','全球探針卡大廠，HBM 探針卡','https://www.formfactor.com'],
+// 陸股
+['cn','600584','長電科技','上交所','osat','封裝測試、XDFOI 先進封裝','2026 上半年營收 195.27 億元、淨利年增 79.41%；擬募資 65 億元擴產高性能運算先進封裝',''],
+['cn','002156','通富微電','深交所','osat','封裝測試','AMD 主要封測夥伴；2026 上半年淨利 17.17 億元、年增 316.77%，A 股封測利潤王',''],
+['cn','002185','華天科技','深交所','osat','封裝測試','2026 上半年淨利 8.13 億元、年增 259.15%',''],
+['cn','688362','甬矽電子','上交所','osat','中高階封裝','兩度宣布擴產',''],
+['cn','688403','匯成股份','上交所','osat','驅動 IC 封測','擬投資不低於 75 億元建高速互聯先進封裝項目',''],
+['cn','688352','頎中科技','上交所','osat','凸塊、驅動 IC 封測','蘇州廠火災，2026 上半年虧損 3.03 億元',''],
+['cn','000021','深科技','深交所','osat','記憶體封測','旗下沛顿科技投資 14.7 億元擴充高階記憶體封測',''],
+['cn','600667','太極實業','上交所','osat','記憶體封測（海太）','SK 海力士合資封測',''],
+['cn','688216','氣派科技','上交所','osat','封裝測試','中小型封測廠',''],
+['cn','688820','盛合晶微','上交所','adv','中段矽片加工、2.5D、3DIC','2026 年 4 月科創板上市；大陸唯一 2.5D 異質整合大規模量產，臨港 3DIC 項目投資約 100 億元',''],
+['cn','603005','晶方科技','上交所','adv','影像感測晶圓級封裝','CIS 晶圓級封裝',''],
+['cn','688372','偉測科技','上交所','teq','第三方晶片測試','獨立測試服務廠',''],
+['cn','688135','利揚芯片','上交所','teq','第三方晶片測試','獨立測試服務廠',''],
+['cn','688200','華峰測控','上交所','teq','類比與功率測試機','國產測試機龍頭',''],
+['cn','300604','長川科技','深交所','teq','測試機、分選機','國產後段測試設備',''],
+['cn','002371','北方華創','深交所','eq','蝕刻、PVD、TSV 電鍍、混合鍵合','2026 年推出 12 吋 D2W／W2W 混合鍵合設備',''],
+['cn','688120','華海清科','上交所','eq','CMP、減薄、切割設備','先進封裝切磨拋設備批量交付，CMP 進入 HBM 產線',''],
+['cn','688037','芯源微','上交所','eq','塗佈顯影、清洗設備','後段塗佈顯影國產主力',''],
+['cn','688383','新益昌','上交所','eq','固晶機','LED 與半導體固晶設備',''],
+['cn','300480','光力科技','深交所','eq','切割劃片機','半導體切割設備',''],
+['cn','002436','興森科技','深交所','mat','FC-BGA 載板、IC 載板','國產 ABF 載板',''],
+['cn','002916','深南電路','深交所','mat','封裝載板、PCB','FC-BGA 與記憶體載板',''],
+['cn','688535','華海誠科','上交所','mat','環氧塑封料','國產封裝塑封材料',''],
+['cn','688300','聯瑞新材','上交所','mat','球形矽微粉','封裝填料',''],
+['cn','002119','康強電子','深交所','mat','導線架、鍵合線','封裝材料',''],
+];
+const K=['m','code','name','ex','c','prod','note','url'];
+const R=D.map(a=>Object.fromEntries(K.map((k,i)=>[k,a[i]])));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const E=[
+['tw','00891','中信關鍵半導體','上市','台灣半導體','含日月光、京元電等封測股'],
+['tw','00892','富邦台灣半導體','上市','台灣半導體','台積電、日月光為主要權重'],
+['tw','00904','新光臺灣半導體30','上市','台灣半導體 30 檔','涵蓋封測與測試介面股'],
+['tw','00941','中信上游半導體','上市','半導體上游設備、材料','偏重設備與材料，含測試介面'],
+['jp','2644','GX 半導體日本株','東證','日本半導體','含 Advantest、Disco、TOWA 等後段股'],
+['kr','091160','KODEX 半導體','KRX','韓國半導體','含韓美半導體、ISC、Hana Micron'],
+['kr','091230','TIGER 半導體','KRX','韓國半導體','含韓國後段設備與封測'],
+['cn','512480','半導體 ETF','上交所','中證全指半導體','含長電、通富、北方華創'],
+['cn','159516','半導體設備 ETF','深交所','半導體材料設備','含北方華創、華海清科、長川'],
+['us','SMH','VanEck Semiconductor','Nasdaq','全球半導體大型股','含台積電、Applied Materials、KLA'],
+['us','SOXX','iShares Semiconductor','Nasdaq','美國掛牌半導體','含 Teradyne、Amkor 等'],
+['us','PSI','Invesco Semiconductors','NYSE Arca','動能選股半導體','中型設備股權重較高'],
+];
+const EM={tw:['台灣','var(--tw)'],jp:['日本','var(--jp)'],kr:['韓國','var(--kr)'],cn:['陸股','var(--cn)'],us:['美國','var(--us)']};
+const eurl=e=>{const[m,c]=e;if(m==='tw')return'https://www.wantgoo.com/stock/etf/'+c+'/technical-chart';if(m==='us')return'https://finance.yahoo.com/quote/'+c;if(m==='jp')return'https://finance.yahoo.com/quote/'+c+'.T';if(m==='kr')return'https://finance.naver.com/item/main.naver?code='+c;if(m==='hk')return'https://quote.eastmoney.com/hk/0'+c+'.html';return'https://quote.eastmoney.com/'+(c[0]==='5'?'sh':'sz')+c+'.html'};
+document.getElementById('eb').innerHTML=E.map(e=>`<tr><td data-l="市場"><span class="mk" style="background:${EM[e[0]][1]}">${EM[e[0]][0]}</span></td><td data-l="代號" class="code"><a href="${eurl(e)}" target="_blank" rel="noopener" title="走勢">${esc(e[1])}</a></td><td data-l="名稱">${esc(e[2])}</td><td data-l="交易所" class="ex">${esc(e[3])}</td><td data-l="投資方向">${esc(e[4])}</td><td data-l="重點" class="note">${esc(e[5])}</td></tr>`).join('');
+const chart=r=>{if(r.m==='tw')return['https://www.wantgoo.com/stock/'+r.code+'/technical-chart','玩股網技術線圖'];
+
+ if(r.ex==='港股')return['https://quote.eastmoney.com/hk/0'+r.code+'.html','東方財富走勢'];
+ if(r.m==='cn')return['https://quote.eastmoney.com/'+(r.ex==='北交所'?'bj':r.code[0]==='6'?'sh':'sz')+r.code+'.html','東方財富走勢'];
+ const s=r.m==='jp'?r.code+'.T':r.m==='kr'?r.code+(r.ex==='KOSDAQ'?'.KQ':'.KS'):r.code;return['https://finance.yahoo.com/quote/'+s,'Yahoo Finance 走勢']};
+document.getElementById('chain').innerHTML=Object.values(C).map(v=>`<div style="--c:${v[1]}"><b>${v[0]}</b><span>${v[2]}</span></div>`).join('');
+let fm='all',fc='all',q='',sk='',sd=1;
+const order={tw:0,jp:1,kr:2,cn:3,us:4},corder={osat:0,adv:1,test:2,eq:3,teq:4,mat:5};
+function draw(){
+ let L=R.filter(r=>(fm==='all'||r.m===fm)&&(fc==='all'||r.c===fc)&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
+ if(sk)L.sort((a,b)=>{let x=a[sk],y=b[sk];if(sk==='m'){x=order[x];y=order[y]}if(sk==='c'){x=corder[x];y=corder[y]}return(x>y?1:x<y?-1:0)*sd});
+ document.getElementById('tb').innerHTML=L.map(r=>{const [u,t]=chart(r);
+  const nm=r.url?`<a href="${r.url}" target="_blank" rel="noopener" title="開啟 ${esc(r.name)} 官網">${esc(r.name)}</a>`:esc(r.name);
+  return `<tr><td data-l="市場"><span class="mk" style="background:${M[r.m][1]}">${M[r.m][0]}</span></td>
+<td data-l="代號" class="code"><a href="${u}" target="_blank" rel="noopener" title="${t}">${esc(r.code)}</a></td>
+<td data-l="公司" class="nm">${nm}</td><td data-l="交易所" class="ex">${esc(r.ex)}</td>
+<td data-l="類別"><span class="cat" style="--c:${C[r.c][1]}">${C[r.c][0]}</span></td>
+<td data-l="主要產品">${esc(r.prod)}</td><td data-l="重點" class="note">${esc(r.note)}</td></tr>`}).join('');
+ document.getElementById('cnt').textContent=L.length+' / '+R.length+' 檔';
+ document.querySelectorAll('th[data-k]').forEach(th=>{const k=th.dataset.k;if(k==='note')return;th.textContent=th.textContent.replace(/ [▲▼↕]$/,'')+' '+(sk===k?(sd>0?'▲':'▼'):'↕')});
+}
+const mx=Math.max(...Object.keys(M).map(k=>R.filter(r=>r.m===k).length));
+document.getElementById('bars').innerHTML=Object.entries(M).map(([k,v])=>{const n=R.filter(r=>r.m===k).length;return `<div><span>${v[0]}</span><i style="width:${n/mx*100}%;background:${v[1]}"></i><span>${n}</span></div>`}).join('');
+const ctl=document.getElementById('ctl');
+ctl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.g==='m')fm=b.dataset.v;else fc=b.dataset.v;
+ ctl.querySelectorAll(`.chip[data-g="${b.dataset.g}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();draw()});
+const sortBy=th=>{const k=th.dataset.k;if(k==='note')return;sd=sk===k?-sd:1;sk=k;draw()};
+document.querySelectorAll('th[data-k]').forEach(th=>{th.addEventListener('click',()=>sortBy(th));th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sortBy(th)}})});
+const setH=()=>document.documentElement.style.setProperty('--ctlh',ctl.offsetHeight+'px');
+new ResizeObserver(setH).observe(ctl);
+draw();
+</script>
+</body>
+</html>
