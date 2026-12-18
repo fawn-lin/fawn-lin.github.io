@@ -79,7 +79,7 @@ footer ol{padding-left:1.4em;columns:2 320px;column-gap:28px}footer li{margin:4p
 </header>
 
 <nav aria-label="快速跳轉"><div class="w">
-  <a href="#sum">重點摘要</a><a href="#vix">VIX</a><a href="#us">美股</a><a href="#jp">日股</a><a href="#kr">韓股</a><a href="#tw">台股大盤</a><a href="#news">台股個股</a><a href="#intl">國際市場</a><a href="#rel">關聯個股</a><a href="#today">今日關注</a><a href="#src">來源</a>
+  <a href="#sum">重點摘要</a><a href="#vix">VIX</a><a href="#us">美股</a><a href="#jp">日股</a><a href="#kr">韓股</a><a href="#tw">台股大盤</a><a href="#news">台股個股</a><a href="#intl">國際市場</a><a href="#rel">關聯個股</a><a href="#today">今日關注</a><a href="#expo">展覽時程</a><a href="#src">來源</a>
 </div></nav>
 
 <main class="w">
@@ -243,6 +243,15 @@ footer ol{padding-left:1.4em;columns:2 320px;column-gap:28px}footer li{margin:4p
   </div>
 </section>
 
+<section id="expo">
+  <h2>相關展覽時間表 <small>2027 上半年起，與台股族群相關的國際展會</small></h2>
+  <div class="tw"><table>
+    <thead><tr><th>日期</th><th>倒數</th><th>展覽／地點</th><th>焦點</th><th>關聯族群與個股</th></tr></thead>
+    <tbody id="expotb"></tbody>
+  </table></div>
+  <p class="note">倒數天數依你的裝置日期即時計算。日期取自主辦單位或新聞報導，正式行程請以官網為準；關聯個股為常見的題材對應，僅供參考。</p>
+</section>
+
 </main>
 
 <footer class="w" id="src">
@@ -283,6 +292,24 @@ const R=[
 ];
 document.getElementById('reltb').innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="imp ${r[3]}">${r[3]==='b'?'▲ ':r[3]==='r'?'▼ ':''}${r[4]}</span></td></tr>`).join('');
 
+const E=[
+ ["2027-01-06","2027-01-09","CES 2027","美國拉斯維加斯","AI PC、車用電子、連網移動、機器人","華碩（2357）、宏碁（2353）、聯發科（2454）、廣達（2382）"],
+ ["2027-01-11","2027-01-14","J.P. Morgan 醫療健康年會","美國舊金山","新藥授權、併購洽談旺季","藥華藥（6446）、保瑞（6472）、美時（1795）"],
+ ["2027-03-01","2027-03-04","MWC 2027 世界行動通訊大會","西班牙巴塞隆納","5G／6G、手機晶片、低軌衛星","聯發科（2454）、啟碁（6285）、昇達科（3491）"],
+ ["2027-03-07","2027-03-11","OFC 2027 光纖通訊展（展覽 3/9–11）","美國洛杉磯","高速光模組、矽光子、CPO","聯亞（3081）、波若威（3163）、華星光（4979）、上詮（3363）"],
+ ["2027-03-15","2027-03-18","NVIDIA GTC 2027（3/15 主題演講）","美國聖荷西","新一代 AI 平台與伺服器架構","台積電（2330）、鴻海（2317）、廣達（2382）、緯穎（6669）、奇鋐（3017）"],
+ ["2027-04-02","2027-04-07","AACR 美國癌症研究年會","美國奧蘭多","癌症新藥臨床數據","藥華藥（6446）、北極星藥業-KY（6550）"],
+ ["2027-04-21","2027-04-23","TouchTW 2027（原 Touch Taiwan）","台北南港展覽館 1 館","先進封裝與測試、矽光子、智慧製造、顯示器","友達（2409）、群創（3481）、弘塑（3131）、辛耘（3583）、志聖（2467）"],
+ ["2027-06-01","2027-06-04","COMPUTEX 2027 台北國際電腦展","台北世貿一館","AI 運算、機器人與智慧移動、次世代科技","鴻海（2317）、廣達（2382）、技嘉（2376）、華碩（2357）、上銀（2049）"],
+ ["2027-06-04","2027-06-08","ASCO 美國臨床腫瘤學會年會","美國芝加哥","癌症藥物臨床結果發表","新藥生技族群"],
+ ["2027-06-07","2027-06-10","BIO 國際生技大會","美國費城","授權合作與國際媒合","保瑞（6472）、美時（1795）、新藥生技族群"],
+ ["2027-08-18","2027-08-20","SEMICON Taiwan 2027（提前至 8 月）","台北","半導體設備、材料、先進封裝","弘塑（3131）、辛耘（3583）、家登（3680）、帆宣（6196）"]
+];
+const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const md=s=>{const d=pd(s);return (d.getMonth()+1)+'/'+d.getDate()};
+document.getElementById('expotb').innerHTML=E.map(e=>{const a=Math.round((pd(e[0])-t0)/864e5),b=Math.round((pd(e[1])-t0)/864e5);const c=b<0?'<span class="fl">已結束</span>':a<=0?'<b style="color:var(--acc)">進行中</b>':`<b>${a}</b> 天`;return `<tr><td style="white-space:nowrap">${md(e[0])}–${md(e[1])}</td><td style="white-space:nowrap">${c}</td><td><b>${e[2]}</b><br><span class="fl" style="font-size:13px">${e[3]}</span></td><td>${e[4]}</td><td>${e[5]}</td></tr>`}).join('');
+
 const L=[
  ["工商時報：美股｜輝達回魂！費半再漲8.7％","https://www.ctee.com.tw/news/20261218700401-430702"],
  ["中央社：美股費半飆8%、台積電ADR漲7%","https://www.cna.com.tw/news/afe/202612180016.aspx"],
@@ -314,7 +341,16 @@ const L=[
  ["經濟日報：證交所修正注意/處置規定","https://money.udn.com/money/story/5607/9946862"],
  ["經濟日報：12月18日 五件財經大事搶先看","https://money.udn.com/money/story/5607/9947496"],
  ["經濟日報：12月18日重要財經行事曆","https://money.udn.com/money/story/5607/9947550"],
- ["Mars 觀測日誌：12/17美東收盤／12/18台灣晨間","https://vocus.cc/article/6b24651cfd8978000121c5d4"]
+ ["Mars 觀測日誌：12/17美東收盤／12/18台灣晨間","https://vocus.cc/article/6b24651cfd8978000121c5d4"],
+ ["audioXpress：CES 2027 Returns January 6-9","https://audioxpress.com/news/ces-returns-january-with-ai-connected-mobility-and-new-opportunities-for-audio"],
+ ["NVIDIA：GTC 2027 March 15–18","https://www.nvidia.com/gtc/home.html"],
+ ["Silicon UK：MWC Barcelona 2027","https://www.silicon.co.uk/event/mwc-barcelona-2027"],
+ ["OFC：About OFC 2027","https://www.ofcconference.org/about/"],
+ ["中央社：COMPUTEX 2027明年6/1登場","https://cna.com.tw/news/afe/202609220199.aspx"],
+ ["BioPharma Dive：Top biotech and pharma conferences in 2027","https://www.biopharmadive.com/news/top-biotech-pharma-medical-conferences-2027/832075/"],
+ ["旺得富：TouchTW 2027 四大專業展","https://wantrich.chinatimes.com/news/20261015900075-420501"],
+ ["SEMI：SEMICON Taiwan 2027 日期","https://www.semi.org/zh/node/175346"],
+ ["Focus Taiwan：SEMICON Taiwan 2027 moves to August","https://focustaiwan.tw/sci-tech/202609080007"]
 ];
 document.getElementById('srcl').innerHTML=L.map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`).join('');
 }
