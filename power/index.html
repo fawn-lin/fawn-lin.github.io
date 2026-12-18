@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>台美重電儲能概念股</title>
-<meta name="claude:search" content="黑底網頁，整理台股（上市、上櫃、興櫃）與美股的重電與儲能概念股及相關 ETF：變壓器、GIS、配電盤、電線電纜、智慧電表、儲能與電力電子、BBU 電池模組、電池材料、綠能儲能整合；美股電網設備、電網工程、資料中心電力、儲能系統、鋰電材料。可篩選排序，代號連到技術分析頁。">
+<title>台日韓美重電儲能概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台股（上市、上櫃、興櫃）、日韓與美股的重電與儲能概念股及相關 ETF：變壓器、GIS、配電盤、電線電纜、智慧電表、儲能與電力電子、BBU 電池模組、電池材料、綠能儲能整合；美股電網設備、電網工程、資料中心電力、儲能系統、鋰電材料。可篩選排序，代號連到技術分析頁。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -31,10 +31,10 @@ nav.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text
 nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
 </style>
 <header><div class="wrap">
-<h1>台美重電儲能概念股</h1>
-<p class="sub">台電強韌電網計畫、半導體擴廠與 AI 資料中心三股需求疊加，重電廠訂單普遍排到 2028～2031 年；儲能則有表後儲能補助上路、BBU 規格升級。美股由 GE Vernova、Vertiv 與 Tesla Megapack 領軍。這頁把台股（上市／上櫃／興櫃）與美股依產業鏈分類，附相關 ETF。</p>
+<h1>台日韓美重電儲能概念股</h1>
+<p class="sub">台電強韌電網計畫、半導體擴廠與 AI 資料中心三股需求疊加，重電廠訂單普遍排到 2028～2031 年；儲能則有表後儲能補助上路、BBU 規格升級。美股由 GE Vernova、Vertiv 與 Tesla Megapack 領軍，日韓則有日立、富士電機與韓國重電三雄搶北美訂單。這頁把台股（上市／上櫃／興櫃）、日韓與美股依產業鏈分類，附相關 ETF。</p>
 <div class="kpis" id="kpis"></div>
-<nav class="tabs"><a href="#tw">台股</a><a href="#us">美股</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
+<nav class="tabs"><a href="#tw">台股</a><a href="#us">美股</a><a href="#jk">日韓</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
 </div></header>
 <style>
 section{padding:28px 0}
@@ -77,6 +77,13 @@ td.desc{color:#cfd3d9;min-width:16em}
 <div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
 </div></section>
 
+<section id="jk"><div class="wrap">
+<h2>日韓</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。日本東證、韓國 KOSPI；韓國重電三雄（HD 現代電機、曉星重工業、LS Electric）訂單以北美為主。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="jkChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
+</div></section>
+
 <section id="etf"><div class="wrap">
 <h2>相關 ETF</h2>
 <p class="hint">台灣掛牌的電力、儲能 ETF 都投資海外（以美股為主）；台股重電目前沒有專門 ETF。</p>
@@ -96,12 +103,13 @@ footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid
 <div class="note"><h3>重電四雄近況</h3><p>華城 AIDC 在手訂單約 220 億元、能見度到 2029 年，台中新廠預計明年第 2 季投產；士電在手逾 600 億元，集中在 2027～2028 年出貨；中興電第 4 季在手約 400 億元；亞力在手約 130 億元，重心轉向半導體廠。</p></div>
 <div class="note"><h3>儲能與 BBU</h3><p>AI 機櫃功率提高，BBU 從 2025 年的 5.5kW 升到 2026 年 12kW，2027 年可能到 22kW，AES-KY、順達、新普、長園科等受惠。表前儲能 2023～2025 年降溫，2026 年下半起表後儲能與 AIDC 儲能接棒。</p></div>
 <div class="note"><h3>美股主軸</h3><p>GE Vernova 在手訂單約 1,500 億美元，燃氣渦輪排到 2030 年；Vertiv、Eaton 吃資料中心配電。儲能方面，美國 2026 年前三季新增 48.3GWh 電池儲能，Tesla 與 Fluence 是兩大系統商。</p></div>
+<div class="note"><h3>日韓重電</h3><p>韓國 HD 現代電機、曉星重工業、LS Electric 2026 年第 1 季合計在手訂單約 32 兆韓元，大型變壓器交期長達兩年多。日本則有日立（Hitachi Energy）擴產，東京電力規劃到 2035 年度投入約 10 兆日圓建設送電網與電廠。</p></div>
 <div class="note"><h3>名單範圍</h3><p>重電與電纜以電機機械、電器電纜類股中直接相關的公司為主；儲能涵蓋系統整合、電力電子、電池模組與材料。興櫃只列有明確儲能業務的台普威、阿波羅電力、明曜科技。描述中有數字的取自報導，其餘是本業簡述。</p></div>
 <div class="note"><h3>使用提醒</h3><p>本頁為概念整理，非投資建議。重電股評價已反映高成長，接單、交期、銅價與匯率都會影響獲利，進出前請查最新公告。</p></div>
 </div>
 </div></section>
 
-<footer><div class="wrap">整理日期：2026-12-18。資料來源：證交所 ISIN 查詢（上市／上櫃／興櫃）、經濟日報、工商時報、旺得富、優分析、自由財經、TechNews、財報狗、富果、DIGITIMES、SEIA／Benchmark、Yahoo Finance、Nasdaq 等公開報導。</div></footer>
+<footer><div class="wrap">整理日期：2026-12-18。資料來源：證交所 ISIN 查詢（上市／上櫃／興櫃）、經濟日報、工商時報、旺得富、優分析、自由財經、TechNews、財報狗、富果、DIGITIMES、SEIA／Benchmark、BizWatch、NewsTomato、SBI 證券、Monex、asset alive、Yahoo Finance、Nasdaq 等公開報導。</div></footer>
 
 <script>
 const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
@@ -179,6 +187,32 @@ const tw=[
 ["7911","阿波羅電力","興櫃","綠能・儲能整合","綠電轉供＋表後儲能＋自研 EMS；長約在手訂單約 154 億元，股東含士電、群聯、技嘉",""],
 ["7890","明曜科技","興櫃","綠能・儲能整合","浸沒式冷卻儲能電池系統，日本基地台儲能訂單",""]
 ];
+const jk=[
+["6501","日立製作所","東證","重電設備","旗下 Hitachi Energy 是全球變壓器與高壓直流輸電龍頭，持續擴充全球產能","",1],
+["6503","三菱電機","東證","重電設備","開關設備、變電與電力系統",""],
+["6504","富士電機","東證","重電設備","受變電設備、UPS 與電力電子；資料中心相關訂單大增，2026 年度資料中心營收預估約 1,000 億日圓","",1],
+["6508","明電舍","東證","重電設備","變壓器、變電設備與電力系統",""],
+["6622","大亨（Daihen）","東證","重電設備","變壓器；三重新廠擴產，目標 2029 年度大型變壓器產能翻倍",""],
+["6617","東光高岳","東證","重電設備","變壓器、開關與智慧電表，東京電力集團",""],
+["6641","日新電機","東證","重電設備","電容器、變電設備（住友電工集團）",""],
+["5802","住友電工","東證","電線電纜","電力電纜與海纜，另有光通訊",""],
+["5801","古河電工","東證","電線電纜","電力電纜與光纖",""],
+["5803","藤倉（Fujikura）","東證","電線電纜","電力電纜與資料中心光纖","",1],
+["5805","SWCC","東證","電線電纜","電力電纜與電纜附件",""],
+["5333","日本礙子（NGK）","東證","儲能・電池","礙子與 NAS 鈉硫儲能電池",""],
+["6674","GS 湯淺","東證","儲能・電池","鉛酸與鋰電池，含儲能與備援電源",""],
+["6752","Panasonic HD","東證","儲能・電池","鋰電池（Tesla 供應商）與儲能",""],
+["267260","HD 現代電機","KOSPI","重電設備","變壓器，七成以上訂單來自北美，營益率約兩成五，韓國重電獲利最高","",1],
+["298040","曉星重工業","KOSPI","重電設備","765kV 超高壓變壓器，美國曼菲斯廠擴產，在手訂單三雄最多","",1],
+["010120","LS Electric","KOSPI","重電設備","配電盤、斷路器與資料中心電力方案；取得北美大型科技公司與 Bloom Energy 配電合約","",1],
+["034020","斗山能源","KOSPI","發電設備","燃氣渦輪、核電設備與 SMR",""],
+["006260","LS 集團","KOSPI","電線電纜","控股 LS 電線（電力電纜、海纜）",""],
+["229640","LS Eco Energy","KOSPI","電線電纜","LS 電線越南子公司，電力電纜",""],
+["001440","大韓電線","KOSPI","電線電纜","超高壓電力電纜與海纜",""],
+["103590","一進電氣","KOSPI","重電設備","變壓器、GIS 與電線",""],
+["373220","LG 新能源","KOSPI","儲能・電池","鋰電池大廠，美國產 LFP 儲能電池",""],
+["006400","三星 SDI","KOSPI","儲能・電池","鋰電池與儲能系統（SBB）",""]
+];
 const etf=[
 ["009805","新光美國電力基建","台股上市","美國發電、輸配電、儲能約 50 檔，GE Vernova 為第一大成分股","https://www.wantgoo.com/stock/etf/009805/technical-chart"],
 ["009819","中信數據及電力","台股上市","美股資料中心＋電力基建，含博通、甲骨文、GE Vernova","https://www.wantgoo.com/stock/etf/009819/technical-chart"],
@@ -194,6 +228,8 @@ const etf=[
 
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const TWL=["重電設備","電線電纜","智慧電網・電表","儲能・電力電子","電池模組・BBU","電池材料","綠能・儲能整合"];
+const JKL=["重電設備","電線電纜","發電設備","儲能・電池"];
+const SUF={"東證":".T","KOSPI":".KS"};
 const USL=["電網・發電設備","電網工程・通路","資料中心電力","儲能系統","電力業者・開發商","電池・材料"];
 const MK={"上市":1,"上櫃":2,"興櫃":3};
 function setup(data,layers,bodyId,chipId,isTw){
@@ -204,10 +240,10 @@ function setup(data,layers,bodyId,chipId,isTw){
     let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk));
     if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
     body.innerHTML=rows.map(d=>{
-      const site=d[5]||(isTw?CN(d[0]):YP(d[0]));
+      const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
       const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
       const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
-      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(d[0]))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}</td></tr>`}).join("");
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}</td></tr>`}).join("");
   };
   if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
     mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
@@ -217,9 +253,10 @@ function setup(data,layers,bodyId,chipId,isTw){
 }
 setup(tw,TWL,"twBody","twChips",true);
 setup(us,USL,"usBody","usChips",false);
+setup(jk,JKL,"jkBody","jkChips",false);
 document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${esc(e[1])}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
 const cnt=m=>tw.filter(d=>d[2]===m).length;
-document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[etf.length,"相關 ETF"],["5,645 億","台電強韌電網 10 年投資（元）"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[etf.length,"相關 ETF"],["5,645 億","台電強韌電網 10 年投資（元）"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
 </script>
 <script>
 {const LD=[["1519", "華城"], ["1503", "士電"], ["1513", "中興電"], ["1504", "東元"], ["2308", "台達電"], ["1605", "華新"], ["6781", "AES"], ["GEV", "GE"], ["ETN", "Eaton"], ["VRT", "Vertiv"], ["PWR", "Quanta"], ["TSLA", "Tesla"], ["FLNC", "Fluence"], ["NEE", "NextEra"], ["BE", "Bloom"]];
