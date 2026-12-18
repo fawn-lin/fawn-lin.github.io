@@ -587,7 +587,13 @@ const ROB=[
  ['母公司','6188','廣明','達明機器人母公司','未見']
 ];
 document.getElementById('robtb').innerHTML=ROB.map(r=>`<tr><td style="white-space:nowrap;color:var(--warm)">${esc(r[0])}</td><td class="c"><b>${nm(r[1],r[2])}</b>${cd(r[1])}</td><td>${esc(r[3])}</td><td class="mute">${esc(r[4])}</td></tr>`).join('');
-document.getElementById('inv').innerHTML=INV.map(i=>`<div class="card"><div class="p"><b>${nm(i[1],i[0])}</b> ${cd(i[1])}</div><div class="arrow">持有 ↓</div><div class="s">${esc(i[2])} <span class="mute" style="font-weight:400;font-size:13px">${esc(i[3])}</span></div><p>${esc(i[4])}</p></div>`).join('');
+const CU={'熵碼科技':'https://www.pufsecurity.com','智能資安科技':'https://www.iist-site.com','兆勤':'https://www.zyxel.com'};
+const kid=i=>{const ns=i[2].split('、'),segs=i[3].split('／'),m=t=>`<span class="mute" style="font-weight:400;font-size:13px">${esc(t)}</span>`;
+ return ns.map((n,k)=>{const sg=segs.length===ns.length?segs[k]:(k===ns.length-1?i[3]:''),c=(sg.match(/\d{4,6}/)||[])[0],mk=sg.replace(/\d{4,6}\s*/,'').trim();
+  const u=c&&URL[c]?URL[c]:Object.entries(CU).find(([a])=>n.startsWith(a))?.[1];
+  const nn=u?`<a class="lk" href="${u}" target="_blank" rel="noopener" title="前往官網">${esc(n)}</a>`:esc(n);
+  return `${nn}${c?' '+cd(c):''}${mk?' '+m(mk):''}`}).join('<span class="mute">、</span>')};
+document.getElementById('inv').innerHTML=INV.map(i=>`<div class="card"><div class="p"><b>${nm(i[1],i[0])}</b> ${cd(i[1])}</div><div class="arrow">持有 ↓</div><div class="s">${kid(i)}</div><p>${esc(i[4])}</p></div>`).join('');
 document.getElementById('kA').textContent=S.filter(s=>s[3]==='A').length;
 document.getElementById('kB').textContent=S.filter(s=>s[3]==='B').length;
 document.getElementById('kAll').textContent=S.length;
