@@ -587,7 +587,7 @@ const ROB=[
  ['母公司','6188','廣明','達明機器人母公司','未見']
 ];
 document.getElementById('robtb').innerHTML=ROB.map(r=>`<tr><td style="white-space:nowrap;color:var(--warm)">${esc(r[0])}</td><td class="c"><b>${nm(r[1],r[2])}</b>${cd(r[1])}</td><td>${esc(r[3])}</td><td class="mute">${esc(r[4])}</td></tr>`).join('');
-const CU={'保華資安':'https://www.baohwatrust.com','熵碼科技':'https://www.pufsecurity.com','智能資安科技':'https://www.iist-site.com','兆勤':'https://www.zyxel.com'};
+const CU={'保華資安':'https://www.baohwatrust.com','勤晁':'https://www.zyxel.com/zyell/','振生半導體':'https://www.jmemtek.com','熵碼科技':'https://www.pufsecurity.com','智能資安科技':'https://www.iist-site.com','兆勤':'https://www.zyxel.com'};
 const kid=i=>{const ns=i[2].split('、'),segs=i[3].split('／'),m=t=>`<span class="mute" style="font-weight:400;font-size:13px">${esc(t)}</span>`;
  return ns.map((n,k)=>{const sg=segs.length===ns.length?segs[k]:(k===ns.length-1?i[3]:''),c=(sg.match(/\d{4,6}/)||[])[0],mk=sg.replace(/\d{4,6}\s*/,'').trim();
   const u=c&&URL[c]?URL[c]:Object.entries(CU).find(([a])=>n.startsWith(a))?.[1];
