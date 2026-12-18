@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>台日韓美重電儲能概念股</title>
-<meta name="claude:search" content="黑底網頁，整理台股（上市、上櫃、興櫃）、日韓與美股的重電與儲能概念股及相關 ETF：變壓器、GIS、配電盤、電線電纜、智慧電表、儲能與電力電子、BBU 電池模組、電池材料、綠能儲能整合；美股電網設備、電網工程、資料中心電力、儲能系統、鋰電材料。可篩選排序，代號連到技術分析頁。">
+<meta name="claude:search" content="黑底網頁，整理台股（上市、上櫃、興櫃）、日韓與美股的重電與儲能概念股及相關 ETF：變壓器、GIS、配電盤、電線電纜、智慧電表、儲能與電力電子、BBU 電池模組、電池材料、綠能儲能整合、核能、電廠與機電廠務工程；美股電網設備、電網工程、資料中心電力、儲能系統、鋰電材料。可篩選排序，代號連到技術分析頁。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +32,7 @@ nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
 </style>
 <header><div class="wrap">
 <h1>台日韓美重電儲能概念股</h1>
-<p class="sub">台電強韌電網計畫、半導體擴廠與 AI 資料中心三股需求疊加，重電廠訂單普遍排到 2028～2031 年；儲能則有表後儲能補助上路、BBU 規格升級。美股由 GE Vernova、Vertiv 與 Tesla Megapack 領軍，日韓則有日立、富士電機與韓國重電三雄搶北美訂單。這頁把台股（上市／上櫃／興櫃）、日韓與美股依產業鏈分類，附相關 ETF。</p>
+<p class="sub">台電強韌電網計畫、半導體擴廠與 AI 資料中心三股需求疊加，重電廠訂單普遍排到 2028～2031 年；儲能則有表後儲能補助上路、BBU 規格升級；核二、核三評估重啟，加上電廠與晶圓廠擴建，核能與工程股也一併列入。美股由 GE Vernova、Vertiv 與 Tesla Megapack 領軍，日韓則有日立、富士電機與韓國重電三雄搶北美訂單。這頁把台股（上市／上櫃／興櫃）、日韓與美股依產業鏈分類，附相關 ETF。</p>
 <div class="kpis" id="kpis"></div>
 <nav class="tabs"><a href="#tw">台股</a><a href="#us">美股</a><a href="#jk">日韓</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
 </div></header>
@@ -79,7 +79,7 @@ td.desc{color:#cfd3d9;min-width:16em}
 
 <section id="jk"><div class="wrap">
 <h2>日韓</h2>
-<p class="hint">代號連到 Yahoo Finance 走勢。日本東證、韓國 KOSPI；韓國重電三雄（HD 現代電機、曉星重工業、LS Electric）訂單以北美為主。<a href="#etf">相關 ETF ↓</a></p>
+<p class="hint">代號連到 Yahoo Finance 走勢。日本東證、韓國 KOSPI／KOSDAQ；韓國重電三雄（HD 現代電機、曉星重工業、LS Electric）訂單以北美為主。<a href="#etf">相關 ETF ↓</a></p>
 <div class="chips" id="jkChips"></div>
 <div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
 </div></section>
@@ -104,12 +104,13 @@ footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid
 <div class="note"><h3>儲能與 BBU</h3><p>AI 機櫃功率提高，BBU 從 2025 年的 5.5kW 升到 2026 年 12kW，2027 年可能到 22kW，AES-KY、順達、新普、長園科等受惠。表前儲能 2023～2025 年降溫，2026 年下半起表後儲能與 AIDC 儲能接棒。</p></div>
 <div class="note"><h3>美股主軸</h3><p>GE Vernova 在手訂單約 1,500 億美元，燃氣渦輪排到 2030 年；Vertiv、Eaton 吃資料中心配電。儲能方面，美國 2026 年前三季新增 48.3GWh 電池儲能，Tesla 與 Fluence 是兩大系統商。</p></div>
 <div class="note"><h3>日韓重電</h3><p>韓國 HD 現代電機、曉星重工業、LS Electric 2026 年第 1 季合計在手訂單約 32 兆韓元，大型變壓器交期長達兩年多。日本則有日立（Hitachi Energy）擴產，東京電力規劃到 2035 年度投入約 10 兆日圓建設送電網與電廠。</p></div>
+<div class="note"><h3>核能與工程</h3><p>經濟部已核定核二、核三具重啟可行性，台電與西屋簽約進行核三老化分析，核二預計 2027 年中啟動自主安全檢查。台股核能直接受惠股很少，以中鼎（電廠工程）、榮剛（核能級鋼材）為主；美股則有 Constellation、Cameco 與 SMR 新創，SMR 股大多還沒有營收。工程端，中鼎在建工程逼近 5,000 億元，廠務股隨台積電擴大資本支出受惠。</p></div>
 <div class="note"><h3>名單範圍</h3><p>重電與電纜以電機機械、電器電纜類股中直接相關的公司為主；儲能涵蓋系統整合、電力電子、電池模組與材料。興櫃只列有明確儲能業務的台普威、阿波羅電力、明曜科技。描述中有數字的取自報導，其餘是本業簡述。</p></div>
 <div class="note"><h3>使用提醒</h3><p>本頁為概念整理，非投資建議。重電股評價已反映高成長，接單、交期、銅價與匯率都會影響獲利，進出前請查最新公告。</p></div>
 </div>
 </div></section>
 
-<footer><div class="wrap">整理日期：2026-12-18。資料來源：證交所 ISIN 查詢（上市／上櫃／興櫃）、經濟日報、工商時報、旺得富、優分析、自由財經、TechNews、財報狗、富果、DIGITIMES、SEIA／Benchmark、BizWatch、NewsTomato、SBI 證券、Monex、asset alive、Yahoo Finance、Nasdaq 等公開報導。</div></footer>
+<footer><div class="wrap">整理日期：2026-12-18。資料來源：證交所 ISIN 查詢（上市／上櫃／興櫃）、經濟日報、工商時報、旺得富、優分析、自由財經、TechNews、財報狗、富果、DIGITIMES、SEIA／Benchmark、BizWatch、NewsTomato、SBI 證券、Monex、asset alive、Motley Fool、Yahoo Finance、Nasdaq 等公開報導。</div></footer>
 
 <script>
 const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
@@ -137,6 +138,21 @@ const us=[
 ["ENPH","Enphase Energy","NASDAQ","儲能系統","微型逆變器與家用儲能電池",""],
 ["AES","AES Corp","NYSE","電力業者・開發商","發電與大型儲能開發營運，Fluence 大股東",""],
 ["NEE","NextEra Energy","NYSE","電力業者・開發商","美國最大再生能源與儲能開發商之一",""],
+["CEG","Constellation Energy","NASDAQ","核能","美國最大核電營運商，與資料中心簽長約售電","https://www.constellationenergy.com",1],
+["VST","Vistra","NYSE","核能","核電與燃氣電廠，供電給資料中心",""],
+["TLN","Talen Energy","NASDAQ","核能","賓州核電廠，供電給 Amazon 資料中心",""],
+["CCJ","Cameco","NYSE","核能","鈾礦龍頭，持有西屋電氣 49%（AP1000 反應爐）","",1],
+["LEU","Centrus Energy","NYSE American","核能","美國唯一獲許生產 HALEU 高豐度低濃縮鈾的公司",""],
+["BWXT","BWX Technologies","NYSE","核能","海軍核反應爐與核燃料、零組件",""],
+["OKLO","Oklo","NYSE","核能","小型快中子反應爐 Aurora，尚無營收，股價波動大",""],
+["SMR","NuScale Power","NYSE","核能","小型模組化反應爐（SMR），尚待商轉訂單",""],
+["NNE","Nano Nuclear Energy","NASDAQ","核能","微型反應爐開發，尚無營收",""],
+["FLR","Fluor","NYSE","工程・建設","大型 EPC 統包，持有 NuScale 股份",""],
+["J","Jacobs Solutions","NYSE","工程・建設","工程顧問與設計，含資料中心、電網與核能",""],
+["EME","EMCOR","NYSE","工程・建設","機電工程承包，資料中心占比高",""],
+["FIX","Comfort Systems USA","NYSE","工程・建設","機電與空調工程，資料中心與晶圓廠",""],
+["MTZ","MasTec","NYSE","工程・建設","電力輸配、再生能源與管線工程",""],
+["STRL","Sterling Infrastructure","NASDAQ","工程・建設","資料中心與製造廠的整地、基礎工程",""],
 ["ALB","Albemarle","NYSE","電池・材料","鋰礦與鋰化學品龍頭",""],
 ["SQM","SQM","NYSE","電池・材料","智利鋰與特用化學品",""],
 ["QS","QuantumScape","NYSE","電池・材料","固態電池開發",""]
@@ -183,6 +199,18 @@ const tw=[
 ["6994","富威電力","上市","綠能・儲能整合","電力工程與綠能",""],
 ["6692","進能服","上櫃","綠能・儲能整合","節能工程與能源服務",""],
 ["3576","聯合再生","上市","綠能・儲能整合","太陽能電池模組，與中美晶合資赴美設模組廠",""],
+["9933","中鼎","上市","核能・電廠工程","國內最大統包工程商，燃氣複循環電廠建廠市占約七成，也做核電廠維修與核廢處理工程；在建工程逼近 5,000 億元","",1],
+["5009","榮剛","上櫃","核能・電廠工程","特殊鋼，國內少數取得核能級零組件認證的鋼廠",""],
+["6803","崑鼎","上櫃","核能・電廠工程","中鼎集團環工廠，焚化廠營運與高科技廠零廢中心",""],
+["2404","漢唐","上市","機電・廠務工程","半導體無塵室與廠務機電統包龍頭（台積電主要協力廠）","",1],
+["6139","亞翔","上市","機電・廠務工程","無塵室與機電工程，承接海內外晶圓廠",""],
+["6196","帆宣","上市","機電・廠務工程","廠務系統與設備代工",""],
+["6691","洋基工程","上市","機電・廠務工程","無塵室與機電工程",""],
+["6944","兆聯實業","上市","機電・廠務工程","超純水與廢水處理系統工程",""],
+["5536","聖暉*","上櫃","機電・廠務工程","無塵室與機電統包，布局東南亞",""],
+["6613","朋億*","上櫃","機電・廠務工程","化學品供應與廠務系統工程",""],
+["3402","漢科","上櫃","機電・廠務工程","特殊氣體與化學品供應系統工程",""],
+["7703","銳澤","上櫃","機電・廠務工程","廠務系統工程",""],
 ["7921","台普威","興櫃","綠能・儲能整合","電網級儲能統包，累計 412MW／1,055MWh；日本占營收多數，布局 AIDC 儲能；2025 年 EPS 8.49 元","",1],
 ["7911","阿波羅電力","興櫃","綠能・儲能整合","綠電轉供＋表後儲能＋自研 EMS；長約在手訂單約 154 億元，股東含士電、群聯、技嘉",""],
 ["7890","明曜科技","興櫃","綠能・儲能整合","浸沒式冷卻儲能電池系統，日本基地台儲能訂單",""]
@@ -205,11 +233,26 @@ const jk=[
 ["267260","HD 現代電機","KOSPI","重電設備","變壓器，七成以上訂單來自北美，營益率約兩成五，韓國重電獲利最高","",1],
 ["298040","曉星重工業","KOSPI","重電設備","765kV 超高壓變壓器，美國曼菲斯廠擴產，在手訂單三雄最多","",1],
 ["010120","LS Electric","KOSPI","重電設備","配電盤、斷路器與資料中心電力方案；取得北美大型科技公司與 Bloom Energy 配電合約","",1],
-["034020","斗山能源","KOSPI","發電設備","燃氣渦輪、核電設備與 SMR",""],
+
 ["006260","LS 集團","KOSPI","電線電纜","控股 LS 電線（電力電纜、海纜）",""],
 ["229640","LS Eco Energy","KOSPI","電線電纜","LS 電線越南子公司，電力電纜",""],
 ["001440","大韓電線","KOSPI","電線電纜","超高壓電力電纜與海纜",""],
 ["103590","一進電氣","KOSPI","重電設備","變壓器、GIS 與電線",""],
+["7011","三菱重工","東證","核能","核電反應爐、燃氣渦輪，日本核電重啟與新型反應爐主力","",1],
+["7013","IHI","東證","核能","核電設備、燃氣渦輪與航太",""],
+["5631","日本製鋼所","東證","核能","核反應爐壓力容器用大型鍛件",""],
+["6378","木村化工機","東證","核能","核燃料再處理與核能相關設備",""],
+["1963","日揮 HD","東證","工程","大型 EPC 統包（LNG、能源與資料中心）",""],
+["6366","千代田化工","東證","工程","LNG 與能源廠統包工程",""],
+["1942","關電工","東證","工程","電力與機電工程（東京電力集團）",""],
+["1944","Kinden","東證","工程","電氣與機電工程（關西電力集團）",""],
+["034020","斗山能源","KOSPI","核能","核電主設備、燃氣渦輪與 SMR 代工","",1],
+["052690","韓電技術","KOSPI","核能","核電廠設計（KEPCO E&C）",""],
+["051600","韓電 KPS","KOSPI","核能","電廠與核電廠維修",""],
+["015760","韓國電力","KOSPI","核能","國營電力公司，海外核電出口",""],
+["083650","BHI","KOSDAQ","核能","核電輔助設備與鍋爐",""],
+["000720","現代建設","KOSPI","工程","核電與大型基建統包，參與美國核電計畫",""],
+["028050","三星 E&A","KOSPI","工程","能源與化工廠 EPC 統包",""],
 ["373220","LG 新能源","KOSPI","儲能・電池","鋰電池大廠，美國產 LFP 儲能電池",""],
 ["006400","三星 SDI","KOSPI","儲能・電池","鋰電池與儲能系統（SBB）",""]
 ];
@@ -222,15 +265,17 @@ const etf=[
 ["GRID","First Trust Smart Grid Infrastructure","美股","智慧電網、輸配電設備與電網工程",Y("GRID")],
 ["PAVE","Global X U.S. Infrastructure","美股","美國基礎建設，含電氣與工程股",Y("PAVE")],
 ["XLU","Utilities Select Sector SPDR","美股","S&P 500 公用事業（電力公司）",Y("XLU")],
+["NLR","VanEck Uranium and Nuclear","美股","核電營運、鈾礦與核燃料",Y("NLR")],
+["URA","Global X Uranium","美股","鈾礦與核燃料",Y("URA")],
 ["LIT","Global X Lithium & Battery Tech","美股","鋰礦與電池製造",Y("LIT")],
 ["ICLN","iShares Global Clean Energy","美股","全球潔淨能源",Y("ICLN")]
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const TWL=["重電設備","電線電纜","智慧電網・電表","儲能・電力電子","電池模組・BBU","電池材料","綠能・儲能整合"];
-const JKL=["重電設備","電線電纜","發電設備","儲能・電池"];
-const SUF={"東證":".T","KOSPI":".KS"};
-const USL=["電網・發電設備","電網工程・通路","資料中心電力","儲能系統","電力業者・開發商","電池・材料"];
+const TWL=["重電設備","電線電纜","智慧電網・電表","儲能・電力電子","電池模組・BBU","電池材料","綠能・儲能整合","核能・電廠工程","機電・廠務工程"];
+const JKL=["重電設備","電線電纜","儲能・電池","核能","工程"];
+const SUF={"東證":".T","KOSPI":".KS","KOSDAQ":".KQ"};
+const USL=["電網・發電設備","電網工程・通路","資料中心電力","儲能系統","電力業者・開發商","電池・材料","核能","工程・建設"];
 const MK={"上市":1,"上櫃":2,"興櫃":3};
 function setup(data,layers,bodyId,chipId,isTw){
   let f="全部",mk="全部",sk=null,dir=1;
