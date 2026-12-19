@@ -1,0 +1,81 @@
+
+<div class="wrap">
+<header>
+<div class="eyebrow">TWSE · TPEx · ESB ／ 股價 __PDATE__ 收盤 ／ 財報 __FIN__ ／ 月營收 __REVM__</div>
+<h1>日、週、月線都站上 60 均線的股票與 ETF</h1>
+<p class="sub">各圖用自己的 60 根 K 棒均線：日線 60 日均、週線 60 週均（約 14 個月）、月線 60 月均（5 年）。收盤價同時站上三條線，代表短、中、長期趨勢都偏多。金色標示的是最新一季 EPS 由負轉正。滑鼠移到股票代號會提示並連到玩股網技術分析，移到公司名稱會提示並連到公司官網。</p>
+<div class="crit"><span>收盤 &gt; 60日均、60週均、60月均</span><span>▲＝該均線比前一根上升</span><span class="t">金色列＝EPS 由負轉正</span></div>
+</header>
+<div class="stats" id="stats"></div>
+<div class="bar">
+<div class="seg" role="group" aria-label="市場">
+<button type="button" data-m="全部" aria-pressed="true">全部</button><button type="button" data-m="上市" aria-pressed="false">上市</button><button type="button" data-m="上櫃" aria-pressed="false">上櫃</button><button type="button" data-m="興櫃" aria-pressed="false">興櫃</button><button type="button" data-m="ETF" aria-pressed="false">ETF</button>
+</div>
+<input id="q" type="search" placeholder="代號、名稱或產業" aria-label="搜尋代號、名稱或產業">
+<label class="ck" for="allup"><input id="allup" type="checkbox" style="width:auto"> 三線皆向上</label>
+<label class="ck" for="near"><input id="near" type="checkbox" style="width:auto"> 距 60 日均 ≤ 3%</label>
+<label class="ck" for="onlyturn"><input id="onlyturn" type="checkbox" style="width:auto"> 只看 EPS 轉正</label>
+<button type="button" class="copy" id="copy">複製代號</button>
+<span class="count" id="count"></span>
+</div>
+<table><thead>
+<tr class="grp"><th colspan="4"></th><th colspan="3" class="sep">60 均線（下方為距離、▲向上 ▼向下）</th><th colspan="8" class="sep">最新一季財報（單季，億元）</th><th colspan="2" class="sep">最新月營收</th></tr>
+<tr class="col">
+<th class="l" data-k="c" aria-sort="ascending">代號</th><th class="l" data-k="n">名稱</th><th class="l" data-k="ind">產業</th><th data-k="p">收盤</th>
+<th data-k="da" class="sep">60日均</th><th data-k="db">60週均</th><th data-k="dd">60月均</th>
+<th data-k="per" class="sep l">季別</th><th data-k="rev">營收</th><th data-k="gp">毛利</th><th data-k="op">營業利益</th><th data-k="gm">毛利率</th><th data-k="om">營益率</th><th data-k="eps">EPS</th><th data-k="turn">轉正</th>
+<th data-k="mom" class="sep">月增率</th><th data-k="yoy">年增率</th>
+</tr></thead><tbody id="tb"></tbody></table>
+<div class="note">
+<h2>資料說明</h2>
+<ul>
+<li>股價：證交所、櫃買中心每日收盤（興櫃取最後成交價），未還原權息，最新為 __PDATE2__。日線取最近 60 個交易日；週線取每週最後交易日收盤，共 60 週；月線取每月最後交易日收盤，共 60 個月（__MRANGE__）。無成交的日子沿用前一筆收盤。</li><li>ETF：共篩 __ETFT__ 檔上市、上櫃 ETF，其中 __ETFNH__ 檔成立未滿 5 年不列入。__SPLITS__ 的股票分割已還原；配息未還原，高股息、債券型 ETF 的長期均線會略高估。ETF 沒有財報與月營收欄位。</li><li>需要滿 60 個月歷史，上市未滿 5 年的股票不列入（__NH__）。從上櫃、興櫃轉上市的股票會接上轉板前的股價。</li><li>5 年未還原股價會受減資、分割、面額變更影響，月線 60 均可能失真。</li>
+<li>財報：公開資訊觀測站綜合損益表彙總。觀測站公布的是年初至該季的累計數，這裡已換算成單季：115Q2＝上半年 − 第一季；115Q3＝前三季 − 上半年。</li>
+<li>興櫃公司多半只公布半年報，標「115H1」的是上半年合計，前期比較對象為 114 年下半年。</li>
+<li>EPS 轉正：最新一季 EPS &gt; 0，且前一季 EPS &lt; 0。EPS 欄下方的小字是前一季 EPS。</li>
+<li>毛利率、營益率以單季數字計算；金融、保險及部分控股公司的損益表沒有毛利項目，顯示「—」。</li>
+<li>月營收：公開資訊觀測站營業收入統計表。__REVNOTE__月增率對上月、年增率對去年同月。</li>
+</ul>
+</div>
+</div>
+<script>
+const R=__DATA__;
+let mk="全部",sk="c",dir=1;
+const $=s=>document.querySelector(s);
+const nf=(v,d=2)=>v==null?"—":(Math.abs(v)>=1000?v.toLocaleString("en-US",{maximumFractionDigits:0}):v.toFixed(d));
+const pf=v=>v==null?"—":`<span class="${v>0?"pos":v<0?"neg":""}">${v>0?"+":""}${Math.abs(v)>=1000?v.toLocaleString("en-US",{maximumFractionDigits:0}):v.toFixed(2)}%</span>`;
+const sg=v=>v==null?"—":`<span class="${v>0?"":"neg"}">${nf(v)}</span>`;
+const ar=u=>u?'<span class="pos">▲</span>':'<span class="neg">▼</span>';
+const px=v=>v>=1000?v.toLocaleString("en-US",{maximumFractionDigits:2}):String(+v.toFixed(2));
+function stats(){const c={上市:0,上櫃:0,興櫃:0,ETF:0};R.forEach(r=>c[r.m]++);const t=R.filter(r=>r.turn).length;
+$("#stats").innerHTML=`<div class="stat"><b>${R.length}</b><span>符合檔數</span></div>`+Object.keys(c).map(k=>`<div class="stat"><b>${c[k]}</b><span>${k}</span></div>`).join("")+`<div class="stat"><b>${R.filter(r=>r.ua&&r.ub&&r.ud).length}</b><span>三線皆向上</span></div><div class="stat t"><b>${t}</b><span>EPS 由負轉正</span></div>`;}
+function view(){const q=$("#q").value.trim(),ot=$("#onlyturn").checked,au=$("#allup").checked,nr=$("#near").checked;
+return R.filter(r=>(mk==="全部"||r.m===mk)&&(!ot||r.turn)&&(!au||(r.ua&&r.ub&&r.ud))&&(!nr||r.da<=3)&&(!q||r.c.includes(q)||r.n.includes(q)||(r.ind||"").includes(q))).sort((a,b)=>{let x=a[sk],y=b[sk];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;if(typeof x==="boolean"){x=+x;y=+y;}return (typeof x==="number"?x-y:String(x).localeCompare(String(y),"zh-Hant"))*dir;});}
+const YM=__YM__;
+function row(r){const u=`https://www.wantgoo.com/stock/${r.c}/technical-chart`;
+return `<tr class="${r.turn?"turn":""}">
+<td class="l hd" data-h="代號"><a class="cd tip" href="${u}" target="_blank" rel="noopener" data-tip="玩股網技術分析：${r.c} ${r.n}" aria-label="${r.c} 玩股網技術分析">${r.c}</a><span class="mk">${r.m==="ETF"?r.lm:r.m}</span></td>
+<td class="l" data-h="名稱">${r.w?`<a class="nm tip" href="${r.w}" target="_blank" rel="noopener" data-tip="公司官網：${r.w.replace(/^https?:\/\//,"")}" aria-label="${r.n} 公司官網">${r.n}</a>`:`<span class="nm plain" title="ETF 無公司官網">${r.n}</span>`}</td>
+<td class="l ind" data-h="產業">${r.ind||"—"}</td>
+<td class="close" data-h="收盤">${px(r.p)}</td>
+<td class="ma sep" data-h="60日均">${px(r.a)}<small>${ar(r.ua)} +${r.da.toFixed(2)}%</small></td>
+<td class="ma" data-h="60週均">${px(r.b)}<small>${ar(r.ub)} +${r.db.toFixed(2)}%</small></td>
+<td class="ma" data-h="60月均">${px(r.d)}<small>${ar(r.ud)} +${r.dd.toFixed(2)}%</small></td>
+<td class="l per sep" data-h="季別">${r.per||"—"}</td>
+<td data-h="營收(億)">${sg(r.rev)}</td>
+<td data-h="毛利(億)">${sg(r.gp)}</td>
+<td data-h="營業利益(億)">${sg(r.op)}</td>
+<td data-h="毛利率">${r.gm==null?"—":r.gm.toFixed(1)+"%"}</td>
+<td data-h="營益率">${r.om==null?"—":`<span class="${r.om<0?"neg":""}">${r.om.toFixed(1)}%</span>`}</td>
+<td data-h="EPS(前季)">${r.eps==null?"—":`<span class="${r.eps<0?"neg":""}">${r.eps.toFixed(2)}</span>`}<span class="peps">${r.peps==null?"前期 —":"前期 "+r.peps.toFixed(2)}</span></td>
+<td data-h="轉正">${r.turn?'<span class="badge">轉正</span>':""}</td>
+<td class="sep" data-h="月增率">${pf(r.mom)}${r.ym&&YM[r.ym]?'<span class="peps">'+YM[r.ym]+'</span>':""}</td>
+<td data-h="年增率">${pf(r.yoy)}</td></tr>`;}
+function draw(){const v=view();$("#count").textContent=`顯示 ${v.length} 檔`;$("#tb").innerHTML=v.map(row).join("");}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{mk=b.dataset.m;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw();});
+document.querySelectorAll("tr.col th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k===sk)dir=-dir;else{sk=k;dir=["c","n","ind","per"].includes(k)?1:-1;}document.querySelectorAll("tr.col th").forEach(x=>x.removeAttribute("aria-sort"));th.setAttribute("aria-sort",dir>0?"ascending":"descending");draw();});
+$("#q").oninput=draw;$("#onlyturn").onchange=draw;$("#allup").onchange=draw;$("#near").onchange=draw;
+$("#copy").onclick=()=>{const t=view().map(r=>r.c).join(",");const b=$("#copy");navigator.clipboard.writeText(t).then(()=>{b.textContent="已複製";setTimeout(()=>b.textContent="複製代號",1500)}).catch(()=>{b.textContent="無法複製";setTimeout(()=>b.textContent="複製代號",1500)});};
+stats();draw();
+</script>
+</body></html>
