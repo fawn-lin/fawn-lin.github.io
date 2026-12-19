@@ -39,10 +39,21 @@
   <h1>報表總覽</h1>
   <p class="sub">選擇分類進入。</p>
   <div class="grid">
-    <a class="card" href="stock/"><p class="t">股票</p><p class="d">財經晨報、殖利率排行、上漲股票、雙成長選股與主題概念股</p><span class="n">16 份報表</span></a>
-    <a class="card" href="travel/"><p class="t">旅遊</p><p class="d">2027 東京・茨城・千葉家族旅行</p><span class="n">2 份・不公開</span></a>
-    <a class="card" href="learn/"><p class="t">學習</p><p class="d">學測英文特訓、龍騰單字卡、化學氣體錯題特訓</p><span class="n">3 份・不公開</span></a>
+    <a class="card" href="stock/"><p class="t">股票</p><p class="d">財經晨報、殖利率排行、上漲股票、雙成長選股與主題概念股</p><span class="n" data-dir="stock/" data-tpl="{n} 份報表">16 份報表</span></a>
+    <a class="card" href="travel/"><p class="t">旅遊</p><p class="d">2027 東京・茨城・千葉家族旅行</p><span class="n" data-dir="travel/" data-tpl="{n} 份・不公開">2 份・不公開</span></a>
+    <a class="card" href="learn/"><p class="t">學習</p><p class="d">學測英文特訓、龍騰單字卡、化學氣體錯題特訓</p><span class="n" data-dir="learn/" data-tpl="{n} 份・不公開">3 份・不公開</span></a>
   </div>
 </main>
+<script>
+// 自動計算各分類頁的報表數量（數各頁 a.card），新增報表後主頁數字會自己更新
+document.querySelectorAll('.n[data-dir]').forEach(async el=>{
+  try{
+    const r=await fetch(el.dataset.dir,{cache:'no-store'});if(!r.ok)return;
+    const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+    const n=doc.querySelectorAll('a.card').length;
+    if(n)el.textContent=el.dataset.tpl.replace('{n}',n);
+  }catch(e){}
+});
+</script>
 </body>
 </html>
