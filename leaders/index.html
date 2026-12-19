@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美日韓陸股領漲股與對應台股 2026-12-19</title>
+<meta name="claude:search" content="黑底網頁，整理美股、日股、韓股、陸股前一交易日的領漲與走弱個股，並逐檔列出對應的台股供應鏈或同族群代號。頂端是各市場指數，再依市場分頁卡片呈現。類似亞洲與美股盤後連動台股對照表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0d10;--panel:#14171c;--line:#262b33;--ink:#eef1f4;--mute:#9aa3ae;--up:#ff4d4f;--dn:#2ecc71;--acc:#ffd84a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Manrope",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Manrope","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.code{font-family:Manrope,sans-serif;font-weight:700;color:var(--acc)}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:36px 0 18px;border-bottom:1px solid var(--line)}
+header p.sub{color:var(--mute);margin:10px 0 0}
+h1{font-size:clamp(28px,4.6vw,46px);font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
+.k{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.k b{display:block;font:800 21px/1.2 Manrope,sans-serif}
+.k span{font-size:13px;color:var(--mute)}
+.k.hot{background:var(--acc);color:#111;border-color:var(--acc)}
+.k.hot span{color:#333}.k.hot .up{color:#c4161c}
+</style>
+<header class="wrap">
+  <h1>資安、測試、重電領漲，記憶體轉弱：週一台股看這幾條線</h1>
+  <p class="sub">各市場 2026/12/18（五）收盤 → 台股 12/21（一）開盤參考　｜　紅漲綠跌　｜　更新 12/19 21:55</p>
+  <div class="kpis">
+    <div class="k hot"><span>S&amp;P 500</span><b class="up">▲1.46%</b><span>7,301.33｜連三天漲逾 1%</span></div>
+    <div class="k"><span>那斯達克</span><b class="up">▲1.92%</b><span>24,888.18</span></div>
+    <div class="k"><span>費城半導體</span><b class="up">▲0.14%</b><span>10,194.41</span></div>
+    <div class="k"><span>日經 225</span><b class="up">▲1.20%</b><span>60,482.35｜日銀升息至 1.5%</span></div>
+    <div class="k"><span>韓國 KOSPI</span><b class="dn">▼0.06%</b><span>5,150.48</span></div>
+    <div class="k"><span>上證指數</span><b class="up">▲0.10%</b><span>3,619.74｜創業板 ▼1.19%</span></div>
+    <div class="k"><span>台積電 ADR</span><b class="dn">▼0.56%</b><span>355.06 美元｜折台股 2,350.85</span></div>
+  </div>
+</header>
+
+<style>
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin-bottom:14px}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.th{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.th h3{font-size:17px;margin-bottom:6px}
+.th .mk{font-size:13px;color:var(--mute)}
+.th .tw{margin-top:8px;font-size:14px}
+</style>
+<section class="wrap">
+  <h2>跨市場主線 → 台股族群</h2>
+  <div class="themes" id="themes"></div>
+</section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+.tabs button{font:700 16px "Noto Sans TC",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);color:#111;border-color:var(--acc)}
+.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mkt{display:none}.mkt.on{display:block}
+.mkt>p.ctx{margin:0 0 14px;color:#cfd5dc}
+.grp{margin-top:18px}.grp>h3{font-size:18px;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card h4{margin:0;font:800 18px/1.25 Manrope,"Noto Sans TC",sans-serif}
+.card h4 small{font:500 13px "Noto Sans TC",sans-serif;color:var(--mute);margin-left:6px}
+.card .pct{font:800 21px Manrope,sans-serif}
+.card .why{margin:8px 0 12px;font-size:15px;color:#cfd5dc}
+.tw2{width:100%;border-collapse:collapse;font-size:14px}
+.tw2 td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:top}
+.tw2 td:first-child{white-space:nowrap;width:8.5em}
+.tw2 td:last-child{color:var(--mute)}
+</style>
+<section class="wrap">
+  <h2>各市場領漲股 → 對應台股</h2>
+  <p class="note" style="margin:-6px 0 4px">對應關係為供應鏈、客戶或同業族群，用來找可能連動的標的，不代表一定同漲同跌。</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panes"></div>
+</section>
+
+<style>
+.watch ul{margin:0;padding-left:1.2em}.watch li{margin:6px 0}
+footer{padding:26px 0 40px;font-size:13px;color:var(--mute)}
+footer ul{padding-left:1.2em;margin:6px 0 14px}
+</style>
+<section class="wrap watch">
+  <h2>週一盤前留意</h2>
+  <ul>
+    <li><b>記憶體：</b>美光財報創新高但展望讓市場失望，週五跌約 6%；週四陸港有報導指中國雲端大廠想縮減與三星、SK 海力士的長約量。南亞科、華邦電、群聯等週一可能承壓。</li>
+    <li><b>台積電：</b>ADR 折台股 2,350.85 元，比 12/18 現貨收盤 2,125 元高約 10.6%，溢價比前一天縮小。</li>
+    <li><b>資安：</b>美股資安股連續走強，台股資安股與 PQC 族群可看是否跟上。</li>
+    <li><b>重電／核能：</b>韓國斗山、現代重工大漲，陸股電力、可控核聚變也活躍，台股重電族群題材延續。</li>
+    <li><b>觀光：</b>美股郵輪股、陸股旅遊酒店同步走強，可留意台股觀光旅遊股。</li>
+  </ul>
+</section>
+
+<footer class="wrap">
+  資料來源：
+  <ul>
+    <li>美股：Yahoo Finance／Motley Fool、TheStreet、Rock &amp; Turner、Everhint、Morningstar Movers、中央社（台積電 ADR 折台股）</li>
+    <li>日股、韓股：MoneyDJ、優分析、同花順亞太股指日報、格隆匯、TradingKey、VLSI Daily Silicon</li>
+    <li>陸股：同花順 A 股復盤、每日經濟新聞、新浪財經、21 財經</li>
+  </ul>
+  部分領漲股（如斗山、現代重工、現代摩比斯、瑞薩）當天未查到明確的漲跌原因，卡片上有註明。非投資建議，台股對應請自行查證後再做決策。
+</footer>
+
+<script>
+{
+const themes=[
+ {t:"資安・後量子",mk:"美：CrowdStrike、Fortinet　陸：量子科技",tw:[["7765","中華資安"],["6690","安碁資訊"],["6214","精誠"],["3529","力旺（PUF/PQC）"]]},
+ {t:"半導體測試",mk:"日：Advantest ▲4.69%",tw:[["2449","京元電子"],["6515","穎崴"],["6223","旺矽"],["6510","精測"]]},
+ {t:"重電・核能・電力",mk:"韓：斗山、現代重工　陸：電力、可控核聚變",tw:[["1519","華城"],["1503","士電"],["1513","中興電"],["2208","台船"]]},
+ {t:"觀光旅遊",mk:"美：郵輪股　陸：海南自貿、旅遊酒店",tw:[["2731","雄獅"],["5706","鳳凰"],["2707","晶華"]]},
+ {t:"記憶體（偏弱）",mk:"美：美光 ▼6%　韓：三星 ▼0.5%",tw:[["2408","南亞科"],["2344","華邦電"],["8299","群聯"],["2337","旺宏"]]}
+];
+document.getElementById('themes').innerHTML=themes.map(x=>`<div class="th"><h3>${x.t}</h3><div class="mk">${x.mk}</div><div class="tw">${x.tw.map(r=>`<span class="code">${r[0]}</span> ${r[1]}`).join('　')}</div></div>`).join('');
+
+const M=[
+ {id:"us",name:"美股",ctx:"S&P 500 連三天漲逾 1%，收復 7,300 點；週四費半大漲 8.65% 後，週五晶片股分歧，資安、郵輪、消費股接棒。",
+  up:[
+   {t:"CRWD／FTNT",n:"CrowdStrike・Fortinet",ps:"▲約6%",why:"有報導指針對金融業的網路攻擊增加，資安軟體股領漲。",tw:[["7765","中華資安","資安服務"],["6690","安碁資訊","資安監控"],["6214","精誠","資安代理與整合"],["3529","力旺","PUF／後量子安全 IP"]]},
+   {t:"CCL／NCLH／RCL",n:"郵輪股",ps:"▲約7%",why:"Carnival 全年營收創新高、季度獲利優於自家財測，並調高股利 33%，帶動整個郵輪族群。",tw:[["2731","雄獅","旅行社"],["5706","鳳凰","旅行社（郵輪團）"],["2707","晶華","觀光飯店"]]},
+   {t:"NVDA",n:"輝達",ps:"▲2.50%",why:"週四大漲 11.75% 後續漲，收 141.22 美元。",tw:[["2317","鴻海","AI 伺服器機櫃"],["2382","廣達","AI 伺服器"],["3017","奇鋐","散熱"],["2308","台達電","電源・液冷"]]},
+   {t:"QNT／RGTI",n:"量子運算股",ps:"▲13–16%",why:"Quantinuum 漲 16%、Rigetti 漲 13%，量子題材動能延續。",tw:[["3529","力旺","後量子安全（間接）"],["7765","中華資安","PQC 資安服務（間接）"]]}
+  ],
+  dn:[
+   {t:"MU",n:"美光",ps:"▼約6.2%",why:"上季營收 636 億美元創新高，但本季財測未達市場高標，執行長提到影響需求的因素，記憶體股全面回檔。",tw:[["2408","南亞科","DRAM"],["2344","華邦電","利基型 DRAM／Flash"],["8299","群聯","NAND 控制晶片"],["3260","威剛","記憶體模組"],["2337","旺宏","NOR／NAND"]]},
+   {t:"NKE",n:"Nike",ps:"▼約7%",why:"季營收再度不如預期，中國市場疲弱。",tw:[["9910","豐泰","Nike 鞋類代工"],["9904","寶成","運動鞋代工"]]}
+  ]},
+ {id:"jp",name:"日股",ctx:"日銀升息一碼至 1.5%，符合預期；隔夜美股 AI 股大漲帶動科技股，日經重返 6 萬點。",
+  up:[
+   {t:"6857",n:"Advantest 愛德萬",ps:"▲4.69%",why:"日經領漲權值股，跟進前一晚美國 AI 晶片股大漲；AI 晶片測試機龍頭。",tw:[["2449","京元電子","AI 晶片測試（大量使用愛德萬測試機）"],["6515","穎崴","測試座"],["6223","旺矽","探針卡"],["6510","精測","測試介面"]]},
+   {t:"9984",n:"軟銀集團",ps:"▲0.95%",why:"與 Advantest 一起帶動日經站回 6 萬點；AI 投資題材。",tw:[["2330","台積電","AI 晶片代工（間接）"],["2382","廣達","AI 伺服器（間接）"]]},
+   {t:"4568",n:"第一三共",ps:"▲3.73%",why:"日經漲幅前段，ADC 抗癌藥大廠。",tw:[["6589","台康生技","生物藥 CDMO（同族群參考）"]]}
+  ],
+  dn:[
+   {t:"6723",n:"瑞薩電子",ps:"▼8.11%",why:"日經跌幅最大，當天未查到明確原因；車用與工控 MCU 大廠。",tw:[["4919","新唐","MCU（同業）"],["6202","盛群","MCU（同業）"]]}
+  ]},
+ {id:"kr",name:"韓股",ctx:"早盤隨美國半導體股衝高，但美光財測讓市場轉保守，三星收跌、SK 海力士平盤，KOSPI 小跌；重工與汽車零件股逆勢走強。",
+  up:[
+   {t:"斗山集團",n:"Doosan",ps:"▲6.05%",why:"KOSPI 漲幅前段，當天未查到明確原因；旗下斗山能源是核電與燃氣渦輪設備大廠。",tw:[["1519","華城","變壓器・重電"],["1503","士電","重電設備"],["1513","中興電","GIS 開關設備"]]},
+   {t:"現代重工",n:"Hyundai Heavy",ps:"▲5.98%",why:"KOSPI 漲幅前段，當天未查到明確原因；造船與船用引擎。",tw:[["2208","台船","造船（同業）"],["2603","長榮","航運（新船需求端）"]]},
+   {t:"現代摩比斯",n:"Hyundai Mobis",ps:"▲5.64%",why:"KOSPI 漲幅前段，當天未查到明確原因；現代汽車集團零組件大廠。",tw:[["1319","東陽","汽車零件"],["1522","堤維西","車燈"],["1536","和大","傳動零件"]]}
+  ],
+  dn:[
+   {t:"005930／000660",n:"三星電子・SK 海力士",ps:"▼0.50%／▲0.08%",why:"美光財測後記憶體氣氛轉弱，花旗下修兩家獲利預估與目標價；另有報導指中國雲端大廠想縮減長約量（相關公司未證實）。",tw:[["2408","南亞科","DRAM"],["2344","華邦電","DRAM／Flash"],["6770","力積電","DRAM 代工"]]},
+   {t:"SK 集團",n:"SK Inc.",ps:"▼5.89%",why:"KOSPI 跌幅最大之一，當天未查到明確原因。",tw:[]}
+  ]},
+ {id:"cn",name:"陸股",ctx:"指數漲跌互見，上漲 1,600 多檔、下跌 3,700 多檔；資金轉向海南自貿、旅遊、電力等內需與題材股，機器人、元件（PCB）走弱。",
+  up:[
+   {t:"海南自貿區",n:"康芝藥業・海馬汽車・海峽股份",ps:"板塊 ▲4.77%",why:"海南自貿概念爆發，康芝藥業 20% 漲停，近十檔漲停。",tw:[["2731","雄獅","觀光（間接）"],["2707","晶華","觀光飯店（間接）"]]},
+   {t:"旅遊酒店・機場航運",n:"峨眉山A・凱撒旅業",ps:"▲1.2–1.8%",why:"旅遊及酒店、機場航運、公路鐵路運輸指數漲幅居前。",tw:[["2731","雄獅","旅行社"],["2618","長榮航","航空"],["2610","華航","航空"]]},
+   {t:"電力・可控核聚變",n:"大連熱電・中廣核技・海陸重工",ps:"多檔漲停",why:"電力板塊盤中拉升，大連熱電 6 天 4 板；聚變概念反覆活躍。",tw:[["1519","華城","重電"],["1503","士電","重電"],["1513","中興電","重電"]]},
+   {t:"量子科技",n:"海能達・東信和平",ps:"漲停",why:"量子科技板塊活躍，海能達一字漲停。",tw:[["3529","力旺","後量子安全（間接）"],["7765","中華資安","PQC（間接）"]]},
+   {t:"存儲晶片",n:"至純科技",ps:"漲停",why:"午後存儲晶片板塊短暫拉升。",tw:[["2344","華邦電","記憶體"],["8299","群聯","NAND 控制"]]}
+  ],
+  dn:[
+   {t:"元件（PCB）",n:"生益電子・滿坤科技",ps:"▼4–5%",why:"元件板塊跌幅居前，多檔 PCB 股跌逾 4%。",tw:[["2368","金像電","伺服器 PCB"],["2383","台光電","CCL 銅箔基板"],["6274","台燿","CCL"]]},
+   {t:"人形機器人",n:"北特科技・兆威機電",ps:"板塊 ▼2.05%",why:"機器人概念高開低走，北特科技跌停。",tw:[["2049","上銀","線性滑軌"],["4583","台灣精銳","減速機"]]}
+  ]}
+];
+
+const card=c=>`<div class="card"><div class="hd"><h4>${c.t}<small>${c.n}</small></h4><span class="pct ${c.ps.startsWith('▼')?'dn':'up'}">${c.ps}</span></div>
+<p class="why">${c.why}</p>${c.tw.length?`<table class="tw2">${c.tw.map(r=>`<tr><td><span class="code">${r[0]}</span> ${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>`:'<p class="note">無明顯台股對應</p>'}</div>`;
+
+const tabs=document.getElementById('tabs'),panes=document.getElementById('panes');
+tabs.innerHTML=M.map((m,i)=>`<button role="tab" id="t-${m.id}" aria-selected="${i==0}" data-id="${m.id}">${m.name}</button>`).join('');
+panes.innerHTML=M.map((m,i)=>`<div class="mkt${i==0?' on':''}" id="p-${m.id}" role="tabpanel"><p class="ctx">${m.ctx}</p>
+<div class="grp"><h3 class="up">▲ 領漲</h3><div class="cards">${m.up.map(card).join('')}</div></div>
+<div class="grp"><h3 class="dn">▼ 走弱</h3><div class="cards">${m.dn.map(card).join('')}</div></div></div>`).join('');
+const show=id=>{if(!M.some(m=>m.id==id))id='us';
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id==id));
+  panes.querySelectorAll('.mkt').forEach(p=>p.classList.toggle('on',p.id=='p-'+id));};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.id);try{history.replaceState(null,'','#'+b.dataset.id)}catch(_){location.hash=b.dataset.id}});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
