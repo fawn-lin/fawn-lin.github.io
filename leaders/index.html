@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>美日韓陸股領漲股與對應台股 2026-12-19</title>
-<meta name="claude:search" content="黑底網頁，整理美股、日股、韓股、陸股前一交易日的領漲與走弱個股，並逐檔列出對應的台股供應鏈或同族群代號。頂端是各市場指數，再依市場分頁卡片呈現。類似亞洲與美股盤後連動台股對照表。">
+<title>美日韓陸領漲或熱門股 VS. 對應的台股</title>
+<meta name="claude:search" content="黑底網頁，整理美股、日股、韓股、陸股前一交易日的領漲、熱門與走弱個股，並逐檔列出對應的台股供應鏈或同族群代號。頂端是各市場指數，再依市場分頁卡片呈現。類似亞洲與美股盤後連動台股對照表。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -81,7 +81,7 @@ h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin-bottom:14px}
 .tw2 td:last-child{color:var(--mute)}
 </style>
 <section class="wrap">
-  <h2>各市場領漲股 → 對應台股</h2>
+  <h2>各市場領漲・熱門股 VS. 對應的台股</h2>
   <p class="note" style="margin:-6px 0 4px">對應關係為供應鏈、客戶或同業族群，用來找可能連動的標的，不代表一定同漲同跌。</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="panes"></div>
@@ -175,7 +175,7 @@ const card=c=>`<div class="card"><div class="hd"><h4>${c.t}<small>${c.n}</small>
 const tabs=document.getElementById('tabs'),panes=document.getElementById('panes');
 tabs.innerHTML=M.map((m,i)=>`<button role="tab" id="t-${m.id}" aria-selected="${i==0}" data-id="${m.id}">${m.name}</button>`).join('');
 panes.innerHTML=M.map((m,i)=>`<div class="mkt${i==0?' on':''}" id="p-${m.id}" role="tabpanel"><p class="ctx">${m.ctx}</p>
-<div class="grp"><h3 class="up">▲ 領漲</h3><div class="cards">${m.up.map(card).join('')}</div></div>
+<div class="grp"><h3 class="up">▲ 領漲・熱門</h3><div class="cards">${m.up.map(card).join('')}</div></div>
 <div class="grp"><h3 class="dn">▼ 走弱</h3><div class="cards">${m.dn.map(card).join('')}</div></div></div>`).join('');
 const show=id=>{if(!M.some(m=>m.id==id))id='us';
   tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id==id));
