@@ -56,7 +56,7 @@ h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin-bottom:14px}
 .th .tw{margin-top:8px;font-size:14px}
 </style>
 <section class="wrap">
-  <h2>跨市場主線 → 台股族群</h2>
+  <h2>跨市場主線 VS. 對應的台股</h2>
   <div class="themes" id="themes"></div>
 </section>
 
@@ -82,7 +82,7 @@ h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin-bottom:14px}
 </style>
 <section class="wrap">
   <h2>各市場領漲・熱門股 VS. 對應的台股</h2>
-  <p class="note" style="margin:-6px 0 4px">對應關係為供應鏈、客戶或同業族群，用來找可能連動的標的，不代表一定同漲同跌。</p>
+  <p class="note" style="margin:-6px 0 4px">對應的台股＝連動的台股：供應鏈、客戶或同業族群，用來找可能連動的標的，不代表一定同漲同跌。</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="panes"></div>
 </section>
@@ -175,7 +175,7 @@ const card=c=>`<div class="card"><div class="hd"><h4>${c.t}<small>${c.n}</small>
 const tabs=document.getElementById('tabs'),panes=document.getElementById('panes');
 tabs.innerHTML=M.map((m,i)=>`<button role="tab" id="t-${m.id}" aria-selected="${i==0}" data-id="${m.id}">${m.name}</button>`).join('');
 panes.innerHTML=M.map((m,i)=>`<div class="mkt${i==0?' on':''}" id="p-${m.id}" role="tabpanel"><p class="ctx">${m.ctx}</p>
-<div class="grp"><h3 class="up">▲ 領漲・熱門</h3><div class="cards">${m.up.map(card).join('')}</div></div>
+<div class="grp"><h3 class="up">▲ 領漲・熱門股</h3><div class="cards">${m.up.map(card).join('')}</div></div>
 <div class="grp"><h3 class="dn">▼ 走弱</h3><div class="cards">${m.dn.map(card).join('')}</div></div></div>`).join('');
 const show=id=>{if(!M.some(m=>m.id==id))id='us';
   tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id==id));
