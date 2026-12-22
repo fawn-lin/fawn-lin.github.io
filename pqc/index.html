@@ -62,19 +62,19 @@ html{scroll-behavior:smooth}
 </style>
 <style>
 .ladder{display:grid;gap:10px;margin-top:20px}
-.rung{display:grid;grid-template-columns:13em minmax(0,1fr);gap:14px;align-items:center;cursor:pointer;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:6px 0;min-height:44px}
+.rung{display:grid;grid-template-columns:11em minmax(0,1fr);gap:12px;align-items:center;cursor:pointer;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:6px 0;min-height:44px}
 .rung:focus-visible{outline:2px solid var(--cool);outline-offset:3px}
-.rung .lab b{display:block;font-size:16px}.rung .lab small{color:var(--mute);font-size:13px}
-.track{position:relative;height:38px;background:var(--panel);border:1px solid var(--line)}
-.fill{position:absolute;inset:0 auto 0 0;display:flex;align-items:center;padding:0 12px;font:700 15px Inter,sans-serif;color:#0a0a0b;white-space:nowrap;transition:width .6s ease}
-.chips{position:absolute;inset:0 0 0 auto;display:flex;align-items:center;gap:6px;padding-right:10px;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;max-width:62%}
-.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px;color:var(--mute)}
+.rung .lab b{display:block;font-size:14px}.rung .lab small{color:var(--mute);font-size:12px}
+.track{position:relative;height:30px;background:var(--panel);border:1px solid var(--line)}
+.fill{position:absolute;inset:0 auto 0 0;display:flex;align-items:center;padding:0 10px;font:700 13px Inter,sans-serif;color:#0a0a0b;white-space:nowrap;transition:width .6s ease}
+.chips{position:absolute;inset:0 0 0 auto;display:flex;align-items:center;gap:6px;padding-right:10px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;max-width:62%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:12px;color:var(--mute)}
 .legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
 @media(max-width:640px){.rung{grid-template-columns:1fr;gap:4px}.chips{display:none}}
 </style>
 <section class="band" id="trust"><div class="wrap">
-<h2>信任鏈剖面：越上層，PQC 實證越硬</h2>
-<p class="mute" style="margin:0;max-width:68ch">PQC 的錢先流向晶片矽智財和硬體安全，再擴散到防火牆換機、遷移服務；一般資安服務和系統整合多半只是同族群連動。點任一層可篩選下方總表。</p>
+<h2 style="font-size:clamp(20px,2.4vw,26px)">信任鏈剖面：越上層，PQC 實證越硬</h2>
+<p class="mute" style="margin:0;max-width:68ch;font-size:14px">PQC 的錢先流向晶片矽智財和硬體安全，再擴散到防火牆換機、遷移服務；一般資安服務和系統整合多半只是同族群連動。點任一層可篩選下方總表。</p>
 <div class="ladder" id="ladder"></div>
 <div class="legend"><span><i style="background:var(--hot)"></i>已有 NIST 認證或量產產品</span><span><i style="background:var(--warm)"></i>布局中、間接受惠</span><span><i style="background:var(--cool)"></i>資安本業，PQC 未證實</span><span><i style="background:#55555c"></i>題材連動</span></div>
 </div></section>
