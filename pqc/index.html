@@ -29,16 +29,16 @@ h1,h2{line-height:1.08;text-wrap:balance;margin:0 0 14px;font-weight:900}h2{font
 
 <style>
 .hero{border-bottom:1px solid var(--line)}
-.hero h1{font-size:clamp(30px,4.6vw,50px);max-width:20ch}
-.lede{font-size:17px;color:#d6d6d3;max-width:68ch;margin:0}
+.hero h1{font-size:clamp(24px,3.2vw,36px);max-width:none;line-height:1.2}
+.lede{font-size:16px;color:#d6d6d3;max-width:68ch;margin:0}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);margin-top:26px;border:1px solid var(--line)}
-.kpi{background:var(--bg);padding:16px 18px}.kpi b{display:block;font:700 clamp(28px,4vw,40px)/1 Inter,sans-serif}.kpi span{font-size:14px;color:var(--mute)}
+.kpi{background:var(--bg);padding:16px 18px}.kpi b{display:block;font:700 clamp(24px,3vw,32px)/1 Inter,sans-serif}.kpi span{font-size:14px;color:var(--mute)}
 .kpi b.h{color:var(--hot)}
 @media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <header class="band hero"><div class="wrap">
-<p class="mute" style="margin:0 0 8px;font-size:14px">台股族群地圖 · 資料截至 2026-12-08</p>
-<h1>資安股很多，真正吃得到 PQC 的不到十檔</h1>
+<p class="mute" style="margin:0 0 8px;font-size:14px">台股族群地圖 · 資料截至 2026-12-22</p>
+<h1>資安股很多，真正吃得到 PQC 的只有 <span id="kA2">10</span> 檔</h1>
 <p class="lede">12/2 美國 NSA 示警、八大科技巨頭聯合呼籲加速遷移後量子密碼後，台股資安族群 12/4 起出現漲停潮。這頁把上市、上櫃、興櫃的相關個股，依「離真訂單有多近」分成七層，含代理國內外 PQC 方案的業者，並另列持有資安子公司的母公司。</p>
 <div class="kpis">
 <div class="kpi"><b class="n h" id="kA">0</b><span>PQC 已有認證或產品</span></div>
@@ -642,7 +642,7 @@ const kid=i=>{const ns=i[2].split('、'),segs=i[3].split('／'),m=t=>`<span clas
   const nn=u?`<a class="lk" href="${u}" target="_blank" rel="noopener" title="前往官網">${esc(n)}</a>`:esc(n);
   return `${nn}${c?' '+cd(c):''}${mk?' '+m(mk):''}`}).join('<span class="mute">、</span>')};
 document.getElementById('inv').innerHTML=INV.map(i=>`<div class="card"><div class="p"><b>${nm(i[1],i[0])}</b> ${cd(i[1])}</div><div class="arrow">持有 ↓</div><div class="s">${kid(i)}</div><p>${esc(i[4])}</p></div>`).join('');
-document.getElementById('kA').textContent=S.filter(s=>s[3]==='A').length;
+document.getElementById('kA').textContent=S.filter(s=>s[3]==='A').length;document.getElementById('kA2').textContent=S.filter(s=>s[3]==='A').length;
 document.getElementById('kB').textContent=S.filter(s=>s[3]==='B').length;
 document.getElementById('kAll').textContent=S.length;
 draw();
