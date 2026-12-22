@@ -18,6 +18,9 @@ h1,h2,h3{font-family:"Manrope","Noto Sans TC",sans-serif;line-height:1.1;margin:
 a.tip{color:inherit;text-decoration:underline;text-decoration-color:#4a525d;text-decoration-thickness:1px;text-underline-offset:3px}
 a.tip:hover{color:var(--acc);text-decoration-color:var(--acc)}
 a.tip:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
+.k.hot a.tip{text-decoration-color:#8a7420}.k.hot a.tip:hover{color:#000;text-decoration-color:#000}
+.k.hot .dn{color:#0b6b32}
+.k a.fut{font-size:12px;margin-left:8px;white-space:nowrap}
 #tip{position:fixed;left:0;top:0;z-index:50;pointer-events:none;max-width:min(360px,90vw);background:#1b1f26;border:1px solid var(--acc);padding:6px 10px;border-radius:6px;font-size:13px;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.6);visibility:hidden}
 #tip.on{visibility:visible}#tip b{display:block;color:var(--acc)}#tip span{color:var(--mute);word-break:break-all}
 .note{font-size:13px;color:var(--mute);margin:8px 0 0}
@@ -87,7 +90,7 @@ h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin-bottom:14px}
 </style>
 <section class="wrap">
   <h2>各市場領漲・熱門股 VS. 對應的台股</h2>
-  <p class="note" style="margin:-6px 0 4px">對應的台股＝連動的台股：供應鏈、客戶或同業族群，用來找可能連動的標的，不代表一定同漲同跌。點台股代號開玩股網技術面，點公司名稱開公司官網。</p>
+  <p class="note" style="margin:-6px 0 4px">對應的台股＝連動的台股：供應鏈、客戶或同業族群，用來找可能連動的標的，不代表一定同漲同跌。點台股代號開玩股網技術面，點公司名稱開公司官網；國際個股、指數與期貨連到 TradingView 技術線圖。</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="panes"></div>
 </section>
@@ -125,6 +128,26 @@ const SITES={"1101":"www.tccgroupholdings.com/tw","1102":"www.acc.com.tw","1103"
 const escA=v=>String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 const lnk=(u,tip,txt)=>`<a class="tip" href="${escA(u)}" target="_blank" rel="noopener" data-tip="${escA(tip)}">${txt}</a>`;
 const codeL=c=>lnk("https://www.wantgoo.com/stock/"+c+"/technical-chart","連結至玩股網技術面",c);
+/* 國際股市連結：TradingView 技術線圖。卡片代號自動連結；內文名稱查 FX 表，新公司加一筆「名稱:代碼」即可。 */
+const FX={
+"費城半導體":"TVC:SOX","費半":"TVC:SOX","S&P 500":"SP:SPX","那斯達克 100":"NASDAQ:NDX","那斯達克":"NASDAQ:IXIC","道瓊":"TVC:DJI","日經 225":"TVC:NI225","日經":"TVC:NI225","TOPIX":"TSE:TOPIX","KOSPI":"KRX:KOSPI","上證指數":"SSE:000001","深成指":"SZSE:399001","創業板":"SZSE:399006","科創 50":"SSE:000688",
+"台指期夜盤":"TAIFEX:TXF1!","台指期":"TAIFEX:TXF1!","WTI 油價":"NYMEX:CL1!","WTI":"NYMEX:CL1!","10 年債殖利率":"TVC:US10Y",
+"台積電 ADR":"NYSE:TSM","日月光 ADR":"NYSE:ASX","聯電 ADR":"NYSE:UMC","輝達":"NASDAQ:NVDA","美超微":"NASDAQ:SMCI","超微":"NASDAQ:AMD","AMD":"NASDAQ:AMD","英特爾":"NASDAQ:INTC","博通":"NASDAQ:AVGO","高通":"NASDAQ:QCOM","美光":"NASDAQ:MU","SanDisk":"NASDAQ:SNDK","應用材料":"NASDAQ:AMAT","應材":"NASDAQ:AMAT","KLA":"NASDAQ:KLAC","科林研發":"NASDAQ:LRCX","Marvell":"NASDAQ:MRVL","Cadence":"NASDAQ:CDNS","Synopsys":"NASDAQ:SNPS","Coherent":"NYSE:COHR","Lumentum":"NASDAQ:LITE","微軟":"NASDAQ:MSFT","蘋果":"NASDAQ:AAPL","亞馬遜":"NASDAQ:AMZN","Alphabet":"NASDAQ:GOOGL","Meta":"NASDAQ:META","特斯拉":"NASDAQ:TSLA","甲骨文":"NYSE:ORCL","Palantir":"NASDAQ:PLTR","通用汽車":"NYSE:GM","GM":"NYSE:GM","福特":"NYSE:F","Ford":"NYSE:F","Vistra":"NYSE:VST","MP Materials":"NYSE:MP","United States Antimony":"UAMY","US Antimony":"UAMY","雪佛龍":"NYSE:CVX","Chevron":"NYSE:CVX",
+"軟銀集團":"TSE:9984","軟銀":"TSE:9984","愛德萬":"TSE:6857","東京威力":"TSE:8035","DISCO":"TSE:6146","Lasertec":"TSE:6920","SCREEN":"TSE:7735","KOKUSAI":"TSE:6525","鎧俠":"TSE:285A","豐田汽車":"TSE:7203","豐田":"TSE:7203","本田":"TSE:7267","鈴木":"TSE:7269","發那科":"TSE:6954","Fanuc":"TSE:6954",
+"三星電子":"KRX:005930","三星":"KRX:005930","SK 海力士":"KRX:000660","現代汽車":"KRX:005380","現代車":"KRX:005380","起亞":"KRX:000270",
+"新易盛":"SZSE:300502","源杰科技":"SSE:688498","中際旭創":"SZSE:300308","深南電路":"SZSE:002916","長鑫科技":"SSE:688825","上海銀行":"SSE:601229","寧波銀行":"SZSE:002142","國光電器":"SZSE:002045","浙大網新":"SSE:600797"};
+const FUT={"費城半導體":"CME_MINI:SOX1!","S&P 500":"CME_MINI:ES1!","那斯達克":"CME_MINI:NQ1!","日經 225":"OSE:NK2251!","KOSPI":"KRX:K2I1!","上證指數":"SGX:CN1!"};
+const FUTN={"費城半導體":"費城半導體期貨","S&P 500":"S&P 500 期貨","那斯達克":"那斯達克 100 期貨","日經 225":"日經 225 期貨","KOSPI":"KOSPI 200 期貨","上證指數":"富時中國 A50 期貨"};
+const tvL=(sym,name,txt)=>lnk("https://tw.tradingview.com/chart/?symbol="+sym,"連結至 "+name+" 技術面（TradingView）",escA(txt));
+const tSym={us:[/^[A-Z][A-Z.]{0,4}$/,c=>Object.values(FX).find(v=>v.endsWith(":"+c))||c],jp:[/^\d{3}[0-9A-Z]$/,c=>"TSE:"+c],kr:[/^\d{6}$/,c=>"KRX:"+c],cn:[/^\d{6}$/,c=>(c[0]=="6"?"SSE:":"SZSE:")+c]};
+const tLink=(t,mk)=>t.split("／").map(c=>tSym[mk]&&tSym[mk][0].test(c)?tvL(tSym[mk][1](c),c,c):c).join("／");
+const fxRe=new RegExp(Object.keys(FX).sort((a,b)=>b.length-a.length).map(k=>{const e=k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return (/^[A-Za-z]/.test(k)?"(?<![A-Za-z])":"")+e+(/[A-Za-z]$/.test(k)?"(?![A-Za-z])":"")}).join("|"),"g");
+/* 同一段落裡，每檔只連第一次出現 */
+const fxLinks=()=>{document.querySelectorAll(".kpis .k,#themes .mk,.card h4 small,.card .why,.mkt>.ctx,.watch li").forEach(el=>{
+  const seen=new Set(),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())if(!w.currentNode.parentElement.closest("a"))ns.push(w.currentNode);
+  ns.forEach(n=>{let h="",i=0;const t=n.data;for(const m of t.matchAll(fxRe)){const y=FX[m[0]];if(seen.has(y))continue;seen.add(y);h+=escA(t.slice(i,m.index))+tvL(y,m[0],m[0]);i=m.index+m[0].length}
+    if(i){const f=document.createElement("template");f.innerHTML=h+escA(t.slice(i));n.replaceWith(f.content)}})});
+ document.querySelectorAll(".kpis .k>span:first-child").forEach(e=>{const k=Object.keys(FUT).find(k=>e.textContent.includes(k));if(k){e.insertAdjacentHTML("beforeend",tvL(FUT[k],FUTN[k],"期貨"));e.lastElementChild.classList.add("fut")}})};
 const nameL=(c,n)=>{const u=SITES[c],k=n.replace(/（.*$/,"");return u?lnk(/^https?:/i.test(u)?u:"https://"+u,"連結至"+k+"官網",n):lnk("https://www.google.com/search?q="+encodeURIComponent(k+" "+c+" 官網"),"尚無官網資料，連結至 Google 搜尋",n)};
 {const tip=document.createElement("div");tip.id="tip";tip.setAttribute("role","tooltip");document.body.appendChild(tip);
 const hit=e=>e.target.closest&&e.target.closest("a.tip");
@@ -194,20 +217,21 @@ const M=[
   ]}
 ];
 
-const card=c=>`<div class="card"><div class="hd"><h4>${c.t}<small>${c.n}</small></h4><span class="pct ${c.ps.startsWith('▼')?'dn':'up'}">${c.ps}</span></div>
+const card=mk=>c=>`<div class="card"><div class="hd"><h4>${tLink(c.t,mk)}<small>${c.n}</small></h4><span class="pct ${c.ps.startsWith('▼')?'dn':'up'}">${c.ps}</span></div>
 <p class="why">${c.why}</p>${c.tw.length?`<table class="tw2">${c.tw.map(r=>`<tr><td><span class="code">${codeL(r[0])}</span> ${nameL(r[0],r[1])}</td><td>${r[2]}</td></tr>`).join('')}</table>`:'<p class="note">無明顯台股對應</p>'}</div>`;
 
 const tabs=document.getElementById('tabs'),panes=document.getElementById('panes');
 tabs.innerHTML=M.map((m,i)=>`<button role="tab" id="t-${m.id}" aria-selected="${i==0}" data-id="${m.id}">${m.name}</button>`).join('');
 panes.innerHTML=M.map((m,i)=>`<div class="mkt${i==0?' on':''}" id="p-${m.id}" role="tabpanel"><p class="ctx">${m.ctx}</p>
-<div class="grp"><h3 class="up">▲ 領漲・熱門股</h3><div class="cards">${m.up.map(card).join('')}</div></div>
-<div class="grp"><h3 class="dn">▼ 走弱</h3><div class="cards">${m.dn.map(card).join('')}</div></div></div>`).join('');
+<div class="grp"><h3 class="up">▲ 領漲・熱門股</h3><div class="cards">${m.up.map(card(m.id)).join('')}</div></div>
+<div class="grp"><h3 class="dn">▼ 走弱</h3><div class="cards">${m.dn.map(card(m.id)).join('')}</div></div></div>`).join('');
 const show=id=>{if(!M.some(m=>m.id==id))id='us';
   tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id==id));
   panes.querySelectorAll('.mkt').forEach(p=>p.classList.toggle('on',p.id=='p-'+id));};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(b.dataset.id);try{history.replaceState(null,'','#'+b.dataset.id)}catch(_){location.hash=b.dataset.id}});
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1));
+fxLinks();
 }
 </script>
 </body>
