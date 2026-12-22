@@ -166,6 +166,13 @@ td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-l
 <p class="mute" style="font-size:13px;margin-top:12px">旅遊業 2026 年接連出事：五福旅遊約 20 萬份護照影像外洩被罰 100 萬、易遊網逾 69 萬人個資外洩、鳳凰旅遊遭駭；觀光署第三季稽查 24 家旅行社，79% 個資風險評估不合格。航空方面，長榮航空、長榮航太 2026/9 發資安重訊。這些公司是資安的買方，不是資安概念股；需求會流向做系統整合、身分認證與 SOC 監控的業者。</p>
 </div></section>
 
+<section class="band" style="padding-top:0" id="net"><div class="wrap">
+<h2>網通 × 資安：PQC 換機潮誰先受惠</h2>
+<p class="mute" style="margin:0;max-width:68ch">美國國安局 CNSA 2.0 時程：網通設備 2026 年起優先支援 PQC，2027/1/1 起國安系統新採購須符合，不支援的設備 2030 年底前汰除。首波從防火牆、VPN 閘道器、路由器、高階交換器開始，再延伸到企業 Wi-Fi、5G 用戶端與寬頻閘道器。自己做 PQC 產品的網安硬體廠最直接；代工廠賺的是換機量，PQC 規格由客戶決定。</p>
+<div class="bar" id="netc" style="margin-top:14px"></div>
+<table class="stack" style="margin-top:12px"><thead><tr><th>角色</th><th>公司</th><th>網通資安做了什麼</th><th>層級／PQC</th></tr></thead><tbody id="nettb"></tbody></table>
+<p class="mute" style="font-size:13px;margin-top:12px">神準、明泰、正文、鑫永洋查不到資安或 PQC 布局，未列入。居易約 78% 營收來自中小企業 VPN 路由器，但 2026 前三季營收年減 28.3%、EPS 為負，報告認為 PQC 換機效益可能延到 2027–2028 年，未列入主表。</p>
+</div></section>
 <section class="band" style="padding-top:0" id="edge"><div class="wrap">
 <h2>邊緣運算 × 資安：AI 下放到現場，防護也要跟著下放</h2>
 <p class="mute" style="margin:0;max-width:68ch">工廠、路口、機器人把 AI 推論放在現場設備上，設備一連網就成了攻擊入口，AI 模型本身也可能被偷或被改。重點看三件事：硬體信任根（TPM／fTPM）、模型保護、IEC 62443 認證。真正碰到 PQC 的仍是少數。</p>
@@ -568,6 +575,29 @@ const VC=['全部',...new Set(VERT.map(r=>r[0]))];
 function drawVert(){document.getElementById('vertc').innerHTML=VC.map(c=>`<button data-v="${esc(c)}" aria-pressed="${c===vc}">${esc(c)}</button>`).join('');document.getElementById('verttb').innerHTML=VERT.filter(r=>vc==='全部'||r[0]===vc).map(r=>`<tr><td style="white-space:nowrap;color:var(--warm)">${esc(r[0])}</td><td class="c"><b>${nm(r[1],r[2])}</b>${cd(r[1])}</td><td>${esc(r[3])}</td><td class="mute">${esc(r[4])}</td></tr>`).join('');}
 document.getElementById('vertc').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;vc=b.dataset.v;drawVert();});
 drawVert();
+const NET=[
+ ['網安設備品牌','3704','合勤控','子公司勤晁做軍規跨域網路與 PQC 加解密、單向閘道器；兆勤防火牆','B',2],
+ ['網安設備品牌','6263','普萊德','已推出後量子資安閘道器，鎖定政府、軍事、關鍵基礎設施','B',2],
+ ['網安設備品牌','3664','安瑞-KY','ADC 與 SSL VPN；針對歐美開發 PQC Gateway 與加密敏捷方案','B',1],
+ ['網安硬體平台','6245','立端','已推出後量子版 SD-WAN，售價比一般機種高約 130%–150%','B',2],
+ ['網安硬體平台','6416','瑞祺電通','網安硬體平台，網路安全占營收約三分之二','B',1],
+ ['網安硬體平台','3564','其陽','防火牆、UTM 白牌網安平台','C',0],
+ ['網安硬體平台','8050','廣積','網通安全平台與工業電腦','C',0],
+ ['電信寬頻 ODM','6285','啟碁','CES 2026 展示 PQC 模組；基地台與閘道器','B',1],
+ ['電信寬頻 ODM','5388','中磊','寬頻閘道器、基地台；ODM 毛利率約 13%','F',0],
+ ['電信寬頻 ODM','3596','智易','寬頻閘道器、Wi-Fi','F',0],
+ ['資料中心交換器','2345','智邦','AI 資料中心高階交換器，屬首波換機範圍','F',0],
+ ['網通品牌','2332','友訊','MIT、無後門訴求；IEC 62443-4-1、ETSI EN 303 645','F',0],
+ ['專網／OT','3025','星通','電信與電力專網傳輸、OT 防火牆','C',0],
+ ['流量／DDoS','8298','威睿','自研電信級 DDoS 偵測 GenieATM，與 Radware 結盟','C',0],
+ ['流量／DDoS','6561','是方','IDC 機房＋Radware「神盾 Pro」DDoS 防禦服務','D',0]
+];
+let netf='全部';
+const drawNet=()=>{const roles=['全部',...new Set(NET.map(r=>r[0]))];
+ document.getElementById('netc').innerHTML=roles.map(x=>`<button aria-pressed="${x===netf}" data-v="${esc(x)}">${esc(x)}</button>`).join('');
+ document.getElementById('nettb').innerHTML=NET.filter(r=>netf==='全部'||r[0]===netf).map(r=>`<tr><td style="white-space:nowrap;color:var(--warm)">${esc(r[0])}</td><td class="c"><b>${nm(r[1],r[2])}</b>${cd(r[1])}</td><td>${esc(r[3])}</td><td class="mute" style="white-space:nowrap">${esc(r[4])}　${dots(r[5])}</td></tr>`).join('');};
+document.getElementById('netc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;netf=b.dataset.v;drawNet();});
+drawNet();
 const EDGE=[
  ['網安邊緣平台','6245','立端','AstraEdge 邊緣 AI 平台；主攻 GPU 資安平台與關鍵基礎設施，取得 IEC 62443-4-1／4-2','有：後量子版 SD-WAN'],
  ['邊緣 AI 平台','7710','東擎','安全邊緣 AI 平台 NUC-358H，另有 Ai FDO 設備上線與 AiSafeguard 資安方案','有：整合匯智 PQC 硬體信任根'],
