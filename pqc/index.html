@@ -46,8 +46,20 @@ h1,h2{line-height:1.08;text-wrap:balance;margin:0 0 14px;font-weight:900}h2{font
 <div class="kpi"><b class="n" id="kAll">0</b><span>本頁收錄個股</span></div>
 <div class="kpi"><b class="n">2027</b><span>美國國安系統新採購須符合 CNSA 2.0</span></div>
 </div>
+<nav class="toc" id="toc" aria-label="本頁目錄"><a href="#ladder">信任鏈剖面</a><a href="#wave">商機三波</a><a href="#all">總表</a><a href="#agent">代理 PQC</a><a href="#invest">轉投資資安</a><a href="#hw">硬體資安</a><a href="#net">網通資安</a><a href="#edge">邊緣運算</a><a href="#robot">機器人</a><a href="#idauth">身分認證</a><a href="#vert">產業客群</a><a href="#us">美股</a><a href="#asia">日陸韓股</a><a href="#etf">資安 ETF</a></nav>
 </div></header>
+<a class="totop" href="#toc" aria-label="回到目錄">↑ 目錄</a>
 
+<style>
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line);background:var(--panel);color:inherit;text-decoration:none;font-size:14px;border-radius:999px}
+.toc a:hover,.toc a:focus-visible{border-color:var(--cool);color:var(--cool);outline:none}
+section[id]{scroll-margin-top:12px}
+.totop{position:fixed;right:16px;bottom:16px;z-index:50;padding:8px 14px;border:1px solid var(--line);background:var(--panel);color:inherit;text-decoration:none;font-size:13px;border-radius:999px;opacity:.9}
+.totop:hover{border-color:var(--cool);color:var(--cool)}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 <style>
 .ladder{display:grid;gap:10px;margin-top:20px}
 .rung{display:grid;grid-template-columns:13em minmax(0,1fr);gap:14px;align-items:center;cursor:pointer;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:6px 0;min-height:44px}
@@ -60,7 +72,7 @@ h1,h2{line-height:1.08;text-wrap:balance;margin:0 0 14px;font-weight:900}h2{font
 .legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
 @media(max-width:640px){.rung{grid-template-columns:1fr;gap:4px}.chips{display:none}}
 </style>
-<section class="band"><div class="wrap">
+<section class="band" id="ladder"><div class="wrap">
 <h2>信任鏈剖面：越上層，PQC 實證越硬</h2>
 <p class="mute" style="margin:0;max-width:68ch">PQC 的錢先流向晶片矽智財和硬體安全，再擴散到防火牆換機、遷移服務；一般資安服務和系統整合多半只是同族群連動。點任一層可篩選下方總表。</p>
 <div class="ladder" id="ladder"></div>
@@ -72,7 +84,7 @@ h1,h2{line-height:1.08;text-wrap:balance;margin:0 0 14px;font-weight:900}h2{font
 .tl div{background:var(--panel);padding:18px}.tl b{display:block;font:700 22px Inter,sans-serif;color:var(--warm)}.tl h3{margin:6px 0;font-size:17px}.tl p{margin:0;font-size:15px;color:#cfcfcc}
 @media(max-width:760px){.tl{grid-template-columns:1fr}}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap">
+<section class="band" id="wave" style="padding-top:0"><div class="wrap">
 <h2>商機三波：誰先收到錢</h2>
 <div class="tl">
 <div><b>2026–27</b><h3>盤點與授權</h3><p>加密資產盤點、混合式 TLS，矽智財提前授權。受惠：力旺、普鴻、全景、中華資安。</p></div>
@@ -102,7 +114,7 @@ td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-l
 .empty{padding:26px;text-align:center;color:var(--mute)}
 #cnt{color:var(--mute);font-size:14px;margin-left:auto}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap">
+<section class="band" id="all" style="padding-top:0"><div class="wrap">
 <h2>總表：上市、上櫃、興櫃一次看</h2>
 <div class="bar" id="mkts"></div>
 <div class="bar"><input id="q" type="search" placeholder="搜尋代號、名稱或關鍵字，例如 PUF、HSM、防火牆" aria-label="搜尋個股"><span id="cnt"></span></div>
@@ -119,7 +131,7 @@ td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-l
 .card .arrow{font:700 14px Inter,sans-serif;color:var(--warm);margin:6px 0}
 .card .s{font-weight:700;font-size:17px}.card p{margin:6px 0 0;font-size:14.5px;color:#cfcfcc}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap">
+<section class="band" id="agent" style="padding-top:0"><div class="wrap">
 <h2>代理 PQC：賺的是導入與維運財</h2>
 <div class="risk">
 <div><h3>代理國外品牌</h3><p>邁達特（Keyfactor 台灣官方代理，PQC-ready PKI 與加密盤點）最明確；零壹賣 Palo Alto 支援 PQC 的防火牆；IBM Quantum Safe 這條線有中菲（Guardium 量子安全模組）與北祥科服（興櫃）。</p></div>
@@ -194,7 +206,7 @@ td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-l
 <p class="mute" style="font-size:13px;margin-top:12px">臺灣網路認證（TWCA）是金融憑證與 FIDO 身分識別的核心業者，但未上市，不列入。</p>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<section class="band" id="invest" style="padding-top:0"><div class="wrap">
 <h2>轉投資資安：母公司持有的資安子公司</h2>
 <p class="mute" style="margin:0;max-width:68ch">子公司營收對母公司的貢獻通常很小，母公司股價主要仍看本業。真正的純度在子公司本身。</p>
 <div class="inv" id="inv"></div>
