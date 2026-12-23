@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>被動元件概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台股（上市、上櫃、興櫃）、日韓、陸股與美股的被動元件概念股：MLCC、鋁電容與固態電容、鉭電容、電阻、保護元件、電感、石英元件、材料設備與通路，附持有國巨較多的 ETF 與漲價時間軸。可依市場與類別篩選、排序、只看龍頭，代號連到技術分析頁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>被動元件概念股</h1>
+<p class="sub">AI 伺服器用掉大量高階 MLCC，村田、三星電機把產能往高階移，漲價一路延燒到筆電、網通用的通用型產品，國巨、華新科跟著調價。這頁把台股、日韓、陸股與美股依產品分類，標出龍頭與間接相關的公司。整理日期 2026/12/23。</p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs"><a href="#tw">台股</a><a href="#us">美股</a><a href="#jk">日韓</a><a href="#cn">陸股</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
+</div></header>
+<style>
+section{padding:28px 0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips.theme button{font-weight:700;padding:9px 18px}.chips.theme button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.chips button:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;font-weight:700;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.code a:hover,td.co a:hover{text-decoration:underline}
+td.co a{text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
+.hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
+td.desc{color:#cfd3d9;min-width:16em}
+.biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+@media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
+</style>
+
+<section id="tw"><div class="wrap">
+<h2>台股</h2>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網或公司資料。市場別與多數名單對照櫃買中心產業價值鏈平台；標「間接」的公司，被動元件不是主力。<span class="hot">★</span> = 族群指標股。點欄位標題可排序。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="twMk"></div><div class="chips" id="twChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
+</div></section>
+
+<section id="us"><div class="wrap">
+<h2>美股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="usChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
+</div></section>
+
+<section id="jk"><div class="wrap">
+<h2>日韓</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。日本東證、韓國 KOSPI／KOSDAQ。MLCC 全球市場由村田、三星電機、太陽誘電、TDK 主導。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="jkChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
+</div></section>
+
+<section id="cn"><div class="wrap">
+<h2>陸股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。軍工電容與消費型 MLCC 景氣不同步，上半年業績差很多。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="cnChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="cnBody"></tbody></table></div>
+</div></section>
+
+<section id="etf"><div class="wrap">
+<h2>相關 ETF</h2>
+<p class="hint">台股沒有專門的被動元件 ETF，這裡列媒體統計過國巨占比較高的幾檔。比重是當時數字，之後會隨換股改變。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>特色</th></tr></thead><tbody id="etfBody"></tbody></table></div>
+</div></section>
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>背景與備註</h2>
+<div class="notes">
+<div class="note"><h3>漲價時間軸</h3><p>8/1 三星電機通路價漲 30%；9 月太陽誘電漲價、村田通知停產部分低毛利料號；第 4 季三星電機開始對品牌廠與代工廠談調價，TrendForce 估消費型 X5R 漲 25～30%、AI 伺服器用 X6S 漲 10～20%；12 月初華新科 0603 部分料號漲逾九成；立隆電 2027/1/1 起調價。</p></div>
+<div class="note"><h3>漲的不是全部</h3><p>最高的 93% 是 0603 單一料號，不是整體 MLCC 都漲這麼多，0402 多款漲三到五成。雷科 12 月也說電阻廠產能利用率還沒滿，展望保守。</p></div>
+<div class="note"><h3>AI 帶動的三條線</h3><p>MLCC：AI 伺服器單機用量約一般伺服器的 10～13 倍。電感：TLVR 用在 GPU、ASIC 供電，臺慶科、三集瑞、新聿科切入。鉭質電容：高分子鉭電容缺貨漲價，國巨（KEMET）、京瓷 AVX、Panasonic、Vishay 受惠。</p></div>
+<div class="note"><h3>石英元件</h3><p>晶技今年 4 月、7 月兩度漲價，希華、台嘉碩、安碁跟進協商。需求來自 AI、光通訊、車用與低軌衛星，跟 MLCC 是不同的供需。</p></div>
+<div class="note"><h3>股價波動很大</h3><p>華新科 12/3 收 270.5 元，12/14 盤中約 210 元，12/17 收 240.5 元；國巨 12/3 收 399.5 元，12/17 收 351 元。花旗 12/17 把國巨目標價從 1,000 元降到 400 元，理由是漲價速度比預期慢。</p></div>
+<div class="note"><h3>要留意的事</h3><p>日韓廠擴產多在 2028 年前後開出，屆時供給會增加。村田提到部分新興雲端業者已暫停興建資料中心。消費性訂單第 4 季減少 20～25%，目前靠 AI 需求撐著。</p></div>
+<div class="note"><h3>資料怎麼來的</h3><p>台股名單以櫃買中心產業價值鏈「被動元件」為主，加上三集瑞-KY、璟德、萬潤。營收、比重來自 12 月媒體整理。日韓、陸、美股的代號與沒附數字的業務說明是依一般公司資料整理，沒有逐檔核對，下單前請再確認。</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">整理日期：2026-12-23。資料來源：櫃買中心產業價值鏈資訊平台、經濟日報、工商時報、中央社、MoneyDJ、鉅亨網、數位時代、豐雲學堂、TrendForce（媒體轉述）、Vishay 與 Knowles 財報等。以上為資訊整理，非投資建議。</div></footer>
+
+<script>
+const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
+const Y=t=>`https://finance.yahoo.com/quote/${t}`;
+const CN=c=>`https://www.cnyes.com/twstock/${c}`;
+const YP=t=>`https://finance.yahoo.com/quote/${t}/profile`;
+const us=[
+["VSH", "Vishay Intertechnology", "NYSE", "被動元件製造", "電阻、電感、電容加分離式半導體；第三季營收 9.79 億美元、年增 24%，被動元件訂單出貨比 1.31，2026 年 AI 營收目標約 2 億美元", "https://www.vishay.com", 1],
+["KN", "Knowles", "NYSE", "被動元件製造", "高性能電容、射頻濾波器與醫療麥克風；第三季營收 1.84 億美元、年增 20%", "https://www.knowles.com"],
+["BELFB", "Bel Fuse", "NASDAQ", "被動元件製造", "磁性元件、電源、連接器與保險絲；第三季由資料解決方案、工業帶動", "https://www.belfuse.com"],
+["CTS", "CTS", "NYSE", "被動元件製造", "感測器、頻率元件、EMI 濾波器", "https://www.ctscorp.com"],
+["VPG", "Vishay Precision Group", "NYSE", "被動元件製造", "精密箔電阻與感測器，2010 年從 Vishay 分拆", "https://www.vpgsensors.com"],
+["LFUS", "Littelfuse", "NASDAQ", "保護・頻率元件", "保險絲、過電壓保護元件", "https://www.littelfuse.com"],
+["SITM", "SiTime", "NASDAQ", "保護・頻率元件", "MEMS 時脈元件，屬石英元件的替代技術", "https://www.sitime.com"],
+["ETN", "Eaton", "NYSE", "間接相關", "電力管理大廠，也供應 TLVR 電感與超級電容；占比低", "https://www.eaton.com"],
+["ARW", "Arrow Electronics", "NYSE", "間接相關", "電子零組件通路，含被動元件", "https://www.arrow.com"],
+["AVT", "Avnet", "NASDAQ", "間接相關", "電子零組件通路，含被動元件", "https://www.avnet.com"],
+["MRAAY", "村田 ADR", "OTC", "日股 ADR", "村田製作所美國場外交易存託憑證", "https://www.murata.com"],
+["TTDKY", "TDK ADR", "OTC", "日股 ADR", "TDK 美國場外交易存託憑證", "https://www.tdk.com"]
+];
+const tw=[
+["2327", "國巨*", "上市", "綜合・MLCC", "全球晶片電阻、鉭質電容龍頭，旗下有基美 KEMET；磁性元件 27%、鉭質電容 22%、MLCC 19%、晶片電阻 14%。第三季訂單出貨比接近 2；11 月營收 180.31 億元、年增 47.01%", "http://WWW.YAGEO.COM", 1],
+["2492", "華新科", "上市", "綜合・MLCC", "MLCC 43.5%、晶片電阻 21.5%、高頻元件 17%；0603 部分 MLCC 漲價逾九成、部分高容品限單。11 月營收 46.98 億元、年增 54.25%", "http://www.passivecomponent.com", 1],
+["3026", "禾伸堂", "上市", "綜合・MLCC", "高壓高容 MLCC 加零組件代理；第三季被動元件產品中 AI 應用占 35%，2026 年 MLCC 產能增 30%、2027 年再增 40%", "http://www.holystone.com.tw", 1],
+["6173", "信昌電", "上櫃", "綜合・MLCC", "華新科集團，少數自製介電瓷粉的 MLCC 廠；MLCC 62%、瓷粉 18%、晶片電阻 16%。10 月營收年增 71.48%", "http://www.pdc.com.tw", 1],
+["6449", "鈺邦", "上市", "鋁電容・固態電容", "捲繞型導電高分子固態電容大廠，開發晶片型固態電容（SMLC）搶鉭質電容市場", "http://www.apaq.com.tw", 1],
+["2472", "立隆電", "上市", "鋁電容・固態電容", "鋁質電解電容 66.8%、鋁箔 33.2%；已通知客戶 2027/1/1 起調價。10 月營收年增 60.62%", "http://www.lelon.com.tw", 1],
+["2375", "凱美", "上市", "鋁電容・固態電容", "電阻（旺詮）50.31%、電解電容 39.31%、風扇 10.29%，市場歸為國巨集團", "http://jamicon.teapo.com"],
+["8042", "金山電", "上櫃", "鋁電容・固態電容", "液態電解電容 75.42%、固態電解電容 24.58%", "http://www.chinsan.com"],
+["5328", "華容", "上櫃", "鋁電容・固態電容", "塑膠薄膜電容廠；櫃買產業鏈歸在電容器", "http://www.hjc.com.tw"],
+["2478", "大毅", "上市", "電阻", "晶片電阻 88.86%，另有保護元件；10 月營收年增 22.01%", "http://www.tai.com.tw", 1],
+["3624", "光頡", "上櫃", "電阻", "薄膜精密電阻 53.36%、一般電阻 37.40%、高頻電感 5.64%；10 月營收年增 73.11%", "http://www.viking.com.tw", 1],
+["6834", "天二科技", "上市", "電阻", "厚膜晶片電阻、電流感測電阻", "http://www.everohms.com"],
+["6204", "艾華", "上櫃", "電阻", "可變電阻、編碼器；櫃買同時列在電阻器與電阻材料", "http://www.taiwanalpha.com"],
+["8085", "福華", "上櫃", "電阻", "可變電阻起家；櫃買產業鏈歸在電阻器", "http://www.fwd.com.tw"],
+["2428", "興勤", "上市", "保護元件", "熱敏電阻、壓敏電阻等保護元件", "http://www.thinking.com.tw", 1],
+["6224", "聚鼎", "上市", "保護元件", "PPTC 自復式保險絲、散熱基板", "http://www.pttc.com.tw"],
+["6642", "富致", "上櫃", "保護元件", "PPTC 過電流保護元件", "http://www.fuzetec.com"],
+["6284", "佳邦", "上櫃", "保護元件", "華新科集團；天線 59.66%，功率電感與保護元件 40.34%", "http://www.inpaq.com.tw"],
+["3357", "臺慶科", "上櫃", "電感・磁性元件", "兩家美系雲端業者的 ASIC 伺服器 TLVR 電感已出貨，2027 年出貨看倍增，AI 營收占比估升到 15～18%", "http://www.tai-tech.com.tw", 1],
+["6862", "三集瑞-KY", "上市", "電感・磁性元件", "客製功率電感，AI／伺服器占營收 36.47%、BBU 12.91%；前三季 EPS 3.43 元，第三季營收季增 32%；11 月營收 2.22 億元、年增 24.03%", "http://www.trio.com.tw", 1],
+["3236", "千如", "上櫃", "電感・磁性元件", "電感類產品 98.6%", "http://www.atec-group.com"],
+["7912", "新聿科", "興櫃", "電感・磁性元件", "伺服器用 TLVR 與一體成型電感；12/17 上櫃審議通過。11 月營收 1.11 億元、年增 25.33%", "http://www.zenithtek.com.tw"],
+["3117", "年程", "興櫃", "電感・磁性元件", "積層電感、磁珠；上半年轉盈，EPS 1.79 元", "http://www.tecstar.com.tw"],
+["6432", "今展科", "上櫃", "電感・磁性元件", "功率電感；櫃買產業鏈歸在電感器", "http://www.arlitech.com.tw"],
+["5228", "鈺鎧", "上櫃", "電感・磁性元件", "電感、磁珠；櫃買產業鏈歸在電感器", "http://www.maxecho.com.tw"],
+["6155", "鈞寶", "上市", "電感・磁性元件", "鐵氧體磁芯、EMI 濾波元件", "http://www.kingcore.com.tw"],
+["8121", "越峰", "上櫃", "電感・磁性元件", "錳鋅、鎳鋅鐵氧體磁粉與磁芯，屬電感材料", "http://www.acme-ferrite.com.tw"],
+["3207", "耀勝", "上櫃", "電感・磁性元件", "電感、變壓器與電源磁性元件", "http://www.top-nation.com"],
+["6259", "百徽", "上櫃", "電感・磁性元件", "變壓器、電感", "http://www.bullwill.com.tw"],
+["6821", "聯寶", "上櫃", "電感・磁性元件", "變壓器、電感、濾波器", "http://www.linkcom.com.tw"],
+["6156", "松上", "上櫃", "電感・磁性元件", "櫃買產業鏈歸在電感器", "http://www.song-shang.com.tw"],
+["6292", "迅德", "上櫃", "電感・磁性元件", "櫃買產業鏈歸在電感器", "http://www.axis.com.tw"],
+["2413", "環科", "上市", "電感・磁性元件", "磁性元件、電源模組；櫃買產業鏈歸在電容器", "http://www.umec.com.tw"],
+["3042", "晶技", "上市", "石英・頻率元件", "台灣最大石英元件廠；4 月漲 5～10%、7 月再漲 10～30%。第三季營收 41.96 億元、年增 20.16%，毛利率 35.53%", "http://www.txccorp.com", 1],
+["2484", "希華", "上市", "石英・頻率元件", "石英晶體一條龍生產；跟進與客戶協商調價", "http://www.siward.com"],
+["3221", "台嘉碩", "上櫃", "石英・頻率元件", "石英元件、濾波器；第三季毛利率 19.39%，原料上漲仍有壓力", "http://www.taisaw.com"],
+["8289", "泰藝", "上櫃", "石英・頻率元件", "高精度振盪器（OCXO），用在通訊與光模組", "http://www.taitien.com.tw"],
+["8182", "加高", "上櫃", "石英・頻率元件", "石英元件，與日本大真空（KDS）有技術合作", "http://www.hele.com.tw"],
+["6174", "安碁", "上櫃", "石英・頻率元件", "車用、工控石英元件", "http://www.aker.com.tw"],
+["3152", "璟德", "上櫃", "石英・頻率元件", "LTCC 積層陶瓷高頻元件（濾波器、模組）", "http://www.acxc.com.tw"],
+["4760", "勤凱", "上櫃", "材料・設備", "MLCC、電阻、電感用導電漿料 99.38%；10 月營收年增 64.02%", "http://www.ampletec.com.tw", 1],
+["6175", "立敦", "上櫃", "材料・設備", "立隆電集團，電蝕／化成鋁箔", "http://www.liton.com.tw"],
+["6127", "九豪", "上櫃", "材料・設備", "晶片電阻用氧化鋁陶瓷基板", "http://www.leatec.com"],
+["6207", "雷科", "上櫃", "材料・設備", "被動元件包材與雷射設備；客戶以電阻廠為主，公司對被動元件展望保守", "http://www.lasertek.com.tw"],
+["6187", "萬潤", "上櫃", "材料・設備", "早期做被動元件測試設備、現有高壓電容測試機；主力已是半導體封裝設備（間接）", "http://www.allring-tech.com.tw"],
+["3663", "鑫科", "上櫃", "材料・設備", "靶材等金屬材料；櫃買產業鏈歸在電阻材料（間接）", "http://www.e-ttmc.com.tw"],
+["1785", "光洋科", "上櫃", "材料・設備", "貴金屬與靶材；櫃買產業鏈歸在濾波器、振盪器材料（間接）", "http://www.solartech.com.tw/tw/index.html"],
+["4739", "康普", "上市", "材料・設備", "化學材料；櫃買產業鏈歸在濾波器、振盪器材料（間接）", "http://www.coremaxcorp.com"],
+["7896", "喬越", "興櫃", "材料・設備", "接著與導熱矽膠材料；櫃買產業鏈歸在電阻、電感材料（間接）", "http://www.silmore.com.tw"],
+["3090", "日電貿", "上市", "通路代理", "陶瓷電容 45.44%、固態電容 26.31%、電解電容 9.60%；10 月營收年增 48.21%", "http://www.ndb.com.tw", 1],
+["8043", "蜜望實", "上櫃", "通路代理", "代理太陽誘電 MLCC 與電感；10 月營收年減 20.08%", "http://WWW.THREEHHH.COM.TW"],
+["3537", "堡達", "上櫃", "通路代理", "代理松下電容，被動元件 98.23%", "http://www.podak.com.tw"],
+["2459", "敦吉", "上市", "通路代理", "電子零組件代理與製造；櫃買列在電感材料、濾波器", "http://www.audix.com"],
+["5434", "崇越", "上市", "通路代理", "半導體材料代理為主；櫃買列在電阻材料、電感器（間接）", "http://www.topco-global.com"],
+["2308", "台達電", "上市", "其他關聯", "電源與散熱龍頭，也做電感等磁性元件；被動元件不是主力（間接）", "http://www.deltaww.com/zh-TW/index"],
+["2371", "大同", "上市", "其他關聯", "櫃買產業鏈歸在電阻器，占比不高（間接）", "http://www.tatung.com"],
+["8071", "能率網通", "上櫃", "其他關聯", "櫃買產業鏈列在電阻、電容、電感、濾波器（間接）", "http://www.fstdisc.com.tw"]
+];
+const jk=[
+["6981", "村田製作所 Murata", "東證", "MLCC・綜合", "全球 MLCC 龍頭；5 年投資 1 兆日圓擴產且可能上修，部分 MLCC 已漲價，九個系列部分低毛利料號停產", "https://www.murata.com", 1],
+["6976", "太陽誘電 Taiyo Yuden", "東證", "MLCC・綜合", "投資 250 億日圓在馬來西亞蓋 AI 伺服器用 MLCC 新廠，提前到 2028 年度投產，產能每年增 10～15%", "https://www.yuden.co.jp", 1],
+["6762", "TDK", "東證", "MLCC・綜合", "MLCC、電感、鐵氧體與電池；TLVR 電感主要供應商之一", "https://www.tdk.com", 1],
+["6971", "京瓷 Kyocera", "東證", "MLCC・綜合", "旗下 KYOCERA AVX 做 MLCC 與鉭質電容", "https://www.kyocera.co.jp"],
+["6752", "Panasonic", "東證", "鋁／鉭電容・電阻", "導電高分子電容（POSCAP、SP-Cap）；2026 年初宣布鉭質電容漲價", "https://holdings.panasonic"],
+["6997", "日本貴彌功 Nippon Chemi-Con", "東證", "鋁／鉭電容・電阻", "鋁質電解電容大廠", "https://www.chemi-con.co.jp", 1],
+["6996", "尼吉康 Nichicon", "東證", "鋁／鉭電容・電阻", "鋁質電解電容、薄膜電容、儲能系統", "https://www.nichicon.co.jp"],
+["6969", "松尾電機 Matsuo", "東證", "鋁／鉭電容・電阻", "鉭質電容、晶片保險絲", "https://www.ncc-matsuo.co.jp"],
+["6999", "KOA", "東證", "鋁／鉭電容・電阻", "晶片電阻、車用電阻大廠", "https://www.koaglobal.com", 1],
+["6817", "勝美達 Sumida", "東證", "電感・石英", "車用與工業用電感、線圈", "https://www.sumida.com"],
+["6768", "田村製作所 Tamura", "東證", "電感・石英", "變壓器、電抗器與電子化學材料", "https://www.tamura-ss.co.jp"],
+["6779", "日本電波工業 NDK", "東證", "電感・石英", "石英晶體與振盪器", "https://www.ndk.com"],
+["6962", "大真空 KDS", "東證", "電感・石英", "石英元件大廠，台灣加高為合作夥伴", "https://www.kds.info"],
+["4078", "堺化學工業", "東證", "材料・設備", "MLCC 介電材料鈦酸鋇", "https://www.sakai-chem.co.jp"],
+["4092", "日本化學工業", "東證", "材料・設備", "鈦酸鋇；2026 年與 TDK 成立 MLCC 材料開發合資公司", "https://www.nippon-chem.co.jp"],
+["4100", "戶田工業", "東證", "材料・設備", "微粒子鈦酸鋇、磁性材料", "https://www.todakogyo.co.jp"],
+["5331", "Noritake", "東證", "材料・設備", "電子漿料與電子零件用燒成爐", "https://www.noritake.co.jp"],
+["5344", "MARUWA", "東證", "材料・設備", "陶瓷基板與電子陶瓷零件", "https://www.maruwa-g.com"],
+["5367", "Nikkato", "東證", "材料・設備", "研磨瓷粉用的氧化鋯球", "https://www.nikkato.co.jp"],
+["4082", "第一稀元素化學", "東證", "材料・設備", "鋯化合物原料", "https://www.dkkk.co.jp"],
+["7746", "岡本硝子", "東證", "材料・設備", "MLCC 用玻璃粉（玻璃熔塊）", "https://www.ogc-jp.com"],
+["009150", "三星電機 SEMCO", "KOSPI", "MLCC・綜合", "自稱 AI 伺服器 MLCC 市占逾 40%；今年已簽 6 份長約，合計 3.9 兆韓元，並開始對品牌廠、代工廠談調價", "https://www.samsungsem.com", 1],
+["001820", "三和電容 Samwha Capacitor", "KOSPI", "MLCC・綜合", "MLCC 與電力電容，車用高壓品比重提高", "https://www.samwha.com", 1],
+["052710", "Amotech", "KOSDAQ", "MLCC・綜合", "陶瓷元件、天線，切入 AI 伺服器用 MLCC", "https://www.amotech.co.kr"],
+["009470", "三和電機 Samwha Electric", "KOSPI", "鋁／鉭電容・電阻", "鋁質電解電容", "https://www.samwha.com"],
+["126730", "Korchip", "KOSDAQ", "鋁／鉭電容・電阻", "超級電容（鈕扣型）", ""],
+["078600", "大洲電子材料", "KOSDAQ", "材料・設備", "導電漿料、電子材料與矽負極", ""],
+["005070", "Cosmo AM&T", "KOSPI", "材料・設備", "MLCC 用離型膜、正極材料", ""],
+["149950", "Avatec", "KOSDAQ", "材料・設備", "面板玻璃加工起家，切入 MLCC（占比待確認）", ""],
+["320000", "韓鬱半導體 Hanwool", "KOSDAQ", "材料・設備", "MLCC 等電子零件外觀檢查設備", ""]
+];
+const cn=[
+["300408", "三環集團", "深市", "MLCC・綜合", "高容 MLCC 從瓷粉到成品一體化；上半年營收 64.23 億元人民幣、年增 54.82%，淨利年增 56.18%", "https://www.cctc.cc", 1],
+["000636", "風華高科", "深市", "MLCC・綜合", "MLCC 與晶片電阻老牌廠，2025 年底以來多次調價", "https://www.fenghua-advanced.com", 1],
+["603678", "火炬電子", "滬市", "MLCC・綜合", "軍用陶瓷電容與特種陶瓷材料", ""],
+["603267", "鴻遠電子", "滬市", "MLCC・綜合", "高可靠（軍工）MLCC；上半年營收 9.233 億元人民幣、年減 9.32%", ""],
+["301682", "宏明電子", "深市", "MLCC・綜合", "高可靠電容；「宏科二期」達產後年產 4 億只 MLCC，2027～2028 年才有規模貢獻", ""],
+["301566", "達利凱普", "深市", "MLCC・綜合", "射頻微波 MLCC；上半年營收年增 25.51%", ""],
+["002484", "江海股份", "深市", "鋁／鉭／薄膜電容", "鋁電解電容龍頭，超級電容題材切入 AI 伺服器 BBU；7 月起調價", "https://www.jianghai.com", 1],
+["603989", "艾華集團", "滬市", "鋁／鉭／薄膜電容", "鋁電解電容（與台灣艾華 6204 不同公司）", "https://www.aihuaglobal.com"],
+["600563", "法拉電子", "滬市", "鋁／鉭／薄膜電容", "薄膜電容龍頭，用在新能源車與光儲", "https://www.faratronic.com.cn", 1],
+["600237", "銅峰電子", "滬市", "鋁／鉭／薄膜電容", "電容薄膜與薄膜電容", ""],
+["000733", "振華科技", "深市", "鋁／鉭／薄膜電容", "軍用電子元件，含鉭電容、電阻、電感", ""],
+["300726", "宏達電子", "深市", "鋁／鉭／薄膜電容", "高可靠鉭電容", ""],
+["002138", "順絡電子", "深市", "電感・石英", "電感龍頭，切入 AI 伺服器電源電感；2026/1/1 起電感、電阻漲 10～20%", "https://www.sunlordinc.com", 1],
+["300319", "麥捷科技", "深市", "電感・石英", "功率電感、射頻濾波器", ""],
+["300811", "鉑科新材", "深市", "電感・石英", "金屬軟磁粉芯與晶片電感", ""],
+["603738", "泰晶科技", "滬市", "電感・石英", "石英晶體元件", ""],
+["300460", "惠倫晶體", "深市", "電感・石英", "石英晶體元件", ""],
+["300285", "國瓷材料", "深市", "材料・設備・通路", "MLCC 介質粉體；上半年營收 25.13 億元人民幣、年增 16.64%", "https://www.sinocera.cn", 1],
+["605376", "博遷新材", "滬市", "材料・設備・通路", "MLCC 內電極用奈米鎳粉；上半年營收年增 71.60%，擬擴年產 600 噸超細金屬粉", ""],
+["002859", "潔美科技", "深市", "材料・設備・通路", "載帶與 MLCC 離型膜；離型膜規劃年產能提高到 7.68 億平方公尺", ""],
+["600673", "東陽光", "滬市", "材料・設備・通路", "電極箔、鋁電容；母集團另有多項業務", ""],
+["603115", "海星股份", "滬市", "材料・設備・通路", "鋁電解電容用電極箔", ""],
+["002975", "博杰股份", "深市", "材料・設備・通路", "MLCC 測試機、疊層機；上半年營收年增 66.84%", ""],
+["300975", "商絡電子", "深市", "材料・設備・通路", "被動元件代理通路；第一季營收年增 106.11%", ""]
+];
+const etf=[
+["00918", "大華優利高填息30", "台股上市", "2026/5/13 國巨占 7.45%，當時台股 ETF 最高", "https://www.wantgoo.com/stock/etf/00918/technical-chart"],
+["00934", "中信成長高股息", "台股上市", "2026/1/13 國巨占 11.02%；到 5 月已不在前幾名，換股後要重查", "https://www.wantgoo.com/stock/etf/00934/technical-chart"],
+["00981A", "主動統一台股增長", "台股上市", "2026/7/17 國巨占 6.93%，當時第 3 大持股", "https://www.wantgoo.com/stock/etf/00981A/technical-chart"],
+["00991A", "主動復華未來50", "台股上市", "2026/5/13 國巨占 4.49%", "https://www.wantgoo.com/stock/etf/00991A/technical-chart"],
+["00996A", "主動兆豐台灣豐收", "台股上市", "2026/5/13 國巨占 3.34%", "https://www.wantgoo.com/stock/etf/00996A/technical-chart"],
+["00894", "中信小資高價30", "台股上市", "2026/5/13 國巨占 3.07%", "https://www.wantgoo.com/stock/etf/00894/technical-chart"]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const TWL=["綜合・MLCC", "鋁電容・固態電容", "電阻", "保護元件", "電感・磁性元件", "石英・頻率元件", "材料・設備", "通路代理", "其他關聯"];
+const JKL=["MLCC・綜合", "鋁／鉭電容・電阻", "電感・石英", "材料・設備"];
+const CNL=["MLCC・綜合", "鋁／鉭／薄膜電容", "電感・石英", "材料・設備・通路"];
+const SUF={"東證":".T","KOSPI":".KS","KOSDAQ":".KQ","滬市":".SS","深市":".SZ"};
+const USL=["被動元件製造", "保護・頻率元件", "間接相關", "日股 ADR"];
+const MK={"上市":1,"上櫃":2,"興櫃":3};
+function setup(data,layers,bodyId,chipId,isTw){
+  let f="全部",mk="全部",sk=null,dir=1;
+  const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
+  chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
+  const draw=()=>{
+    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk));
+    if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
+    body.innerHTML=rows.map(d=>{
+      const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
+      const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
+      const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}</td></tr>`}).join("");
+  };
+  if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
+    mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
+  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3}[b.dataset.k];dir=sk===k?-dir:1;sk=k;draw()}));
+  draw();
+}
+setup(tw,TWL,"twBody","twChips",true);
+setup(us,USL,"usBody","usChips",false);
+setup(jk,JKL,"jkBody","jkChips",false);
+setup(cn,CNL,"cnBody","cnChips",false);
+// ETF 名稱 → 發行投信官網（依名稱開頭判斷）
+const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
+const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
+const etfName=(n,html)=>etfSite(n)?`<a class="" href="${etfSite(n)}" target="_blank" rel="noopener noreferrer" title="連結至投信官網">${html}</a>`:html;
+// 海外 ETF → 發行商／基金公司官網（陸股以代號、其他以名稱判斷）
+const FCODE={"562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc.com/","158036":"https://www.chinaamc.com/","159530":"https://www.efunds.com.cn/","563530":"https://www.efunds.com.cn/","159770":"https://www.thfund.com.cn/","159278":"https://phfund.com.cn/","158057":"https://phfund.com.cn/","159516":"https://www.gtfund.com/","515880":"https://www.gtfund.com/","159583":"https://www.fullgoal.com.cn/","563230":"https://www.fullgoal.com.cn/","515260":"https://www.fsfund.com/","159206":"https://www.maxwealthfund.com/","159218":"https://www.cmfchina.com/","512630":"https://m.gffunds.com.cn/","515790":"https://www.huatai-pb.com/","512480":"https://www.cpicfunds.com/"};
+const FRULE=[["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
+const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
+const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
+document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2]==="台股上市"?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
+const cnt=m=>tw.filter(d=>d[2]===m).length;
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[cn.length,"陸股檔數"],[etf.length,"相關 ETF"],["93%","通用型 MLCC 單一料號最高漲幅"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+</script>
+<script>
+{const LD=[["2327", "國巨"], ["2492", "華新科"], ["3026", "禾伸堂"], ["6173", "信昌電"], ["6449", "鈺邦"], ["2472", "立隆電"], ["2478", "大毅"], ["3624", "光頡"], ["2428", "興勤"], ["3357", "臺慶科"], ["6862", "三集瑞-KY"], ["3042", "晶技"], ["4760", "勤凱"], ["3090", "日電貿"], ["6981", "村田製作所"], ["6976", "太陽誘電"], ["6762", "TDK"], ["6997", "日本貴彌功"], ["6999", "KOA"], ["009150", "三星電機"], ["001820", "三和電容"], ["300408", "三環集團"], ["000636", "風華高科"], ["002484", "江海股份"], ["600563", "法拉電子"], ["002138", "順絡電子"], ["300285", "國瓷材料"], ["VSH", "Vishay"]];
+const st=document.createElement('style');st.textContent='.ldb{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:11.5px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}#ldbtn{background:#111;border:1px solid #ffc23d;color:#ffc23d;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}#ldbtn[aria-pressed=true]{background:#ffc23d;color:#000}html.onlylead table.ldt tbody tr:not(.ldr){display:none}';document.head.appendChild(st);
+const own=e=>e.textContent.trim();
+function mark(){for(const tr of document.querySelectorAll('tbody tr')){if(tr.dataset.ldk)continue;tr.dataset.ldk=1;const tx=tr.textContent;
+ const els=[...tr.querySelectorAll('td,a,span,b')];
+ const hit=LD.find(([c,n])=>tx.includes(n)&&els.some(e=>own(e)===c||own(e)===c+'.T'));if(!hit)continue;
+ tr.classList.add('ldr');tr.closest('table')?.classList.add('ldt');
+ let t=null;for(const e of tr.querySelectorAll('a,b,td,span')){if(own(e).includes(hit[1])&&![...e.children].some(k=>own(k).includes(hit[1]))&&own(e).length<40){t=e;break}}
+ const b=document.createElement('span');b.className='ldb';b.textContent='龍頭';b.title='產業龍頭／指標股';
+ const ce=els.filter(e=>own(e)===hit[0]||own(e)===hit[0]+'.T').pop();if(ce){t=ce;const w=ce.closest('td');if(w&&own(w).length<14)w.style.whiteSpace='nowrap'}if(!t)continue;if(t.tagName==='TD')t.append(b);else t.after(b);}
+ const q=document.getElementById('q')||document.querySelector('table.ldt');if(q&&!document.getElementById('ldbtn')){const x=document.createElement('button');x.id='ldbtn';x.type='button';x.setAttribute('aria-pressed','false');x.textContent='只看龍頭';x.title='只顯示產業龍頭／指標股';x.onclick=()=>{const on=document.documentElement.classList.toggle('onlylead');x.setAttribute('aria-pressed',on)};if(q.tagName==='TABLE'){const w=document.createElement('div');w.style.margin='0 0 10px';w.append(x);(q.closest('.scroll,.tw,div')||q).before(w)}else q.after(x)}}
+let p=0;new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(()=>{p=0;mark()})}}).observe(document.body,{childList:true,subtree:true});mark();}
+</script>
+</body>
+</html>
