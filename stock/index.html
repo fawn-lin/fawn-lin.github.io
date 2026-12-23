@@ -32,6 +32,33 @@
   .back:hover{color:#e6e8eb}
   .empty{background:#15181d;border:1px dashed #2f343c;border-radius:12px;padding:28px;color:#9aa1ab;text-align:center}
   .n{display:inline-block;margin-top:10px;font-size:12px;color:#9aa1ab;background:#1f2329;border-radius:999px;padding:2px 10px}
+  /* 表格清單：每列仍是 a.card，新增報表照舊加一行即可 */
+  main{max-width:1080px}
+  .grid{display:block;border:1px solid #23272e;border-radius:12px;overflow:hidden;background:#15181d}
+  .row{display:grid;grid-template-columns:44px minmax(0,1fr);background:#15181d;border-top:1px solid #23272e}
+  .row:first-child{border-top:0}
+  .grid a.card{display:grid;grid-template-columns:210px minmax(0,1fr) 112px;gap:16px;align-items:center;background:none;border:0;border-radius:0;padding:12px 16px 12px 4px}
+  .row:hover{background:#1a1e24}
+  .grid a.card:focus-visible{outline:2px solid #e5484d;outline-offset:-2px}
+  .grid .t{display:block;font-size:16px;margin:0}
+  .grid .t::after{content:none}
+  .grid a.card:hover .t{color:#ff8a8d}
+  .grid .when{margin:0;justify-self:end;white-space:nowrap}
+  .h{border:0;background:none;color:#7b838e;font-size:20px;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:0;min-height:44px}
+  .h:hover{color:#e6e8eb}
+  .h:focus-visible{outline:2px solid #e5484d;outline-offset:-2px;color:#e6e8eb}
+  .row.drag{position:relative;z-index:2;background:#262b33;box-shadow:0 6px 20px #000a}
+  body.dragging,body.dragging *{cursor:grabbing!important}
+  .bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:-20px 0 0;font-size:14px;color:#9aa1ab}
+  .bar button{font:inherit;color:#e6e8eb;background:#15181d;border:1px solid #2f343c;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+  .bar button:hover{border-color:#e5484d}
+  .bar button:focus-visible{outline:2px solid #e5484d;outline-offset:2px}
+  .bar [hidden]{display:none}
+  @media(max-width:700px){
+    .grid a.card{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 12px 12px 2px}
+    .grid .when{grid-row:1;grid-column:2}
+    .grid .d{grid-column:1/-1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  }
 </style>
 </head>
 <body>
@@ -39,6 +66,8 @@
   <a class="back" href="../">← 回主頁</a>
   <h1>股票</h1>
   <p class="sub">點選報表以另開分頁開啟。每日報表於交易日自動更新；主題頁不定期更新。</p>
+
+  <div class="bar"><span>按住 ⠿ 上下拖曳，可調整順序</span><button id="reset" type="button" hidden>恢復預設順序</button><span id="say" role="status"></span></div>
 
   <h2>每日更新</h2>
   <div class="grid">
@@ -79,5 +108,52 @@
   <footer>資料來源：臺灣證券交易所、證券櫃檯買賣中心、公開資訊觀測站等。以上為資訊整理，非投資建議。</footer>
 
 </main>
+<script>
+// 拖曳 ⠿ 調整順序；順序只存在這個瀏覽器。新增的報表會排在該區最上面。
+{
+const KEY='stock-order-v1',grids=[...document.querySelectorAll('.grid')],reset=document.getElementById('reset'),say=document.getElementById('say');
+const id=r=>r.querySelector('a.card').getAttribute('href'),rows=g=>[...g.querySelectorAll('.row')];
+for(const c of document.querySelectorAll('.grid a.card')){
+  const r=document.createElement('div'),h=document.createElement('button'),n=c.querySelector('.t').textContent;
+  r.className='row';h.className='h';h.type='button';h.textContent='⠿';h.title='拖曳調整順序';h.setAttribute('aria-label',`移動「${n}」，可用上下方向鍵`);
+  c.draggable=false;c.before(r);r.append(h,c);
+}
+const base=grids.map(g=>rows(g).map(id));
+const apply=o=>grids.forEach((g,i)=>{const w=Array.isArray(o[i])?o[i]:[];
+  rows(g).map((r,k)=>[r,w.indexOf(id(r)),k]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).forEach(x=>g.append(x[0]))});
+const now=()=>grids.map(g=>rows(g).map(id));
+const mark=()=>{reset.hidden=JSON.stringify(now())===JSON.stringify(base)};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(now()))}catch(e){}mark()};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(o))apply(o)}catch(e){}
+mark();
+reset.onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}apply(base);mark();say.textContent='已恢復預設順序'};
+let d=null;
+const place=()=>{
+  const {r,g}=d;r.style.transform='';
+  const mid=d.y-d.off+r.offsetHeight/2;
+  const next=rows(g).filter(x=>x!==r).find(x=>{const b=x.getBoundingClientRect();return mid<b.top+b.height/2});
+  const to=next||null,all=rows(g),down=to===null||all.indexOf(to)>all.indexOf(r);
+  // 只搬其他列，不搬手上這列，觸控才不會中斷
+  while(r.nextElementSibling!==to)down?r.before(r.nextElementSibling):r.after(r.previousElementSibling);
+  r.style.transform=`translateY(${d.y-d.off-r.getBoundingClientRect().top}px)`;
+};
+const tick=()=>{if(!d)return;const v=d.y<70?-10:d.y>innerHeight-70?10:0;if(v){scrollBy(0,v);place()}requestAnimationFrame(tick)};
+const move=e=>{if(!d||e.pointerId!==d.p)return;d.y=e.clientY;place()};
+const end=e=>{if(!d||e.pointerId!==d.p)return;const r=d.r;d=null;r.style.transform='';r.classList.remove('drag');document.body.classList.remove('dragging');save()};
+for(const g of grids)g.addEventListener('pointerdown',e=>{
+  const h=e.target.closest('.h');if(!h||e.button||d)return;
+  const r=h.parentElement;e.preventDefault();h.focus({preventScroll:true});
+  d={r,g,p:e.pointerId,y:e.clientY,off:e.clientY-r.getBoundingClientRect().top};
+  r.classList.add('drag');document.body.classList.add('dragging');requestAnimationFrame(tick);
+});
+addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end);
+document.addEventListener('keydown',e=>{
+  const h=e.target.closest?.('.h');if(!h||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;
+  e.preventDefault();const r=h.parentElement,g=r.parentElement,up=e.key==='ArrowUp',o=up?r.previousElementSibling:r.nextElementSibling;
+  if(!o)return;up?o.before(r):o.after(r);h.focus();save();
+  say.textContent=`${r.querySelector('.t').textContent}：第 ${rows(g).indexOf(r)+1} 列`;
+});
+}
+</script>
 </body>
 </html>
