@@ -102,7 +102,7 @@ td.gn{min-width:8em}td.desc{color:#cfd3d9;min-width:15em}td.ev{min-width:15em;co
 </div></section>
 <section id="etf"><div class="wrap">
 <h2>高「含積量」ETF</h2>
-<p class="hint">台積電占基金的比重。每日變動，買進前請看投信最新公布的持股。</p>
+<p class="hint">代號連到玩股網技術分析，名稱連到投信官網的基金頁面。台積電占比每日變動，買進前請看投信最新公布的持股。</p>
 <div class="tbl"><table><thead><tr><th>代號</th><th>ETF</th><th class="n">台積電占比</th><th>統計時間</th></tr></thead><tbody id="eb"></tbody></table></div>
 </div></section>
 <style>
@@ -251,7 +251,7 @@ const F=[["ASML","艾司摩爾 ASML","Nasdaq","EUV、DUV 曝光機","卓越技�
 ["5016.T","JX 金屬","東證","濺鍍靶材","卓越量產支援"],
 ["4004.T","力森諾科 Resonac","東證","封裝材料","卓越量產支援"],
 ["6383.T","大福 Daifuku","東證","晶圓廠自動搬運","卓越工廠自動化表現"]];
-const E=[["0052","富邦科技","63.2%","10/8"],["006208","富邦台50","56.5%","10/8"],["0050","元大台灣50","56.5%","10/8"],["006203","元大MSCI台灣","54.0%","10/8"],["0057","富邦摩台","53.8%","10/8"],["00692","富邦公司治理","52.6%","10/8"],["00891","中信關鍵半導體","逾 40%","12 月報導"],["00892","富邦台灣半導體","約 25%～27%","12 月報導"]];
+const E=[["0052","富邦科技","63.2%","10/8","https://websys.fsit.com.tw/FubonETF/Fund/Profile.aspx?stkId=0052"],["006208","富邦台50","56.5%","10/8","https://websys.fsit.com.tw/FubonETF/Fund/Profile.aspx?stkId=006208"],["0050","元大台灣50","56.5%","10/8","https://www.yuantaetfs.com/product/detail/0050/Basic_information"],["006203","元大MSCI台灣","54.0%","10/8","https://www.yuantaetfs.com/product/detail/006203/Basic_information"],["0057","富邦摩台","53.8%","10/8","https://websys.fsit.com.tw/FubonETF/Fund/Profile.aspx?stkId=0057"],["00692","富邦公司治理","52.6%","10/8","https://websys.fsit.com.tw/FubonETF/Fund/Profile.aspx?stkId=00692"],["00891","中信關鍵半導體","逾 40%","12 月報導","https://www.ctbcinvestments.com/Etf/88182265/Info"],["00892","富邦台灣半導體","約 25%～27%","12 月報導","https://websys.fsit.com.tw/FubonETF/Fund/Profile.aspx?stkId=00892"]];
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const MK=["上市","上櫃","興櫃"],EV=["本尊","2026得獎","2025得獎","轉投資","供應鏈","受惠推估"],CT=[...new Set(D.map(d=>d[3]))];
@@ -261,7 +261,7 @@ const pc=v=>`<td class="n ${v>0?"up":v<0?"dn":""}">${v>0?"+":""}${v.toLocaleStri
 $("bars").innerHTML=M.map((m,i)=>`<button type="button" class="${i<2?"top":""}" data-c="${esc(m[0])}" title="只看「${esc(m[0])}」的成員"><span>${esc(m[0])}<small>${m[3]} 檔</small></span><div><i style="width:${m[1]/mx*78}%"></i><b>+${m[1].toFixed(1)}%</b></div></button>`).join("");
 $("cs").innerHTML='<option value="">全部類別</option>'+CT.map(c=>`<option>${esc(c)}</option>`).join("");
 $("fb").innerHTML=F.map(f=>`<tr><td class="code"><a href="https://finance.yahoo.com/quote/${f[0]}" title="前往 Yahoo Finance 看 ${esc(f[1])} 股價" target="_blank" rel="noopener">${f[0]}</a></td><td class="co">${esc(f[1])}</td><td>${f[2]}</td><td class="desc">${esc(f[3])}</td><td class="ev">${esc(f[4])}</td></tr>`).join("");
-$("eb").innerHTML=E.map(f=>`<tr><td class="code"><a href="https://www.wantgoo.com/stock/etf/${f[0]}/technical-chart" title="前往玩股網看 ${f[1]} 技術分析" target="_blank" rel="noopener">${f[0]}</a></td><td>${f[1]}</td><td class="n">${f[2]}</td><td>${f[3]}</td></tr>`).join("");
+$("eb").innerHTML=E.map(f=>`<tr><td class="code"><a href="https://www.wantgoo.com/stock/etf/${f[0]}/technical-chart" title="前往玩股網看 ${f[1]} 技術分析" target="_blank" rel="noopener">${f[0]}</a></td><td class="co"><a href="${f[4]}" title="前往投信官網看 ${f[1]} 基金頁面" target="_blank" rel="noopener">${f[1]}</a></td><td class="n">${f[2]}</td><td>${f[3]}</td></tr>`).join("");
 const chips=(id,a,cur,set)=>{$(id).innerHTML=["全部",...a].map(x=>`<button type="button" aria-pressed="${x===cur}">${x}</button>`).join("");$(id).onclick=e=>{const b=e.target.closest("button");if(b){set(b.textContent);draw()}}};
 function draw(){
  chips("mk",MK,mk,x=>mk=x);chips("ev",EV,ev,x=>ev=x);$("cs").value=ct;$("ld").setAttribute("aria-pressed",ld);
