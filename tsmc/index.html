@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台積電概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台積電概念股（台積電供應鏈、2 奈米與 CoWoS 受惠股）：轉投資、矽晶圓、化學材料、設備、廠務、測試、封測載板等台股上市、上櫃、興櫃，加上海外供應商與高含積量 ETF。每檔標出與台積電關係的依據（得獎、轉投資、供應鏈、受惠推估）與營收年增，可篩選、搜尋、排序。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffc23d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+section{padding:28px 0}h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px;max-width:80ch}
+button,select,input{font:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:9px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>台積電概念股</h1>
+<p class="sub">「台積電概念股」裡，有的是台積電公開表揚的供應商，有的只是市場聯想。這頁把台股供應鏈分成九類，並標出每檔與台積電關係的依據，附上最新營收年增。</p>
+<div class="kpis">
+<div class="kpi"><b>104</b><span>台股檔數（含台積電）</span></div>
+<div class="kpi"><b>51／42／11</b><span>上市／上櫃／興櫃</span></div>
+<div class="kpi"><b>11</b><span>檔 2026 年獲台積電供應商獎</span></div>
+<div class="kpi"><b>2,145 元</b><span>台積電 12/22 收盤，跌 2.28%</span></div>
+<div class="kpi"><b>+63.5%</b><span>台積電 11 月營收年增</span></div>
+</div>
+<nav class="tabs"><a href="#rank">各類營收成長</a><a href="#list">台股名單</a><a href="#abroad">海外供應商</a><a href="#etf">相關 ETF</a><a href="#notes">重點與備註</a></nav>
+</div></header>
+<style>
+.bars{display:grid;gap:6px}
+.bars button{display:grid;grid-template-columns:12.5em minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;color:var(--ink);text-align:left;padding:6px 4px;min-height:44px;cursor:pointer;border-radius:8px}
+.bars button:hover{background:#121418}.bars span{font-size:15px}.bars span small{color:var(--mute);margin-left:6px}
+.bars div{display:flex;align-items:center;gap:10px}.bars i{display:block;height:20px;border-radius:3px;background:#3d6b52;flex:none}
+.bars .top i{background:var(--acc)}.bars b{font:700 16px "Space Grotesk",sans-serif;white-space:nowrap}
+@media(max-width:600px){.bars button{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section id="rank"><div class="wrap">
+<h2>先進封裝設備與測試，今年營收成長最快</h2>
+<p class="hint">各類成員 2026 年 1～11 月累計營收年增率的中位數。點一類，下方名單就只列它的成員。</p>
+<div class="bars" id="bars"></div>
+</div></section>
+<style>
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button,.lead{font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.e-本尊,.e-2026得獎{color:#000;background:var(--acc);border-color:var(--acc);font-weight:700}.e-2025得獎{color:var(--acc);border-color:#2c5a40}
+.e-轉投資{color:#c9b8ff;border-color:#43386b}.e-供應鏈{color:#8fd3ff;border-color:#2b4c63}.e-受惠推估{color:var(--mute);border-style:dashed}
+td.n,th.n{text-align:right;white-space:nowrap}td.n{font-family:"Space Grotesk",sans-serif}.up{color:#ff8a80}.dn{color:#6fdc9a}
+</style>
+<style>
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ctl select,.ctl input{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;font-size:16px}
+.ctl input{flex:1 1 200px}.ctl select{flex:0 1 260px}
+.lead{border-color:var(--warn);color:var(--warn);min-height:44px}.lead[aria-pressed=true]{background:var(--warn);color:#000;font-weight:700}
+.clr{background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;min-height:44px;font-size:14px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.co,td.code{white-space:nowrap}td.co a{text-decoration:none;font-weight:500}td a:hover{text-decoration:underline!important}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.r-持股,.r-龍頭{color:var(--acc);border-color:#2c5a40}.r-同董座{color:#c9b8ff;border-color:#43386b}.r-歸類{color:var(--mute);border-style:dashed}
+.ldb{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--warn);color:#000;font-size:12px;font-weight:700;line-height:1.6}
+td.gn{min-width:8em}td.desc{color:#cfd3d9;min-width:15em}td.ev{min-width:15em;color:#cfd3d9}.ev small,.desc small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+@media(max-width:700px){table{font-size:14px}th,td{padding:8px}.ctl select{flex:1 1 100%}}
+</style>
+<section id="list"><div class="wrap">
+<h2>台股名單</h2>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網。年增為正用紅色、為負用綠色。興櫃收盤為當日均價。</p>
+<div class="ctl"><input id="q" type="search" placeholder="搜尋代號、公司、產品" aria-label="搜尋"><select id="cs" aria-label="選擇類別"></select><button class="lead" id="ld" type="button" aria-pressed="false">只看龍頭</button></div>
+<div class="chips" id="mk"></div><div class="chips" id="ev"></div>
+<p class="hint"><span id="cnt" aria-live="polite"></span> <button class="clr" id="clr" type="button">清除篩選</button></p>
+<div class="tbl"><table><thead><tr><th><button data-k="0">代號</button></th><th><button data-k="1">公司</button></th><th><button data-k="2">市場</button></th><th><button data-k="3">類別</button></th><th>產品</th><th><button data-k="4">與台積電的關係</button></th><th class="n"><button data-k="7">11 月年增</button></th><th class="n"><button data-k="8">累計年增</button></th><th class="n"><button data-k="9">12/22 收盤</button></th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+<section id="abroad"><div class="wrap">
+<h2>海外供應商</h2>
+<p class="hint">2026 年台積電優良供應商獎共 35 家，下列是其中在海外掛牌的公司，代號連到 Yahoo Finance。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>公司</th><th>掛牌</th><th>產品</th><th>2026 年獎項</th></tr></thead><tbody id="fb"></tbody></table></div>
+</div></section>
+<section id="etf"><div class="wrap">
+<h2>高「含積量」ETF</h2>
+<p class="hint">台積電占基金的比重。每日變動，買進前請看投信最新公布的持股。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>ETF</th><th class="n">台積電占比</th><th>統計時間</th></tr></thead><tbody id="eb"></tbody></table></div>
+</div></section>
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>重點與備註</h2>
+<div class="notes">
+<div class="note"><h3>下一個觀察點</h3><p>台積電預計 2027 年 1 月 8 日公布 12 月營收，1 月中旬開第四季法說。市場最關注 2027 年資本支出：公司 2026 年指引是 600～640 億美元，法人對 2027 年多估 800 億美元以上，小摩估 2027～2028 年為 900～1,090 億美元。</p></div>
+<div class="note"><h3>先進製程進度</h3><p>第三季 2 奈米占晶圓營收 8%，3 奈米占 33%。公司預估 2027 年 2 奈米家族產能較今年倍增，並在台南新增一座 3 奈米廠。</p></div>
+<div class="note"><h3>先進封裝看法分歧</h3><p>CoWoS 月產能 2027 年底，有法人估 22 萬片，小摩則估約 19.5 萬片，並在 12 月下修需求預測，理由包括輝達產品轉換期與 AWS 專案放緩。CoPoS 面板級封裝要到 2029 年上半年才量產，現在多半還是題材。</p></div>
+<div class="note"><h3>近期風險</h3><p>12/22 台股跌 853 點，美國眾議院通過 AI 晶片出口管制法案，台積電與載板股走弱。另外，第三季毛利率 66.4%，較上季少 1.3 個百分點，主因是 2 奈米初期量產。</p></div>
+<div class="note"><h3>依據怎麼看</h3><p>「2026／2025得獎」是台積電公開表揚的供應商。「轉投資」是台積電列在持股逾 10% 大股東名單。「供應鏈」是媒體或法人有較具體的供應、驗證或協力說法，多數未經台積電證實。「受惠推估」是市場聯想或依本業推估，關係最弱。</p></div>
+<div class="note"><h3>名單沒收的公司</h3><p>麗明營造、彰京開發、臺灣納美仕等得獎者未掛牌。台灣紙業也得獎，但交易所 12/22 的公司名單查不到，沒有列入。2025 年得獎名單只標出查得到報導的公司，可能不完整。</p></div>
+<div class="note"><h3>使用提醒</h3><p>本頁為概念整理，非投資建議。興櫃股成交量小、沒有漲跌幅限制，單月營收年增也容易受基期影響；進出前請查最新公告。</p></div>
+</div></div></section>
+<footer><div class="wrap">整理日期：2026-12-23。股價為 12/22 收盤，營收為 2026 年 11 月。資料來源：證交所與櫃買中心 OpenAPI（公司基本資料、月營收、收盤行情、持股逾 10% 大股東）、<a href="https://money.udn.com/money/story/124512/9807393" target="_blank" rel="noopener">經濟日報供應鏈整理</a>、<a href="https://www.managertoday.com.tw/articles/view/73353" target="_blank" rel="noopener">經理人（35 家得獎名單）</a>、<a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=0c93a4b2-b324-46f0-bf16-06b993fa618b" target="_blank" rel="noopener">MoneyDJ</a>、<a href="https://udn.com/news/story/6850/9459845" target="_blank" rel="noopener">萬寶週刊（轉投資持股）</a>、<a href="https://newtalk.tw/news/view/2026-10-15/1065737" target="_blank" rel="noopener">Newtalk（法說）</a>、<a href="https://www.worldjournal.com/wj/story/121208/9955146" target="_blank" rel="noopener">世界新聞網（小摩報告）</a>、<a href="https://money.udn.com/money/story/5618/9812706" target="_blank" rel="noopener">經濟日報（ETF 含積量）</a>、工商時報、中時、Yahoo 股市。</div></footer>
+<script>
+// 代號,公司,市場,類別,依據,產品,與台積電的關係,11月年增%,累計年增%,收盤,官網,龍頭
+const D=[["2330","台積電","上市","本尊與轉投資","本尊","晶圓代工、CoWoS／SoIC 先進封裝","全球晶圓代工龍頭；第三季 2 奈米占晶圓營收 8%，2026 年資本支出 600～640 億美元",63.5,45.3,2145.0,"https://www.tsmc.com",1],
+["3443","創意","上市","本尊與轉投資","轉投資","ASIC 設計服務","台積電為持股逾 10% 大股東，4 月報導持股約 34.8%",118.5,108.0,6700.0,"http://www.guc-asic.com",1],
+["6789","采鈺","上市","本尊與轉投資","轉投資","影像感測彩色濾光、微光學","台積電為持股逾 10% 大股東，4 月報導持股約 67.1%",10.0,13.4,308.0,"http://www.viseratech.com",0],
+["3374","精材","上櫃","本尊與轉投資","轉投資","晶圓級封裝、12 吋晶圓測試","台積電為持股逾 10% 大股東，4 月報導持股約 41%；承接台積電轉出的晶圓測試",31.1,32.2,263.5,"http://www.xintec.com.tw",0],
+["5347","世界先進","上櫃","本尊與轉投資","轉投資","8 吋晶圓代工、矽中介層","台積電 5 月賣出約 8.1%，持股降到約 19%，仍是最大股東；續委託生產矽中介層",41.2,20.2,118.0,"http://www.vis.com.tw",0],
+["3529","力旺","上櫃","IP 與設計服務","受惠推估","嵌入式非揮發記憶體、安全 IP","先進製程矽智財，看盤網站列入台積電先進製程供應鏈",9.7,19.6,4025.0,"https://www.ememory.com.tw",1],
+["6643","M31","上櫃","IP 與設計服務","受惠推估","高速介面、基礎元件 IP","先進製程矽智財，隨晶圓代工新製程授權",-15.3,5.9,346.0,"https://www.m31tech.com",0],
+["3661","世芯-KY","上市","IP 與設計服務","受惠推估","高階 ASIC 設計服務","客戶晶片在先進製程投片，屬台積電下游客戶端",520.9,97.8,4665.0,"http://www.alchip.com",0],
+["6488","環球晶","上櫃","矽晶圓與再生晶圓","受惠推估","12 吋矽晶圓","先進製程投片增加帶動矽晶圓需求",6.9,-2.2,550.0,"http://www.sas-globalwafers.com",1],
+["3532","台勝科","上市","矽晶圓與再生晶圓","受惠推估","12 吋矽晶圓（與 SUMCO 合資）","投片量提高受惠；日方股東 SUMCO 獲 2026 年台積電獎",32.0,22.2,194.0,"http://www.fstech.com.tw",0],
+["5483","中美晶","上櫃","矽晶圓與再生晶圓","受惠推估","矽晶圓控股、太陽能","環球晶母公司，間接受惠",13.1,6.1,147.5,"http://www.saswafer.com",0],
+["6182","合晶","上櫃","矽晶圓與再生晶圓","受惠推估","重摻矽晶圓","依本業推估，未查到直接供貨台積電的報導",29.3,14.3,60.7,"http://www.waferworks.com",0],
+["8028","昇陽半導體","上市","矽晶圓與再生晶圓","供應鏈","再生晶圓、承載晶圓、晶圓薄化","2 奈米與 A16 擴產帶動再生晶圓需求",32.4,30.4,139.0,"http://www.psi.com.tw",1],
+["1560","中砂","上市","矽晶圓與再生晶圓","供應鏈","鑽石碟、再生晶圓","先進製程主要協力廠；報導稱 2 奈米鑽石碟市占逾八成",30.7,26.2,605.0,"http://www.kinik.com.tw",1],
+["4749","新應材","上櫃","化學品與材料","供應鏈","黃光周邊材料：洗邊劑、表面改質劑","法人列為 2 奈米材料供應鏈",48.1,22.9,625.0,"http://www.aemc.com.tw",1],
+["1773","勝一","上市","化學品與材料","2026得獎","電子級異丙醇等溶劑","2026 年獲台積電「卓越綠色製造」獎",30.8,27.3,137.5,"http://www.shinychem.com.tw/",1],
+["4755","三福化","上市","化學品與材料","供應鏈","光阻剝離劑、電子化學品","擴充 CoWoS 用剝離劑產能",10.5,4.2,113.0,"http://www.sfchem.com.tw",0],
+["1727","中華化","上市","化學品與材料","供應鏈","電子級硫酸","新產線進入客戶驗證",18.5,30.7,60.1,"http://www.chciw.com.tw",0],
+["1711","永光","上市","化學品與材料","供應鏈","光阻、電子化學品","產業資訊指已進入供應鏈",28.6,15.4,31.5,"https://www.ecic.com/",0],
+["1717","長興","上市","化學品與材料","受惠推估","封裝膠材、乾膜","媒體列入 2 奈米特化材料受惠股",25.6,16.2,48.25,"https://www.eternal-group.com/Home",0],
+["4772","台特化","上櫃","化學品與材料","供應鏈","矽乙烷等特殊氣體","2 奈米 GAA 製程薄膜沉積用氣體",20.7,106.2,178.5,"https://www.tscs.com.tw",1],
+["4768","晶呈科技","上櫃","化學品與材料","受惠推估","半導體特殊氣體","特殊氣體用於先進製程的比重提高",-14.6,59.0,214.5,"http://www.ingenteccorp.com",0],
+["4770","上品","上市","化學品與材料","受惠推估","氟素樹脂設備、化學品儲槽","媒體列入 2 奈米特化供應受惠股",107.1,19.6,248.0,"https://www.alliedsupreme.com",0],
+["5234","達興材料","上市","化學品與材料","受惠推估","光阻、先進封裝材料、蝕刻液","研究文章列為先進製程蝕刻液供應商",25.1,13.5,215.0,"https://www.daxinmat.com/",0],
+["1785","光洋科","上櫃","化學品與材料","供應鏈","濺鍍靶材、貴金屬材料","台積電官網曾介紹為國內首家前段高階靶材供應商",28.5,57.3,80.9,"http://www.solartech.com.tw/tw/index.html",1],
+["7918","創鉅材料","興櫃","化學品與材料","供應鏈","濺鍍靶材、薄膜材料","光洋科子公司，2025 年 10 月承接母公司半導體業務，累計年增受基期影響",340.9,2079.9,491.02,"https://www.xalloy.com.tw/",0],
+["7887","宇川精材","興櫃","化學品與材料","受惠推估","有機金屬前驅物（ALD）","法人點名切入 2 奈米前驅物領域",35.8,66.6,84.03,"https://www.ppmiglobal.com/",0],
+["7959","富宸材料","興櫃","化學品與材料","受惠推估","ALD 前驅物、低溫蝕刻氣體","2026 年 11 月登錄興櫃，鎖定 2 奈米以下製程；單月年增受低基期影響",5116.5,-10.5,66.22,"https://www.full-chain.com/tw/home.html",0],
+["7768","頌勝科技","上市","化學品與材料","供應鏈","化學機械研磨（CMP）墊","列為 2 奈米耗材供應鏈",24.3,15.4,216.5,"https://www.pvichem.com.tw/",0],
+["7669","碩正科技","興櫃","化學品與材料","供應鏈","晶圓研磨膠帶、封裝離型膜","報導指已供應台積電與矽品",252.0,110.7,395.65,"https://sites.google.com/view/suregiant",0],
+["7610","聯友金屬-創","上市","化學品與材料","受惠推估","鎢、鈷回收精煉","個人專欄提到與台積電供應鏈合作，未見公司具名",229.7,532.2,769.0,"http://www.lianyoucorp.com",0],
+["5434","崇越","上市","化學品與材料","供應鏈","半導體材料代理、廠務","代理光阻、矽晶圓等材料",50.1,30.7,418.0,"http://www.topco-global.com",1],
+["3010","華立","上市","化學品與材料","受惠推估","半導體材料代理","依本業推估，未查到單獨具名報導",12.2,21.6,112.0,"http://www.wahlee.com",0],
+["3680","家登","上櫃","前段設備與零組件","供應鏈","EUV 光罩盒、晶圓載具","EUV 與先進製程載具主要廠商",35.8,34.4,378.5,"http://www.gudeng.com",1],
+["6953","家碩","上櫃","前段設備與零組件","受惠推估","光罩清洗、檢查、儲存設備","家登集團，隨 EUV 光罩需求受惠",50.5,28.4,181.5,"https://www.gdauto.com.tw",0],
+["6937","天虹","上市","前段設備與零組件","供應鏈","PVD、ALD 薄膜設備","列入台積電製程設備概念股",102.0,48.8,173.0,"http://www.skytech.com.tw",0],
+["3413","京鼎","上市","前段設備與零組件","受惠推估","半導體設備模組代工","應用材料供應鏈，間接受惠台積電擴產",44.5,21.9,246.0,"http://www.foxsemicon.com.tw/",1],
+["3551","世禾","上櫃","前段設備與零組件","受惠推估","設備零組件清洗","稼動率提升帶動清洗需求",14.8,18.7,160.0,"http://www.sht.com.tw",0],
+["6532","瑞耘","上櫃","前段設備與零組件","受惠推估","設備零件與耗材","依本業推估，未查到單獨具名報導",35.1,26.1,78.1,"http://www.calitech.com.tw",0],
+["8091","翔名","上櫃","前段設備與零組件","受惠推估","離子植入等設備零件","依本業推估，未查到單獨具名報導",42.6,50.9,155.5,"http://www.feedback.com.tw",0],
+["3178","公準","上櫃","前段設備與零組件","受惠推估","半導體、航太精密零件","依本業推估，未查到單獨具名報導",58.3,14.9,62.8,"http://www.gongin.com.tw",0],
+["6829","千附精密","上櫃","前段設備與零組件","受惠推估","半導體設備真空零件","依本業推估，未查到單獨具名報導",38.0,43.2,188.0,"https://www.cfprec.com.tw/",0],
+["6208","日揚","上櫃","前段設備與零組件","受惠推估","真空設備與維修","舊報導列入台積電設廠受惠股",1.3,3.5,66.1,"http://www.htcvacuum.com/",0],
+["7822","倍利科","上市","前段設備與零組件","2026得獎","AI 影像檢測、量測設備","2026 年獲台積電「卓越量產支援」獎，也列 CoPoS 供應鏈",23.5,63.1,435.0,"https://www.v5.com.tw/",0],
+["2464","盟立","上市","前段設備與零組件","供應鏈","自動化搬運系統","已切入 CoWoS，並出貨 CoPoS 設備",109.9,48.9,191.0,"http://www.mirle.com.tw",0],
+["6438","迅得","上市","前段設備與零組件","供應鏈","晶圓廠自動搬運（AMHS）","國內較早切入晶圓廠搬運，與家登合作光罩儲存",14.7,15.0,130.0,"http://www.saa-symtek.com",0],
+["4576","大銀微系統","上市","前段設備與零組件","受惠推估","精密定位平台","CoPoS 相關產品驗證中",84.0,61.7,317.5,"http://www.hiwinmikro.tw",0],
+["3131","弘塑","上櫃","先進封裝設備","供應鏈","濕製程設備與化學品","CoWoS 濕製程主力",48.3,29.6,1180.0,"https://www.gptc.com.tw/",1],
+["3583","辛耘","上市","先進封裝設備","供應鏈","濕製程設備、再生晶圓","先進製程與封裝擴產都受惠，也在 CoPoS 名單",13.2,9.5,371.5,"http://www.scientech.com.tw/zh-hant",0],
+["6187","萬潤","上櫃","先進封裝設備","2026得獎","點膠、檢測、封裝自動化","2025、2026 連兩年獲台積電「卓越量產支援」獎",234.7,78.5,681.0,"http://www.allring-tech.com.tw",1],
+["3653","健策","上市","先進封裝設備","2026得獎","均熱片、散熱與精密零件","2025、2026 連兩年獲台積電「卓越量產支援」獎",103.9,55.5,4945.0,"https://www.jentech.com.tw/zh",1],
+["2467","志聖","上市","先進封裝設備","2025得獎","烘烤、壓膜設備","2025 年獲台積電「卓越量產支援」獎，2026 年未入列",97.1,85.2,268.0,"http://www.csun.com.tw",0],
+["6640","均華","上櫃","先進封裝設備","供應鏈","晶粒挑揀、黏晶設備","市場資訊指已進入 CoWoS、SoIC 供應鏈",153.0,85.6,657.0,"https://www.gmmcorp.com.tw/",0],
+["5443","均豪","上櫃","先進封裝設備","受惠推估","研磨、檢測設備","與志聖、均華同屬 G2C+ 聯盟",83.4,38.2,75.5,"https://www.gpmcorp.com.tw/index.php",0],
+["7734","印能科技","上櫃","先進封裝設備","供應鏈","除泡、翹曲抑制設備","受惠 CoWoS、SoIC 擴產，也在 CoPoS 名單",257.8,85.0,1665.0,"http://www.ableprint.com.tw",1],
+["7751","竑騰","上櫃","先進封裝設備","受惠推估","點膠、散熱片貼合設備","媒體列為台積電擴產受惠設備股",84.3,63.7,796.0,"https://www.hta.com.tw/",0],
+["3455","由田","上櫃","先進封裝設備","受惠推估","自動光學檢測（AOI）","封裝良率與檢測需求帶動",60.1,-8.2,136.0,"http://www.utechzone.com.tw",0],
+["3563","牧德","上市","先進封裝設備","受惠推估","自動光學檢測（AOI）","封裝良率與檢測需求帶動",77.5,28.7,597.0,"http://www.machvision.com.tw",0],
+["3535","晶彩科","上市","先進封裝設備","供應鏈","面板級檢測設備","列 CoPoS 設備鏈；11 月營收大減，認列起伏大",-94.4,122.9,47.9,"http://www.favite.com",0],
+["3167","大量","上市","先進封裝設備","供應鏈","鑽孔、量測設備","列 CoPoS 設備鏈",191.0,149.5,525.0,"https://www.taliang.com",0],
+["8027","鈦昇","上櫃","先進封裝設備","受惠推估","雷射設備、玻璃基板開孔","依本業推估，未查到單獨具名報導",17.2,46.9,110.0,"http://www.enr.com.tw",0],
+["6664","群翊","上櫃","先進封裝設備","受惠推估","烘烤、塗佈設備","市場列入 CoWoS 設備概念股",23.5,20.5,253.0,"http://www.gpline.com.tw/",0],
+["7853","政美應用","興櫃","先進封裝設備","受惠推估","2D／3D 檢測量測","產品用於 CoWoS、面板級封裝檢測",177.5,132.4,297.06,"https://www.cmi-tw.com",0],
+["3644","凌嘉科","興櫃","先進封裝設備","受惠推估","濺鍍、電漿蝕刻設備","法說前後跟漲的興櫃設備股",178.5,103.0,306.3,"https://www.lincotec.com",0],
+["2404","漢唐","上市","廠務與營造","2026得獎","無塵室、機電統包","2026 年獲「卓越全球化支援」獎，是該獎唯一台廠",30.0,57.9,932.0,"http://www.uisco.com.tw",1],
+["6196","帆宣","上市","廠務與營造","供應鏈","廠務系統整合、二次配","官方供應商，曾獲台積電建廠安全獎，在手訂單逾千億元",43.2,56.0,304.0,"https://www.micb2b.com",1],
+["6139","亞翔","上市","廠務與營造","供應鏈","無塵室、機電工程","受惠晶圓廠與封裝廠擴建",22.5,49.5,598.0,"http://www.lkeng.com.tw",0],
+["6691","洋基工程","上市","廠務與營造","供應鏈","無塵室、機電工程","法人列為主要廠務受惠廠",151.0,119.1,586.0,"http://www.yankey.com.tw/",0],
+["5536","聖暉*","上櫃","廠務與營造","供應鏈","無塵室、機電工程","受惠全球半導體擴廠",134.1,41.8,714.0,"http://www.acter.com.tw",0],
+["6944","兆聯實業","上市","廠務與營造","供應鏈","超純水、廢水回收","廠務供應鏈，訂單在歷史高檔",44.2,43.6,588.0,"http://www.megaunion-tw.com/",1],
+["6613","朋億*","上櫃","廠務與營造","供應鏈","化學品供應、水處理系統","聖暉集團，受惠晶圓廠擴建",170.7,84.6,224.5,"http://www.novatech.com.tw",0],
+["6826","和淞","興櫃","廠務與營造","2026得獎","氣體、化學品供應系統","2025、2026 連兩年獲台積電新廠建置獎",157.0,50.1,302.21,"http://www.jtpc.com.tw",0],
+["2535","達欣工","上市","廠務與營造","2026得獎","廠房營造","2026 年獲「卓越新廠建置」獎",50.2,29.5,92.1,"http://www.dacin.com.tw",0],
+["2546","根基","上市","廠務與營造","2026得獎","廠房營造（冠德集團）","2026 年獲「卓越新廠建置」獎",5.5,7.1,90.1,"http://www.kedge.com.tw",0],
+["2013","中鋼構","上市","廠務與營造","2025得獎","廠房鋼構","2025 年獲新廠建置獎，2026 年未入列",-1.6,-6.8,38.8,"http://www.cssc.com.tw",0],
+["7934","鋒霈環境科技","興櫃","廠務與營造","2026得獎","環境工程、廢棄物資源化","2026 年獲「卓越綠色製造」獎",109.2,70.3,443.42,"https://www.retech.com.tw/",0],
+["6667","信紘科","上櫃","廠務與營造","供應鏈","機能水、化學供應、廢液處理","報導指供應台積電先進封裝製程需求",100.1,42.4,251.5,"http://www.trusval.com.tw",0],
+["3402","漢科","上櫃","廠務與營造","受惠推估","氣體、化學品管路工程","依本業推估，未查到單獨具名報導",51.3,28.1,110.5,"http://www.wholetech.com.tw",0],
+["6977","聯純","興櫃","廠務與營造","受惠推估","純水、水資源系統","法說前後跟漲的興櫃廠務股",113.4,14.0,155.95,"http://www.upt.com.tw/",0],
+["6750","泰創工程","興櫃","廠務與營造","受惠推估","統包工程","法說前後跟漲的興櫃廠務股",49.3,-5.8,50.3,"http://www.tech-top-eng.com",0],
+["7909","鈺祥","興櫃","廠務與營造","供應鏈","微污染防治濾網（AMC）","2026 年 3 月登錄興櫃，市場視為 2 奈米良率相關耗材",98.6,82.1,340.51,"https://www.yesiang.com/",0],
+["6823","濾能","上櫃","廠務與營造","受惠推估","微污染防治濾網（AMC）","與鈺祥同題材，但今年營收衰退",-35.6,-5.3,41.75,"https://www.greenfiltec.com/",0],
+["7769","鴻勁","上市","測試與分析","受惠推估","測試分選機、溫控","AI 晶片與封裝測試擴產帶動",73.2,90.0,2635.0,"https://www.honprec.com/",1],
+["2360","致茂","上市","測試與分析","供應鏈","系統級測試、量測設備","列為 CoPoS 首波設備鏈之一",108.6,122.6,952.0,"http://www.chromaate.com",1],
+["6515","穎崴","上市","測試與分析","受惠推估","測試座、探針卡","AI／HPC 晶片測試需求帶動",87.9,92.5,2955.0,"https://www.winwayglobal.com/",1],
+["6223","旺矽","上櫃","測試與分析","受惠推估","探針卡、測試設備","AI 晶片與 CPO 測試需求帶動",79.6,63.7,3295.0,"http://www.mpi.com.tw",1],
+["6510","中華精測","上櫃","測試與分析","受惠推估","探針卡、測試載板","先進製程與 AI ASIC 需求帶動",101.0,45.1,1905.0,"https://www.chpt.com",0],
+["6683","雍智科技","上櫃","測試與分析","受惠推估","測試載板、探針卡","依本業推估，未查到單獨具名報導",39.9,31.3,724.0,"https://www.ksmt.com.tw",0],
+["7856","漢測","上櫃","測試與分析","受惠推估","探針卡、測試設備服務","媒體列為台積電擴產受惠股，9 月由興櫃轉上櫃",137.2,120.0,1545.0,"https://www.hermes-testing.com.tw/",0],
+["7828","創新服務","上櫃","測試與分析","受惠推估","探針卡植針設備","媒體列為台積電擴產受惠股，4 月由興櫃轉上櫃",162.2,193.2,1230.0,"https://www.inno-stars.com/",0],
+["3587","閎康","上櫃","測試與分析","受惠推估","材料分析、故障分析","先進製程與矽光子檢測需求",23.4,17.6,167.5,"http://www.ma-tek.com",1],
+["6830","汎銓","上市","測試與分析","受惠推估","材料分析","先進封裝與矽光子檢測需求",33.1,27.4,323.5,"http://www.msscorps.com",0],
+["3289","宜特","上櫃","測試與分析","受惠推估","可靠度驗證、故障分析","依本業推估，未查到單獨具名報導",7.5,-4.9,105.0,"http://www.istgroup.com",0],
+["3711","日月光投控","上市","封測與載板","2026得獎","封裝測試","旗下矽品 2026 年獲「卓越先進封測量產支援」獎，承接 CoWoS 外溢",61.6,35.1,530.0,"http://www.aseglobal.com",1],
+["2449","京元電子","上市","封測與載板","供應鏈","AI 晶片成品測試","擴建測試產能，承接 AI 晶片測試",35.8,33.8,170.0,"http://www.kyec.com.tw",1],
+["6239","力成","上市","封測與載板","受惠推估","面板級封裝、記憶體封測","視為 CoWoS 外溢潛在受惠者",28.8,29.7,196.0,"https://www.pti.com.tw/",0],
+["6257","矽格","上市","封測與載板","受惠推估","晶圓測試、成品測試","測試委外趨勢帶動",24.0,21.5,137.5,"http://www.sigurd.com.tw",0],
+["3264","欣銓","上櫃","封測與載板","受惠推估","晶圓測試","依本業推估，未查到單獨具名報導",55.9,38.6,148.0,"http://www.ardentec.com",0],
+["6147","頎邦","上櫃","封測與載板","受惠推估","凸塊、晶圓測試","市場列入 CoWoS 封測概念股",39.7,26.5,138.0,"http://www.chipbond.com.tw",0],
+["2329","華泰","上市","封測與載板","受惠推估","記憶體封裝","屬外溢延伸，關係較淡",-10.9,3.1,28.75,"http://www.ose.com.tw",0],
+["3037","欣興","上市","封測與載板","受惠推估","ABF 載板","AI 晶片封裝用載板需求帶動",71.1,43.8,586.0,"http://www.unimicron.com",1],
+["8046","南電","上市","封測與載板","受惠推估","ABF 載板","AI 晶片封裝用載板需求帶動",89.2,49.3,494.0,"https://www.nanyapcb.com.tw/nypcb/Chinese/index",0],
+["3189","景碩","上市","封測與載板","受惠推估","ABF 載板","小摩報告稱台積電正與其評估類 EMIB-T 封裝方案",55.4,37.3,393.5,"http://www.kinsus.com.tw",0],
+["4938","和碩","上市","封測與載板","2026得獎","伺服器、電子代工","2026 年獲「卓越資訊服務」獎，屬 IT 服務而非晶片製程",31.7,20.9,84.3,"http://www.pegatroncorp.com",0]];
+// 類別,累計年增中位數,11月年增中位數,檔數
+const M=[["先進封裝設備", 63.7, 84.3, 17], ["測試與分析", 63.7, 79.6, 11], ["廠務與營造", 43.0, 50.8, 18], ["封測與載板", 33.8, 39.7, 11], ["本尊與轉投資", 32.2, 41.2, 5], ["前段設備與零組件", 31.4, 40.3, 14], ["化學品與材料", 27.3, 28.6, 19], ["IP 與設計服務", 19.6, 9.7, 3], ["矽晶圓與再生晶圓", 18.2, 30.0, 6]];
+// 代號,公司,掛牌,產品,獎項
+const F=[["ASML","艾司摩爾 ASML","Nasdaq","EUV、DUV 曝光機","卓越技術暨量產支援、卓越全球化支援"],
+["AMAT","應用材料 Applied Materials","Nasdaq","沉積、蝕刻等製程設備","卓越技術暨量產支援"],
+["LRCX","科林研發 Lam Research","Nasdaq","蝕刻、沉積設備","卓越技術暨量產支援、卓越全球化支援"],
+["KLAC","科磊 KLA","Nasdaq","檢測、量測設備","卓越技術暨量產支援、卓越綠色製造"],
+["ASM.AS","先藝 ASM International","阿姆斯特丹","原子層沉積、磊晶設備","卓越量產支援、卓越綠色製造"],
+["ABBN.SW","艾波比 ABB","瑞士","電力與自動化設備","卓越新廠安全建置"],
+["8035.T","東京威力科創","東證","塗佈顯影、蝕刻、沉積設備","卓越量產支援"],
+["4186.T","東京應化工業","東證","光阻","卓越技術暨量產支援、卓越全球化支援"],
+["4063.T","信越化學（信越半導體母公司）","東證","矽晶圓","卓越技術暨量產支援"],
+["3436.T","SUMCO","東證","矽晶圓","卓越量產支援"],
+["5384.T","福吉米 Fujimi","東證","CMP 研磨液","卓越技術暨量產支援"],
+["6857.T","愛德萬測試 Advantest","東證","測試機","卓越量產支援"],
+["6146.T","迪思科 Disco","東證","切割、研磨設備","卓越量產支援"],
+["6361.T","荏原製作所 Ebara","東證","CMP 設備、真空幫浦","卓越量產支援"],
+["7735.T","迪恩士 SCREEN","東證","晶圓清洗設備","卓越量產支援"],
+["6920.T","雷泰光電 Lasertec","東證","EUV 光罩檢測","卓越量產支援"],
+["5016.T","JX 金屬","東證","濺鍍靶材","卓越量產支援"],
+["4004.T","力森諾科 Resonac","東證","封裝材料","卓越量產支援"],
+["6383.T","大福 Daifuku","東證","晶圓廠自動搬運","卓越工廠自動化表現"]];
+const E=[["0052","富邦科技","63.2%","10/8"],["006208","富邦台50","56.5%","10/8"],["0050","元大台灣50","56.5%","10/8"],["006203","元大MSCI台灣","54.0%","10/8"],["0057","富邦摩台","53.8%","10/8"],["00692","富邦公司治理","52.6%","10/8"],["00891","中信關鍵半導體","逾 40%","12 月報導"],["00892","富邦台灣半導體","約 25%～27%","12 月報導"]];
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const MK=["上市","上櫃","興櫃"],EV=["本尊","2026得獎","2025得獎","轉投資","供應鏈","受惠推估"],CT=[...new Set(D.map(d=>d[3]))];
+let mk="全部",ev="全部",ct="",ld=false,sk=-1,dir=1;
+const mx=Math.max(...M.map(m=>m[1]));
+const pc=v=>`<td class="n ${v>0?"up":v<0?"dn":""}">${v>0?"+":""}${v.toLocaleString("en-US",{minimumFractionDigits:1})}%</td>`;
+$("bars").innerHTML=M.map((m,i)=>`<button type="button" class="${i<2?"top":""}" data-c="${esc(m[0])}"><span>${esc(m[0])}<small>${m[3]} 檔</small></span><div><i style="width:${m[1]/mx*78}%"></i><b>+${m[1].toFixed(1)}%</b></div></button>`).join("");
+$("cs").innerHTML='<option value="">全部類別</option>'+CT.map(c=>`<option>${esc(c)}</option>`).join("");
+$("fb").innerHTML=F.map(f=>`<tr><td class="code"><a href="https://finance.yahoo.com/quote/${f[0]}" target="_blank" rel="noopener">${f[0]}</a></td><td class="co">${esc(f[1])}</td><td>${f[2]}</td><td class="desc">${esc(f[3])}</td><td class="ev">${esc(f[4])}</td></tr>`).join("");
+$("eb").innerHTML=E.map(f=>`<tr><td class="code"><a href="https://www.wantgoo.com/stock/etf/${f[0]}/technical-chart" target="_blank" rel="noopener">${f[0]}</a></td><td>${f[1]}</td><td class="n">${f[2]}</td><td>${f[3]}</td></tr>`).join("");
+const chips=(id,a,cur,set)=>{$(id).innerHTML=["全部",...a].map(x=>`<button type="button" aria-pressed="${x===cur}">${x}</button>`).join("");$(id).onclick=e=>{const b=e.target.closest("button");if(b){set(b.textContent);draw()}}};
+function draw(){
+ chips("mk",MK,mk,x=>mk=x);chips("ev",EV,ev,x=>ev=x);$("cs").value=ct;$("ld").setAttribute("aria-pressed",ld);
+ const q=$("q").value.trim().toLowerCase();
+ let r=D.filter(d=>(mk==="全部"||d[2]===mk)&&(ev==="全部"||d[4]===ev)&&(!ct||d[3]===ct)&&(!ld||d[11])&&(!q||[0,1,3,5,6].some(i=>d[i].toLowerCase().includes(q))));
+ if(sk>=0){const v=d=>sk===2?MK.indexOf(d[2]):sk===3?CT.indexOf(d[3]):sk===4?EV.indexOf(d[4]):d[sk];r=[...r].sort((a,b)=>{const x=v(a),y=v(b);return(typeof x==="string"?x.localeCompare(y,"zh-Hant"):x-y)*dir})}
+ $("cnt").textContent=`${ct?ct+"：":""}顯示 ${r.length} 檔`;
+ $("tb").innerHTML=r.map(d=>`<tr><td class="code"><a href="https://www.wantgoo.com/stock/${d[0]}/technical-chart" title="前往玩股網技術分析" target="_blank" rel="noopener">${d[0]}</a>${d[11]?'<span class="ldb">龍頭</span>':""}</td><td class="co"><a href="${esc(d[10])}" title="前往官網" target="_blank" rel="noopener">${esc(d[1])}</a></td><td><span class="tag m-${d[2]}">${d[2]}</span></td><td class="gn">${esc(d[3])}</td><td class="desc">${esc(d[5])}</td><td class="ev"><span class="tag e-${d[4]}">${d[4]}</span> ${esc(d[6])}</td>${pc(d[7])}${pc(d[8])}<td class="n">${d[9].toLocaleString("en-US")}</td></tr>`).join("")||'<tr><td colspan="9">沒有符合的股票，換個條件或清除篩選。</td></tr>';
+}
+$("bars").onclick=e=>{const b=e.target.closest("button");if(b){ct=b.dataset.c;draw();$("list").scrollIntoView()}};
+$("cs").onchange=e=>{ct=e.target.value;draw()};$("q").oninput=draw;$("ld").onclick=()=>{ld=!ld;draw()};
+$("clr").onclick=()=>{mk=ev="全部";ct="";ld=false;sk=-1;$("q").value="";draw()};
+document.querySelectorAll("th button").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;dir=sk===k?-dir:k>=7?-1:1;sk=k;draw()});
+draw();
+}
+</script>
+</body>
+</html>
