@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稀土概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台股、美澳加、日韓與陸股的稀土概念股：稀土與永磁回收、無稀土馬達、礦商、冶煉分離、釹鐵硼磁鐵、南鳥島海底採泥，附相關 ETF。台股列出 11 月營收年增與 12/23 收盤價，並標出哪些其實不是稀土。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>稀土概念股</h1>
+<p class="sub">路透 12/23 報導，中國正研議擴大稀土出口限制，甚至全面禁止，反制美國國會剛通過的晶片管制法案，美、澳、韓稀土股隨即大漲。台股沒有採礦或分離稀土的公司，名單多半是回收、替代技術或題材，這頁把關聯的真假分開標示。整理日期 2026/12/24。</p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs"><a href="#tw">台股</a><a href="#us">美澳加</a><a href="#jk">日韓</a><a href="#cn">陸股</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
+</div></header>
+<style>
+section{padding:28px 0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips.theme button{font-weight:700;padding:9px 18px}.chips.theme button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.chips button:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;font-weight:700;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.code a:hover,td.co a:hover{text-decoration:underline}
+td.co a{text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
+.hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
+td.co,#twBody td:nth-child(4){white-space:nowrap}#jk td.co,#cn td.co,#us td.co{white-space:normal}td.n,th.n{text-align:right;white-space:nowrap}td.n{font-family:"Space Grotesk",sans-serif}.up{color:#ff8a80}.dn{color:#6fdc9a}
+td.desc{color:#cfd3d9;min-width:16em}
+.biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+@media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
+</style>
+
+<section id="tw"><div class="wrap">
+<h2>台股</h2>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網。營收年增是 2026 年 11 月，累計是 1～11 月；收盤價是 12/23，興櫃為當日均價或成交價。「磁鐵用戶」在管制收緊時是承擔風險的一方，不是受惠股。<span class="hot">★</span> = 族群指標股。點欄位標題可排序。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="twMk"></div><div class="chips" id="twChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="yoy">11 月年增</button></th><th class="n"><button data-k="cum">累計年增</button></th><th class="n"><button data-k="px">12/23 收盤</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
+</div></section>
+
+<section id="us"><div class="wrap">
+<h2>美股・澳洲・加拿大</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。多數公司還沒獲利，開發中的更沒有營收。標「盤中」的漲幅取自 12/23 當天報導，不是收盤數字。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="usChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
+</div></section>
+
+<section id="jk"><div class="wrap">
+<h2>日韓</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。日本看南鳥島海底稀土泥與磁石，多數公司的稀土占比很小；韓國 12/23 全面急漲。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="jkChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
+</div></section>
+
+<section id="cn"><div class="wrap">
+<h2>陸股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。上游賺的是漲價，磁材廠賺的是加工與出貨量，下游則怕原料漲。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="cnChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="cnBody"></tbody></table></div>
+</div></section>
+
+<section id="etf"><div class="wrap">
+<h2>相關 ETF</h2>
+<p class="hint">台股有一檔直接相關的 ETF。海外這幾檔名稱有稀土，實際上常混入鋰、鎢、鋁或下游公司，買之前先看持股。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>特色</th></tr></thead><tbody id="etfBody"></tbody></table></div>
+</div></section>
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>背景與備註</h2>
+<div class="notes">
+<div class="note"><h3>為什麼現在漲</h3><p>路透 12/23 引述兩名知情人士：北京考慮擴大稀土出口限制，也可能把含中國稀土的外國晶片設備納入管制。報導沒有確認中國已經決定，這還是「研議中」的消息。</p></div>
+<div class="note"><h3>下一個日期：2027/1/10</h3><p>中國 2025 年 10 月宣布的全面稀土管制，因中美休戰暫停實施，暫停期到 2027 年 1 月 10 日。延長、恢復或加碼，都會直接影響這個族群。</p></div>
+<div class="note"><h3>瓶頸在精煉，不在挖礦</h3><p>中國占磁鐵用精煉稀土產量約 91%。高盛 12 月把 2027 年氧化鐠釹缺口從約 2,400 噸上調到 6,900 噸，並指中國以外只有 7 座稀土氧化物精煉廠在運轉。</p></div>
+<div class="note"><h3>台股：題材大於獲利</h3><p>查不到任何一家可核對的稀土營收占比。聯友金屬、華鉬、富采做的鎢、鉬、鎵都不是稀土元素，股價會跟題材，獲利看的是各自的金屬價格。</p></div>
+<div class="note"><h3>台積電與無稀土馬達</h3><p>路透 10/22 報導，台積電向設備商詢問能否改用無稀土馬達，仍在早期。東元已有量產品，中鋼與富田預計 2027 年推出。政府也支持工研院 3 年內建試量產線，目標滿足約一半國內需求。</p></div>
+<div class="note"><h3>消息面漲得快，退得也快</h3><p>USA Rare Earth 就算 12/23 大漲，今年仍跌逾四成；MP Materials 12 月中比高點低約 65%。限制若沒有落地，急漲的部分很容易吐回去。</p></div>
+<div class="note"><h3>沒有列入的</h3><p>網路名單常見「中再生（9931）」，但 9931 是賣天然氣的欣高。天宇（8171）營收主力已是太陽能與儲能工程。佳龍（9955）與天弘化（7742）缺當日行情資料，所以沒放進表格。</p></div>
+<div class="note"><h3>資料怎麼來的</h3><p>台股行情與營收取自證交所、櫃買中心公開資料。日韓、美澳加、陸股的代號與沒附數字的業務說明，是依一般公司資料整理，沒有逐檔核對，下單前請再確認。</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">整理日期：2026-12-24。資料來源：路透、彭博、聯合報、經濟日報、工商時報、天下雜誌、MoneyDJ、理財周刊、口袋學堂、國防安全研究院、21 財經、新浪財經、界面新聞、韓國經濟、Newspim、Investleaders、USA Rare Earth 財報、Zacks、Benzinga、Morningstar，以及證交所與櫃買中心公開資料。以上為資訊整理，非投資建議。</div></footer>
+
+<script>
+const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
+const Y=t=>`https://finance.yahoo.com/quote/${t}`;
+const CN=c=>`https://www.cnyes.com/twstock/${c}`;
+const YP=t=>`https://finance.yahoo.com/quote/${t}/profile`;
+const us=[
+["MP", "MP Materials", "NYSE", "美股・已生產", "加州 Mountain Pass 礦，美國唯一運轉中的稀土礦，往下做到磁鐵。第三季營收 1.477 億美元、年增 176%，但營業仍虧 2,200 萬美元。國防部給 10 年、每公斤 110 美元的釹鐠保底價。12/23 盤中漲約 10%", "https://mpmaterials.com", 1],
+["UUUU", "Energy Fuels", "NYSE American", "美股・已生產", "猶他州 White Mesa Mill 兼做鈾與稀土分離；第三季營業虧損 2,530 萬美元", "https://www.energyfuels.com"],
+["USAR", "USA Rare Earth", "NASDAQ", "美股・已生產", "Stillwater 磁鐵廠已商業出貨，9 月併入巴西 Serra Verde 礦。12/14 以每股 5.42 美元增資 3 億美元，並警告可能違反 16 億美元商務部資金案的條件。12/23 盤中漲約 23%", "https://www.usare.com", 1],
+["CRML", "Critical Metals", "NASDAQ", "美股・開發中", "格陵蘭 Tanbreez 稀土開發案；12/23 盤中漲約 36%，股價只有 3 美元上下，波動極大", "https://www.criticalmetalscorp.com"],
+["ALOY", "REalloys", "NASDAQ", "美股・開發中", "想建立不靠中國的稀土金屬、合金與磁鐵供應鏈；12/23 早盤漲逾 17%", ""],
+["NB", "NioCorp Developments", "NASDAQ", "美股・開發中", "內布拉斯加 Elk Creek 鈮、鈧、鈦開發案，稀土是潛在副產品；12/23 盤中漲 4.9%", "https://www.niocorp.com"],
+["GRML", "Greenland Mines", "NASDAQ", "美股・開發中", "格陵蘭 Sarfartoq 釹鐠探勘案；12/23 漲逾 8%", ""],
+["METC", "Ramaco Resources", "NASDAQ", "美股・開發中", "冶金煤廠，懷俄明 Brook 礦另有稀土開發計畫；12/23 漲約 7%", "https://ramacoresources.com"],
+["IDR", "Idaho Strategic Resources", "NYSE American", "美股・開發中", "本業是金礦，手上有愛達荷稀土探勘權", "https://idahostrategic.com"],
+["AREC", "American Resources", "NASDAQ", "美股・周邊", "煤礦公司，透過 ReElement 沾上稀土分離與回收", ""],
+["UAMY", "United States Antimony", "NYSE American", "美股・周邊", "做銻，不是稀土；屬同一波戰略金屬題材，常跟著稀土股漲跌", "https://www.usantimony.com"],
+["LYC", "Lynas Rare Earths", "ASX", "澳洲", "中國以外最大稀土生產商。2026 會計年度營收 9.78 億澳元、淨利 2.22 億澳元；正以約 9.65 億澳元換股併購 Meteoric。12/22 收 15.44 澳元", "https://lynasrareearths.com", 1],
+["ILU", "Iluka Resources", "ASX", "澳洲", "礦砂廠，在西澳蓋 Eneabba 稀土精煉廠；12/23 盤中漲約 7%", "https://www.iluka.com"],
+["ARU", "Arafura Rare Earths", "ASX", "澳洲", "北領地 Nolans 釹鐠開發案，還沒投產；12/22 收 0.14 澳元", "https://www.arultd.com"],
+["HAS", "Hastings Technology Metals", "ASX", "澳洲", "西澳 Yangibana 釹鐠開發案", "https://hastingstechmetals.com"],
+["NTU", "Northern Minerals", "ASX", "澳洲", "Browns Range 重稀土（鏑、鋱）開發案", "https://northernminerals.com.au"],
+["BRE", "Brazilian Rare Earths", "ASX", "澳洲", "巴西巴伊亞州稀土探勘", "https://brazilianrareearths.com"],
+["MEI", "Meteoric Resources", "ASX", "澳洲", "巴西 Caldeira 離子型黏土稀土；Lynas 併購中，股價會跟著換股條件走", "https://meteoric.com.au"],
+["NEO", "Neo Performance Materials", "TSX", "加拿大", "稀土分離、磁粉，在愛沙尼亞有燒結磁鐵廠", "https://www.neomaterials.com"],
+["UCU", "Ucore Rare Metals", "TSXV", "加拿大", "開發稀土分離技術，在路易斯安那州設廠", "https://ucore.com"]
+];
+const tw=[
+["8390", "金益鼎", "上櫃", "稀土・永磁回收", "電子廢棄物回收；2026 年發展主軸列入稀土元素與永磁材料回收技術，仍在技術開發，營收主力是貴金屬與銅", "http://www.jyd.com.tw", 1, 13.06, 38.76, 67.1],
+["6923", "中台", "上市", "稀土・永磁回收", "廢棄物處理與資源回收；從廢螢光粉提取釔、鑭，也回收含永磁的加熱菸主機，與日本大廠合作", "https://www.chinalab.com.tw/index.html", 1, 47.2, 21.77, 62.9],
+["4739", "康普", "上市", "稀土・永磁回收", "旗下天弘化被列為稀土國家隊潛在成員，早年設過稀土提煉公司、現已不做；主力是硫酸鈷與氧化觸媒", "http://www.coremaxcorp.com", 0, 48.26, 83.8, 62],
+["4590", "富田-創", "上市", "無稀土馬達・材料", "馬達廠富田，與中鋼設聯合實驗室開發無稀土馬達，預計 2027 年推出；目前在設計驗證，還沒貢獻營收", "https://www.fukuta-motor.com.tw/", 1, 80.78, 5.42, 71.5],
+["2002", "中鋼", "上市", "無稀土馬達・材料", "0.1 毫米超薄電磁鋼片供高效馬達用，與富田合作無稀土馬達；也被點名參與釹鐵硼回收。本業是鋼鐵，占比很小", "http://www.csc.com.tw", 1, 26.39, 10, 17.35],
+["1504", "東元", "上市", "無稀土馬達・材料", "已量產不用磁鐵的同步磁阻馬達，用在電子廠水泵；子公司聯昌與工研院合作的無稀土風扇馬達也已量產", "http://www.teco.com.tw", 1, 28.07, 11.22, 59.3],
+["4589", "碩陽電機", "興櫃", "無稀土馬達・材料", "馬達廠，媒體點名投入無稀土馬達的設備應用方案；月營收不到 1 億元", "https://www.motiontech-mtm.com/", 0, 6.72, 8.27, 33.02],
+["7610", "聯友金屬-創", "上市", "關鍵金屬回收（非稀土）", "回收硬質合金廢料做鎢酸鈉與鈷，鎢、鈷都不是稀土。11 月營收年增 230%，但月減 47%，主要看鎢價", "http://www.lianyoucorp.com", 1, 229.73, 532.15, 766],
+["6990", "華鉬", "興櫃", "關鍵金屬回收（非稀土）", "回收鉬等金屬，媒體列為稀土國家隊潛在成員；鉬不是稀土", "https://www.plummonix.com/zh-tw", 0, 154.1, 79.68, 62.08],
+["1785", "光洋科", "上櫃", "關鍵金屬回收（非稀土）", "貴金屬與稀有金屬回收精煉、濺鍍靶材", "http://www.solartech.com.tw/tw/index.html", 0, 28.51, 57.33, 79.8],
+["4721", "美琪瑪", "上櫃", "關鍵金屬回收（非稀土）", "鈷、鎳為主的氧化觸媒與電池材料；2025 年 10 月管制升級時跟著稀土題材大漲", "http://www.mechema.com", 0, 2.22, 16.91, 55],
+["6894", "衛司特", "上櫃", "關鍵金屬回收（非稀土）", "廢溶劑與資源回收；2025 年 10 月曾跟稀土題材漲停，本業和稀土沒有直接關係", "http://www.recotech.com.tw", 0, 85.86, 71, 276],
+["6150", "撼訊", "上櫃", "關鍵金屬回收（非稀土）", "本業是顯示卡，跨足電池回收；稀土提煉仍在規劃階段", "http://www.tul.com.tw", 0, 84.93, -9.99, 80.1],
+["3714", "富采", "上市", "關鍵金屬回收（非稀土）", "LED 廠，題材來自鎵回收；鎵不是稀土", "http://www.ennostar.com", 0, 15.03, 8.93, 71.3],
+["3311", "閎暉", "上市", "材料應用・題材", "按鍵與機構件廠，2025 年公開收購日本 FDK 45% 股權。題材來自 FDK 的包頭子公司；11 月年增暴衝應與併入 FDK 有關，不是稀土業務", "http://www.silitech.com", 1, 678.31, 160.78, 35.55],
+["2492", "華新科", "上市", "材料應用・題材", "MLCC 介電粉體會添加稀土氧化物，屬原料使用者", "http://www.passivecomponent.com", 0, 54.24, 30.99, 205.5],
+["6173", "信昌電", "上櫃", "材料應用・題材", "MLCC 粉末與元件，同樣是稀土氧化物的使用者", "http://www.pdc.com.tw/", 0, 66.54, 35.98, 128.5],
+["1809", "中釉", "上市", "材料應用・題材", "陶瓷釉料，產品線含 LED 螢光粉（螢光粉會用到稀土）", "http://www.china-glaze.com.tw", 0, 6.95, -0.5, 27.2],
+["6282", "康舒", "上市", "材料應用・題材", "電源供應器，媒體因磁性元件把它列入；沒有查到稀土營收", "http://www.acbel.com", 0, 35.92, 29.38, 32.75],
+["1609", "大亞", "上市", "材料應用・題材", "電線電纜，媒體因電動車馬達用線材列入；關聯很弱", "http://www.taya.com.tw", 0, 28.36, 21.22, 27.4],
+["4576", "大銀微系統", "上市", "磁鐵用戶（成本端）", "線性馬達與定位平台，會用到釹鐵硼磁鐵；管制收緊時是成本與交期風險", "http://www.hiwinmikro.tw", 0, 84.02, 61.65, 286],
+["2049", "上銀", "上市", "磁鐵用戶（成本端）", "滾珠螺桿、機器人與馬達系統，部分產品用到永磁馬達", "http://www.hiwin.tw", 0, 32.99, 25.89, 379],
+["1597", "直得", "上市", "磁鐵用戶（成本端）", "微型線性滑軌與線性馬達，馬達會用到永久磁鐵", "http://www.chieftek.com/", 0, 39.75, 45.7, 122],
+["2308", "台達電", "上市", "磁鐵用戶（成本端）", "伺服馬達、風扇與電動車馬達都會用到磁鐵；規模大，稀土只是眾多原料之一", "https://www.deltaww.com/zh-TW/index", 0, 42.37, 36.93, 990]
+];
+const jk=[
+["6330", "東洋工程 Toyo Engineering", "東證", "日本・南鳥島採泥", "受 JAMSTEC 委託，設計製作水深 6,000 公尺的解泥、採泥機器；2026 年初試驗成功連續揚泥", "https://www.toyo-eng.com", 1],
+["3176", "三洋貿易 Sanyo Trading", "東證", "日本・南鳥島採泥", "子公司 Cosmos 商事供應採礦機、揚泥管、浮力體與水下無人機", "https://www.sanyo-trading.co.jp"],
+["1885", "東亞建設工業", "東證", "日本・南鳥島採泥", "研發並實證「解泥」技術，把泥打成容易抽取的泥漿", "https://www.toa-const.co.jp"],
+["6269", "三井海洋開發 MODEC", "東證", "日本・南鳥島採泥", "深海掘削技術，開發聯盟成員；本業是海上油氣", "https://www.modec.com"],
+["7746", "岡本硝子 Okamoto Glass", "東證", "日本・南鳥島採泥", "自製「江戶子一號」深海觀測機，用於試掘環境監測", "https://ogc-jp.com"],
+["9768", "IDEA いであ", "東證", "日本・南鳥島採泥", "海洋調查與環境顧問，參與海底資源調查", "https://ideacon.jp"],
+["5715", "古河機械金屬", "東證", "日本・南鳥島採泥", "研究南鳥島稀土泥的回收機具", "https://www.furukawakk.co.jp"],
+["4063", "信越化學 Shin-Etsu", "東證", "日本・磁石與材料", "稀土磁石商業量產，從精製做到磁石；磁石只是集團一部分，本業看矽晶圓與 PVC", "https://www.shinetsu.co.jp", 1],
+["5706", "三井金屬 Mitsui Kinzoku", "東證", "日本・磁石與材料", "高純度稀土材料，商業銷售中", "https://www.mitsui-kinzoku.com"],
+["5471", "大同特殊鋼 Daido Steel", "東證", "日本・磁石與材料", "磁石與特殊鋼，與日本發條合作次世代馬達轉子（開發中）", "https://www.daido.co.jp"],
+["2768", "雙日 Sojitz", "東證", "日本・調達與回收", "進口重稀土到日本，屬現有貿易業務", "https://www.sojitz.com", 1],
+["8015", "豐田通商 Toyota Tsusho", "東證", "日本・調達與回收", "納米比亞稀土探勘，也有印度料源", "https://www.toyota-tsusho.com"],
+["5714", "DOWA 控股", "東證", "日本・調達與回收", "從馬達回收磁石，實證階段", "https://www.dowa.co.jp"],
+["5016", "JX 金屬", "東證", "日本・調達與回收", "與 Tronox 共同評估稀土事業", "https://www.jx-nmm.com"],
+["5711", "三菱綜合材料", "東證", "日本・調達與回收", "簽備忘錄評估稀土事業可行性", "https://www.mmc.co.jp"],
+["3036", "Alconix", "東證", "日本・調達與回收", "經手磁石原料的金屬商社", "https://www.alconix.com"],
+["229640", "LS Eco Energy", "KOSPI", "韓國", "以越南為據點做稀土金屬；12/23 大漲 29.8%，收 51,400 韓元", "https://www.lsecoenergy.com", 1],
+["047400", "Union Materials", "KOSPI", "韓國", "鐵氧體磁鐵，是稀土磁鐵的替代品；12/23 漲停，收 4,225 韓元", "", 1],
+["000910", "Union", "KOSPI", "韓國", "Union Materials 同集團，韓國稀土題材常先動；12/23 早盤漲約 23%", ""],
+["047050", "浦項國際 POSCO International", "KOSPI", "韓國", "在美國推動稀土分離、精煉廠；12/23 漲 11.07%", "https://www.poscointl.com"],
+["010130", "高麗鋅業 Korea Zinc", "KOSPI", "韓國", "研究稀土回收製程，本業是鋅、鉛與貴金屬；12/23 漲 9.18%", "https://www.koreazinc.co.kr"],
+["127120", "JS Link", "KOSDAQ", "韓國", "跨入稀土永久磁鐵，仍在建置；12/23 早盤漲約 13%", ""],
+["285490", "Novatech", "KOSDAQ", "韓國", "磁鐵應用產品，供三星手機與週邊", ""],
+["004560", "現代 BNG Steel", "KOSPI", "韓國", "持有韓國磁石廠星林尖端產業股權", ""],
+["011230", "三和電子 Samwha Electronics", "KOSPI", "韓國", "鐵氧體磁芯；12/23 早盤漲逾 21%", ""],
+["075970", "東國 R&S", "KOSDAQ", "韓國", "耐火材料，市場因稀土精煉技術歸入題材", ""]
+];
+const cn=[
+["600111", "北方稀土", "滬市", "資源・冶煉分離", "輕稀土龍頭，背靠白雲鄂博礦。前三季營收 413.33 億元人民幣、年增 36.45%，淨利 36.46 億元、年增 136.55%；12/1 漲停", "https://www.reht.com", 1],
+["000831", "中國稀土", "深市", "資源・冶煉分離", "中重稀土龍頭。前三季淨利 4.08 億元人民幣、年增 112.37%；正重組併入四川牦牛坪礦", "", 1],
+["600392", "盛和資源", "滬市", "資源・冶煉分離", "四川稀土，也有海外礦源布局；前三季淨利年增 42.94%", "", 1],
+["600259", "中稀有色", "滬市", "資源・冶煉分離", "廣東稀土礦採選與分離；前三季淨利年增 489.24%", ""],
+["600010", "包鋼股份", "滬市", "資源・冶煉分離", "鋼廠，也是北方稀土的稀土精礦供應方", ""],
+["600549", "廈門鎢業", "滬市", "資源・冶煉分離", "鎢、鉬、稀土與電池材料，鎢占比大", "https://www.cxtc.com"],
+["300748", "金力永磁", "深市", "永磁材料", "高性能釹鐵硼龍頭，另有港股 6680。前三季營收 75.66 億元人民幣、年增 40.81%，淨利 7.60 億元、年增 47.48%；機器人與工業伺服營收 4.28 億元、翻倍", "https://www.jlmag.com.cn", 1],
+["000970", "中科三環", "深市", "永磁材料", "老牌釹鐵硼大廠", "https://www.san-huan.com.cn"],
+["600366", "寧波韻升", "滬市", "永磁材料", "釹鐵硼，消費電子與電動車馬達用；12 月初跟漲停潮", "https://www.yunsheng.com"],
+["300224", "正海磁材", "深市", "永磁材料", "釹鐵硼，電動車與風電用；11 月下旬以來漲逾 20%", "https://www.zhmag.com"],
+["688077", "大地熊", "滬市", "永磁材料", "燒結釹鐵硼", ""],
+["301141", "中科磁業", "深市", "永磁材料", "釹鐵硼與鐵氧體磁鐵；12/1 漲停（20%）", ""],
+["301622", "英思特", "深市", "永磁材料", "磁鐵組件，消費電子用", ""],
+["000795", "英洛華", "深市", "永磁材料", "釹鐵硼與馬達；12/22 早盤領漲", ""],
+["300127", "銀河磁體", "深市", "永磁材料", "黏結釹鐵硼；12/1 漲逾 10%", ""],
+["000969", "安泰科技", "深市", "永磁材料", "金屬新材料，含稀土永磁", "https://www.atmcn.com"],
+["600980", "北礦科技", "滬市", "永磁材料", "磁性材料與礦山設備", ""],
+["600206", "有研新材", "滬市", "回收・下游", "稀土材料與濺鍍靶材", ""],
+["002645", "華宏科技", "深市", "回收・下游", "廢磁料回收提煉稀土氧化物", ""],
+["002340", "格林美", "深市", "回收・下游", "電池與鎢、鈷回收，中證稀土產業指數權重股", "https://www.gem.com.cn"],
+["600580", "臥龍電驅", "滬市", "回收・下游", "馬達廠，稀土磁鐵的使用者，也是指數權重股", "https://www.wolong.com.cn"],
+["002202", "金風科技", "深市", "回收・下游", "風機廠，用大量永磁；是需求方，漲價對成本不利", "https://www.goldwind.com"]
+];
+const etf=[
+["009821", "野村稀土關鍵資源", "台股上市", "查到唯一以稀土為名的台股 ETF，追蹤 NYSE TIP 全球稀土與關鍵資源指數，持股在海外", "https://www.wantgoo.com/stock/etf/009821/technical-chart"],
+["REMX", "VanEck Rare Earth and Strategic Metals ETF", "美股", "規模約 11.7 億美元、費用率 0.53%。最大持股是鋰礦商 Albemarle 7.63%，稀土股有北方稀土 7.22%、Lynas 6.73%、MP 5.14%，不是純稀土（12/22 持股）", "https://finance.yahoo.com/quote/REMX"],
+["SETM", "Sprott Critical Materials ETF", "美股", "關鍵材料礦商，含鈾、銅、鋰與稀土，稀土只是一部分", "https://finance.yahoo.com/quote/SETM"],
+["516150", "稀土ETF嘉實", "陸股", "追蹤中證稀土產業指數；前十大占 59.76%，含北方稀土、包鋼、中國稀土，也有領益智造、中國鋁業等下游", "https://finance.yahoo.com/quote/516150.SS"],
+["516780", "稀土ETF華泰柏瑞", "陸股", "同一指數", "https://finance.yahoo.com/quote/516780.SS"],
+["159713", "稀土ETF富國", "陸股", "同一指數", "https://finance.yahoo.com/quote/159713.SZ"],
+["159715", "稀土ETF易方達", "陸股", "同一指數", "https://finance.yahoo.com/quote/159715.SZ"],
+["415920", "PLUS 全球稀土與戰略資源生產企業", "韓股", "韓國掛牌，投資全球稀土與戰略礦物生產商", "https://finance.yahoo.com/quote/415920.KS"]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const TWL=["稀土・永磁回收", "無稀土馬達・材料", "關鍵金屬回收（非稀土）", "材料應用・題材", "磁鐵用戶（成本端）"];
+const JKL=["日本・南鳥島採泥", "日本・磁石與材料", "日本・調達與回收", "韓國"];
+const CNL=["資源・冶煉分離", "永磁材料", "回收・下游"];
+const SUF={"東證":".T","KOSPI":".KS","KOSDAQ":".KQ","滬市":".SS","深市":".SZ","ASX":".AX","TSX":".TO","TSXV":".V"};
+const USL=["美股・已生產", "美股・開發中", "美股・周邊", "澳洲", "加拿大"];
+const MK={"上市":1,"上櫃":2,"興櫃":3};
+const pc=v=>`<td class="n ${v>=0?"up":"dn"}">${v>0?"+":""}${v.toLocaleString("en-US",{minimumFractionDigits:1})}%</td>`;
+function setup(data,layers,bodyId,chipId,isTw){
+  let f="全部",mk="全部",sk=null,dir=1;
+  const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
+  chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
+  const draw=()=>{
+    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk));
+    if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
+    body.innerHTML=rows.map(d=>{
+      const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
+      const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
+      const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td>${isTw?pc(d[7])+pc(d[8])+`<td class="n">${d[9].toLocaleString("en-US")}</td>`:""}<td class="desc">${esc(d[4])}</td></tr>`}).join("");
+  };
+  if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
+    mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
+  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3,yoy:7,cum:8,px:9}[b.dataset.k];dir=sk===k?-dir:k>6?-1:1;sk=k;draw()}));
+  draw();
+}
+setup(tw,TWL,"twBody","twChips",true);
+setup(us,USL,"usBody","usChips",false);
+setup(jk,JKL,"jkBody","jkChips",false);
+setup(cn,CNL,"cnBody","cnChips",false);
+// ETF 名稱 → 發行投信官網（依名稱開頭判斷）
+const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
+const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
+const etfName=(n,html)=>etfSite(n)?`<a class="" href="${etfSite(n)}" target="_blank" rel="noopener noreferrer" title="連結至投信官網">${html}</a>`:html;
+// 海外 ETF → 發行商／基金公司官網（陸股以代號、其他以名稱判斷）
+const FCODE={"516150":"https://www.jsfund.cn/","516780":"https://www.huatai-pb.com/","159713":"https://www.fullgoal.com.cn/","159715":"https://www.efunds.com.cn/","SETM":"https://sprottetfs.com/","562590":"https://www.chinaamc.com/","159558":"https://www.efunds.com.cn/","562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc.com/","158036":"https://www.chinaamc.com/","159530":"https://www.efunds.com.cn/","563530":"https://www.efunds.com.cn/","159770":"https://www.thfund.com.cn/","159278":"https://phfund.com.cn/","158057":"https://phfund.com.cn/","159516":"https://www.gtfund.com/","515880":"https://www.gtfund.com/","159583":"https://www.fullgoal.com.cn/","563230":"https://www.fullgoal.com.cn/","515260":"https://www.fsfund.com/","159206":"https://www.maxwealthfund.com/","159218":"https://www.cmfchina.com/","512630":"https://m.gffunds.com.cn/","515790":"https://www.huatai-pb.com/","512480":"https://www.cpicfunds.com/"};
+const FRULE=[["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
+const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
+const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
+document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2].startsWith("台股")?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
+const cnt=m=>tw.filter(d=>d[2]===m).length;
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美澳加檔數"],[jk.length,"日韓檔數"],[cn.length,"陸股檔數"],[etf.length,"相關 ETF"],["+30.2%","台股前 11 月累計營收年增中位數"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+</script>
+<script>
+{const LD=[["8390", "金益鼎"], ["6923", "中台"], ["4590", "富田-創"], ["2002", "中鋼"], ["1504", "東元"], ["7610", "聯友金屬-創"], ["3311", "閎暉"], ["MP", "MP"], ["USAR", "USA"], ["LYC", "Lynas"], ["6330", "東洋工程"], ["4063", "信越化學"], ["2768", "雙日"], ["229640", "LS"], ["047400", "Union"], ["600111", "北方稀土"], ["000831", "中國稀土"], ["600392", "盛和資源"], ["300748", "金力永磁"]];
+const st=document.createElement('style');st.textContent='.ldb{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:11.5px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}#ldbtn{background:#111;border:1px solid #ffc23d;color:#ffc23d;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}#ldbtn[aria-pressed=true]{background:#ffc23d;color:#000}html.onlylead table.ldt tbody tr:not(.ldr){display:none}';document.head.appendChild(st);
+const own=e=>e.textContent.trim();
+function mark(){for(const tr of document.querySelectorAll('tbody tr')){if(tr.dataset.ldk)continue;tr.dataset.ldk=1;const tx=tr.textContent;
+ const els=[...tr.querySelectorAll('td,a,span,b')];
+ const hit=LD.find(([c,n])=>tx.includes(n)&&els.some(e=>own(e)===c||own(e)===c+'.T'));if(!hit)continue;
+ tr.classList.add('ldr');tr.closest('table')?.classList.add('ldt');
+ let t=null;for(const e of tr.querySelectorAll('a,b,td,span')){if(own(e).includes(hit[1])&&![...e.children].some(k=>own(k).includes(hit[1]))&&own(e).length<40){t=e;break}}
+ const b=document.createElement('span');b.className='ldb';b.textContent='龍頭';b.title='產業龍頭／指標股';
+ const ce=els.filter(e=>own(e)===hit[0]||own(e)===hit[0]+'.T').pop();if(ce){t=ce;const w=ce.closest('td');if(w&&own(w).length<14)w.style.whiteSpace='nowrap'}if(!t)continue;if(t.tagName==='TD')t.append(b);else t.after(b);}
+ const q=document.getElementById('q')||document.querySelector('table.ldt');if(q&&!document.getElementById('ldbtn')){const x=document.createElement('button');x.id='ldbtn';x.type='button';x.setAttribute('aria-pressed','false');x.textContent='只看龍頭';x.title='只顯示產業龍頭／指標股';x.onclick=()=>{const on=document.documentElement.classList.toggle('onlylead');x.setAttribute('aria-pressed',on)};if(q.tagName==='TABLE'){const w=document.createElement('div');w.style.margin='0 0 10px';w.append(x);(q.closest('.scroll,.tw,div')||q).before(w)}else q.after(x)}}
+let p=0;new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(()=>{p=0;mark()})}}).observe(document.body,{childList:true,subtree:true});mark();}
+</script>
+</body>
+</html>
