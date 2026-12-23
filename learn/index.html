@@ -37,7 +37,9 @@
   .hint button{font:inherit;font-size:12px;color:#9aa1ab;background:#1f2329;border:1px solid #2f343c;border-radius:999px;padding:3px 12px;cursor:pointer}
   .hint button:hover{color:#e6e8eb;border-color:#5c636e}
   .grid .card{cursor:grab;touch-action:manipulation}
-  .grid .card.ghost{opacity:.35}
+  .grid .card{-webkit-touch-callout:none;user-select:none}
+  body.sorting{cursor:grabbing}
+  body.sorting .grid .card{cursor:grabbing}
   .grid .card.chosen{border-color:#e5484d;box-shadow:0 8px 24px #0008}
 </style>
 </head>
@@ -58,7 +60,6 @@
     <a class="card" target="_blank" rel="noopener" href="https://claude.ai/artifact/DXPEgKD8ZPXRuHsTt7Up2j"><p class="t">選修化學 I 第 3 章 溶液的性質 記憶卡</p><p class="d">濃度、亨利定律、拉午耳定律、沸點凝固點、滲透壓、依數性 74 張，艾賓豪斯間隔複習</p><span class="n">僅本人登入 Claude 可開</span></a>
   </div>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortablejs/1.15.2/Sortable.min.js"></script>
 <script>
 {
   const grid=document.querySelector('.grid'), KEY='order:'+location.pathname;
@@ -70,14 +71,35 @@
     saved.forEach(h=>{const a=map.get(h);if(a){grid.appendChild(a);map.delete(h)}});
     map.forEach(a=>grid.appendChild(a));
   }catch(e){}
-  const orig=cards().map(a=>a.href);
-  if(window.Sortable){
-    Sortable.create(grid,{animation:180,delay:250,delayOnTouchOnly:true,touchStartThreshold:6,ghostClass:'ghost',chosenClass:'chosen',onEnd:save});
-  }
-  document.getElementById('resetOrder').addEventListener('click',()=>{
-    try{localStorage.removeItem(KEY)}catch(e){}
-    location.reload();
+  let drag=null, pend=null, sx=0, sy=0, timer=0, moved=false;
+  const start=a=>{drag=a;a.classList.add('chosen');document.body.classList.add('sorting')};
+  const cancelPend=()=>{clearTimeout(timer);pend=null};
+  grid.addEventListener('pointerdown',e=>{
+    const a=e.target.closest('a.card'); if(!a||e.button>0) return;
+    pend=a; sx=e.clientX; sy=e.clientY; moved=false;
+    if(e.pointerType!=='mouse') timer=setTimeout(()=>{if(pend){start(pend);pend=null;navigator.vibrate&&navigator.vibrate(15)}},300);
   });
+  window.addEventListener('pointermove',e=>{
+    const dx=e.clientX-sx, dy=e.clientY-sy, far=Math.hypot(dx,dy)>8;
+    if(pend&&!drag){
+      if(!far) return;
+      if(e.pointerType==='mouse'){start(pend);pend=null}else{cancelPend();return}
+    }
+    if(!drag) return;
+    moved=true;
+    const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('a.card');
+    if(!t||t===drag||t.parentNode!==grid) return;
+    const r=t.getBoundingClientRect();
+    const after=(e.clientY>r.bottom-r.height/2&&e.clientY>r.top+r.height/2)||(Math.abs(e.clientY-(r.top+r.height/2))<r.height/2&&e.clientX>r.left+r.width/2);
+    grid.insertBefore(drag,after?t.nextSibling:t);
+  });
+  const end=()=>{cancelPend(); if(!drag) return; drag.classList.remove('chosen'); document.body.classList.remove('sorting'); drag=null; if(moved) save()};
+  window.addEventListener('pointerup',end); window.addEventListener('pointercancel',end);
+  grid.addEventListener('touchmove',e=>{if(drag) e.preventDefault()},{passive:false});
+  grid.addEventListener('contextmenu',e=>{if(drag||pend) e.preventDefault()});
+  grid.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}},true);
+  grid.addEventListener('dragstart',e=>e.preventDefault());
+  document.getElementById('resetOrder').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){} location.reload()});
 }
 </script>
 </body>
