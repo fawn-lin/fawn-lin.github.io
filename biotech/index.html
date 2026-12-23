@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>生技醫療概念股</title>
-<meta name="claude:search" content="黑底網頁，整理台股（上市、上櫃、興櫃）與美股的生技醫療概念股及相關 ETF：新藥、細胞治療、CDMO、學名藥、醫材、眼科、醫美、長照、通路、保健、AI 醫療，美股大型藥廠、減重藥、基因療法、醫材、生命科學。可篩選排序，代號連到技術分析頁。">
+<meta name="claude:search" content="黑底網頁，整理台股（上市、上櫃、興櫃）與美股的生技醫療概念股及相關 ETF：新藥、細胞治療、CDMO、學名藥、醫材、眼科、醫美、長照、減脂、通路、保健、AI 醫療，並標示有無藥證、附減重藥一覽表；美股大型藥廠、減重藥、基因療法、醫材、生命科學。可篩選排序，代號連到技術分析頁。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -32,9 +32,9 @@ nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
 </style>
 <header><div class="wrap">
 <h1>生技醫療概念股</h1>
-<p class="sub">2026 年《再生醫療雙法》與長照 3.0 上路、藥華藥 ET 新適應症在美日過關、保瑞與台康等 CDMO 接單升溫；美股則由禮來領軍的減重藥與手術機器人、醫材撐盤。這頁把台股（上市／上櫃／興櫃）與美股依產業鏈分類，含醫美與長照族群，附相關 ETF。</p>
+<p class="sub">2026 年《再生醫療雙法》與長照 3.0 上路、藥華藥 ET 新適應症在美日過關、保瑞與台康等 CDMO 接單升溫；美股則由禮來領軍的減重藥與手術機器人、醫材撐盤。這頁把台股（上市／上櫃／興櫃）與美股依產業鏈分類，含醫美、長照與減脂族群，並標示有無藥證，附相關 ETF。</p>
 <div class="kpis" id="kpis"></div>
-<nav class="tabs"><a href="#tw">台股</a><a href="#us">美股</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
+<nav class="tabs"><a href="#tw">台股</a><a href="#us">美股</a><a href="#fat">減脂／減重藥</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
 </div></header>
 <style>
 section{padding:28px 0}
@@ -57,6 +57,7 @@ td.co a{text-decoration:none;font-weight:500}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
 .m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
 .m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
+.tag.fat{color:#ffb36b;border-color:#6b431c;margin-left:4px}.l-N{color:#000;background:var(--acc);border-color:var(--acc);font-weight:700}.l-G{color:var(--acc);border-color:#2f5a43}.l-R{color:var(--warn);border-color:#6b5520}.l-X{color:#ff9b8f;border-color:#5e2f2a}.l-na,.na{color:var(--mute)}td.lic{min-width:10em}td.lic small{display:block;color:var(--mute);font-size:13px;margin-top:3px}td.fc{min-width:8em}.chips .lab{align-self:center;color:var(--mute);font-size:14px;margin-left:8px}
 .hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
 td.desc{color:#cfd3d9;min-width:16em}
 .biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
@@ -65,16 +66,22 @@ td.desc{color:#cfd3d9;min-width:16em}
 
 <section id="tw"><div class="wrap">
 <h2>台股</h2>
-<p class="hint">代號連到玩股網技術分析，公司名連到官網或公司資料。市場別與名單取自證交所 ISIN「生技醫療業」分類（康那香除外）；興櫃股的業務描述取自櫃買中心產業價值鏈資訊平台。<span class="hot">★</span> = 族群指標股。點欄位標題可排序。<a href="#etf">相關 ETF ↓</a></p>
-<div class="chips" id="twMk"></div><div class="chips" id="twChips"></div>
-<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網或公司資料。市場別與名單取自證交所 ISIN「生技醫療業」分類（康那香除外）；興櫃股的業務描述取自櫃買中心產業價值鏈資訊平台。「藥證」依食藥署未註銷藥品許可證（2026/12/18 版）比對公司名，海外藥證依新聞與公告；標「食藥署查無」的，海外沒有逐一查。醫材證不算在內。<span class="hot">★</span> = 族群指標股。點欄位標題可排序。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="twMk"></div><div class="chips" id="twChips"></div><div class="chips" id="twChipsX"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th><button data-k="lic">藥證</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
 </div></section>
 
 <section id="us"><div class="wrap">
 <h2>美股</h2>
-<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。<a href="#etf">相關 ETF ↓</a></p>
-<div class="chips" id="usChips"></div>
-<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
+<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。「藥證」指美國 FDA 核准的藥品，醫材、保險、儀器公司標「—」。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="usChips"></div><div class="chips" id="usChipsX"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th><button data-k="lic">藥證</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
+</div></section>
+
+<section id="fat"><div class="wrap">
+<h2>減脂／減重藥一覽</h2>
+<p class="hint">先列已核准的，再列開發中的。「美國」「台灣」指有沒有減重或減脂用途的藥證；原料藥與學名藥只看台灣。公司連到走勢頁。</p>
+<div class="tbl"><table><thead><tr><th>產品</th><th>公司</th><th>類型</th><th>進度</th><th>美國</th><th>台灣</th></tr></thead><tbody id="fatBody"></tbody></table></div>
 </div></section>
 
 <section id="etf"><div class="wrap">
@@ -92,18 +99,19 @@ footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid
 <section id="notes"><div class="wrap">
 <h2>背景與備註</h2>
 <div class="notes">
-<div class="note"><h3>台灣政策</h3><p>《再生醫療法》與《再生醫療製劑條例》2026/1/1 施行：危及生命或嚴重失能的適應症，完成二期且有初步療效即可申請五年期暫時性藥證。衛福部 3 月再推 T-RMAT 輔導專案，細胞治療股（長聖、向榮、路迦等）受惠。</p></div>
+<div class="note"><h3>台灣政策</h3><p>《再生醫療法》與《再生醫療製劑條例》2026/1/1 施行：危及生命或嚴重失能的適應症，完成二期且有初步療效即可申請五年期暫時性藥證。衛福部 3 月再推 T-RMAT 輔導專案，細胞治療股受惠，向榮 12/17 成為首家送件的公司。</p></div>
 <div class="note"><h3>台股主角</h3><p>藥華藥是上市櫃生技醫療指數最大成分股（權重約三成）。Ropeg 的 ET 適應症 8 月在日、美獲准，範圍涵蓋所有成人患者，美國享七年孤兒藥獨占。CDMO 方面，保瑞、台康、永昕營收與訂單成長最明確。</p></div>
-<div class="note"><h3>美股主軸</h3><p>減重藥仍是最大題材：禮來 2026 年營收財測上修到 850～870 億美元，口服 Foundayo 已上市；諾和諾德因新藥數據不如預期落後。中小型的 Viking、Structure 有口服 GLP-1 管線。</p></div>
+<div class="note"><h3>美股主軸</h3><p>減重藥仍是最大題材：禮來 2026 年營收財測上修到 850～870 億美元，口服 Foundayo 已上市；諾和諾德的 Glemway（CagriSema）12/17 獲 FDA 核准，2027/1 上市。Viking、Structure、Kailera 都在三期，還沒有藥證。</p></div>
 <div class="note"><h3>新藥股怎麼看</h3><p>臨床階段的新藥股（康霈、順藥、中裕等）營收很少，股價靠臨床結果與授權想像，解盲失敗可能重挫。已商業化的藥廠、CDMO、醫材與通路股，波動相對小。</p></div>
 <div class="note"><h3>醫美</h3><p>以玻尿酸、膠原蛋白植入劑與肉毒桿菌素為主。科妍的含利多卡因玻尿酸 2026/10 取得中國三類醫材證，亞果「瑞晶珂」5 月取得台灣三級醫材證，鼎晉長效肉毒醫美三期已收案。</p></div>
+<div class="note"><h3>減脂</h3><p>台股真正做減脂新藥的只有康霈（三期，無藥證）。友華的康纖芙是目前台股裡有台灣體重控制藥證的品牌藥；美時、奧孟亞、台耀走 GLP-1 學名藥，減重產品都還沒取證。其他學名藥廠的 orlistat 是老藥，營收占比低。</p></div>
 <div class="note"><h3>長照</h3><p>長照十年計畫 3.0 在 2026 年上路，擴大失智失能給付並新增智慧輔具租賃補助。直接受惠的是長照服務（青松健康）、氣墊床與輪椅（雃博、暄達），以及醫療耗材與照護用品。</p></div>
 <div class="note"><h3>名單範圍</h3><p>證交所生技醫療業約 280 家；興櫃生技股中，主要業務明確的大多已列入。描述中有數字的取自報導，其餘是本業簡述。</p></div>
 <div class="note"><h3>使用提醒</h3><p>本頁為概念整理，非投資建議。生技股受臨床、藥證、藥價政策影響大，進出前請查最新公告。</p></div>
 </div>
 </div></section>
 
-<footer><div class="wrap">整理日期：2026-12-18。資料來源：證交所 ISIN 查詢（上市／上櫃／興櫃生技醫療業）、櫃買中心產業價值鏈資訊平台、經濟日報、工商時報、旺得富、優分析、口袋學堂、EBC、TechNews、CMoney、Axios、Zacks、股感等公開報導。</div></footer>
+<footer><div class="wrap">整理日期：2026-12-23。資料來源：食藥署藥品許可證開放資料、公開資訊觀測站、SEC、證交所 ISIN 查詢（上市／上櫃／興櫃生技醫療業）、櫃買中心產業價值鏈資訊平台、經濟日報、工商時報、旺得富、優分析、口袋學堂、EBC、TechNews、CMoney、Axios、Zacks、股感等公開報導。</div></footer>
 
 <script>
 const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
@@ -112,10 +120,10 @@ const CN=c=>`https://www.cnyes.com/twstock/${c}`;
 const YP=t=>`https://finance.yahoo.com/quote/${t}/profile`;
 const tw=[
 ["6446", "藥華藥", "上市", "新藥開發", "Ropeg（Besremi）治療真性紅血球增多症；2026/8 美、日核准用於所有成人 ET 患者，前三季營收 197 億元、EPS 18.43 元", "https://www.pharmaessentia.com", 1],
-["6919", "康霈*", "上市", "新藥開發", "皮下溶脂新藥 CBL-514 進入三期，幾乎沒有營收，股價反映臨床與授權進度", "", 1],
-["6467", "泰合", "上市", "新藥開發", "口溶膜劑型新藥 TAH3311", ""],
+["6919", "康霈*", "上市", "新藥開發", "皮下溶脂新藥 CBL-514，兩項樞紐三期在美、加、澳收案，中國一期 2026/11 獲准；尚無商業化藥品營收", "", 1],
+["6467", "泰合", "上市", "新藥開發", "抗血栓口溶膜新劑型新藥 TAH3311，美國 FDA 審查中", ""],
 ["4169", "泰宗", "上市", "新藥開發", "肝病用藥，2026 年轉上市", ""],
-["6550", "北極星藥業-KY", "上市", "新藥開發", "癌症代謝療法 ADI-PEG 20", ""],
+["6550", "北極星藥業-KY", "上市", "新藥開發", "癌症代謝療法 ADI-PEG 20，2026/5 決議撤回美國 BLA 並暫緩 LMS 三期；另擴充 GLP-1 胜肽原料藥產能，新廠目標 2028 年投產", ""],
 ["4147", "中裕", "上櫃", "新藥開發", "HIV 抗體新藥 Trogarzo；次世代長效聯用藥 TMB-365／380 尋求授權", "https://www.taimedbiologics.com"],
 ["6535", "順藥", "上櫃", "新藥開發", "中風新藥 LT3001，二期結果正面，尋求國際授權", ""],
 ["4174", "浩鼎", "上櫃", "新藥開發", "癌症疫苗與醣分子抗體新藥", "https://www.obipharma.com"],
@@ -126,9 +134,9 @@ const tw=[
 ["6875", "國邑*", "上櫃", "新藥開發", "肺動脈高壓吸入式新藥", ""],
 ["6492", "生華科", "上櫃", "新藥開發", "抗癌新藥 Silmitasertib（CX-4945）", ""],
 ["4743", "合一", "上櫃", "新藥開發", "糖尿病足傷口新藥 Fespixon（速必一）", "https://www.oneness.com.tw"],
-["3176", "基亞", "上櫃", "新藥開發", "肝癌新藥與檢驗業務", ""],
+["3176", "基亞", "上櫃", "新藥開發", "與日本 Oncolys 合作的溶瘤病毒新藥 OBP-301，2026 年在日本獲准", ""],
 ["4128", "中天", "上櫃", "新藥開發", "植物新藥與保健品（中天生技集團）", ""],
-["6696", "仁新*", "興櫃", "新藥開發", "視網膜疾病新藥 Tinlarebant（Stargardt 症）", ""],
+["6696", "仁新*", "興櫃", "新藥開發", "視網膜疾病新藥 Tinlarebant（斯特格病變），美國 FDA 優先審查中", ""],
 ["6580", "台睿", "興櫃", "新藥開發", "新藥研發", ""],
 ["7878", "藥祇", "興櫃", "新藥開發", "新藥開發，計畫申請上市", ""],
 ["6827", "巨生醫", "興櫃", "新藥開發", "奈米微粒與微胞平台新劑型藥", ""],
@@ -143,10 +151,10 @@ const tw=[
 ["6917", "竟天", "興櫃", "新藥開發", "新穎藥物傳輸系統與新劑型", ""],
 ["6926", "聖安生醫", "興櫃", "新藥開發", "抗體與外泌體抗癌藥", ""],
 ["6932", "水星生醫*", "興櫃", "新藥開發", "新藥授權合作開發", ""],
-["7427", "華上生醫", "興櫃", "新藥開發", "新藥研發", ""],
+["7427", "華上生醫", "興櫃", "新藥開發", "乳癌新藥剋必達已上市並納健保，預計 2027/1 下旬轉上櫃", ""],
 ["7754", "安基生技", "興櫃", "新藥開發", "新藥研發", ""],
 ["7759", "視航生醫", "興櫃", "新藥開發", "新藥研發", ""],
-["7776", "奧孟亞", "興櫃", "新藥開發", "口服胜肽平台新藥，計畫申請上市", ""],
+["7776", "奧孟亞", "興櫃", "新藥開發", "口服胜肽平台：口服 semaglutide 學名藥 ANY002 已授權印度、南韓藥廠，最快 2027 年在印度取證；ANY004 做澳洲一期", ""],
 ["7784", "安邦生技*", "興櫃", "新藥開發", "生技新藥研發，2026 年登錄興櫃", ""],
 ["7829", "思捷優達-KY", "興櫃", "新藥開發", "神經疾病新藥", ""],
 ["7832", "智新生技*", "興櫃", "新藥開發", "RNA 核酸藥物", ""],
@@ -154,10 +162,10 @@ const tw=[
 ["7888", "麗寶新藥", "興櫃", "新藥開發", "LIB-101 用於急性放射症候群", ""],
 ["7891", "博研醫藥", "興櫃", "新藥開發", "新藥開發", ""],
 ["7920", "瀚陽*", "興櫃", "新藥開發", "抗體藥物複合體（ADC）親水性平台", ""],
-["7924", "TLC-KY", "興櫃", "新藥開發", "脂質奈米粒平台，疼痛、代謝與自體免疫藥", ""],
+["7924", "TLC-KY", "興櫃", "新藥開發", "脂質奈米粒平台：TLC599 授權日本臟器製藥、TLC590 三期達標；每月一針 GLP-1 長效劑型預計 2027Q1 申請臨床", ""],
 ["7972", "三福生醫", "興櫃", "新藥開發", "新藥開發", ""],
 ["4172", "因華", "興櫃", "新藥開發", "生物技術與研發服務", ""],
-["6794", "向榮生技", "上市", "細胞治療・再生", "膝骨關節炎幹細胞新藥申請五年期暫時性藥證，另有外泌體與 CDMO", ""],
+["6794", "向榮生技", "上市", "細胞治療・再生", "膝骨關節炎幹細胞新藥 ELIXCYTE，2026/12/17 送件申請有附款許可（暫時性藥證），拚 2027 上半年取證", ""],
 ["4178", "永笙-KY", "上市", "細胞治療・再生", "臍帶血公庫，多種族收集計畫獲美國政府補助", ""],
 ["6949", "沛爾*-創", "上市", "細胞治療・再生", "細胞治療新藥（創新板）", ""],
 ["6712", "長聖", "上櫃", "細胞治療・再生", "幹細胞與 CAR-T 細胞治療", ""],
@@ -177,19 +185,19 @@ const tw=[
 ["7808", "訊聯智藥", "興櫃", "細胞治療・再生", "再生醫療製劑與外泌體代工", ""],
 ["7902", "宇越生醫*", "興櫃", "細胞治療・再生", "CAR-T 平台與慢病毒載體生產", ""],
 ["7773", "富禾生醫", "興櫃", "細胞治療・再生", "精準診斷與再生醫療產品", ""],
-["6879", "大江基因", "興櫃", "細胞治療・再生", "基因檢測與幹細胞、免疫細胞產品", ""],
+["6879", "大江基因", "興櫃", "細胞治療・再生", "基因檢測與幹細胞、免疫細胞產品，銷售大江的 GLP-1 配方（保健食品）", ""],
 ["6472", "保瑞", "上市", "CDMO・原料藥", "台灣 CDMO 龍頭，靠併購擴張；2026/3 底在手訂單 3.15 億美元", "https://www.bora-corp.com", 1],
 ["6589", "台康生技", "上市", "CDMO・原料藥", "生物相似藥與生物藥 CDMO，2026Q1 營收年增約七成", "https://www.eirgenix.com"],
-["1789", "神隆", "上市", "CDMO・原料藥", "高活性原料藥與針劑，多發性骨髓瘤針劑取得美、台藥證", "https://www.scinopharm.com"],
-["4746", "台耀", "上市", "CDMO・原料藥", "原料藥與 CDMO", ""],
+["1789", "神隆", "上市", "CDMO・原料藥", "高活性原料藥與針劑；2026/1 取得利拉魯肽（liraglutide）原料藥許可證", "https://www.scinopharm.com"],
+["4746", "台耀", "上市", "CDMO・原料藥", "原料藥與 CDMO，布局 GLP-1 一站式 CDMO 與 semaglutide 學名藥", ""],
 ["4119", "旭富", "上市", "CDMO・原料藥", "原料藥與中間體", ""],
 ["6934", "心誠鎂", "上市", "CDMO・原料藥", "吸入式藥械合一 CDMO，與美國聯合治療合作，2026 年上市", ""],
 ["6541", "泰福-KY", "上市", "CDMO・原料藥", "生物相似藥", ""],
+["1762", "中化生", "上市", "CDMO・原料藥", "胜肽與發酵原料藥；2025/3 取得 setmelanotide（遺傳性肥胖用藥）原料藥許可證", "https://www.ccsb.com.tw"],
 ["4726", "永昕", "上櫃", "CDMO・原料藥", "生物藥 CDMO，2026Q1 營收年增約六成", ""],
-["6620", "漢達", "上櫃", "CDMO・原料藥", "改良劑型學名藥與代工", ""],
-["4129", "聯合", "上櫃", "CDMO・原料藥", "外用製劑與代工", ""],
+["6620", "漢達", "上櫃", "CDMO・原料藥", "505(b)(2) 新藥與高門檻學名藥；抗癌藥 HND-039（Omcazio）2026/9 獲美國 FDA 核准，規劃 2027 年初上市", ""],
 ["7762", "吉晟生", "興櫃", "CDMO・原料藥", "無菌製劑與放射性藥物製造", ""],
-["1795", "美時", "上市", "學名藥・疫苗", "學名藥與癌症藥，與藥華藥並列生技營收百億雙雄", "https://www.lotuspharm.com", 1],
+["1795", "美時", "上市", "學名藥・疫苗", "學名藥與癌症藥；2026/11 取得口服 semaglutide 學名藥美、韓獨家授權", "https://www.lotuspharm.com", 1],
 ["1720", "生達", "上市", "學名藥・疫苗", "學名藥與保健品", ""],
 ["3705", "永信", "上市", "學名藥・疫苗", "學名藥，國內外藥廠", ""],
 ["1752", "南光", "上市", "學名藥・疫苗", "針劑學名藥", ""],
@@ -198,10 +206,11 @@ const tw=[
 ["3716", "中化控股", "上市", "學名藥・疫苗", "中化製藥集團控股", ""],
 ["4142", "國光生", "上市", "學名藥・疫苗", "流感等疫苗與創新疫苗", ""],
 ["4114", "健喬", "上櫃", "學名藥・疫苗", "學名藥", ""],
-["4120", "友華", "上櫃", "學名藥・疫苗", "藥品代理與學名藥", ""],
-["4166", "友霖", "上櫃", "學名藥・疫苗", "改良劑型藥與代工", ""],
+["4120", "友華", "上櫃", "學名藥・疫苗", "藥品代理與學名藥；代理減重藥康纖芙（Contrave）", ""],
+["4166", "友霖", "上櫃", "學名藥・疫苗", "特殊劑型學名藥與代工，Tofacitinib 長效錠 2026 年獲美國 FDA 核准", ""],
 ["6547", "高端疫苗", "上櫃", "學名藥・疫苗", "疫苗開發與生產", ""],
 ["4123", "晟德", "上櫃", "學名藥・疫苗", "生技投資控股，持有多家藥廠", ""],
+["4127", "天良", "上櫃", "學名藥・疫苗", "成藥與保健品，有 orlistat 減重膠囊", ""],
 ["6564", "安特羅", "興櫃", "學名藥・疫苗", "腸病毒 EV71 疫苗，代理四價流感疫苗", ""],
 ["6677", "瑩碩生技", "興櫃", "學名藥・疫苗", "特殊製劑平台與特殊學名藥，計畫申請上櫃", ""],
 ["6817", "溫士頓", "興櫃", "學名藥・疫苗", "學名藥與代工", ""],
@@ -212,12 +221,11 @@ const tw=[
 ["4736", "泰博", "上市", "醫療器材", "血糖機與體溫計", ""],
 ["6796", "晉弘", "上市", "醫療器材", "眼底攝影與數位醫療影像", ""],
 ["6861", "睿生光電", "上市", "醫療器材", "X 光平板感測器（群創集團）", ""],
-["4164", "承業醫", "上市", "醫療器材", "骨科植入物", ""],
+["4129", "聯合", "上櫃", "醫療器材", "人工關節、骨板、骨釘等骨科植入物", "https://tw.unitedorthopedic.com/"],
 ["4107", "邦特", "上櫃", "醫療器材", "血液透析與輸液管路", ""],
 ["6499", "益安", "上櫃", "醫療器材", "止血醫材", ""],
 ["4116", "明基醫", "上櫃", "醫療器材", "醫療器材與醫院經營", ""],
-["4163", "鐿鈦", "上櫃", "醫療器材", "骨科與牙科植入物", ""],
-["6662", "樂斯科", "上櫃", "醫療器材", "脊椎骨科植入物", ""],
+["4163", "鐿鈦", "上櫃", "醫療器材", "微創手術、骨科與牙科醫材", ""],
 ["3184", "微邦", "興櫃", "醫療器材", "微機電設備與醫療器材", ""],
 ["4115", "善德生技", "興櫃", "醫療器材", "醫療器材製造與藥品批發", ""],
 ["4197", "暐世", "興櫃", "醫療器材", "血糖儀與試片", ""],
@@ -259,24 +267,26 @@ const tw=[
 ["7726", "暄達", "興櫃", "長照・銀髮", "醫療級氣墊床、負壓傷口治療機", ""],
 ["7724", "諾亞克", "興櫃", "長照・銀髮", "醫療耗材供應與長照軟體一站式服務", ""],
 ["6518", "康科特", "興櫃", "長照・銀髮", "藥品衛材供應與醫療設備租賃", ""],
+["4164", "承業醫", "上市", "醫療通路・服務", "放射腫瘤、影像、眼科與手術儀器的銷售、租賃與維修", ""],
 ["4104", "佳醫", "上市", "醫療通路・服務", "洗腎中心為主，另有醫美診所、長照機構與醫院", ""],
 ["6469", "大樹", "上櫃", "醫療通路・服務", "連鎖藥局龍頭", ""],
 ["4175", "杏一", "上櫃", "醫療通路・服務", "連鎖藥局與醫材通路", ""],
 ["6929", "佑全", "上櫃", "醫療通路・服務", "連鎖藥局", ""],
 ["1788", "杏昌", "上櫃", "醫療通路・服務", "洗腎耗材通路", ""],
 ["5312", "寶島科", "上櫃", "醫療通路・服務", "眼鏡連鎖", ""],
-["4745", "合富-KY", "上櫃", "醫療通路・服務", "醫療設備租賃與醫院服務", ""],
+["4745", "合富-KY", "上櫃", "醫療通路・服務", "體外診斷設備、試劑與耗材的代理銷售", ""],
 ["8403", "盛弘", "上櫃", "醫療通路・服務", "醫院管理與醫材", ""],
 ["4139", "馬光-KY", "上櫃", "醫療通路・服務", "中醫連鎖", ""],
 ["4732", "彥臣", "興櫃", "醫療通路・服務", "中西藥、醫材批發零售", ""],
 ["6621", "華宇藥", "興櫃", "醫療通路・服務", "藥品、醫材與診斷試劑批發", ""],
 ["1707", "葡萄王", "上市", "保健食品", "益生菌與保健品", ""],
 ["8279", "生展", "上櫃", "保健食品", "益生菌原料", ""],
-["8436", "大江", "上櫃", "保健食品", "保健品代工", ""],
+["8436", "大江", "上櫃", "保健食品", "保健品與美妝代工，GLP-1 減重輔助配方（保健食品，不是藥）", ""],
 ["1271", "晨暉生技", "興櫃", "保健食品", "紅麴與益生菌保健食品", ""],
 ["7561", "光晟生技", "興櫃", "保健食品", "健康產品代工與功能醫學檢測", ""],
 ["7850", "寶泰生醫", "興櫃", "保健食品", "動物新藥與寵物保健品", ""],
 ["7803", "雲象科技-創", "上市", "AI・數位・檢測", "數位病理系統與 AI，2026 年創新板掛牌", ""],
+["6662", "樂斯科", "上櫃", "AI・數位・檢測", "實驗動物（大小鼠）供應與動物試驗服務", ""],
 ["6841", "長佳智能", "上櫃", "AI・數位・檢測", "AI 醫療與健康數據", ""],
 ["8409", "商之器", "上櫃", "AI・數位・檢測", "醫療影像 PACS 系統", ""],
 ["6569", "醫揚", "上櫃", "AI・數位・檢測", "醫療用平板電腦與系統", ""],
@@ -302,52 +312,53 @@ const tw=[
 ["7851", "慧康生技*-KY", "興櫃", "AI・數位・檢測", "慢性病健康管理與醫療雲端平台", ""]
 ];
 const us=[
-["LLY","Eli Lilly","NYSE","大型製藥","Mounjaro、Zepbound 加上 2026 年上市的口服減重藥 Foundayo；2026 年營收財測上修到 850～870 億美元","https://www.lilly.com",1],
-["NVO","Novo Nordisk","NYSE","大型製藥","Ozempic、Wegovy 與口服 Wegovy；CagriSema 數據不如預期，股價落後禮來","https://www.novonordisk.com"],
-["JNJ","Johnson & Johnson","NYSE","大型製藥","免疫、腫瘤藥與骨科、心血管醫材","https://www.jnj.com"],
-["MRK","Merck","NYSE","大型製藥","癌症免疫藥 Keytruda 與疫苗","https://www.merck.com"],
-["ABBV","AbbVie","NYSE","大型製藥","免疫藥 Skyrizi、Rinvoq 與醫美肉毒","https://www.abbvie.com"],
-["PFE","Pfizer","NYSE","大型製藥","腫瘤、疫苗，積極併購減重新藥","https://www.pfizer.com"],
-["AZN","AstraZeneca","NASDAQ","大型製藥","腫瘤與 ADC 抗體藥物複合體","https://www.astrazeneca.com"],
-["BMY","Bristol-Myers Squibb","NYSE","大型製藥","腫瘤、心血管與思覺失調新藥","https://www.bms.com"],
-["AMGN","Amgen","NASDAQ","生技新藥","生物藥龍頭，減重新藥 MariTide","https://www.amgen.com"],
-["GILD","Gilead","NASDAQ","生技新藥","HIV 藥與一年兩針的預防藥 lenacapavir","https://www.gilead.com"],
-["VRTX","Vertex","NASDAQ","生技新藥","囊狀纖維化與非鴉片止痛藥","https://www.vrtx.com"],
-["REGN","Regeneron","NASDAQ","生技新藥","Dupixent 與眼科藥 Eylea","https://www.regeneron.com"],
-["ALNY","Alnylam","NASDAQ","生技新藥","RNAi 療法，心肌病變藥放量","https://www.alnylam.com"],
-["ARGX","argenx","NASDAQ","生技新藥","自體免疫藥 Vyvgart","https://www.argenx.com"],
-["INSM","Insmed","NASDAQ","生技新藥","支氣管擴張症新藥",""],
-["BIIB","Biogen","NASDAQ","生技新藥","神經疾病與阿茲海默藥","https://www.biogen.com"],
-["VKTX","Viking Therapeutics","NASDAQ","減重新藥","GLP-1/GIP 雙重激動劑 VK2735，口服版 2026Q3 進三期",""],
-["GPCR","Structure Therapeutics","NASDAQ","減重新藥","口服 GLP-1 aleniglipron，2026 下半年進後期臨床",""],
-["MRNA","Moderna","NASDAQ","基因・細胞・mRNA","mRNA 疫苗與癌症個人化疫苗","https://www.modernatx.com"],
-["BNTX","BioNTech","NASDAQ","基因・細胞・mRNA","mRNA 與腫瘤免疫","https://www.biontech.com"],
-["CRSP","CRISPR Therapeutics","NASDAQ","基因・細胞・mRNA","CRISPR 基因編輯療法 Casgevy",""],
-["BEAM","Beam Therapeutics","NASDAQ","基因・細胞・mRNA","鹼基編輯",""],
-["NTLA","Intellia","NASDAQ","基因・細胞・mRNA","體內基因編輯",""],
-["SRPT","Sarepta","NASDAQ","基因・細胞・mRNA","裘馨氏肌肉失養症基因療法",""],
-["ISRG","Intuitive Surgical","NASDAQ","醫療器材","達文西手術機器人龍頭","https://www.intuitive.com",1],
-["ABT","Abbott","NYSE","醫療器材","連續血糖監測 FreeStyle Libre 與心血管醫材","https://www.abbott.com"],
-["MDT","Medtronic","NYSE","醫療器材","心血管、糖尿病與手術機器人","https://www.medtronic.com"],
-["SYK","Stryker","NYSE","醫療器材","骨科與 Mako 手術機器人","https://www.stryker.com"],
-["BSX","Boston Scientific","NYSE","醫療器材","心房顫動脈衝消融 Farapulse","https://www.bostonscientific.com"],
-["EW","Edwards Lifesciences","NYSE","醫療器材","經導管心臟瓣膜","https://www.edwards.com"],
-["DXCM","DexCom","NASDAQ","醫療器材","連續血糖監測","https://www.dexcom.com"],
-["PODD","Insulet","NASDAQ","醫療器材","胰島素幫浦 Omnipod",""],
-["TMO","Thermo Fisher","NYSE","生命科學・CRO","實驗儀器、耗材與 CDMO","https://www.thermofisher.com"],
-["DHR","Danaher","NYSE","生命科學・CRO","生物製程與診斷","https://www.danaher.com"],
-["A","Agilent","NYSE","生命科學・CRO","分析儀器",""],
-["ILMN","Illumina","NASDAQ","生命科學・CRO","基因定序","https://www.illumina.com"],
-["IQV","IQVIA","NYSE","生命科學・CRO","臨床試驗 CRO 與醫療數據",""],
-["UNH","UnitedHealth","NYSE","保險・通路","最大醫療保險與 Optum 醫療服務","https://www.unitedhealthgroup.com"],
-["ELV","Elevance Health","NYSE","保險・通路","醫療保險",""],
-["CVS","CVS Health","NYSE","保險・通路","連鎖藥局、Aetna 保險與藥品福利管理",""],
-["MCK","McKesson","NYSE","保險・通路","藥品批發龍頭",""],
-["HCA","HCA Healthcare","NYSE","保險・通路","連鎖醫院",""],
-["TEM","Tempus AI","NASDAQ","AI・數位醫療","AI 精準醫療與基因檢測",""],
-["RXRX","Recursion","NASDAQ","AI・數位醫療","AI 藥物開發",""],
-["VEEV","Veeva Systems","NYSE","AI・數位醫療","藥廠雲端軟體",""],
-["HIMS","Hims & Hers","NYSE","AI・數位醫療","遠距醫療與減重藥處方平台",""]
+["LLY", "Eli Lilly", "NYSE", "大型製藥", "Mounjaro、Zepbound 加上 2026/4 核准的口服減重藥 Foundayo；retatrutide 預計 2027Q1 送件；2026 年營收財測 850～870 億美元", "https://www.lilly.com", 1],
+["NVO", "Novo Nordisk", "NYSE", "大型製藥", "Ozempic、Wegovy 與口服 Wegovy；CagriSema 2026/12/17 獲 FDA 核准，商品名 Glemway，2027/1 上市", "https://www.novonordisk.com"],
+["JNJ", "Johnson & Johnson", "NYSE", "大型製藥", "免疫、腫瘤藥與骨科、心血管醫材", "https://www.jnj.com"],
+["MRK", "Merck", "NYSE", "大型製藥", "癌症免疫藥 Keytruda 與疫苗", "https://www.merck.com"],
+["ABBV", "AbbVie", "NYSE", "大型製藥", "免疫藥 Skyrizi、Rinvoq 與醫美肉毒", "https://www.abbvie.com"],
+["PFE", "Pfizer", "NYSE", "大型製藥", "腫瘤、疫苗；併購 Metsera 取得減重新藥 berobenatide，三期中", "https://www.pfizer.com"],
+["AZN", "AstraZeneca", "NASDAQ", "大型製藥", "腫瘤與 ADC 抗體藥物複合體；口服減重藥 elecoglipron 進入三期", "https://www.astrazeneca.com"],
+["BMY", "Bristol-Myers Squibb", "NYSE", "大型製藥", "腫瘤、心血管與思覺失調新藥", "https://www.bms.com"],
+["AMGN", "Amgen", "NASDAQ", "生技新藥", "生物藥龍頭；約每月一針的減重新藥 MariTide 三期中", "https://www.amgen.com"],
+["GILD", "Gilead", "NASDAQ", "生技新藥", "HIV 藥與一年兩針的預防藥 lenacapavir", "https://www.gilead.com"],
+["VRTX", "Vertex", "NASDAQ", "生技新藥", "囊狀纖維化與非鴉片止痛藥", "https://www.vrtx.com"],
+["REGN", "Regeneron", "NASDAQ", "生技新藥", "Dupixent 與眼科藥 Eylea", "https://www.regeneron.com"],
+["ALNY", "Alnylam", "NASDAQ", "生技新藥", "RNAi 療法，心肌病變藥放量", "https://www.alnylam.com"],
+["ARGX", "argenx", "NASDAQ", "生技新藥", "自體免疫藥 Vyvgart", "https://www.argenx.com"],
+["INSM", "Insmed", "NASDAQ", "生技新藥", "支氣管擴張症新藥", ""],
+["BIIB", "Biogen", "NASDAQ", "生技新藥", "神經疾病與阿茲海默藥", "https://www.biogen.com"],
+["VKTX", "Viking Therapeutics", "NASDAQ", "減重新藥", "GLP-1/GIP 雙重激動劑 VK2735，針劑與口服都在三期（口服 2026/10 啟動）", ""],
+["GPCR", "Structure Therapeutics", "NASDAQ", "減重新藥", "口服小分子 GLP-1 aleniglipron，三期中", ""],
+["KLRA", "Kailera Therapeutics", "NASDAQ", "減重新藥", "2026/4 上市；恆瑞授權的 ribupatide（GLP-1/GIP）針劑全球三期中，口服版預計 2027 上半年進三期", ""],
+["MRNA", "Moderna", "NASDAQ", "基因・細胞・mRNA", "mRNA 疫苗與癌症個人化疫苗", "https://www.modernatx.com"],
+["BNTX", "BioNTech", "NASDAQ", "基因・細胞・mRNA", "mRNA 與腫瘤免疫", "https://www.biontech.com"],
+["CRSP", "CRISPR Therapeutics", "NASDAQ", "基因・細胞・mRNA", "CRISPR 基因編輯療法 Casgevy", ""],
+["BEAM", "Beam Therapeutics", "NASDAQ", "基因・細胞・mRNA", "鹼基編輯", ""],
+["NTLA", "Intellia", "NASDAQ", "基因・細胞・mRNA", "體內基因編輯；遺傳性血管水腫療法 lonvo-z 美國 FDA 優先審查中", ""],
+["SRPT", "Sarepta", "NASDAQ", "基因・細胞・mRNA", "裘馨氏肌肉失養症基因療法", ""],
+["ISRG", "Intuitive Surgical", "NASDAQ", "醫療器材", "達文西手術機器人龍頭", "https://www.intuitive.com", 1],
+["ABT", "Abbott", "NYSE", "醫療器材", "連續血糖監測 FreeStyle Libre 與心血管醫材", "https://www.abbott.com"],
+["MDT", "Medtronic", "NYSE", "醫療器材", "心血管、糖尿病與手術機器人", "https://www.medtronic.com"],
+["SYK", "Stryker", "NYSE", "醫療器材", "骨科與 Mako 手術機器人", "https://www.stryker.com"],
+["BSX", "Boston Scientific", "NYSE", "醫療器材", "心房顫動脈衝消融 Farapulse", "https://www.bostonscientific.com"],
+["EW", "Edwards Lifesciences", "NYSE", "醫療器材", "經導管心臟瓣膜", "https://www.edwards.com"],
+["DXCM", "DexCom", "NASDAQ", "醫療器材", "連續血糖監測", "https://www.dexcom.com"],
+["PODD", "Insulet", "NASDAQ", "醫療器材", "胰島素幫浦 Omnipod", ""],
+["TMO", "Thermo Fisher", "NYSE", "生命科學・CRO", "實驗儀器、耗材與 CDMO", "https://www.thermofisher.com"],
+["DHR", "Danaher", "NYSE", "生命科學・CRO", "生物製程與診斷", "https://www.danaher.com"],
+["A", "Agilent", "NYSE", "生命科學・CRO", "分析儀器", ""],
+["ILMN", "Illumina", "NASDAQ", "生命科學・CRO", "基因定序", "https://www.illumina.com"],
+["IQV", "IQVIA", "NYSE", "生命科學・CRO", "臨床試驗 CRO 與醫療數據", ""],
+["UNH", "UnitedHealth", "NYSE", "保險・通路", "最大醫療保險與 Optum 醫療服務", "https://www.unitedhealthgroup.com"],
+["ELV", "Elevance Health", "NYSE", "保險・通路", "醫療保險", ""],
+["CVS", "CVS Health", "NYSE", "保險・通路", "連鎖藥局、Aetna 保險與藥品福利管理", ""],
+["MCK", "McKesson", "NYSE", "保險・通路", "藥品批發龍頭", ""],
+["HCA", "HCA Healthcare", "NYSE", "保險・通路", "連鎖醫院", ""],
+["TEM", "Tempus AI", "NASDAQ", "AI・數位醫療", "AI 精準醫療與基因檢測", ""],
+["RXRX", "Recursion", "NASDAQ", "AI・數位醫療", "AI 藥物開發", ""],
+["VEEV", "Veeva Systems", "NYSE", "AI・數位醫療", "藥廠雲端軟體", ""],
+["HIMS", "Hims & Hers", "NYSE", "AI・數位醫療", "遠距醫療與減重藥處方平台", ""]
 ];
 const etf=[
 ["00678","群益那斯達克生技","台股上市","追蹤那斯達克生技指數（NBI），以美國大型生技股為主","https://www.wantgoo.com/stock/etf/00678/technical-chart"],
@@ -362,31 +373,64 @@ const etf=[
 ["ARKG","ARK Genomic Revolution","美股","主動式基因體與 AI 醫療",Y("ARKG")]
 ];
 
+const LIC={"6446": ["N", "Besremi：台、美、日等 50 國以上"], "4147": ["N", "Trogarzo：美國 2018、台灣 2026"], "4162": ["N", "安能得（Onivyde）：台灣 2015"], "6576": ["N", "康紓維（Camcevi）：台灣 2023，美、歐也已核准"], "4157": ["N", "太捷信：台灣 2014"], "4743": ["N", "速必一：台灣 2021"], "4128": ["N", "賀必容：台灣 2013"], "6535": ["N", "納疼解：台灣 2017；中風新藥 LT3001 還沒有"], "7427": ["N", "剋必達：台灣 2023"], "6620": ["N", "HND-039：美國 2026/9"], "1760": ["N", "拿百磷（腎病）；另有約 226 張許可證"], "4169": ["G", "台灣 10 張（鐵劑、降血糖等）"], "6875": ["G", "台灣 3 張一般用藥；吸入新藥 L606 三期中，還沒有"], "6580": ["G", "西寧特（硒補充劑）2018；抗癌新藥還沒有"], "6634": ["G", "安泰拿疼 2021；肝病新藥還沒有"], "6917": ["G", "台灣 4 張（生髮液、麻醉乳膏）"], "6932": ["G", "台灣 3 張，含武倍威剛口溶錠 2026"], "7776": ["G", "台灣 31 張一般用藥；口服 GLP-1 還沒有"], "7924": ["G", "台灣 2 張（舒速寧、安畢黴）；TLC599／590 還沒有"], "4172": ["G", "台灣 7 張（顯影劑、抗癌針劑等）"], "6733": ["G", "台灣 2 張抗生素；再生產品屬醫材"], "6472": ["G", "台灣 24 張"], "6589": ["G", "益康平（乳癌生物相似藥）：台灣 2023"], "1789": ["G", "台灣 36 張，多為原料藥"], "4746": ["G", "台灣 33 張，多為原料藥"], "4119": ["G", "台灣 17 張原料藥"], "1762": ["G", "台灣 14 張原料藥"], "6541": ["G", "生物相似藥：美國 2024"], "7762": ["G", "台灣 7 張（放射性藥物等）"], "1795": ["G", "台灣約 171 張"], "1720": ["G", "台灣約 458 張"], "3705": ["G", "台灣約 643 張（永信藥品）"], "1752": ["G", "台灣約 210 張"], "1734": ["G", "台灣約 190 張"], "3716": ["G", "台灣約 471 張（中國化學製藥）"], "4142": ["G", "流感等疫苗"], "4114": ["G", "台灣約 448 張"], "4120": ["G", "台灣約 51 張，含康纖芙"], "4166": ["G", "台灣 21 張；美國也有學名藥證"], "6547": ["G", "腸病毒 71 型、流感疫苗"], "4123": ["G", "台灣約 98 張"], "4127": ["G", "台灣約 63 張"], "6564": ["G", "腸病毒 71 型疫苗：台灣 2023"], "6677": ["G", "台灣約 175 張"], "6817": ["G", "台灣約 157 張"], "6659": ["G", "台灣 2 張成藥（農科分公司）"], "7860": ["G", "台灣 39 張，多為藥布"], "1707": ["G", "台灣 10 張成藥等"], "1731": ["G", "台灣有輸入藥品許可證"], "6621": ["G", "台灣 5 張"], "6696": ["R", "美國目標審查日 2027/2/12，也向日、星、英、瑞士送件"], "6467": ["R", "美國審查中，拚 2027/4 取證"], "6794": ["R", "台灣有附款許可審查中；2026/10 已取得外銷專用許可證"], "6919": ["X", "三期中，還沒送件（NDA 尚未進行）"], "6550": ["X", "2026/5 決議撤回美國 BLA"], "3176": ["X", "自有產品查無；合作藥 OBP-301 在日本獲准（Oncolys）"], "7876": ["X", "三期完成收案"], "6814": ["X", "二期"], "7729": ["X", "細胞新藥還沒有台灣藥證"], "4174": ["X", "食藥署查無許可證"], "4168": ["X", "食藥署查無許可證"], "6492": ["X", "食藥署查無許可證"], "7878": ["X", "食藥署查無許可證"], "6827": ["X", "食藥署查無許可證"], "6483": ["X", "食藥署查無許可證"], "6549": ["X", "食藥署查無許可證"], "6586": ["X", "食藥署查無許可證"], "6610": ["X", "食藥署查無許可證"], "6709": ["X", "食藥署查無許可證"], "6864": ["X", "食藥署查無許可證"], "6876": ["X", "食藥署查無許可證"], "6926": ["X", "食藥署查無許可證"], "7754": ["X", "食藥署查無許可證"], "7759": ["X", "食藥署查無許可證"], "7784": ["X", "食藥署查無許可證"], "7829": ["X", "食藥署查無許可證"], "7832": ["X", "食藥署查無許可證"], "7871": ["X", "食藥署查無許可證"], "7888": ["X", "食藥署查無許可證"], "7891": ["X", "食藥署查無許可證"], "7920": ["X", "食藥署查無許可證"], "7972": ["X", "食藥署查無許可證"], "4178": ["X", "食藥署查無許可證（臍帶血公庫為主）"], "6949": ["X", "食藥署查無許可證"], "6712": ["X", "食藥署查無許可證"], "1784": ["-", ""], "6649": ["-", ""], "6704": ["X", "食藥署查無許可證"], "4724": ["X", "食藥署查無許可證"], "7607": ["-", ""], "6891": ["-", "代工為主，沒有自有藥證"], "6976": ["X", "食藥署查無許可證"], "4170": ["-", "代工為主，沒有自有藥證"], "6892": ["X", "食藥署查無許可證"], "6939": ["-", "代工為主，沒有自有藥證"], "7808": ["X", "食藥署查無許可證"], "7902": ["X", "食藥署查無許可證"], "7773": ["-", ""], "6879": ["-", ""], "6934": ["-", "代工為主，沒有自有藥證"], "4726": ["-", "代工為主，沒有自有藥證"], "1733": ["-", ""], "4737": ["-", ""], "4736": ["-", ""], "6796": ["-", ""], "6861": ["-", ""], "4129": ["-", ""], "4107": ["-", ""], "6499": ["-", ""], "4116": ["-", ""], "4163": ["-", ""], "3184": ["-", ""], "4115": ["-", ""], "4197": ["-", ""], "6493": ["-", ""], "6543": ["-", ""], "6660": ["-", ""], "6734": ["-", ""], "6758": ["-", ""], "6808": ["-", ""], "6847": ["-", ""], "6999": ["-", ""], "7686": ["-", ""], "6623": ["-", ""], "6491": ["-", ""], "4771": ["-", ""], "6782": ["-", ""], "1565": ["-", ""], "3218": ["-", ""], "7881": ["-", ""], "1783": ["-", ""], "1786": ["-", ""], "6666": ["-", ""], "4190": ["-", ""], "4728": ["-", ""], "6523": ["-", ""], "6703": ["-", ""], "6748": ["-", ""], "6815": ["-", ""], "7790": ["-", ""], "6973": ["-", ""], "6539": ["-", ""], "4106": ["-", ""], "6931": ["-", ""], "9919": ["-", ""], "4735": ["-", ""], "4126": ["-", ""], "7726": ["-", ""], "7724": ["-", ""], "6518": ["-", ""], "4164": ["-", ""], "4104": ["-", ""], "6469": ["-", ""], "4175": ["-", ""], "6929": ["-", ""], "1788": ["-", ""], "5312": ["-", ""], "4745": ["-", ""], "8403": ["-", ""], "4139": ["-", ""], "4732": ["-", ""], "8279": ["-", ""], "8436": ["-", ""], "1271": ["-", ""], "7561": ["-", ""], "7850": ["-", ""], "7803": ["-", ""], "6662": ["-", ""], "6841": ["-", ""], "8409": ["-", ""], "6569": ["-", ""], "6637": ["-", ""], "4160": ["-", ""], "6615": ["-", ""], "6857": ["-", ""], "7977": ["-", ""], "4117": ["-", ""], "4186": ["-", ""], "6572": ["-", ""], "6665": ["-", ""], "6744": ["-", ""], "6797": ["-", ""], "6810": ["-", ""], "6848": ["-", ""], "6850": ["-", ""], "7422": ["-", ""], "7548": ["-", ""], "7595": ["-", ""], "7725": ["-", ""], "7837": ["-", ""], "7851": ["-", ""], "LLY": ["N", "Zepbound、Foundayo 等"], "NVO": ["N", "Wegovy、Glemway 等"], "JNJ": ["N", "多項"], "MRK": ["N", "Keytruda 等"], "ABBV": ["N", "Skyrizi、Rinvoq 等"], "PFE": ["N", "多項；減重藥還沒有"], "AZN": ["N", "多項；減重藥還沒有"], "BMY": ["N", "多項"], "AMGN": ["N", "多項；MariTide 還沒有"], "GILD": ["N", "lenacapavir 等"], "VRTX": ["N", "囊狀纖維化用藥等"], "REGN": ["N", "Dupixent、Eylea"], "ALNY": ["N", "RNAi 藥物多項"], "ARGX": ["N", "Vyvgart"], "INSM": ["N", "支氣管擴張症新藥等"], "BIIB": ["N", "阿茲海默藥等"], "MRNA": ["N", "mRNA 疫苗"], "BNTX": ["N", "新冠疫苗（與輝瑞合作）"], "CRSP": ["N", "Casgevy（與 Vertex 合作）"], "SRPT": ["N", "裘馨氏症基因療法"], "NTLA": ["R", "lonvo-z 美國目標審查日 2027/3/10"], "VKTX": ["X", "三期中"], "GPCR": ["X", "三期中"], "KLRA": ["X", "三期中"], "BEAM": ["X", "臨床階段"], "RXRX": ["X", "臨床階段"], "ISRG": ["-", ""], "ABT": ["-", ""], "MDT": ["-", ""], "SYK": ["-", ""], "BSX": ["-", ""], "EW": ["-", ""], "DXCM": ["-", ""], "PODD": ["-", ""], "TMO": ["-", ""], "DHR": ["-", ""], "A": ["-", ""], "ILMN": ["-", ""], "IQV": ["-", ""], "UNH": ["-", ""], "ELV": ["-", ""], "CVS": ["-", ""], "MCK": ["-", ""], "HCA": ["-", ""], "TEM": ["-", ""], "VEEV": ["-", ""], "HIMS": ["-", ""]};
+const FAT=new Set(["6919", "7776", "7924", "1795", "4120", "4746", "1789", "1762", "6550", "8436", "6879", "3705", "4114", "1734", "1752", "3716", "6677", "6817", "6472", "4127", "LLY", "NVO", "AMGN", "PFE", "AZN", "VKTX", "GPCR", "KLRA", "HIMS"]);
+const drugs=[
+["Zepbound／猛健樂（tirzepatide）", "LLY", "禮來", "GLP-1/GIP 週針", "已上市", "Y", "Y", "台灣 2023/7"],
+["Wegovy／週纖達（semaglutide）", "NVO", "諾和諾德", "GLP-1 週針", "已上市", "Y", "Y", "台灣 2023/2"],
+["Wegovy 口服錠", "NVO", "諾和諾德", "GLP-1 每日口服", "美國 2025/12 核准", "Y", "X", ""],
+["Foundayo（orforglipron）", "LLY", "禮來", "小分子 GLP-1 每日口服", "美國 2026/4 核准", "Y", "X", ""],
+["Glemway（CagriSema）", "NVO", "諾和諾德", "GLP-1＋amylin 週針", "美國 2026/12/17 核准，2027/1 上市", "Y", "X", ""],
+["Saxenda／善纖達（liraglutide）", "NVO", "諾和諾德", "GLP-1 每日針", "台灣已停止供應", "Y", "Y", "台灣 2020/8"],
+["康纖芙 Contrave", "4120", "友華（代理）", "naltrexone＋bupropion 口服", "已上市", "Y", "Y", "台灣 2022/1"],
+["Orlistat 學名藥（排油）", "1795", "美時、永信、健喬、杏輝、南光、中化、瑩碩、溫士頓、保瑞、天良", "脂肪酶抑制劑口服", "各家自有品牌", "-", "Y", "各廠各有許可證"],
+["利拉魯肽原料藥", "1789", "神隆", "GLP-1 原料藥", "原料藥許可", "-", "Y", "台灣 2026/1，原料藥"],
+["Setmelanotide 原料藥", "1762", "中化生", "遺傳性肥胖用藥的原料藥", "原料藥許可", "-", "Y", "台灣 2025/3，原料藥"],
+["CBL-514", "6919", "康霈*", "局部溶脂針（脂肪細胞凋亡）", "兩項樞紐三期收案中", "X", "X", "NDA 尚未進行"],
+["ANY002（口服 semaglutide 學名藥）", "7776", "奧孟亞", "GLP-1 每日口服", "已授權印度、南韓；最快 2027 年印度取證", "X", "X", ""],
+["口服 semaglutide 學名藥", "1795", "美時（Galenicum 授權）", "GLP-1 每日口服", "2026/11 簽美、韓獨家授權", "X", "X", ""],
+["Semaglutide 學名藥／CDMO", "4746", "台耀", "GLP-1 針劑", "開發中", "X", "X", ""],
+["GLP-1 每月一針長效劑型", "7924", "TLC-KY", "GLP-1 長效針", "預計 2027Q1 申請臨床", "X", "X", ""],
+["Retatrutide", "LLY", "禮來", "GLP-1/GIP/升糖素三重", "三期有結果，預計 2027Q1 送件", "X", "X", ""],
+["VK2735", "VKTX", "Viking", "GLP-1/GIP 針劑＋口服", "三期", "X", "X", ""],
+["Aleniglipron", "GPCR", "Structure", "小分子 GLP-1 口服", "三期", "X", "X", ""],
+["Ribupatide", "KLRA", "Kailera", "GLP-1/GIP 週針", "三期", "X", "X", ""],
+["MariTide", "AMGN", "Amgen", "GLP-1/GIPR 約每月一針", "三期", "X", "X", ""],
+["Berobenatide", "PFE", "輝瑞", "長效 GLP-1 針", "三期", "X", "X", ""],
+["Elecoglipron", "AZN", "AstraZeneca", "GLP-1 口服", "三期", "X", "X", ""]
+];
+const LN={N:"有・新藥",G:"有・學名藥等",R:"審查中",X:"無藥證","-":"不適用"},LO="NGRX-";
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const TWL=["新藥開發", "細胞治療・再生", "CDMO・原料藥", "學名藥・疫苗", "醫療器材", "眼科・隱形眼鏡", "醫美・美容", "長照・銀髮", "醫療通路・服務", "保健食品", "AI・數位・檢測"];
 const USL=["大型製藥","生技新藥","減重新藥","基因・細胞・mRNA","醫療器材","生命科學・CRO","保險・通路","AI・數位醫療"];
 const MK={"上市":1,"上櫃":2,"興櫃":3};
+const lic=c=>{const [s,n]=LIC[c];return s==="-"&&!n?`<span class="na" title="非藥品公司，不適用">—</span>`:`<span class="tag l-${s==="-"?"na":s}">${LN[s]}</span>${n?`<small>${esc(n)}</small>`:""}`};
 function setup(data,layers,bodyId,chipId,isTw){
-  let f="全部",mk="全部",sk=null,dir=1;
+  let f="全部",mk="全部",lc="",fat=false,sk=null,dir=1;
   const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
   chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
   const draw=()=>{
-    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk));
-    if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
+    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(!lc||LIC[d[0]][0]===lc)&&(!fat||FAT.has(d[0])));
+    if(sk!==null){const ord=(d,k)=>k===4?LO.indexOf(LIC[d[0]][0]):k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
     body.innerHTML=rows.map(d=>{
       const site=d[5]||(isTw?CN(d[0]):YP(d[0]));
       const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
       const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
-      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(d[0]))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}</td></tr>`}).join("");
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(d[0]))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}${FAT.has(d[0])?' <span class="tag fat" title="減脂概念">減脂</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="lic">${lic(d[0])}</td><td class="desc">${esc(d[4])}</td></tr>`}).join("")||`<tr><td colspan="6">沒有符合條件的股票，換個篩選試試。</td></tr>`;
   };
   if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
     mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  const xc=document.getElementById(chipId+"X");
+  xc.innerHTML=`<button data-fat aria-pressed="false">減脂概念 <small>${data.filter(d=>FAT.has(d[0])).length}</small></button><span class="lab">藥證</span>`+[["","全部"],...["N","G","R","X"].map(k=>[k,LN[k]])].filter(([k])=>!k||data.some(d=>LIC[d[0]][0]===k)).map(([k,n])=>`<button data-l="${k}" aria-pressed="${!k}">${n}${k?` <small>${data.filter(d=>LIC[d[0]][0]===k).length}</small>`:""}</button>`).join("");
+  xc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if("fat" in b.dataset){fat=!fat;b.setAttribute("aria-pressed",fat)}else{lc=b.dataset.l;for(const x of xc.querySelectorAll("[data-l]"))x.setAttribute("aria-pressed",x===b)}draw()});
   chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
-  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3}[b.dataset.k];dir=sk===k?-dir:1;sk=k;draw()}));
+  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3,lic:4}[b.dataset.k];dir=sk===k?-dir:1;sk=k;draw()}));
   draw();
 }
 setup(tw,TWL,"twBody","twChips",true);
 setup(us,USL,"usBody","usChips",false);
+const yn=v=>v==="Y"?'<span class="tag l-N">有</span>':v==="X"?'<span class="tag l-X">無</span>':'<span class="na">—</span>';
+document.getElementById("fatBody").innerHTML=drugs.map(d=>`<tr><td class="co">${esc(d[0])}</td><td class="fc"><a href="${esc(/^\d/.test(d[1])?W(d[1]):Y(d[1]))}" target="_blank" rel="noopener">${esc(d[2])} ${esc(d[1])}</a></td><td>${esc(d[3])}</td><td>${esc(d[4])}</td><td>${yn(d[5])}</td><td class="lic">${yn(d[6])}${d[7]?`<small>${esc(d[7])}</small>`:""}</td></tr>`).join("");
 // ETF 名稱 → 發行投信官網（依名稱開頭判斷）
 const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
 const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
@@ -398,7 +442,7 @@ const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))|
 const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
 document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2]==="台股上市"?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
 const cnt=m=>tw.filter(d=>d[2]===m).length;
-document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[etf.length,"相關 ETF"],["850～870 億","禮來 2026 營收財測（美元）"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[etf.length,"相關 ETF"],[tw.filter(d=>FAT.has(d[0])).length+"／"+us.filter(d=>FAT.has(d[0])).length,"減脂概念 台股／美股"],[tw.filter(d=>LIC[d[0]][0]==="N").length,"台股有新藥藥證"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
 </script>
 <script>
 {const LD=[["6446", "藥華藥"], ["6472", "保瑞"], ["1795", "美時"], ["6919", "康霈"], ["4147", "中裕"], ["6589", "台康"], ["1789", "神隆"], ["4743", "合一"], ["6491", "晶碩"], ["1565", "精華"], ["LLY", "Lilly"], ["NVO", "Novo"], ["JNJ", "Johnson"], ["ABBV", "AbbVie"], ["MRK", "Merck"], ["AMGN", "Amgen"], ["VRTX", "Vertex"], ["REGN", "Regeneron"], ["ISRG", "Intuitive"], ["TMO", "Thermo"], ["ABT", "Abbott"], ["UNH", "UnitedHealth"]];
