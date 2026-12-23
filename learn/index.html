@@ -32,6 +32,13 @@
   .back:hover{color:#e6e8eb}
   .empty{background:#15181d;border:1px dashed #2f343c;border-radius:12px;padding:28px;color:#9aa1ab;text-align:center}
   .n{display:inline-block;margin-top:10px;font-size:12px;color:#9aa1ab;background:#1f2329;border-radius:999px;padding:2px 10px}
+
+  .hint{font-size:13px;color:#9aa1ab;margin:-24px 0 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .hint button{font:inherit;font-size:12px;color:#9aa1ab;background:#1f2329;border:1px solid #2f343c;border-radius:999px;padding:3px 12px;cursor:pointer}
+  .hint button:hover{color:#e6e8eb;border-color:#5c636e}
+  .grid .card{cursor:grab;touch-action:manipulation}
+  .grid .card.ghost{opacity:.35}
+  .grid .card.chosen{border-color:#e5484d;box-shadow:0 8px 24px #0008}
 </style>
 </head>
 <body>
@@ -39,6 +46,7 @@
   <a class="back" href="../">← 回主頁</a>
   <h1>學習</h1>
   <p class="sub">點選項目以另開分頁開啟。這些頁面放在 Claude 上，不公開，只有登入你的 Claude 帳號才打得開。</p>
+  <p class="hint">拖曳卡片可調整順序（手機請長按再拖），順序會記在這台裝置的瀏覽器。<button id="resetOrder" type="button">恢復預設順序</button></p>
   <div class="grid">
     <a class="card" target="_blank" rel="noopener" href="https://claude.ai/artifact/2XRCinF1Ce4xvrWMTjHCyi"><p class="t">學測英文特訓</p><p class="d">大考中心 7000 單字練習、測驗、文法與模擬考</p><span class="n">僅本人登入 Claude 可開</span></a>
     <a class="card" target="_blank" rel="noopener" href="https://claude.ai/artifact/51J6vqDu34KDN85Vxu7deR"><p class="t">戰勝學測 LEVEL 4 單字站</p><p class="d">3001～4000 字，24 單元 1020 字，附書本音檔、間隔複習與隨堂練習對答案</p><span class="n">僅本人登入 Claude 可開</span></a>
@@ -50,5 +58,27 @@
     <a class="card" target="_blank" rel="noopener" href="https://claude.ai/artifact/DXPEgKD8ZPXRuHsTt7Up2j"><p class="t">選修化學 I 第 3 章 溶液的性質 記憶卡</p><p class="d">濃度、亨利定律、拉午耳定律、沸點凝固點、滲透壓、依數性 74 張，艾賓豪斯間隔複習</p><span class="n">僅本人登入 Claude 可開</span></a>
   </div>
 </main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortablejs/1.15.2/Sortable.min.js"></script>
+<script>
+{
+  const grid=document.querySelector('.grid'), KEY='order:'+location.pathname;
+  const cards=()=>[...grid.querySelectorAll('a.card')];
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cards().map(a=>a.href)))}catch(e){}};
+  try{
+    const saved=JSON.parse(localStorage.getItem(KEY)||'[]');
+    const map=new Map(cards().map(a=>[a.href,a]));
+    saved.forEach(h=>{const a=map.get(h);if(a){grid.appendChild(a);map.delete(h)}});
+    map.forEach(a=>grid.appendChild(a));
+  }catch(e){}
+  const orig=cards().map(a=>a.href);
+  if(window.Sortable){
+    Sortable.create(grid,{animation:180,delay:250,delayOnTouchOnly:true,touchStartThreshold:6,ghostClass:'ghost',chosenClass:'chosen',onEnd:save});
+  }
+  document.getElementById('resetOrder').addEventListener('click',()=>{
+    try{localStorage.removeItem(KEY)}catch(e){}
+    location.reload();
+  });
+}
+</script>
 </body>
 </html>
