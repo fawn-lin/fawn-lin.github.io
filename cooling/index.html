@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>散熱概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台股（上市、上櫃、興櫃）、美股、日韓與陸股的散熱概念股：水冷板、均熱片、風扇、快接頭與分歧管、CDU、導熱材料、冷卻液，附 11 月營收與奇鋐占比較高的 ETF。可依市場與類別篩選、排序、只看龍頭，代號連到技術分析頁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>散熱概念股</h1>
+<p class="sub">AI 晶片功耗破千瓦，氣冷不夠用，水冷板、分歧管、快接頭和 CDU 成了 AI 機櫃的標準配備。這頁把台股、美股、日韓與陸股依產品分類，附台股 11 月營收，標出龍頭與間接相關的公司。整理日期 2026/12/23。</p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs"><a href="#tw">台股</a><a href="#us">美股</a><a href="#jk">日韓</a><a href="#cn">陸股</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
+</div></header>
+<style>
+section{padding:28px 0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips.theme button{font-weight:700;padding:9px 18px}.chips.theme button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.chips button:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;font-weight:700;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.code a:hover,td.co a:hover{text-decoration:underline}
+td.co a{text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
+.hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
+td.desc{color:#cfd3d9;min-width:16em}
+.biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+@media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
+</style>
+
+<section id="tw"><div class="wrap">
+<h2>台股</h2>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網或公司資料。11 月營收取自證交所與櫃買中心公開資料，是全公司合計，不是只算散熱；標「間接」或「占比待確認」的公司，散熱不是主力。<span class="hot">★</span> = 族群指標股。點欄位標題可排序。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="twMk"></div><div class="chips" id="twChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
+</div></section>
+
+<section id="us"><div class="wrap">
+<h2>美股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="usChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
+</div></section>
+
+<section id="jk"><div class="wrap">
+<h2>日韓</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。日本東證、韓國 KOSPI／KOSDAQ。日本強在 CDU、接頭與空調，韓國題材多集中在冰水主機與浸沒式冷卻。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="jkChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
+</div></section>
+
+<section id="cn"><div class="wrap">
+<h2>陸股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。曙光數創連到東方財富。不少公司營收成長、獲利沒跟上，看業績時要一起看淨利。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="cnChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="cnBody"></tbody></table></div>
+</div></section>
+
+<section id="etf"><div class="wrap">
+<h2>相關 ETF</h2>
+<p class="hint">台股沒有專門的散熱 ETF，這裡列奇鋐占比最高的 10 檔，全是主動式 ETF，持股每天都可能變。比重來自第三方持股追蹤網站「籌碼小宇」。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>特色</th></tr></thead><tbody id="etfBody"></tbody></table></div>
+</div></section>
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>背景與備註</h2>
+<div class="notes">
+<div class="note"><h3>水冷系統怎麼分工</h3><p>水冷板貼著晶片吸熱，分歧管把冷卻液分到每台伺服器，快接頭負責插拔不漏液，CDU 控制流量並把熱交換出去。均熱片則在晶片封裝上，位置最靠近晶片。</p></div>
+<div class="note"><h3>微通道蓋板 MCL</h3><p>把均熱片和水冷板做成一體，少一層導熱材料。健策進度最受關注；奇鋐、雙鴻走的是另一條路，把水冷板流道縮小（MCCP）。法人多半認為 MCL 要到 Rubin Ultra 世代才放量，時程仍可能改。</p></div>
+<div class="note"><h3>11 月營收</h3><p>奇鋐、雙鴻、健策、富世達、高力同創單月新高，建準是歷史次高。力致、動力-KY、曜越這類偏消費電子的公司則年減，同樣叫散熱股，景氣差很多。</p></div>
+<div class="note"><h3>股價波動很大</h3><p>11/19 奇鋐、雙鴻、健策盤中同時跌停；12/11 族群盤中再跌近 9%；12/17 雙鴻盤中攻上漲停；12/22 奇鋐跌 5.63%、健策跌 5.27%，12/23 盤中因美國出口管制消息續弱。</p></div>
+<div class="note"><h3>併購潮</h3><p>Eaton 買 Boyd、Ecolab 買 CoolIT、Trane 買 LiquidStack，獨立的液冷公司愈來愈少。12/8 三星電子宣布以約 145 億美元買下 Modexus（原 Modine），是三星史上最大併購。</p></div>
+<div class="note"><h3>要留意的事</h3><p>水冷板與分歧管供應商已超過 20 家，價格競爭會壓毛利。台達電提到部分客戶資料中心建置延誤；富世達、奇鋐也都碰過零件長短料。陸股英維克前三季營收增、淨利減。</p></div>
+<div class="note"><h3>資料怎麼來的</h3><p>台股名單綜合商周、口袋學堂等媒體整理與公司法說，營收取自證交所、櫃買 OpenAPI。海外代號除曙光數創外，都用 Yahoo Finance 對過公司名稱；沒附數字的業務說明依一般公司資料整理，沒有逐檔查證，下單前請再確認。</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">整理日期：2026-12-23。資料來源：證交所與櫃買中心 OpenAPI、工商時報、經濟日報、中央社、自由財經、今周刊、MoneyDJ、富果法說備忘錄、TVBS、籌碼小宇、SEC 公告、The Elec、新浪財經、證券研究報告等。以上為資訊整理，非投資建議。</div></footer>
+
+<script>
+const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
+const Y=t=>t==="920808"?"https://quote.eastmoney.com/bj/920808.html":`https://finance.yahoo.com/quote/${t}`;
+const CN=c=>`https://www.cnyes.com/twstock/${c}`;
+const YP=t=>t==="920808"?Y(t):`https://finance.yahoo.com/quote/${t}/profile`;
+const us=[
+["VRT", "Vertiv", "NYSE", "液冷・溫控設備", "資料中心電力與溫控龍頭，CDU、水冷系統；第三季營收 43.13 億美元、年增 61%，自體訂單年增逾一倍，全年營收財測中值 146.5 億美元", "https://www.vertiv.com", 1],
+["NVT", "nVent Electric", "NYSE", "液冷・溫控設備", "CDU、分歧管、機櫃級液冷；第三季營收 15.15 億美元、年增 44%，2026 年資料中心營收估逾 20 億美元", "https://www.nvent.com", 1],
+["MOD", "Modexus Solutions（原 Modine）", "NYSE", "液冷・溫控設備", "冰水主機、CDU；12/8 同意以每股 267.35 美元現金賣給三星電子，總額約 145 億美元，預計 2027 年中完成。股價已貼近收購價", "https://www.modine.com", 1],
+["TT", "Trane Technologies", "NYSE", "併購切入液冷", "商用空調、冰水主機；2026 年 3 月完成收購 LiquidStack", "https://www.tranetechnologies.com"],
+["ETN", "Eaton", "NYSE", "併購切入液冷", "電力管理大廠；2026 年 3 月以 95 億美元完成收購水冷板大廠 Boyd Thermal", "https://www.eaton.com", 1],
+["ECL", "Ecolab", "NYSE", "併購切入液冷", "水處理大廠；7/2 以約 47.5 億美元完成收購 CoolIT Systems", "https://www.ecolab.com"],
+["FLEX", "Flex", "NASDAQ", "併購切入液冷", "電子代工廠，2024 年 11 月收購微對流水冷板廠 JetCool", "https://flex.com"],
+["SBGSY", "施耐德電機 ADR", "OTC", "併購切入液冷", "法國電力大廠，持有 Motivair（CDU、背門熱交換器、水冷板）控股權", "https://www.se.com"],
+["CARR", "Carrier Global", "NYSE", "液冷・溫控設備", "空調大廠，供應資料中心冰水主機與液冷設備", "https://www.carrier.com"],
+["JCI", "Johnson Controls", "NYSE", "液冷・溫控設備", "冰水主機、機房空調與 CDU", "https://www.johnsoncontrols.com"],
+["AAON", "AAON", "NASDAQ", "液冷・溫控設備", "客製空調，旗下 BASX 做資料中心冷卻設備", "https://www.aaon.com"],
+["SPXC", "SPX Technologies", "NYSE", "液冷・溫控設備", "冷卻水塔與空調設備", "https://www.spx.com"],
+["PH", "Parker-Hannifin", "NYSE", "零組件・冷卻液", "流體接頭、軟管與熱管理零件", "https://www.parker.com"],
+["DOV", "Dover", "NYSE", "零組件・冷卻液", "旗下 CPC 快接頭、SWEP 板式熱交換器", "https://www.dovercorporation.com"],
+["CC", "Chemours", "NYSE", "零組件・冷卻液", "氟化學廠，開發雙相浸沒式冷卻液", "https://www.chemours.com"],
+["APH", "Amphenol", "NYSE", "間接相關", "連接器大廠，也做液冷接頭；占比低", "https://www.amphenol.com"],
+["SMCI", "Super Micro Computer", "NASDAQ", "間接相關", "伺服器廠，自有整櫃液冷方案，尼得科為 CDU 供應商", "https://www.supermicro.com"],
+["LII", "Lennox International", "NYSE", "間接相關", "北美空調廠，資料中心占比低", "https://www.lennoxinternational.com"]
+];
+const tw=[
+["3017", "奇鋐", "上市", "散熱模組・水冷板", "散熱模組龍頭，水冷板、分歧管、風扇、機殼都做；雙面水冷板已出貨，Rubin 平台水冷產品陸續量產。11 月營收連五個月創新高｜11 月營收 241.31 億元、年增 38.8%", "https://www.avc.co", 1],
+["3324", "雙鴻", "上櫃", "散熱模組・水冷板", "水冷板、機櫃分歧管、CDU；新一代 AI 機櫃分歧管開始出貨，ASIC 水冷專案 12 月量產。公司估 2027 年水冷占營收 80%。11 月營收首破 40 億元、創新高｜11 月營收 41.86 億元、年增 71.3%", "http://www.auras.com.tw", 1],
+["6230", "尼得科超眾", "上市", "散熱模組・水冷板", "熱導管、均熱板、散熱模組；母公司為日本尼得科（Nidec），集團供應 CDU 與快接頭｜11 月營收 7.36 億元、年減 4.4%", "https://www.ccic.com.tw"],
+["3483", "力致", "上櫃", "散熱模組・水冷板", "筆電散熱為主，轉攻水冷板、CDU、浸沒式；CDU 列入 NVIDIA 推薦供應商名單。前三季營業虧損、EPS 0.36 元，液冷占比仍低｜11 月營收 4.42 億元、年減 39.8%", "http://www.forcecon.com"],
+["3338", "泰碩", "上市", "散熱模組・水冷板", "熱管、散熱模組、水冷板；7 月傳出拿下 AI 水冷訂單｜11 月營收 2.80 億元、年減 5.8%", "http://www.taisol.com"],
+["6831", "邁科", "上市", "散熱模組・水冷板", "伺服器散熱模組，氣冷仍是主要營收，液冷逐步出貨；越南新廠擴產｜11 月營收 3.46 億元、年增 9.6%", "https://www.microloops.com"],
+["2354", "鴻準", "上市", "散熱模組・水冷板", "鴻海集團，散熱模組與金屬機殼，跨入 AI 液冷；營收含遊戲機等其他業務｜11 月營收 120.70 億元、年減 12.7%", "https://www.foxconntech.com.tw"],
+["3653", "健策", "上市", "均熱片・封裝散熱", "高階晶片均熱片龍頭，微通道蓋板（MCL）主要開發廠；散熱產品占第三季營收約 79%。11 月營收創新高｜11 月營收 34.70 億元、年增 103.9%", "https://www.jentech.com.tw/zh", 1],
+["2486", "一詮", "上市", "均熱片・封裝散熱", "LED 導線架轉型均熱片，11 月散熱占營收 49.21%，公司目標明年逾 65%；有投顧因 Rubin 均熱片出貨機率下滑，把目標價由 265 元降到 175 元｜11 月營收 8.52 億元、年增 65.5%", "https://www.i-chiun.com.tw", 1],
+["3444", "利機", "上櫃", "均熱片・封裝散熱", "封測材料通路，均熱片占前 11 月營收 37%（2019 年僅 2%），其中 58.6% 用在 CPU、GPU 與資料中心｜11 月營收 1.18 億元、年增 7.3%", "https://www.niching.com.tw"],
+["2421", "建準", "上市", "散熱風扇", "全球主要風扇廠，伺服器占營收逾五成；延伸水冷板與 CDU，菲律賓二期廠建置中。11 月營收為歷史次高｜11 月營收 20.76 億元、年增 35.3%", "https://www.sunon.com", 1],
+["3071", "協禧", "上櫃", "散熱風扇", "散熱風扇，以傳統氣冷為主｜11 月營收 2.48 億元、年增 10.9%", "http://www.adda.com.tw"],
+["6275", "元山", "上櫃", "散熱風扇", "散熱風扇，供應伺服器與資料中心｜11 月營收 3.28 億元、年減 14.7%", "https://www.ystech.com.tw"],
+["6591", "動力-KY", "上市", "散熱風扇", "顯示卡等設備用散熱風扇｜11 月營收 0.75 億元、年減 41.0%", "http://www.sun-max.com.tw"],
+["2375", "凱美", "上市", "散熱風扇", "電容、電阻為主，風扇約占營收一成（間接）｜11 月營收 6.11 億元、年增 32.5%", "http://jamicon.teapo.com"],
+["6805", "富世達", "上市", "快接頭・分歧管零件", "奇鋐集團，摺疊機轉軸廠轉攻液冷快接頭與伺服器滑軌；前三季伺服器占營收 65.1%、EPS 43.88 元。11 月營收連三個月創新高｜11 月營收 17.28 億元、年增 16.5%", "https://www.fositek.com", 1],
+["4566", "時碩工業", "上市", "快接頭・分歧管零件", "第三季起量產 TPU 伺服器用快接頭、L 型彎頭、液冷板；日本古河電工專案年訂單約 20 億元，出貨排到 2027 上半年｜11 月營收 6.70 億元、年增 67.8%", "https://www.globaltekww.com"],
+["3162", "精確", "上櫃", "快接頭・分歧管零件", "車用鋁壓鑄廠，出貨不鏽鋼分歧管、浸沒式液冷櫃；公司 12/22 說 AI 液冷還在小量出貨｜11 月營收 11.93 億元、年增 67.7%", "https://www.al-alloy.com.tw"],
+["2228", "劍麟", "上市", "快接頭・分歧管零件", "車用零件廠，2026 年 3 月時已小量出貨分歧管｜11 月營收 4.02 億元、年增 5.1%", ""],
+["2233", "宇隆", "上市", "快接頭・分歧管零件", "車用精密金屬零件，切入水冷快接頭零件（占比待確認）｜11 月營收 3.07 億元、年增 24.2%", "http://www.turvo.com.tw/"],
+["2221", "大甲", "上櫃", "快接頭・分歧管零件", "金屬製品廠，市場列為液冷散熱與面板級封裝供應鏈（占比待確認）｜11 月營收 2.46 億元、年增 97.0%", "http://www.yhmco.com.tw/"],
+["2402", "毅嘉", "上市", "快接頭・分歧管零件", "軟板為主，切入光收發模組散熱與光通交換機液冷機構件（間接）｜11 月營收 11.62 億元、年增 33.3%", "https://www.ichia.com"],
+["6205", "詮欣", "上市", "快接頭・分歧管零件", "連接器廠，做 CPO 交換機用連接器加散熱模組（間接）｜11 月營收 1.11 億元、年增 25.5%", "http://www.coxoc.com.tw"],
+["2308", "台達電", "上市", "CDU・熱交換・系統", "電源龍頭，CDU、水冷板與機櫃整合；液冷約占營收 13%，前三季約 250 億元，公司估全年液冷年增 70～80%｜11 月營收 719.59 億元、年增 42.4%", "https://www.deltaww.com/zh-TW/index", 1],
+["8996", "高力", "上市", "CDU・熱交換・系統", "板式熱交換器、CDU、分歧管；前三季營收年增 120%，液冷與燃料電池合計近 80%，液冷略高｜11 月營收 17.66 億元、年增 158.9%", "https://www.kaori.com.tw/", 1],
+["6125", "廣運", "上櫃", "CDU・熱交換・系統", "自動化設備廠，提供水對氣、水對水 CDU 與浸沒式方案｜11 月營收 3.47 億元、年增 0.9%", "http://www.kenmec.com"],
+["3013", "晟銘電", "上市", "CDU・熱交換・系統", "伺服器機殼、水冷機櫃與系統整合｜11 月營收 12.78 億元、年增 23.4%", "http://www.uneec.com/"],
+["3564", "其陽", "上櫃", "CDU・熱交換・系統", "佳世達集團網通設備廠，子公司其曜做雙相直接液冷，與健策合作開發雙相微通道蓋板｜11 月營收 2.85 億元、年增 24.5%", "https://www.aewin.com"],
+["7892", "元鈦科", "興櫃", "CDU・熱交換・系統", "CDU、Sidecar 與液冷機房案場；前三季 EPS 6.02 元。11 月年減主因是工程認列時點，前 11 月仍年增 156.8%｜11 月營收 0.98 億元、年減 44.6%", "https://mg-cooling.com"],
+["7929", "碩通", "興櫃", "CDU・熱交換・系統", "碩禾子公司，6/26 登錄興櫃；液冷軟管、機櫃 CDU、分歧管，微流道水冷板準備量產｜11 月營收 1.28 億元、年增 123.5%", ""],
+["4543", "萬在", "上櫃", "CDU・熱交換・系統", "空調與冷凍用熱交換器；AI 液冷占比待確認｜11 月營收 0.54 億元、年減 23.2%", "http://www.manzai.com.tw"],
+["1504", "東元", "上市", "CDU・熱交換・系統", "馬達與重電大廠，切入資料中心電力與冷卻（間接）｜11 月營收 59.95 億元、年增 28.1%", "http://www.teco.com.tw"],
+["6224", "聚鼎", "上市", "導熱材料・基板", "過電流保護元件加導熱散熱基板｜11 月營收 2.96 億元、年增 17.7%", "http://www.pttc.com.tw"],
+["2241", "艾姆勒", "上市", "導熱材料・基板", "車用功率模組水冷散熱元件，延伸高功率晶片散熱｜11 月營收 0.91 億元、年減 5.9%", "https://www.amulaire.com"],
+["3591", "艾笛森", "上市", "導熱材料・基板", "LED 封裝廠，切入陶瓷散熱基板（間接）｜11 月營收 2.36 億元、年增 27.4%", "https://www.edison-opto.com.tw/"],
+["6698", "旭暉應材", "上市", "導熱材料・基板", "精密金屬遮罩廠，跨入散熱片（間接）｜11 月營收 0.74 億元、年減 27.3%", "https://www.fine-mat.com"],
+["3388", "崇越電", "上櫃", "導熱材料・基板", "代理信越矽利光，含導熱介面材料｜11 月營收 6.67 億元、年增 9.2%", "http://www.topcocorp.com"],
+["7896", "喬越", "興櫃", "導熱材料・基板", "矽膠接著與導熱材料｜11 月營收 4.29 億元、年增 36.7%", "http://www.silmore.com.tw"],
+["6124", "業強", "上櫃", "導熱材料・基板", "熱導管與散熱元件｜11 月營收 0.97 億元、年減 10.3%", "https://cht.yctc.com.tw"],
+["3540", "曜越", "上櫃", "電腦散熱・機殼", "電競機殼、電源與一體式水冷；跟 AI 伺服器液冷關係小｜11 月營收 3.76 億元、年減 22.8%", "https://www.thermaltake.com"],
+["6276", "安鈦克", "上櫃", "電腦散熱・機殼", "電腦機殼、電源與水冷散熱器｜11 月營收 0.60 億元、年減 43.3%", "http://www.antec.com"],
+["3325", "旭品", "上櫃", "電腦散熱・機殼", "電腦機殼與散熱模組；前 11 月營收年減 47.7%｜11 月營收 0.60 億元、年減 14.9%", "https://www.casing.com.tw"],
+["5465", "富驊", "上櫃", "電腦散熱・機殼", "機殼與散熱相關零件｜11 月營收 5.04 億元、年增 33.3%", "http://lfe-ww.com/zh-hant/"],
+["6117", "迎廣", "上市", "電腦散熱・機殼", "電腦與伺服器機殼｜11 月營收 3.36 億元、年增 19.4%", "https://www.in-win.com/"],
+["8210", "勤誠", "上市", "間接相關", "伺服器機殼大廠，參與液冷機櫃機構整合｜11 月營收 25.19 億元、年增 23.7%", "https://www.chenbro.com"],
+["3533", "嘉澤", "上市", "間接相關", "CPU 插座、連接器，受惠高功耗伺服器；散熱不是主力｜11 月營收 33.74 億元、年增 15.1%", ""],
+["3691", "碩禾", "上櫃", "間接相關", "碩通母公司，本業是導電漿料｜11 月營收 9.44 億元、年增 24.8%", "http://www.gigasolar.com.tw"],
+["7751", "竑騰", "上櫃", "間接相關", "封裝用點膠、散熱片貼合設備｜11 月營收 3.23 億元、年增 84.3%", "https://www.hta.com.tw/"],
+["7890", "明曜科技", "興櫃", "間接相關", "浸沒式冷卻儲能電池系統，屬儲能而非伺服器散熱｜11 月營收 0.52 億元、年減 18.4%", ""]
+];
+const jk=[
+["6594", "尼得科 Nidec", "東證", "液冷・空調設備", "CDU、分歧管、快接頭；300kW In-Rack CDU 目標 2027 年第一季量產、3.2MW In-Row CDU 目標 2027 上半年。2025 年曾因會計問題被東證列特別注意銘柄，買前請查現況", "https://www.nidec.com", 1],
+["6367", "大金工業 Daikin", "東證", "液冷・空調設備", "空調龍頭；2025 年 11 月收購負壓式液冷廠 Chilldyne，2026 年 4～9 月資料中心銷售約為前一年的 1.5 倍", "https://www.daikin.co.jp", 1],
+["7011", "三菱重工", "東證", "液冷・空調設備", "浸沒式與雙相直接液冷、大型冰水主機；重工業務為主", "https://www.mhi.com"],
+["6752", "Panasonic", "東證", "液冷・空調設備", "3 月起在歐洲接單 CDU 與自然冷卻冰水主機", "https://holdings.panasonic"],
+["5801", "古河電工 Furukawa", "東證", "零組件・工程", "水冷模組，目標 2027 年度銷售 500 億日圓以上；台灣時碩工業為零件供應商", "https://www.furukawa.co.jp", 1],
+["6151", "日東工器 Nitto Kohki", "東證", "零組件・工程", "液冷配管快接頭，9/1 推出黃銅製新品", "https://www.nitto-kohki.co.jp"],
+["6584", "三櫻工業 Sanoh", "東證", "零組件・工程", "車用管路廠，做分歧管、樹脂配管與水冷模組", "https://www.sanoh.com"],
+["6516", "山洋電氣 Sanyo Denki", "東證", "零組件・工程", "冷卻風扇，2026 年 6 月推出液冷用大流量泵", "https://www.sanyodenki.com"],
+["6361", "荏原 Ebara", "東證", "零組件・工程", "泵浦與冷凍機", "https://www.ebara.com"],
+["1969", "高砂熱學工業", "東證", "零組件・工程", "空調工程大廠，承作資料中心", "https://www.tte-net.com"],
+["6458", "新晃工業 Sinko", "東證", "零組件・工程", "空調箱，用在資料中心與大樓", "https://www.sinko.co.jp"],
+["6762", "TDK", "東證", "零組件・工程", "同意收購做 3D 列印銅水冷板技術的 Fabric8Labs；散熱占比低", "https://www.tdk.com"],
+["4063", "信越化學", "東證", "冷卻液・材料", "導熱矽膠與介面材料；矽晶圓、PVC 為主", "https://www.shinetsu.co.jp"],
+["5019", "出光興產", "東證", "冷卻液・材料", "浸沒式冷卻液；煉油為主", "https://www.idemitsu.com"],
+["5020", "ENEOS", "東證", "冷卻液・材料", "浸沒式冷卻液；煉油為主", "https://www.hd.eneos.co.jp"],
+["066570", "LG 電子", "KOSPI", "液冷・空調設備", "冰水主機、CDU、水冷板；AI 資料中心冷卻累計接單到第三季末逾 3 兆韓元", "https://www.lg.com", 1],
+["005930", "三星電子", "KOSPI", "液冷・空調設備", "收購德國 FläktGroup 後，12 月再簽約買下美國 Modexus；記憶體仍是主業", "https://www.samsung.com"],
+["083450", "GST", "KOSDAQ", "液冷・空調設備", "半導體冰水機廠，浸沒式冷卻設備與 S-Oil、LG U+ 合作驗證", "http://www.gst-global.com", 1],
+["053080", "K-Ensol", "KOSDAQ", "液冷・空調設備", "無塵室工程，引進西班牙 Submer 浸沒式方案；第一季營收年減 11.1%", ""],
+["011930", "新星 E&G Shinsung", "KOSPI", "液冷・空調設備", "無塵室與空調，模組化資料中心方案", ""],
+["107640", "韓中 NCS", "KOSDAQ", "零組件・工程", "儲能水冷零件，延伸資料中心液冷", ""],
+["036200", "Unisem", "KOSDAQ", "零組件・工程", "半導體冰水機，市場列為浸沒式冷卻題材", ""],
+["033230", "仁誠情報 Insung", "KOSDAQ", "零組件・工程", "IT 整合商，媒體列為 Vertiv 液冷方案經銷商；低價題材股", ""],
+["010950", "S-Oil", "KOSPI", "冷卻液・材料", "自有浸沒式冷卻液，與 GST 等做 GPU 伺服器驗證", "https://www.s-oil.com"],
+["096770", "SK Innovation", "KOSPI", "冷卻液・材料", "旗下 SK Enmove 做冷卻液，與 LG 電子、美國 GRC 合作", "https://www.skinnovation.com"],
+["078930", "GS", "KOSPI", "冷卻液・材料", "旗下 GS Caltex 做浸沒式冷卻液；占比低", ""]
+];
+const cn=[
+["002837", "英維克 Envicool", "深市", "液冷・溫控設備", "A 股液冷龍頭，水冷板、快接頭、CDU 全鏈；前三季營收 49.5 億元人民幣、年增 22.94%，淨利卻年減 7.62%", "https://www.envicool.com", 1],
+["301018", "申菱環境", "深市", "液冷・溫控設備", "機房溫控與液冷總包；第三季營收 16.77 億元人民幣、年增 103.19%，上半年液冷新增訂單約 18 億元", "https://www.shenling.com", 1],
+["300499", "高瀾股份", "深市", "液冷・溫控設備", "冷板與浸沒式雙路線；上半年淨利正成長", "https://www.goaland.com.cn", 1],
+["300990", "同飛股份", "深市", "液冷・溫控設備", "工業與儲能溫控，切入資料中心液冷；前三季營收 27.14 億元人民幣、年增 30.40%，淨利年增 15.36%", "https://www.tfzl.com"],
+["920808", "曙光數創", "北市", "液冷・溫控設備", "中科曙光旗下，冷板與相變浸沒式；第一季營收 1.03 億元人民幣但虧損 4,759.53 萬元", ""],
+["300249", "依米康", "深市", "液冷・溫控設備", "機房精密空調與溫控", ""],
+["002272", "川潤股份", "深市", "液冷・溫控設備", "潤滑液壓設備，延伸液冷", ""],
+["000811", "冰輪環境", "深市", "液冷・溫控設備", "工業冷凍、冰水主機，屬機房一次側冷源", ""],
+["002600", "領益智造", "深市", "水冷板・零組件", "消費電子零件大廠，收購立敏達切入快接頭、分歧管、水冷板", "https://www.lingyiitech.com"],
+["002475", "立訊精密", "深市", "水冷板・零組件", "機櫃分歧管、快接頭；消費電子代工為主", "https://www.luxshare-ict.com"],
+["002179", "中航光電", "深市", "水冷板・零組件", "軍用連接器大廠，做液冷連接器", "https://www.jonhon.cn"],
+["688668", "鼎通科技", "滬市", "水冷板・零組件", "高速連接器殼體與液冷散熱件；第一季淨利成長", ""],
+["002536", "飛龍股份", "深市", "水冷板・零組件", "車用水泵廠，液冷電子泵；上半年新能源與非車用收入 3.80 億元人民幣、年增 67.7%", ""],
+["002126", "銀輪股份", "深市", "水冷板・零組件", "車用熱交換器大廠，延伸資料中心液冷", "https://www.yinlun.com"],
+["300602", "飛榮達", "深市", "水冷板・零組件", "導熱與電磁屏蔽材料、水冷板", "https://www.frd.cn"],
+["301086", "鴻富瀚", "深市", "水冷板・零組件", "機櫃分歧管", ""],
+["301123", "奕東電子", "深市", "水冷板・零組件", "水冷板、浸沒式散熱模組", ""],
+["300889", "愛克股份", "深市", "水冷板・零組件", "LED 照明轉做液冷機組與液冷板", ""],
+["300433", "藍思科技", "深市", "水冷板・零組件", "玻璃蓋板大廠，延伸伺服器機櫃與液冷整合", "https://www.hnlens.com"],
+["603890", "春秋電子", "滬市", "水冷板・零組件", "筆電機構件，延伸液冷", ""],
+["003018", "金富科技", "深市", "水冷板・零組件", "瓶蓋包材廠，靠收購切入水冷板與管路", ""],
+["300547", "川環科技", "深市", "水冷板・零組件", "車用橡膠軟管，延伸液冷管路", ""],
+["300684", "中石科技", "深市", "冷卻液・導熱材料", "石墨導熱材料、液冷板與組件", "https://www.jones-corp.com"],
+["301489", "思泉新材", "深市", "冷卻液・導熱材料", "石墨散熱片與散熱元件", ""],
+["300731", "科創新源", "深市", "冷卻液・導熱材料", "導熱介面材料、液冷板", ""],
+["600160", "巨化股份", "滬市", "冷卻液・導熱材料", "氟化工龍頭，浸沒式氟化冷卻液；製冷劑為主", "https://www.jhgf.com.cn"],
+["300037", "新宙邦", "深市", "冷卻液・導熱材料", "電解液大廠，含氟冷卻液；有機氟產品 2025 年毛利率 61.7%", "https://www.capchem.com"]
+];
+const etf=[
+["00991A", "主動復華未來50", "台股上市", "2026/12/22 奇鋐占 8.25%", "https://www.wantgoo.com/stock/etf/00991A/technical-chart"],
+["00987A", "主動台新優勢成長", "台股上市", "2026/12/22 奇鋐占 7.47%", "https://www.wantgoo.com/stock/etf/00987A/technical-chart"],
+["00981A", "主動統一台股增長", "台股上市", "2026/12/22 奇鋐占 7.43%", "https://www.wantgoo.com/stock/etf/00981A/technical-chart"],
+["00403A", "主動統一升級50", "台股上市", "2026/12/22 奇鋐占 6.45%", "https://www.wantgoo.com/stock/etf/00403A/technical-chart"],
+["00418A", "主動復華台灣新星", "台股上市", "2026/12/22 奇鋐占 6.23%", "https://www.wantgoo.com/stock/etf/00418A/technical-chart"],
+["00994A", "主動第一金台股優", "台股上市", "2026/12/22 奇鋐占 6.20%", "https://www.wantgoo.com/stock/etf/00994A/technical-chart"],
+["00407A", "主動凱基台灣", "台股上市", "2026/12/22 奇鋐占 6.04%", "https://www.wantgoo.com/stock/etf/00407A/technical-chart"],
+["00419A", "主動施羅德AI台股", "台股上市", "2026/12/22 奇鋐占 5.94%", "https://www.wantgoo.com/stock/etf/00419A/technical-chart"],
+["00406A", "主動中信台灣收益", "台股上市", "2026/12/22 奇鋐占 5.89%", "https://www.wantgoo.com/stock/etf/00406A/technical-chart"],
+["00416A", "主動台新臺灣中小", "台股上市", "2026/12/22 奇鋐占 5.80%", "https://www.wantgoo.com/stock/etf/00416A/technical-chart"]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const TWL=["散熱模組・水冷板", "均熱片・封裝散熱", "散熱風扇", "快接頭・分歧管零件", "CDU・熱交換・系統", "導熱材料・基板", "電腦散熱・機殼", "間接相關"];
+const JKL=["液冷・空調設備", "零組件・工程", "冷卻液・材料"];
+const CNL=["液冷・溫控設備", "水冷板・零組件", "冷卻液・導熱材料"];
+const SUF={"東證":".T","KOSPI":".KS","KOSDAQ":".KQ","滬市":".SS","深市":".SZ"};
+const USL=["液冷・溫控設備", "併購切入液冷", "零組件・冷卻液", "間接相關"];
+const MK={"上市":1,"上櫃":2,"興櫃":3};
+function setup(data,layers,bodyId,chipId,isTw){
+  let f="全部",mk="全部",sk=null,dir=1;
+  const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
+  chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
+  const draw=()=>{
+    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk));
+    if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
+    body.innerHTML=rows.map(d=>{
+      const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
+      const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
+      const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}</td></tr>`}).join("");
+  };
+  if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
+    mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
+  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3}[b.dataset.k];dir=sk===k?-dir:1;sk=k;draw()}));
+  draw();
+}
+setup(tw,TWL,"twBody","twChips",true);
+setup(us,USL,"usBody","usChips",false);
+setup(jk,JKL,"jkBody","jkChips",false);
+setup(cn,CNL,"cnBody","cnChips",false);
+// ETF 名稱 → 發行投信官網（依名稱開頭判斷）
+const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","施羅德":"https://www.schroders.com/zh-tw/tw/individual/","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
+const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
+const etfName=(n,html)=>etfSite(n)?`<a class="" href="${etfSite(n)}" target="_blank" rel="noopener noreferrer" title="連結至投信官網">${html}</a>`:html;
+// 海外 ETF → 發行商／基金公司官網（陸股以代號、其他以名稱判斷）
+const FCODE={"562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc.com/","158036":"https://www.chinaamc.com/","159530":"https://www.efunds.com.cn/","563530":"https://www.efunds.com.cn/","159770":"https://www.thfund.com.cn/","159278":"https://phfund.com.cn/","158057":"https://phfund.com.cn/","159516":"https://www.gtfund.com/","515880":"https://www.gtfund.com/","159583":"https://www.fullgoal.com.cn/","563230":"https://www.fullgoal.com.cn/","515260":"https://www.fsfund.com/","159206":"https://www.maxwealthfund.com/","159218":"https://www.cmfchina.com/","512630":"https://m.gffunds.com.cn/","515790":"https://www.huatai-pb.com/","512480":"https://www.cpicfunds.com/"};
+const FRULE=[["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
+const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
+const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
+document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2]==="台股上市"?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
+const cnt=m=>tw.filter(d=>d[2]===m).length;
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[cn.length,"陸股檔數"],[etf.length,"相關 ETF"],["+158.9%","高力 11 月營收年增"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+</script>
+<script>
+{const LD=[["3017", "奇鋐"], ["3324", "雙鴻"], ["3653", "健策"], ["2486", "一詮"], ["2421", "建準"], ["6805", "富世達"], ["2308", "台達電"], ["8996", "高力"], ["VRT", "Vertiv"], ["NVT", "nVent"], ["MOD", "Modexus"], ["ETN", "Eaton"], ["6594", "尼得科"], ["6367", "大金工業"], ["5801", "古河電工"], ["066570", "LG"], ["083450", "GST"], ["002837", "英維克"], ["301018", "申菱環境"], ["300499", "高瀾股份"]];
+const st=document.createElement('style');st.textContent='.ldb{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:11.5px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}#ldbtn{background:#111;border:1px solid #ffc23d;color:#ffc23d;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}#ldbtn[aria-pressed=true]{background:#ffc23d;color:#000}html.onlylead table.ldt tbody tr:not(.ldr){display:none}';document.head.appendChild(st);
+const own=e=>e.textContent.trim();
+function mark(){for(const tr of document.querySelectorAll('tbody tr')){if(tr.dataset.ldk)continue;tr.dataset.ldk=1;const tx=tr.textContent;
+ const els=[...tr.querySelectorAll('td,a,span,b')];
+ const hit=LD.find(([c,n])=>tx.includes(n)&&els.some(e=>own(e)===c||own(e)===c+'.T'));if(!hit)continue;
+ tr.classList.add('ldr');tr.closest('table')?.classList.add('ldt');
+ let t=null;for(const e of tr.querySelectorAll('a,b,td,span')){if(own(e).includes(hit[1])&&![...e.children].some(k=>own(k).includes(hit[1]))&&own(e).length<40){t=e;break}}
+ const b=document.createElement('span');b.className='ldb';b.textContent='龍頭';b.title='產業龍頭／指標股';
+ const ce=els.filter(e=>own(e)===hit[0]||own(e)===hit[0]+'.T').pop();if(ce){t=ce;const w=ce.closest('td');if(w&&own(w).length<14)w.style.whiteSpace='nowrap'}if(!t)continue;if(t.tagName==='TD')t.append(b);else t.after(b);}
+ const q=document.getElementById('q')||document.querySelector('table.ldt');if(q&&!document.getElementById('ldbtn')){const x=document.createElement('button');x.id='ldbtn';x.type='button';x.setAttribute('aria-pressed','false');x.textContent='只看龍頭';x.title='只顯示產業龍頭／指標股';x.onclick=()=>{const on=document.documentElement.classList.toggle('onlylead');x.setAttribute('aria-pressed',on)};if(q.tagName==='TABLE'){const w=document.createElement('div');w.style.margin='0 0 10px';w.append(x);(q.closest('.scroll,.tw,div')||q).before(w)}else q.after(x)}}
+let p=0;new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(()=>{p=0;mark()})}}).observe(document.body,{childList:true,subtree:true});mark();}
+</script>
+</body>
+</html>
