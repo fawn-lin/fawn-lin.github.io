@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>記憶體・硬碟概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台灣、日本、韓國、中國 A 股、美國的記憶體與硬碟概念股：DRAM、NAND、HBM 原廠，控制 IC、模組、硬碟零組件、儲存系統、通路、封測載板、設備材料。台股附 11 月營收年增與第三季 EPS，可篩選、搜尋、排序。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#ececec;--dim:#9a9a9a;--line:#262626;--card:#0d0d0d;--acc:#35e0a1;--tw:#4ea3ff;--jp:#ff5d6c;--kr:#ffc23d;--us:#b98bff;--cn:#ff7a45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+header{padding:40px 0 20px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.08;margin:0 0 10px;font-weight:900}
+h2{font-size:20px;margin:30px 0 12px}
+.sub{color:var(--dim);margin:0;max-width:72ch}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0 8px}
+.chain div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-top:3px solid var(--c)}
+.chain b{display:block;font-size:15px}
+.chain span{color:var(--dim);font-size:13px}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.pts b{color:var(--acc)}
+.bars{display:grid;gap:6px;max-width:520px;margin:8px 0 0}
+.bars div{display:grid;grid-template-columns:4.5em 1fr 2.5em;align-items:center;gap:10px;font-size:14px}
+.bars i{display:block;height:10px;border-radius:5px}
+.ctl{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.94);backdrop-filter:blur(6px);padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{background:#111;border:1px solid #333;color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink)}
+.sep{width:1px;height:22px;background:#333;margin:0 4px}
+#q{flex:1 1 180px;background:#111;border:1px solid #333;border-radius:8px;color:var(--ink);padding:6px 10px;font:inherit;font-size:14px}
+#cnt{color:var(--dim);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{position:sticky;top:var(--ctlh,58px);background:#0a0a0a;z-index:4;text-align:left;font-weight:700;color:#cfcfcf;padding:9px 8px;border-bottom:1px solid #333;white-space:nowrap;cursor:pointer;user-select:none}
+th[data-k="note"]{cursor:default}
+#etft th{position:static;cursor:default}
+.scroll{overflow-x:auto}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:#0b0b0b}
+.mk{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:4px;color:#000}
+.cat{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:4px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
+.code a{text-decoration:none;font-variant-numeric:tabular-nums;color:var(--acc)}
+.code a:hover,.nm a:hover{text-decoration:underline}
+td.nm{min-width:6.5em}.nm a{text-decoration:none}
+.nm small{display:block;color:var(--dim);font-size:12px}
+.note{color:#cfcfcf;font-size:14px}
+.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.up{color:#ff6b6b}.dn{color:#4fd08a}
+@media(max-width:700px){.r{text-align:left}.ctl{position:static!important}}
+.ex{color:var(--dim);white-space:nowrap}
+footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid var(--line);margin-top:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media(max-width:900px){.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.pts{grid-template-columns:1fr}}
+@media(max-width:700px){table{font-size:13px}thead{display:none}tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:5.5em!important}td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--dim)}td:empty{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>記憶體・硬碟概念股</h1>
+<p class="sub">記憶體負責「正在用的資料」，硬碟負責「先存著的資料」，AI 資料中心兩種都缺。這頁把 DRAM、NAND、HBM 與傳統硬碟（HDD）的供應鏈放在一起，依角色分八類。資料整理日 2026-12-23。</p>
+<div class="chain" id="chain"></div>
+</header>
+
+<h2>產業重點</h2>
+<div class="pts">
+<div><b>DRAM 還缺，但漲幅變小：</b>TrendForce 估一般型 DRAM 合約價 2026 年第四季漲 10～15%，2027 年第一季縮到 3～8%，之後逐季放慢，下半年可能持平。</div>
+<div><b>NAND 先轉弱：</b>TrendForce 估 2027 年第一季 NAND 合約價持平到跌 5%，第二季起全面走跌；11 月現貨價已修正逾兩成。控制 IC、SSD 與模組廠受影響最直接。</div>
+<div><b>硬碟訂單看得最遠：</b>希捷稱供貨已分配到 2028 年，威騰的大客戶要求簽約到 2031 年。HAMR 用雷射加熱碟片來提高容量，是兩家下一步的重點。</div>
+<div><b>硬碟漲價，零件廠不一定受惠：</b>銘異說零件價格主要跟著原物料調整，成長要靠出貨量與高階產品，不是終端漲價。</div>
+<div><b>HBM 三家分：</b>Counterpoint 統計 2026 年第三季營收市占，SK 海力士 44%、三星 35%、美光 21%。台股沒有公司自己量產 HBM，屬間接受惠。</div>
+<div><b>營收好、股價跌：</b>南亞科 11 月營收年增 365%，12/14 股價卻只剩一年高點的一半左右。市場擔心的是獲利高峰，看營收年增時要一起看報價方向。</div>
+</div>
+
+<h2>各市場檔數</h2>
+<div class="bars" id="bars"></div>
+<p class="sub" style="margin-top:10px"><a href="#etf" style="color:var(--acc)">跳到相關 ETF ↓</a>　台灣興櫃收 2 檔：補丁科、芯測。長江存儲仍在科創板審核，外媒報導最快 2027 年上半年掛牌，上市後再補。</p>
+<h2>個股清單</h2>
+</div>
+
+<div class="wrap">
+<div class="ctl" id="ctl">
+<button class="chip" data-g="m" data-v="all" aria-pressed="true">全部市場</button>
+<button class="chip" data-g="m" data-v="tw" aria-pressed="false">台灣</button>
+<button class="chip" data-g="m" data-v="jp" aria-pressed="false">日本</button>
+<button class="chip" data-g="m" data-v="kr" aria-pressed="false">韓國</button>
+<button class="chip" data-g="m" data-v="cn" aria-pressed="false">陸股</button>
+<button class="chip" data-g="m" data-v="us" aria-pressed="false">美國</button>
+<span class="sep"></span>
+<button class="chip" data-g="c" data-v="all" aria-pressed="true">全部類別</button>
+<button class="chip" data-g="c" data-v="mfr" aria-pressed="false">記憶體原廠</button>
+<button class="chip" data-g="c" data-v="ic" aria-pressed="false">控制 IC・設計・IP</button>
+<button class="chip" data-g="c" data-v="mod" aria-pressed="false">模組・SSD</button>
+<button class="chip" data-g="c" data-v="hdd" aria-pressed="false">硬碟・零組件</button>
+<button class="chip" data-g="c" data-v="sys" aria-pressed="false">儲存系統</button>
+<button class="chip" data-g="c" data-v="dist" aria-pressed="false">通路代理</button>
+<button class="chip" data-g="c" data-v="pkg" aria-pressed="false">封測・載板・連接器</button>
+<button class="chip" data-g="c" data-v="eq" aria-pressed="false">設備・材料</button>
+<a class="chip" href="#etf" style="text-decoration:none">相關 ETF ↓</a>
+<input id="q" type="search" placeholder="搜尋代號、公司、產品…" aria-label="搜尋">
+<span id="cnt"></span>
+</div>
+<div>
+<table>
+<thead><tr>
+<th data-k="m" tabindex="0">市場 ↕</th>
+<th data-k="code" tabindex="0">代號 ↕</th>
+<th data-k="name" tabindex="0">公司 ↕</th>
+<th data-k="ex" tabindex="0">交易所 ↕</th>
+<th data-k="c" tabindex="0">類別 ↕</th>
+<th data-k="prod" tabindex="0">主要產品 ↕</th>
+<th data-k="yoy" tabindex="0" class="r">11月營收年增 ↕</th>
+<th data-k="eps" tabindex="0" class="r">Q3 EPS ↕</th>
+<th data-k="note">重點</th>
+</tr></thead>
+<tbody id="tb"></tbody>
+</table>
+</div>
+<h2 id="etf">相關 ETF</h2>
+<p class="sub">純記憶體 ETF 目前查到 1 檔（美股 DRAM），其餘是涵蓋記憶體供應鏈的半導體 ETF。沒有查到硬碟專屬的 ETF。持股會變動，以各基金最新公告為準。</p>
+<div class="scroll"><table id="etft">
+<thead><tr><th>市場</th><th>代號</th><th>名稱</th><th>交易所</th><th>投資方向</th><th>重點</th></tr></thead>
+<tbody id="eb"></tbody>
+</table></div>
+<footer>台股板別、11 月營收年增與第三季單季 EPS 取自你的「台股上漲股票」報表（公開資訊觀測站彙總）；興櫃 EPS 為上半年累計。台股正數標紅、負數標綠。日韓陸美股不列這兩欄。台股代號連到玩股網技術線圖，日韓美股連到 Yahoo Finance，陸股連到東方財富，公司名連到官網（查不到者不加連結）。同一家公司可能橫跨多類，這裡只依與記憶體、硬碟最相關的業務歸一類。標「題材股」或「未確認」者，是市場列名但沒有查到公司證實的訂單或占比。日韓陸美部分公司的業務說明為一般產業認知，未逐一核對最新財報。價格預估來自 TrendForce，僅供研究整理，不構成投資建議。</footer>
+</div>
+
+<script>
+const M={tw:['台灣','var(--tw)'],jp:['日本','var(--jp)'],kr:['韓國','var(--kr)'],cn:['陸股','var(--cn)'],us:['美國','var(--us)']};
+const C={mfr:['記憶體原廠','#35e0a1','南亞科、美光、SK 海力士'],ic:['控制 IC・設計・IP','#4ea3ff','群聯、晶豪科、瀾起'],mod:['模組・SSD','#ff9f43','威剛、創見、江波龍'],hdd:['硬碟・零組件','#ff6fb1','希捷、威騰、光洋科、銘異'],sys:['儲存系統','#ffd84d','威聯通、普安、Everpure'],dist:['通路代理','#9fd356','至上、擎亞、青雲'],pkg:['封測・載板・連接器','#b98bff','力成、南茂、健鼎'],eq:['設備・材料','#c9c9c9','Lam、韓美半導體、Disco']};
+const D=[["tw", "2408", "南亞科", "上市", "mfr", "標準型 DRAM、DDR4／DDR5", "台灣 DRAM 龍頭，長約占比約七成；2027 年資本支出上限 3,028 億元，是今年 697 億元的四倍多，泰山 5A 新廠明年第一季起裝機", "http://www.nanya.com", 365.43, 25.9],
+["tw", "2344", "華邦電", "上市", "mfr", "利基型 DRAM、NOR／NAND Flash", "11 月營收 305.2 億元，連 12 個月創高；台灣少數同時做 DRAM 與 Flash 的原廠", "http://www.winbond.com", 253.67, 7.67],
+["tw", "2337", "旺宏", "上市", "mfr", "NOR Flash、NAND、ROM", "NOR 占 2025 年營收 61%，NAND 與 ROM 各約 16%；第三季已由虧轉盈", "http://www.macronix.com", 226.48, 5.52],
+["tw", "6770", "力積電", "上市", "mfr", "記憶體與邏輯晶圓代工", "替客戶代工 DRAM 與 Flash，另有邏輯、電源管理晶片，不是純記憶體股", "http://www.powerchip.com", 103.1, 1.34],
+["tw", "8299", "群聯", "上櫃", "ic", "NAND 控制晶片、SSD 方案", "11 月營收 302.16 億元；企業級 SSD 是主軸，要留意 2027 年 NAND 合約價可能轉跌", "http://www.phison.com", 330.32, 138.06],
+["tw", "6485", "點序", "上櫃", "ic", "記憶卡、隨身碟、SSD 控制晶片", "營收年減且仍虧損，沒有跟上這波漲價", "http://www.asolid-tek.com", -25.76, -0.66],
+["tw", "3006", "晶豪科", "上市", "ic", "利基型 DRAM、NOR／NAND 設計", "11 月營收 71.71 億元，年增幅度居台股記憶體族群前段", "http://www.esmt.com.tw", 411.84, 36.96],
+["tw", "5351", "鈺創", "上櫃", "ic", "利基型 DRAM、SPI NAND", "第三季由虧轉盈", "http://www.etron.com", 369.16, 7.59],
+["tw", "6531", "愛普*", "上市", "ic", "IoT 記憶體 PSRAM、3D 堆疊 DRAM", "主打晶圓堆疊（WoW）與高頻寬記憶體架構", "http://www.apmemory.com", 112.81, 7.21],
+["tw", "7947", "補丁科", "興櫃", "ic", "記憶體 IP 授權、客製 DRAM 設計", "2026 年 9 月 16 日登錄興櫃，做 3D 晶圓堆疊與近記憶體架構；EPS 為上半年數字", "http://www.piecemakers.com.tw", 346.63, 9.35],
+["tw", "6786", "芯測", "興櫃", "ic", "記憶體測試與修復 IP", "晶片內嵌記憶體的檢測修復工具，規模小、仍虧損；EPS 為上半年數字", "http://www.istart-tek.com", -4.53, -0.47],
+["tw", "3529", "力旺", "上櫃", "ic", "嵌入式非揮發性記憶體 IP", "收授權金與權利金，不受記憶體報價直接影響", "http://www.ememory.com.tw", 9.74, 8.55],
+["tw", "8081", "致新", "上市", "ic", "DDR5 電源管理 IC", "DDR5 模組上的 PMIC；公司指漲價讓 DRAM 用量縮減", "http://www.gmt.com.tw", -4.11, 5.67],
+["tw", "6138", "茂達", "上櫃", "ic", "DDR5 電源管理 IC、SPD Hub", "前三季 DDR5 相關出貨比去年少近一半，記憶體應用僅占營收 3.2%", "http://www.anpec.com.tw", -3.79, 3.68],
+["tw", "6719", "力智", "上市", "ic", "電源管理 IC", "DDR5 PMIC 題材，營收年減，記憶體貢獻未揭露", "http://www.upi-semi.com", -19.26, 1.67],
+["tw", "3260", "威剛", "上櫃", "mod", "DRAM 模組、SSD", "前 11 月營收 1,500.6 億元；11 月 DRAM 占 60.7%、SSD 占 32.4%", "http://www.adata.com", 180.24, 39.01],
+["tw", "2451", "創見", "上市", "mod", "工控 DRAM 模組、SSD、記憶卡", "公司指消費性買氣轉弱，11 月營收月減 22%", "http://www.transcend-info.com", 93.36, 16.11],
+["tw", "5289", "宜鼎", "上櫃", "mod", "工控 SSD、DRAM 模組", "11 月營收 66 億元；工控與邊緣 AI 應用為主", "http://www.innodisk.com", 313.53, 89.78],
+["tw", "4967", "十銓", "上市", "mod", "電競記憶體、SSD", "11 月營收月減 28%，年增率在模組廠中偏低", "http://www.teamgroupinc.com", 26.71, 37.51],
+["tw", "8271", "宇瞻", "上市", "mod", "工控 DRAM 模組、SSD", "前 11 月營收 314.46 億元、年增 206%", "http://www.apacer.com", 193.65, 15.32],
+["tw", "3135", "凌航", "上市", "mod", "DRAM 模組、快閃記憶體", "2025 年營收 DRAM 占 81%", "http://www.goldkey.com.tw", 236.48, 9.14],
+["tw", "4973", "廣穎", "上櫃", "mod", "記憶卡、隨身碟、SSD", "自有品牌 Silicon Power，也做工控儲存", "http://www.silicon-power.com", 166.17, 13.79],
+["tw", "8088", "品安", "上櫃", "mod", "工控記憶體模組、代工", "單月營收波動大，獲利仍小", "http://www.panram.com.tw", 248.24, 0.55],
+["tw", "8277", "商丞", "上櫃", "mod", "記憶體模組、隨身碟", "成交量很小，第三季仍虧損", "http://www.unifosa.com.tw", 30.65, -0.47],
+["tw", "1785", "光洋科", "上櫃", "hdd", "硬碟磁性層靶材、貴金屬回收", "市場稱全球硬碟靶材龍頭；第三季 EPS 為 2008 年以來單季新高；營收受貴金屬價格影響大", "http://www.solartech.com.tw/tw/index.html", 28.52, 2.68],
+["tw", "3060", "銘異", "上市", "hdd", "音圈馬達、硬碟上蓋", "主要客戶 WD，兩項產品供應比重各約四成；預估 2026 年營收 47～48 億元、2027 年約再增 5%", "http://www.minaik.com.tw", 11.37, 0.65],
+["tw", "4545", "銘鈺", "上市", "hdd", "音圈馬達板、碟片夾鉗", "已取得 WD、Seagate 認證；另做散熱片與醫療件", "http://www.mapi.com.tw", 52.97, 0.78],
+["tw", "1586", "和勤", "上櫃", "hdd", "硬碟與汽車沖壓件", "2026 上半年轉盈，但第三季 EPS 僅 0.06 元", "http://www.cftc.tw", -3.1, 0.06],
+["tw", "8431", "匯鑽科", "上櫃", "hdd", "金屬表面處理（含硬碟零件）", "市場列為硬碟供應鏈；第三季仍虧損", "http://superiortec.com", -9.65, -1.19],
+["tw", "4551", "智伸科", "上市", "hdd", "精密金屬件（車用、硬碟馬達件）", "本業以汽車零件為主，硬碟只是其中一塊", "http://www.global.com.tw", 17.28, 2.36],
+["tw", "2312", "金寶", "上市", "hdd", "電子代工、儲存裝置組裝", "市場列為硬碟代工概念，硬碟占比未確認", "http://www.kinpo.com.tw", 23.34, 0.3],
+["tw", "9105", "泰金寶-DR", "上市", "hdd", "泰國電子代工、硬碟電路板組裝", "存託憑證，與金寶同集團", "http://www.calcomp.co.th", 40.79, null],
+["tw", "6188", "廣明", "上櫃", "hdd", "儲存裝置 ODM、機器人", "市場列名；廣達子公司，近年也做機器人，硬碟占比未確認", "http://www.qsitw.com", 5.23, 0.51],
+["tw", "3149", "正達", "上市", "hdd", "玻璃加工（潛在硬碟玻璃基板）", "題材股：市場認為有機會切入 HAMR 玻璃碟片，未見訂單確認", "http://www.gtoc.com.tw", -0.14, 2.57],
+["tw", "4979", "華星光", "上櫃", "hdd", "雷射與光通訊模組（HAMR 題材）", "題材股：HAMR 需要雷射加熱，但主業是光通訊，未見硬碟訂單確認", "http://www.luxnetcorp.com.tw", 37.88, 2.28],
+["tw", "7805", "威聯通", "上櫃", "sys", "NAS 網路儲存設備（QNAP）", "2025 年 12 月由興櫃轉上櫃；硬碟與記憶體漲價會墊高成本", "http://www.qnap.com", 32.19, 3.49],
+["tw", "2495", "普安", "上市", "sys", "企業級磁碟陣列", "自有品牌儲存系統；11 月營收年增 63%", "http://www.infortrend.com", 62.68, 0.7],
+["tw", "3057", "喬鼎", "上市", "sys", "磁碟陣列、雲端儲存", "規模小，第三季仍小幅虧損", "http://www.promise.com", -9.24, -0.04],
+["tw", "3693", "營邦", "上櫃", "sys", "儲存伺服器、JBOD 機箱", "11 月營收年增四倍多，成長也來自 AI 伺服器", "http://www.aicipc.com", 432.63, 11.53],
+["tw", "8210", "勤誠", "上市", "sys", "伺服器與儲存機箱", "伺服器機殼為主，儲存機箱為其中一項", "http://www.chenbro.com", 23.68, 8.06],
+["tw", "8112", "至上", "上市", "dist", "三星記憶體代理", "記憶體占比高，毛利率低、靠量；11 月營收月減 31%", "http://www.supreme.com.tw", 45.3, 8.0],
+["tw", "8096", "擎亞", "上櫃", "dist", "三星 DRAM、HBM、SSD 代理", "11 月營收年增 193%、月減 32%", "http://www.coasiaelec.com", 193.34, 5.2],
+["tw", "5386", "青雲", "上櫃", "dist", "美光記憶體、SSD 代理", "2024 年記憶體占營收 84%", "http://www.albatron.com.tw", 73.66, 6.26],
+["tw", "3033", "威健", "上市", "dist", "半導體通路（含儲存產品）", "要看漲價能否轉嫁與庫存成本", "http://www.weikeng.com.tw", 29.72, 1.96],
+["tw", "3036", "文曄", "上市", "dist", "半導體通路", "產品線廣，記憶體只是其中一部分", "http://www.wtmec.com", 101.39, 7.99],
+["tw", "3702", "大聯大", "上市", "dist", "半導體通路", "亞太最大通路之一，記憶體為主要產品線之一", "http://www.wpgholdings.com", 86.96, 6],
+["tw", "6239", "力成", "上市", "pkg", "DRAM／NAND 封測、FOPLP", "記憶體封測龍頭；11 月營收 91.98 億元", "http://www.pti.com.tw", 28.82, 3.55],
+["tw", "8150", "南茂", "上市", "pkg", "記憶體與驅動 IC 封測", "2024 年記憶體封測占營收約 38%", "http://www.chipmos.com", 28.57, 1.89],
+["tw", "8131", "福懋科", "上市", "pkg", "DRAM 封測、模組代工", "南亞科持股，也是主要客戶", "http://www.fatc.com.tw", 17.11, 1.23],
+["tw", "8110", "華東", "上市", "pkg", "記憶體封測", "華新麗華集團；第三季 EPS 只有 0.01 元", "http://www.walton.com.tw", 34.46, 0.01],
+["tw", "2329", "華泰", "上市", "pkg", "快閃記憶體封裝、電子代工", "做記憶卡、UFS、eMMC 封裝；營收年減", "http://www.ose.com.tw", -10.93, 0.52],
+["tw", "3372", "典範", "上櫃", "pkg", "IC 封裝測試", "規模小，第三季剛轉盈", "http://www.ticp.com.tw", 8.81, 0.02],
+["tw", "3189", "景碩", "上市", "pkg", "BT 載板、ABF 載板", "記憶體用 BT 載板供應商", "http://www.kinsus.com.tw", 55.39, 4.64],
+["tw", "3044", "健鼎", "上市", "pkg", "記憶體模組板、伺服器 PCB", "11 月營收年增 118%；模組板涵蓋 DDR4、DDR5", "http://www.tripod-tech.com", 117.91, 11.93],
+["tw", "6278", "台表科", "上市", "pkg", "DRAM 模組打件、SMT", "DRAM 模組占營收比重逐年上升", "http://www.tsmt.com.tw", 24.58, 3.38],
+["tw", "3533", "嘉澤", "上市", "pkg", "CPU 插槽、DDR5 插槽、SOCAMM 連接器", "CPU 插槽為主，記憶體插槽是延伸產品", "http://www.lotes.cc", 15.11, 17.07],
+["tw", "3217", "優群", "上櫃", "pkg", "DDR5 插槽、SOCAMM2 連接器", "SOCAMM2 於 2025 年 8 月送客戶驗證；目前營收年減", "http://argosytw.com", -29.3, 2.84],
+["tw", "3131", "弘塑", "上櫃", "eq", "先進封裝濕製程設備", "新增 HBM 客戶，主力仍是 CoWoS 設備", "http://www.gptc.com.tw", 48.27, 13.38],
+["jp", "285A", "鎧俠 Kioxia", "東證", "mfr", "NAND Flash、企業級 SSD", "7～9 月營收 2.48 兆日圓創新高；公司稱 2027 年產能大致配完，但財報後股價大跌", "https://www.kioxia-holdings.com", null, null],
+["jp", "6723", "瑞薩電子", "東證", "ic", "DDR5 時脈驅動、PMIC、SPD Hub", "伺服器記憶體介面晶片三大供應商之一", "https://www.renesas.com", null, null],
+["jp", "6676", "Buffalo", "東證", "sys", "外接硬碟、NAS、SSD", "原 Melco Holdings，日本消費儲存品牌", "", null, null],
+["jp", "6750", "Elecom", "東證", "mod", "外接儲存、電腦周邊", "集團含 Logitec 儲存產品", "https://www.elecom.co.jp", null, null],
+["jp", "7741", "HOYA", "東證", "hdd", "硬碟玻璃基板", "玻璃碟片主要供應商，HAMR 需要耐高溫玻璃基板", "https://www.hoya.com", null, null],
+["jp", "4004", "Resonac", "東證", "hdd", "硬碟磁碟片、封裝材料", "全球主要的獨立硬碟碟片廠，同時做 HBM 用封裝材料", "https://www.resonac.com", null, null],
+["jp", "6762", "TDK", "東證", "hdd", "硬碟讀寫磁頭、懸臂", "唯一對外銷售磁頭的大廠，主業還有電池與被動元件", "https://www.tdk.com", null, null],
+["jp", "6594", "Nidec 尼得科", "東證", "hdd", "硬碟主軸馬達", "硬碟馬達龍頭；2025 年因會計問題被東證列入特別注意，最新狀態請查公告", "https://www.nidec.com", null, null],
+["jp", "5991", "日本發條", "東證", "hdd", "硬碟磁頭懸臂", "懸臂主要供應商，本業為汽車彈簧", "https://www.nhkspg.co.jp", null, null],
+["jp", "6479", "美蓓亞三美", "東證", "hdd", "硬碟軸承組件", "硬碟樞軸軸承主要供應商", "https://www.minebeamitsumi.com", null, null],
+["jp", "6504", "富士電機", "東證", "hdd", "硬碟碟片", "碟片只占一小部分，主業是電力電子", "https://www.fujielectric.co.jp", null, null],
+["jp", "7826", "古屋金屬", "東證", "hdd", "釕等貴金屬靶材", "硬碟碟片用釕靶材", "https://www.furuyametals.co.jp", null, null],
+["jp", "5016", "JX 金屬", "東證", "eq", "濺鍍靶材", "半導體與磁性材料靶材", "https://www.jx-nmm.com", null, null],
+["jp", "5741", "UACJ", "東證", "hdd", "硬碟鋁基板", "鋁製碟片用板材", "https://www.uacj.co.jp", null, null],
+["jp", "5384", "Fujimi", "東證", "eq", "研磨液", "矽晶圓、晶片與硬碟碟片研磨材料", "https://www.fujimiinc.co.jp", null, null],
+["jp", "8035", "東京威力科創", "東證", "eq", "蝕刻、成膜、塗佈顯影設備", "DRAM 與 3D NAND 擴產受惠", "https://www.tel.com", null, null],
+["jp", "6525", "Kokusai Electric", "東證", "eq", "批次成膜設備", "3D NAND 與 DRAM 成膜比重高", "https://www.kokusai-electric.com", null, null],
+["jp", "6857", "Advantest 愛德萬", "東證", "eq", "記憶體與 HBM 測試機", "記憶體測試機兩強之一", "https://www.advantest.com", null, null],
+["jp", "6146", "Disco", "東證", "eq", "切割、研磨設備", "HBM 晶圓薄化關鍵設備", "https://www.disco.co.jp", null, null],
+["jp", "6871", "Micronics Japan", "東證", "eq", "DRAM、HBM 探針卡", "記憶體探針卡大廠", "https://www.mjc.co.jp", null, null],
+["jp", "4401", "ADEKA", "東證", "eq", "高介電材料前驅物", "先進 DRAM 用材料", "https://www.adeka.co.jp", null, null],
+["jp", "4369", "Tri Chemical", "東證", "eq", "半導體化學材料", "成膜前驅物", "https://www.trichemical.com", null, null],
+["kr", "005930", "三星電子", "KOSPI", "mfr", "DRAM、NAND、HBM", "2026 年第三季 HBM 營收市占 35%；公司稱 2027 年 HBM 已售完", "https://www.samsung.com", null, null],
+["kr", "000660", "SK 海力士", "KOSPI", "mfr", "HBM、DRAM、NAND", "第三季 HBM 營收市占 44% 居首，但一年前是 56%", "https://www.skhynix.com", null, null],
+["kr", "402340", "SK Square", "KOSPI", "mfr", "控股公司", "SK 海力士大股東，股價跟著海力士走", "https://www.sksquare.com", null, null],
+["kr", "440110", "FADU", "KOSDAQ", "ic", "企業級 SSD 控制晶片", "韓國 SSD 控制 IC 代表", "https://www.fadu.io", null, null],
+["kr", "080220", "濟州半導體", "KOSDAQ", "ic", "低功耗利基型記憶體", "IoT 與通訊用小容量記憶體", "", null, null],
+["kr", "222800", "Simmtech", "KOSDAQ", "pkg", "記憶體載板、模組板", "供應 SOCAMM2 基板", "", null, null],
+["kr", "353200", "Daeduck 電子", "KOSPI", "pkg", "記憶體載板、FC-BGA", "記憶體封裝載板", "", null, null],
+["kr", "356860", "TLB", "KOSDAQ", "pkg", "記憶體模組板、SSD 板", "DDR5 模組電路板", "", null, null],
+["kr", "067310", "Hana Micron", "KOSDAQ", "pkg", "記憶體封測", "承接三星與 SK 海力士後段", "", null, null],
+["kr", "036540", "SFA 半導體", "KOSDAQ", "pkg", "記憶體封測", "記憶體封裝與測試", "", null, null],
+["kr", "042700", "韓美半導體", "KOSPI", "eq", "HBM 熱壓接合機", "HBM 堆疊設備龍頭", "https://www.hanmisemi.com", null, null],
+["kr", "089030", "Techwing", "KOSDAQ", "eq", "記憶體分選機、HBM 檢測", "2026 上半年營收年增 30.8%", "", null, null],
+["kr", "240810", "Wonik IPS", "KOSDAQ", "eq", "成膜設備", "供應三星與 SK 海力士", "", null, null],
+["kr", "036930", "周星工程", "KOSDAQ", "eq", "原子層沉積設備", "DRAM 用 ALD 設備", "", null, null],
+["kr", "084370", "Eugene Technology", "KOSDAQ", "eq", "低壓成膜設備", "DRAM 成膜設備", "", null, null],
+["kr", "095610", "TES", "KOSDAQ", "eq", "成膜、乾式清洗設備", "3D NAND 比重高", "", null, null],
+["kr", "319660", "PSK", "KOSDAQ", "eq", "光阻去除設備", "記憶體廠前段設備", "", null, null],
+["kr", "403870", "HPSP", "KOSDAQ", "eq", "高壓氫退火設備", "由邏輯延伸到記憶體", "", null, null],
+["kr", "086390", "UniTest", "KOSDAQ", "eq", "記憶體測試機", "DRAM 與 SSD 測試", "", null, null],
+["kr", "253590", "Neosem", "KOSDAQ", "eq", "SSD、CXL 記憶體測試機", "SSD 測試設備", "", null, null],
+["kr", "003160", "DI", "KOSPI", "eq", "記憶體燒機測試設備", "DDR5 與 HBM 燒機", "", null, null],
+["kr", "357780", "Soulbrain", "KOSDAQ", "eq", "蝕刻液、研磨液", "記憶體製程化學品", "", null, null],
+["kr", "014680", "Hansol Chemical", "KOSPI", "eq", "雙氧水、前驅物", "記憶體廠化學品", "", null, null],
+["cn", "688825", "長鑫科技", "上交所", "mfr", "DRAM、LPDDR5", "2026 年 7 月 27 日科創板上市；第三季營收 1,187 億元人民幣、毛利率 89.5%，股價仍較 8 月高點低約 35%", "https://www.cxmt.com", null, null],
+["cn", "603986", "兆易創新", "上交所", "ic", "NOR Flash、利基型 DRAM、MCU", "前三季毛利率 66%；12/22 收 212.90 元，較高點回落約 75%（公布價，未確認是否因除權調整）；另有港股 3986", "https://www.gigadevice.com", null, null],
+["cn", "688008", "瀾起科技", "上交所", "ic", "DDR5 記憶體介面晶片", "全球記憶體介面晶片三大供應商之一", "https://www.montage-tech.com", null, null],
+["cn", "300223", "北京君正", "深交所", "ic", "車用 DRAM、SRAM", "旗下 ISSI 做車用記憶體", "", null, null],
+["cn", "688766", "普冉股份", "上交所", "ic", "NOR Flash、EEPROM", "小容量快閃記憶體", "", null, null],
+["cn", "688110", "東芯股份", "上交所", "ic", "SLC NAND、利基 DRAM", "中小容量記憶體設計", "", null, null],
+["cn", "688416", "恒爍股份", "上交所", "ic", "NOR Flash", "NOR 設計小廠", "", null, null],
+["cn", "688123", "聚辰股份", "上交所", "ic", "SPD、EEPROM", "DDR5 模組用 SPD 晶片", "", null, null],
+["cn", "688449", "聯芸科技", "上交所", "ic", "SSD 控制晶片", "大陸 SSD 主控代表", "", null, null],
+["cn", "301308", "江波龍", "深交所", "mod", "SSD、嵌入式儲存、Lexar 品牌", "12/22 收 184.03 元，今年以來跌約 25%", "https://www.longsys.com", null, null],
+["cn", "688525", "佰維存儲", "上交所", "mod", "嵌入式儲存、SSD、封測", "兼做模組與自有封測", "https://www.biwin.com.cn", null, null],
+["cn", "001309", "德明利", "深交所", "mod", "SSD、記憶體模組、控制晶片", "對 NAND 報價敏感，12/22 收 159.10 元", "", null, null],
+["cn", "300042", "朗科科技", "深交所", "mod", "隨身碟、SSD、記憶體模組", "消費儲存品牌", "", null, null],
+["cn", "300857", "協創數據", "深交所", "mod", "SSD 與儲存代工、伺服器", "儲存設備代工", "", null, null],
+["cn", "300475", "香農芯創", "深交所", "dist", "SK 海力士記憶體代理", "對記憶體漲價敏感的通路商", "", null, null],
+["cn", "603019", "中科曙光", "上交所", "sys", "伺服器、儲存系統", "大陸運算與儲存設備大廠", "", null, null],
+["cn", "300302", "同有科技", "深交所", "sys", "企業級儲存系統", "專業儲存設備商", "", null, null],
+["cn", "000021", "深科技", "深交所", "pkg", "記憶體封測、硬碟磁頭代工", "旗下沛頓做記憶體封測；硬碟磁頭是傳統業務", "", null, null],
+["cn", "600667", "太極實業", "上交所", "pkg", "記憶體封測", "與 SK 海力士合資海太半導體", "", null, null],
+["cn", "002371", "北方華創", "深交所", "eq", "蝕刻、成膜設備", "長鑫擴產的主要國產設備受惠股", "", null, null],
+["cn", "688012", "中微公司", "上交所", "eq", "蝕刻設備", "3D NAND 高深寬比蝕刻", "", null, null],
+["cn", "688072", "拓荊科技", "上交所", "eq", "成膜、混合鍵合設備", "記憶體成膜設備", "", null, null],
+["cn", "688120", "華海清科", "上交所", "eq", "CMP、減薄設備", "CMP 進入 HBM 產線", "", null, null],
+["cn", "688627", "精智達", "上交所", "eq", "DRAM 測試設備", "國產記憶體測試機", "", null, null],
+["cn", "002409", "雅克科技", "深交所", "eq", "前驅物材料", "供應 DRAM 與 HBM 成膜材料", "", null, null],
+["cn", "688300", "聯瑞新材", "上交所", "eq", "球形矽微粉", "HBM 封裝填料", "", null, null],
+["us", "MU", "美光 Micron", "Nasdaq", "mfr", "DRAM、HBM、NAND", "2026 年 9～11 月當季營收 636.1 億美元、年增 366%；下季預估約 680 億美元，2027 年 HBM 已售完，財報後股價仍下跌", "https://www.micron.com", null, null],
+["us", "SNDK", "SanDisk", "Nasdaq", "mfr", "NAND Flash、企業級 SSD", "7～9 月營收 110.3 億美元、年增 378%；只做 NAND，受價格轉跌影響最直接", "https://www.sandisk.com", null, null],
+["us", "SKHY", "SK 海力士 ADR", "Nasdaq", "mfr", "HBM、DRAM、NAND", "SK 海力士在美國掛牌的存託憑證", "https://www.skhynix.com", null, null],
+["us", "STX", "希捷 Seagate", "Nasdaq", "hdd", "資料中心硬碟、HAMR", "7～9 月營收 42 億美元、年增 61%；10～12 月預估 48 億美元；目標年底 HAMR 約占近線出貨一半", "https://www.seagate.com", null, null],
+["us", "WDC", "威騰 Western Digital", "Nasdaq", "hdd", "資料中心硬碟", "7～9 月營收 43.8 億美元、毛利率 58.1%；第一代 HAMR 預計 2027 年第一季完成認證", "https://www.westerndigital.com", null, null],
+["us", "SIMO", "慧榮科技", "Nasdaq", "ic", "SSD、手機儲存控制晶片", "台灣團隊，群聯的主要對手", "https://www.siliconmotion.com", null, null],
+["us", "RMBS", "Rambus", "Nasdaq", "ic", "DDR5 介面晶片、記憶體 IP", "伺服器 DDR5 模組每條可多賣幾種晶片；已送樣 LPDDR6 PMIC", "https://www.rambus.com", null, null],
+["us", "MRVL", "Marvell", "Nasdaq", "ic", "SSD 與硬碟控制晶片、CXL", "儲存是老本行，現以 AI 客製晶片為主", "https://www.marvell.com", null, null],
+["us", "ALAB", "Astera Labs", "Nasdaq", "ic", "CXL 記憶體控制器、重定時晶片", "伺服器記憶體擴充題材", "https://www.asteralabs.com", null, null],
+["us", "MRAM", "Everspin", "Nasdaq", "ic", "磁阻式記憶體 MRAM", "小型利基記憶體公司", "https://www.everspin.com", null, null],
+["us", "GSIT", "GSI Technology", "Nasdaq", "ic", "高速 SRAM", "小型股，波動大", "https://www.gsitechnology.com", null, null],
+["us", "PENG", "Penguin Solutions", "Nasdaq", "mod", "記憶體模組、AI 系統", "旗下 SMART Modular 做記憶體模組", "https://www.penguinsolutions.com", null, null],
+["us", "P", "Everpure", "NYSE", "sys", "全快閃儲存系統", "原 Pure Storage；8～10 月營收 14.6 億美元、年增 51%，拿下第二家前五大雲端客戶", "https://www.everpure.com", null, null],
+["us", "NTAP", "NetApp", "Nasdaq", "sys", "企業儲存系統", "全快閃陣列為成長主力", "https://www.netapp.com", null, null],
+["us", "DELL", "戴爾", "NYSE", "sys", "伺服器、企業儲存", "外接企業儲存大廠，記憶體漲價墊高成本", "https://www.dell.com", null, null],
+["us", "HPE", "HPE 慧與", "NYSE", "sys", "伺服器、儲存", "企業儲存與伺服器", "https://www.hpe.com", null, null],
+["us", "LRCX", "科林研發 Lam", "Nasdaq", "eq", "蝕刻、沉積設備", "3D NAND 蝕刻龍頭，記憶體占比高", "https://www.lamresearch.com", null, null],
+["us", "AMAT", "應用材料", "Nasdaq", "eq", "沉積、蝕刻、封裝設備", "DRAM 與 HBM 製程設備", "https://www.appliedmaterials.com", null, null],
+["us", "KLAC", "KLA", "Nasdaq", "eq", "檢測量測設備", "記憶體擴產的製程控制需求", "https://www.kla.com", null, null],
+["us", "ENTG", "Entegris", "Nasdaq", "eq", "製程材料、過濾", "3D NAND 層數增加帶動材料用量", "https://www.entegris.com", null, null],
+["us", "FORM", "FormFactor", "Nasdaq", "eq", "HBM、DRAM 探針卡", "HBM 探針卡大廠", "https://www.formfactor.com", null, null],
+["us", "TER", "泰瑞達 Teradyne", "Nasdaq", "eq", "記憶體與 SoC 測試機", "與愛德萬並列測試機兩強", "https://www.teradyne.com", null, null],
+["us", "CAMT", "Camtek", "Nasdaq", "eq", "HBM 與先進封裝檢測", "HBM 凸塊檢測設備", "https://www.camtek.com", null, null]];
+const K=['m','code','name','ex','c','prod','note','url','yoy','eps'];
+const R=D.map(a=>Object.fromEntries(K.map((k,i)=>[k,a[i]])));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const E=[["us", "DRAM", "Roundhill Memory", "Cboe BZX", "全球記憶體與儲存", "2026 年 4 月掛牌，全球首檔純記憶體 ETF；三星、SK 海力士、美光合計占七成以上，掛牌時含南亞科、華邦電；主動式，年費 0.65%"],
+["us", "SMH", "VanEck Semiconductor", "Nasdaq", "全球半導體大型股", "含美光，記憶體不是主軸"],
+["us", "SOXX", "iShares Semiconductor", "Nasdaq", "美國掛牌半導體", "含美光，記憶體不是主軸"],
+["kr", "091160", "KODEX 半導體", "KRX", "韓國半導體", "韓國記憶體與設備供應鏈"],
+["kr", "091230", "TIGER 半導體", "KRX", "韓國半導體", "韓國記憶體與設備供應鏈"],
+["jp", "2644", "GX 半導體日本株", "東證", "日本半導體", "以日本設備與材料股為主"],
+["cn", "512480", "半導體 ETF", "上交所", "中證全指半導體", "大陸半導體整體，含記憶體設計與設備"],
+["cn", "159516", "半導體設備 ETF", "深交所", "半導體材料設備", "大陸記憶體擴產的設備材料鏈"],
+["tw", "00891", "中信關鍵半導體", "上市", "台灣半導體", "台灣半導體整體；記憶體持股請查投信公告"],
+["tw", "00904", "新光臺灣半導體30", "上市", "台灣半導體 30 檔", "台灣半導體整體；記憶體持股請查投信公告"]];
+const EM={tw:['台灣','var(--tw)'],jp:['日本','var(--jp)'],kr:['韓國','var(--kr)'],cn:['陸股','var(--cn)'],us:['美國','var(--us)']};
+// ETF 名稱 → 發行投信官網（依名稱開頭判斷）
+const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
+const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
+const etfName=(n,html)=>etfSite(n)?`<a class="" href="${etfSite(n)}" target="_blank" rel="noopener noreferrer" title="連結至投信官網">${html}</a>`:html;
+// 海外 ETF → 發行商／基金公司官網（陸股以代號、其他以名稱判斷）
+const FCODE={"562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc.com/","158036":"https://www.chinaamc.com/","159530":"https://www.efunds.com.cn/","563530":"https://www.efunds.com.cn/","159770":"https://www.thfund.com.cn/","159278":"https://phfund.com.cn/","158057":"https://phfund.com.cn/","159516":"https://www.gtfund.com/","515880":"https://www.gtfund.com/","159583":"https://www.fullgoal.com.cn/","563230":"https://www.fullgoal.com.cn/","515260":"https://www.fsfund.com/","159206":"https://www.maxwealthfund.com/","159218":"https://www.cmfchina.com/","512630":"https://m.gffunds.com.cn/","515790":"https://www.huatai-pb.com/","512480":"https://www.cpicfunds.com/"};
+const FRULE=[["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
+const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
+const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
+const eurl=e=>{const[m,c]=e;if(m==='tw')return'https://www.wantgoo.com/stock/etf/'+c+'/technical-chart';if(m==='us')return'https://finance.yahoo.com/quote/'+c;if(m==='jp')return'https://finance.yahoo.com/quote/'+c+'.T';if(m==='kr')return'https://finance.naver.com/item/main.naver?code='+c;if(m==='hk')return'https://quote.eastmoney.com/hk/0'+c+'.html';return'https://quote.eastmoney.com/'+(c[0]==='5'?'sh':'sz')+c+'.html'};
+document.getElementById('eb').innerHTML=E.map(e=>`<tr><td data-l="市場"><span class="mk" style="background:${EM[e[0]][1]}">${EM[e[0]][0]}</span></td><td data-l="代號" class="code"><a href="${eurl(e)}" target="_blank" rel="noopener" title="走勢">${esc(e[1])}</a></td><td data-l="名稱">${e[0]==='tw'?etfName(e[2],esc(e[2])):foreignName(e[1],e[2],esc(e[2]))}</td><td data-l="交易所" class="ex">${esc(e[3])}</td><td data-l="投資方向">${esc(e[4])}</td><td data-l="重點" class="note">${esc(e[5])}</td></tr>`).join('');
+const chart=r=>{if(r.m==='tw')return['https://www.wantgoo.com/stock/'+r.code+'/technical-chart','玩股網技術線圖'];
+
+ if(r.ex==='港股')return['https://quote.eastmoney.com/hk/0'+r.code+'.html','東方財富走勢'];
+ if(r.m==='cn')return['https://quote.eastmoney.com/'+(r.ex==='北交所'?'bj':r.code[0]==='6'?'sh':'sz')+r.code+'.html','東方財富走勢'];
+ const s=r.m==='jp'?r.code+'.T':r.m==='kr'?r.code+(r.ex==='KOSDAQ'?'.KQ':'.KS'):r.code;return['https://finance.yahoo.com/quote/'+s,'Yahoo Finance 走勢']};
+document.getElementById('chain').innerHTML=Object.values(C).map(v=>`<div style="--c:${v[1]}"><b>${v[0]}</b><span>${v[2]}</span></div>`).join('');
+const num=(v,d,u)=>v==null?'':`<span class="${v<0?'dn':'up'}">${v>0&&u?'+':''}${v.toFixed(d)}${u}</span>`;
+let fm='all',fc='all',q='',sk='',sd=1;
+const order={tw:0,jp:1,kr:2,cn:3,us:4},corder={mfr:0,ic:1,mod:2,hdd:3,sys:4,dist:5,pkg:6,eq:7};
+function draw(){
+ let L=R.filter(r=>(fm==='all'||r.m===fm)&&(fc==='all'||r.c===fc)&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
+ if(sk)L.sort((a,b)=>{let x=a[sk],y=b[sk];if(sk==='yoy'||sk==='eps'){if(x==null||y==null)return (x==null)-(y==null)}if(sk==='m'){x=order[x];y=order[y]}if(sk==='c'){x=corder[x];y=corder[y]}return(x>y?1:x<y?-1:0)*sd});
+ document.getElementById('tb').innerHTML=L.map(r=>{const [u,t]=chart(r);
+  const nm=r.url?`<a href="${r.url}" target="_blank" rel="noopener" title="開啟 ${esc(r.name)} 官網">${esc(r.name)}</a>`:esc(r.name);
+  return `<tr><td data-l="市場"><span class="mk" style="background:${M[r.m][1]}">${M[r.m][0]}</span></td>
+<td data-l="代號" class="code"><a href="${u}" target="_blank" rel="noopener" title="${t}">${esc(r.code)}</a></td>
+<td data-l="公司" class="nm">${nm}</td><td data-l="交易所" class="ex">${esc(r.ex)}</td>
+<td data-l="類別"><span class="cat" style="--c:${C[r.c][1]}">${C[r.c][0]}</span></td>
+<td data-l="主要產品">${esc(r.prod)}</td><td data-l="營收年增" class="r">${num(r.yoy,1,"%")}</td><td data-l="Q3 EPS" class="r">${num(r.eps,2,"")}</td><td data-l="重點" class="note">${esc(r.note)}</td></tr>`}).join('');
+ document.getElementById('cnt').textContent=L.length+' / '+R.length+' 檔';
+ document.querySelectorAll('th[data-k]').forEach(th=>{const k=th.dataset.k;if(k==='note')return;th.textContent=th.textContent.replace(/ [▲▼↕]$/,'')+' '+(sk===k?(sd>0?'▲':'▼'):'↕')});
+}
+const mx=Math.max(...Object.keys(M).map(k=>R.filter(r=>r.m===k).length));
+document.getElementById('bars').innerHTML=Object.entries(M).map(([k,v])=>{const n=R.filter(r=>r.m===k).length;return `<div><span>${v[0]}</span><i style="width:${n/mx*100}%;background:${v[1]}"></i><span>${n}</span></div>`}).join('');
+const ctl=document.getElementById('ctl');
+ctl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.g==='m')fm=b.dataset.v;else fc=b.dataset.v;
+ ctl.querySelectorAll(`.chip[data-g="${b.dataset.g}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();draw()});
+const sortBy=th=>{const k=th.dataset.k;if(k==='note')return;sd=sk===k?-sd:(k==='yoy'||k==='eps')?-1:1;sk=k;draw()};
+document.querySelectorAll('th[data-k]').forEach(th=>{th.addEventListener('click',()=>sortBy(th));th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sortBy(th)}})});
+const setH=()=>document.documentElement.style.setProperty('--ctlh',ctl.offsetHeight+'px');
+new ResizeObserver(setH).observe(ctl);
+draw();
+</script>
+<script>
+{const LD=[["2408", "南亞科"], ["2344", "華邦電"], ["8299", "群聯"], ["3260", "威剛"], ["1785", "光洋科"], ["3060", "銘異"], ["6239", "力成"], ["285A", "鎧俠"], ["7741", "HOYA"], ["6762", "TDK"], ["6594", "Nidec"], ["6857", "Advantest"], ["6146", "Disco"], ["005930", "三星"], ["000660", "SK 海力士"], ["042700", "韓美"], ["688825", "長鑫"], ["603986", "兆易"], ["688008", "瀾起"], ["301308", "江波龍"], ["MU", "美光"], ["SNDK", "SanDisk"], ["STX", "希捷"], ["WDC", "威騰"], ["RMBS", "Rambus"], ["LRCX", "科林"]];
+const st=document.createElement('style');st.textContent='.ldb{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:11.5px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}#ldbtn{background:#111;border:1px solid #ffc23d;color:#ffc23d;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}#ldbtn[aria-pressed=true]{background:#ffc23d;color:#000}html.onlylead table.ldt tbody tr:not(.ldr){display:none}';document.head.appendChild(st);
+const own=e=>e.textContent.trim();
+function mark(){for(const tr of document.querySelectorAll('tbody tr')){if(tr.dataset.ldk)continue;tr.dataset.ldk=1;const tx=tr.textContent;
+ const els=[...tr.querySelectorAll('td,a,span,b')];
+ const hit=LD.find(([c,n])=>tx.includes(n)&&els.some(e=>own(e)===c||own(e)===c+'.T'));if(!hit)continue;
+ tr.classList.add('ldr');tr.closest('table')?.classList.add('ldt');
+ let t=null;for(const e of tr.querySelectorAll('a,b,td,span')){if(own(e).includes(hit[1])&&![...e.children].some(k=>own(k).includes(hit[1]))&&own(e).length<40){t=e;break}}
+ const b=document.createElement('span');b.className='ldb';b.textContent='龍頭';b.title='產業龍頭／指標股';
+ const ce=els.filter(e=>own(e)===hit[0]||own(e)===hit[0]+'.T').pop();if(ce){t=ce;const w=ce.closest('td');if(w&&own(w).length<14)w.style.whiteSpace='nowrap'}if(!t)continue;if(t.tagName==='TD')t.append(b);else t.after(b);}
+ const q=document.getElementById('q')||document.querySelector('table.ldt');if(q&&!document.getElementById('ldbtn')){const x=document.createElement('button');x.id='ldbtn';x.type='button';x.setAttribute('aria-pressed','false');x.textContent='只看龍頭';x.title='只顯示產業龍頭／指標股';x.onclick=()=>{const on=document.documentElement.classList.toggle('onlylead');x.setAttribute('aria-pressed',on)};if(q.tagName==='TABLE'){const w=document.createElement('div');w.style.margin='0 0 10px';w.append(x);(q.closest('.scroll,.tw,div')||q).before(w)}else q.after(x)}}
+let p=0;new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(()=>{p=0;mark()})}}).observe(document.body,{childList:true,subtree:true});mark();}
+</script>
+</body>
+</html>
