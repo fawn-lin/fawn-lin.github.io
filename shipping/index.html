@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>航空海運概念股</title>
+<meta name="claude:search" content="黑底網頁，整理航空與海運概念股：台股（上市、上櫃、興櫃）貨櫃、散裝、油輪、航空公司、航空維修、造船、貨運承攬、貨櫃場與港口物流，加上美股、日韓、陸港股與相關 ETF。可依市場與類別篩選、排序，代號連到走勢頁，公司名連到官網。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>航空海運概念股</h1>
+<p class="sub">貨櫃運價連四週上漲，散裝指數站在 3,200 點以上，華航、長榮航、星宇 11 月營收也在 AI 伺服器貨運帶動下大增。但三者看的指標不同：貨櫃看 SCFI 與長約價，散裝看 BDI，航空看載客率、貨運與油價。</p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs"><a href="#tw">台股</a><a href="#us">美股</a><a href="#jk">日韓</a><a href="#cn">陸港股</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
+</div></header>
+<style>
+section{padding:28px 0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips.theme button{font-weight:700;padding:9px 18px}.chips.theme button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.chips button:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;font-weight:700;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.code a:hover,td.co a:hover{text-decoration:underline}
+td.co a{text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
+.hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
+td.desc{color:#cfd3d9;min-width:16em}
+.biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+@media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
+</style>
+
+<section id="tw"><div class="wrap">
+<h2>台股</h2>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網。點欄位標題可排序，「龍頭」是各類別的指標股。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="twMk"></div><div class="chips" id="twChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
+</div></section>
+
+<section id="us"><div class="wrap">
+<h2>美股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到公司資料。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="usChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
+</div></section>
+
+<section id="jk"><div class="wrap">
+<h2>日韓</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。日本東證、韓國 KOSPI。韓亞航空已併入大韓航空，不再列出。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="jkChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
+</div></section>
+
+<section id="cn"><div class="wrap">
+<h2>陸港股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。同時有 A 股與港股的公司只列 A 股。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="cnChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="cnBody"></tbody></table></div>
+</div></section>
+
+<section id="etf"><div class="wrap">
+<h2>相關 ETF</h2>
+<p class="hint">台灣掛牌的以 00960 最直接，但它投資全球航運，不含航空。BDRY、BWET 追蹤的是運價期貨，不適合當成股票型 ETF 長抱。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>特色</th></tr></thead><tbody id="etfBody"></tbody></table></div>
+</div></section>
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>背景與備註</h2>
+<div class="notes">
+<div class="note"><h3>貨櫃：長約價是 2027 年關鍵</h3><p>12/18 SCFI 報 3,812.91 點，連四週上漲；美西線漲 6%、美東線漲 5.9%。航商看好 2027 年歐、美線長約價高於今年，美線長約預計 3～4 月談。</p></div>
+<div class="note"><h3>貨櫃的風險：紅海復航與新船</h3><p>紅海分階段恢復通行，加上新船交付，會釋出運力。目前全球閒置船隊只有約 0.7%，亞歐港口又塞，抵銷了一部分。有投顧預估長榮 2027 年 EPS 會比 2026 年少三到四成，獲利高峰可能已在今年。</p></div>
+<div class="note"><h3>散裝：大船強、小船弱</h3><p>12/22 BDI 報 3,277 點，海岬型指數 5,410 點創三個月新高，但巴拿馬型與超輕便型都在跌。大船比重高的裕民、中航、新興較受惠；慧洋、正德、四維航以中小型船為主，連動較弱。</p></div>
+<div class="note"><h3>散裝 2027 年</h3><p>動能來自西非鐵礦砂與幾內亞鋁土礦的長程運輸：西非到中國約 93 天，澳洲只要約 30 天。變數是新船交付增加、拆船偏少。散裝航商普遍預期運價優於 2025 年、略低於 2026 年；法人則看小幅成長，看法不一致。</p></div>
+<div class="note"><h3>油輪：荷莫茲海峽</h3><p>荷莫茲海峽實質封鎖，日本三大海運都假設會持續到 2027 年 3 月底。第三季 VLCC 阿曼航線平均日租金達 17.5 萬美元，美股與陸股油輪股獲利大增。台股直接相關的主要是新興。一旦海峽恢復通行，運價可能快速回落。</p></div>
+<div class="note"><h3>航空：貨運比客運強</h3><p>11 月華航貨運年增 39%、長榮航 45%、星宇 97%，都高於各自的客運增幅，來自 AI 伺服器與半導體出貨。主要風險是油價：荷莫茲情勢若再推升燃油成本，會直接侵蝕獲利。</p></div>
+<div class="note"><h3>航空維修：新機缺貨的受惠者</h3><p>空巴與波音積壓約 1.6 萬架訂單，要 11 年以上才能消化，航空公司只好延後汰舊，維修需求因此增加。長榮航太 2027 年產能已全數被預訂。</p></div>
+<div class="note"><h3>名單範圍</h3><p>台股以證交所「航運業」分類的上市 28 檔、上櫃 6 檔為底，扣掉以陸上客運與宅配為主的台灣高鐵、宅配通，再補上興櫃 2 檔、航太零組件與東方風能。航太零組件多半另有其他本業，連動較間接。</p></div>
+<div class="note"><h3>使用提醒</h3><p>有數字的描述取自近期報導，其餘是本業簡述；類別與「龍頭」標記是整理時的判斷。航運是景氣循環股，本益比低時常是獲利高點。本頁非投資建議。</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">整理日期：2026-12-23。資料來源：證交所 ISIN 查詢、櫃買中心、經濟日報、工商時報、自由財經、中央社、MoneyDJ、FTNN、優分析、時報資訊、口袋證券、日刊工業新聞、共同通信、大韓航空、中國交通新聞網、智通財經、Capital Link、ZIM 與 Diana 公司公告等。</div></footer>
+
+<script>
+const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
+const Y=t=>`https://finance.yahoo.com/quote/${t}`;
+const CN=c=>`https://www.cnyes.com/twstock/${c}`;
+const YP=t=>`https://finance.yahoo.com/quote/${t}/profile`;
+const us=[
+["ZIM", "ZIM Integrated Shipping", "NYSE", "貨櫃航運・船東", "以色列貨櫃航商；赫伯羅特以每股 35 美元現金收購案仍待以色列政府同意，12 月已提修正方案，股價主要看併購進度", "", 0],
+["MATX", "Matson", "NYSE", "貨櫃航運・船東", "夏威夷、阿拉斯加與中國－美西快速線", "", 1],
+["DAC", "Danaos", "NYSE", "貨櫃航運・船東", "貨櫃船出租船東，並擴及散裝", "", 0],
+["GSL", "Global Ship Lease", "NYSE", "貨櫃航運・船東", "中小型貨櫃船出租", "", 0],
+["CMRE", "Costamare", "NYSE", "貨櫃航運・船東", "貨櫃船出租船東", "", 0],
+["ESEA", "Euroseas", "NASDAQ", "貨櫃航運・船東", "支線型貨櫃船出租", "", 0],
+["SBLK", "Star Bulk Carriers", "NASDAQ", "散裝", "美股最大散裝船隊之一；與 Diana 的 Genco 船舶收購協議已終止", "", 1],
+["GNK", "Genco Shipping", "NYSE", "散裝", "海岬型與超輕便型散裝船；Diana 提議收購，股價帶併購題材", "", 0],
+["DSX", "Diana Shipping", "NYSE", "散裝", "散裝船東，持有 Genco 約 15% 並提議收購", "", 0],
+["SB", "Safe Bulkers", "NYSE", "散裝", "巴拿馬型與海岬型散裝船", "", 0],
+["SHIP", "Seanergy Maritime", "NASDAQ", "散裝", "海岬型散裝船為主", "", 0],
+["HSHP", "Himalaya Shipping", "NYSE", "散裝", "21 萬噸級大型散裝船", "", 0],
+["PANL", "Pangaea Logistics", "NASDAQ", "散裝", "冰區與特殊航線散裝", "", 0],
+["FRO", "Frontline", "NYSE", "油輪・天然氣船", "VLCC、蘇伊士型與 LR2 油輪大船東；12 月配息每股 2.38 美元", "", 1],
+["INSW", "International Seaways", "NYSE", "油輪・天然氣船", "原油與成品油輪；12 月配息每股 5.05 美元", "", 0],
+["DHT", "DHT Holdings", "NYSE", "油輪・天然氣船", "純 VLCC 船隊，對原油運價最敏感", "", 0],
+["STNG", "Scorpio Tankers", "NYSE", "油輪・天然氣船", "成品油輪", "", 0],
+["TNK", "Teekay Tankers", "NYSE", "油輪・天然氣船", "蘇伊士型與阿芙拉型油輪", "", 0],
+["HAFN", "Hafnia", "NYSE", "油輪・天然氣船", "成品油輪", "", 0],
+["TRMD", "TORM", "NASDAQ", "油輪・天然氣船", "成品油輪", "", 0],
+["CMBT", "CMB.TECH", "NYSE", "油輪・天然氣船", "油輪、散裝與氨氫燃料船的混合船隊", "", 0],
+["FLNG", "Flex LNG", "NYSE", "油輪・天然氣船", "LNG 運輸船", "", 0],
+["BWLP", "BW LPG", "NYSE", "油輪・天然氣船", "LPG 運輸船", "", 0],
+["LPG", "Dorian LPG", "NYSE", "油輪・天然氣船", "超大型 LPG 運輸船", "", 0],
+["DAL", "Delta Air Lines", "NYSE", "航空公司", "美國三大航空之一，高艙等與國際線比重高", "", 1],
+["UAL", "United Airlines", "NASDAQ", "航空公司", "美國三大航空之一，國際航線網最廣", "", 1],
+["AAL", "American Airlines", "NASDAQ", "航空公司", "美國三大航空之一，負債較高；已拒絕與聯合航空合併的提議", "", 0],
+["LUV", "Southwest Airlines", "NYSE", "航空公司", "美國國內線為主的低成本航空", "", 0],
+["ALK", "Alaska Air", "NYSE", "航空公司", "阿拉斯加航空，已併入夏威夷航空", "", 0],
+["ALGT", "Allegiant", "NASDAQ", "航空公司", "休閒航線低成本航空，2026/5 完成合併 Sun Country", "", 0],
+["JBLU", "JetBlue", "NASDAQ", "航空公司", "低成本航空，財務壓力大，市場討論重整與併購可能", "", 0],
+["ULCC", "Frontier", "NASDAQ", "航空公司", "超低成本航空，財務壓力大", "", 0],
+["SKYW", "SkyWest", "NASDAQ", "航空公司", "替大型航空代飛的區域航空", "", 0],
+["FDX", "FedEx", "NYSE", "航空貨運・快遞・承攬", "全球快遞與航空貨運", "", 1],
+["UPS", "UPS", "NYSE", "航空貨運・快遞・承攬", "全球快遞與航空貨運", "", 0],
+["EXPD", "Expeditors", "NYSE", "航空貨運・快遞・承攬", "海空運承攬", "", 0],
+["CHRW", "C.H. Robinson", "NASDAQ", "航空貨運・快遞・承攬", "貨運承攬與仲介", "", 0],
+["BA", "Boeing", "NYSE", "飛機・發動機・租賃", "民航機與國防；與空巴合計積壓訂單約 1.6 萬架", "", 1],
+["GE", "GE Aerospace", "NYSE", "飛機・發動機・租賃", "航空發動機龍頭，LEAP 為與賽峰合資產品；長榮航太、漢翔的重要客戶", "", 1],
+["RTX", "RTX", "NYSE", "飛機・發動機・租賃", "普惠發動機與柯林斯航太", "", 0],
+["HWM", "Howmet Aerospace", "NYSE", "飛機・發動機・租賃", "引擎葉片、鍛件與扣件", "", 0],
+["HEI", "HEICO", "NYSE", "飛機・發動機・租賃", "飛機替換零件與維修", "", 0],
+["AER", "AerCap", "NYSE", "飛機・發動機・租賃", "全球最大飛機租賃公司", "", 0]
+];
+const tw=[
+["2603", "長榮", "上市", "貨櫃航運", "全球主要貨櫃航商，歐美遠洋線為主；投顧看好 2027 年歐、美線長約價高於 2026 年", "https://www.evergreen-marine.com", 1],
+["2609", "陽明", "上市", "貨櫃航運", "遠洋貨櫃航商，歐美線為主，獲利隨 SCFI 與長約價波動", "http://www.yangming.com", 1],
+["2615", "萬海", "上市", "貨櫃航運", "亞洲近洋線為主、兼營美洲線；亞洲塞港與第四季近洋旺季支撐運價", "http://tw.wanhai.com", 1],
+["2606", "裕民", "上市", "散裝・油輪", "海岬型等大型船比重高，對 BDI 彈性大；2027 年起新船陸續交付", "http://www.uming.com.tw", 1],
+["2637", "慧洋-KY", "上市", "散裝・油輪", "中小型散裝船為主，多採長期期租；2027 年還有 5 艘新船下水", "https://www.wisdomlines.com.tw", 1],
+["2605", "新興", "上市", "散裝・油輪", "海岬型、巴拿馬極限型散裝船，另有 2 艘 VLCC 超大型油輪與成品油輪，是台股少數有油輪題材的公司", "http://www.snc.com.tw", 0],
+["2612", "中航", "上市", "散裝・油輪", "海岬型船為主，採長租並分散換約時點，獲利較平穩；兼營貨櫃拖運", "http://www.cmt.tw", 0],
+["2617", "台航", "上市", "散裝・油輪", "散裝船隊，兼營代營運船舶業務；對 2027 年提醒新船訂單與中國鋼鐵需求風險", "http://www.taiwanline.com.tw", 0],
+["5608", "四維航", "上市", "散裝・油輪", "中小型散裝船隊", "https://www.swnav.com.tw", 0],
+["2601", "益航", "上市", "散裝・油輪", "散裝航運，另有轉投資事業", "https://www.firsteam.com.tw", 0],
+["2641", "正德", "上櫃", "散裝・油輪", "中小型散裝船；2027 年起有新船交付", "https://www.franbo.com.tw", 0],
+["2618", "長榮航", "上市", "航空公司", "11 月營收 233.99 億元、年增 26.6%，單月歷史次高；貨運 74.21 億元、年增 45%。12/1 開航桃園－德里", "https://www.evaair.com", 1],
+["2610", "華航", "上市", "航空公司", "11 月營收 220.50 億元、年增 27.8%；貨運 85.89 億元、年增 39%，四家航空公司中貨運金額最高", "http://www.china-airlines.com", 1],
+["2646", "星宇航空", "上市", "航空公司", "11 月營收 60.33 億元、年增 71%，創單月新高；貨運年增 97%，基期較低", "https://www.starlux-airlines.com", 0],
+["6757", "台灣虎航", "上市", "航空公司", "低成本航空，幾乎純客運；11 月營收 15.46 億元、年增 23%，平均載客率約 91%", "https://www.tigerairtw.com", 0],
+["2645", "長榮航太", "上市", "航空維修・航太製造", "全球前十大機體維修廠之一；2027 年維修產能已全數被預訂，合約價約漲 3～5%；LEAP 引擎零件前三季交貨量年增 26%", "https://www.egat.com.tw", 1],
+["2634", "漢翔", "上市", "航空維修・航太製造", "軍民機製造與發動機零件；2026 年新增訂單約 315 億元，正建置 LEAP 發動機第二條生產線", "https://www.aidc.com.tw", 1],
+["2630", "亞航", "上市", "航空維修・航太製造", "軍機與民航機維修，並拓展軍用無人機組裝與維護", "http://www.airasia.com.tw", 0],
+["4572", "駐龍", "上市", "航空維修・航太製造", "機身、引擎與起落架結構零組件", "http://www.drewloong.com.tw", 0],
+["3004", "豐達科", "上市", "航空維修・航太製造", "航太扣件，用於飛機引擎與機體", "http://www.nafco.com.tw", 0],
+["8222", "寶一", "上市", "航空維修・航太製造", "航空發動機零件製造與修理", "https://www.aerowin.com", 0],
+["4541", "晟田", "上櫃", "航空維修・航太製造", "航太發動機與起落架零組件", "https://www.maicl.com", 0],
+["6829", "千附精密", "上櫃", "航空維修・航太製造", "航太零組件，另有半導體設備零組件業務", "https://www.cfprec.com.tw", 0],
+["4536", "拓凱", "上市", "航空維修・航太製造", "碳纖維複材，產品含飛機內裝與醫療零件；運動用品仍占大宗", "http://www.topkey.com.tw", 0],
+["1584", "精剛", "上櫃", "航空維修・航太製造", "鈦合金與特殊合金棒材，航太級材料", "http://www.s-tech.com.tw", 0],
+["5009", "榮剛", "上櫃", "航空維修・航太製造", "特殊鋼與特殊合金，供應航太與能源客戶", "https://www.gmtc.com.tw", 0],
+["2208", "台船", "上市", "造船・海事工程", "國內最大造船廠，商船、軍艦與離岸風電工程", "http://www.csbcnet.com.tw", 1],
+["6753", "龍德造船", "上市", "造船・海事工程", "海軍艦艇、巡防艦艇與離岸風電工作船", "https://www.lungteh.com", 0],
+["2644", "中信造船", "興櫃", "造船・海事工程", "公務船、漁船與艦艇建造修繕", "https://www.jongshyn.com", 0],
+["7786", "東方風能", "上市", "造船・海事工程", "離岸海事工程船隊，做風場運維與海纜鋪設；旗艦工程船 2026/7 啟航赴歐，2026 年底起再有 5 艘大型船投入。交易所列綠能環保類", "https://www.dfo.com.tw", 0],
+["2636", "台驊控股", "上市", "貨運承攬", "海空運承攬；11 月營收 30.37 億元、年增 90%，其中海運 20.34 億元、年增 159%", "https://www.t3ex-group.com", 1],
+["5609", "中菲行", "上櫃", "貨運承攬", "空運、海運與合約物流；11 月營收 38.38 億元、年增 46.6%，受惠 AI 伺服器與半導體出貨", "http://www.dimerco.com", 0],
+["2643", "捷迅", "上櫃", "貨運承攬", "空運承攬為主，高科技貨與電商貨", "http://www.soonest.com", 0],
+["7716", "昱臺國際", "上櫃", "貨運承攬", "海空運承攬與物流服務", "https://www.iti-international.com", 0],
+["2608", "嘉里大榮", "上市", "貨運承攬", "國內零擔與宅配物流，另有國際貨運承攬", "http://www.kerrytj.com", 0],
+["2607", "榮運", "上市", "貨櫃場・港口物流", "長榮集團，貨櫃集散站與內陸運輸", "https://www.evergreen-eitc.com.tw", 0],
+["2613", "中櫃", "上市", "貨櫃場・港口物流", "貨櫃集散站與港口裝卸", "http://www.cctcorp.com.tw", 0],
+["2611", "志信", "上市", "貨櫃場・港口物流", "貨櫃運輸與倉儲", "https://www.tsgroup.com.tw", 0],
+["5601", "台聯櫃", "上櫃", "貨櫃場・港口物流", "貨櫃集散站與倉儲", "https://www.tactc.com.tw", 0],
+["5603", "陸海", "上櫃", "貨櫃場・港口物流", "貨櫃拖運與集散站", "https://www.sea-land.com.tw", 0],
+["5607", "遠雄港", "上市", "貨櫃場・港口物流", "桃園機場旁自由貿易港區，航空貨物處理與倉儲", "http://www.ftz.com.tw", 0],
+["8367", "建新國際", "上市", "貨櫃場・港口物流", "台中港區裝卸、倉儲與運輸", "https://www.chienshing.com.tw", 0],
+["7863", "中科物流", "興櫃", "貨櫃場・港口物流", "科學園區倉儲與物流服務", "https://www.ctspl.com.tw/Home/Index", 0]
+];
+const jk=[
+["9101", "日本郵船", "東證", "貨櫃・綜合航運", "三大海運之一；本年度（到 2027/3）純益預估上修到 3,300 億日圓", "", 1],
+["9104", "商船三井", "東證", "貨櫃・綜合航運", "三大海運之一，油輪與 LNG 船比重高；純益預估上修到 3,000 億日圓", "", 1],
+["9107", "川崎汽船", "東證", "貨櫃・綜合航運", "三大海運之一；純益預估上修到 1,900 億日圓", "", 1],
+["011200", "HMM", "KOSPI", "貨櫃・綜合航運", "韓國最大貨櫃航商", "", 1],
+["9110", "NS United 海運", "東證", "散裝・油輪", "日本製鐵系，鐵礦砂散裝", "", 0],
+["9119", "飯野海運", "東證", "散裝・油輪", "化學品船、油輪與不動產", "", 0],
+["9308", "乾汽船", "東證", "散裝・油輪", "中小型散裝船與倉儲不動產", "", 0],
+["028670", "Pan Ocean", "KOSPI", "散裝・油輪", "韓國最大散裝航商", "", 1],
+["005880", "大韓海運", "KOSPI", "散裝・油輪", "散裝與 LNG 船長約", "", 0],
+["044450", "KSS Line", "KOSPI", "散裝・油輪", "LPG 與化學品船", "", 0],
+["9202", "ANA 控股", "東證", "航空公司", "全日空，日本最大航空集團", "", 1],
+["9201", "日本航空", "東證", "航空公司", "日本航空，國際線與貨運", "", 1],
+["9204", "天馬航空（Skymark）", "東證", "航空公司", "日本國內線低票價航空", "", 0],
+["9206", "星悅航空（StarFlyer）", "東證", "航空公司", "北九州為基地的國內線航空", "", 0],
+["003490", "大韓航空", "KOSPI", "航空公司", "2026/12/17 完成合併韓亞航空，韓亞股票已停止交易，換發新股 2027/1/4 上市", "", 1],
+["180640", "韓進 KAL", "KOSPI", "航空公司", "大韓航空控股公司", "", 0],
+["272450", "真航空（Jin Air）", "KOSPI", "航空公司", "低成本航空，預計 2027/3 吸收合併釜山航空與首爾航空", "", 0],
+["298690", "釜山航空（Air Busan）", "KOSPI", "航空公司", "預計 2027/3 併入真航空，留意換股與停止交易時程", "", 0],
+["089590", "濟州航空", "KOSPI", "航空公司", "韓國主要低成本航空", "", 0],
+["091810", "德威航空（T'way）", "KOSPI", "航空公司", "低成本航空，飛歐洲線；財務壓力大", "", 0],
+["7011", "三菱重工", "東證", "造船・重工", "船舶、航空結構件與發動機、國防", "", 1],
+["7012", "川崎重工", "東證", "造船・重工", "LNG 船、航空機與發動機", "", 0],
+["7013", "IHI", "東證", "造船・重工", "民航發動機零件與維修", "", 0],
+["7003", "三井 E&S", "東證", "造船・重工", "船用引擎與港口起重機", "", 0],
+["7014", "名村造船所", "東證", "造船・重工", "散裝船與油輪造船", "", 0],
+["329180", "HD 現代重工", "KOSPI", "造船・重工", "全球最大造船廠", "", 1],
+["009540", "HD 韓國造船海洋", "KOSPI", "造船・重工", "HD 現代造船控股", "", 0],
+["042660", "韓華海洋", "KOSPI", "造船・重工", "LNG 船與潛艦", "", 0],
+["010140", "三星重工業", "KOSPI", "造船・重工", "LNG 船與浮式 LNG 設施", "", 0],
+["9364", "上組", "東證", "物流・機場", "港口裝卸與倉儲", "", 0],
+["9301", "三菱倉庫", "東證", "物流・機場", "倉儲、港運與不動產", "", 0],
+["9706", "日本機場大樓", "東證", "物流・機場", "羽田機場航廈營運", "", 0],
+["086280", "現代 Glovis", "KOSPI", "物流・機場", "汽車船與集團物流", "", 0],
+["000120", "CJ 大韓通運", "KOSPI", "物流・機場", "韓國最大綜合物流", "", 0]
+];
+const cn=[
+["601919", "中遠海控", "上證", "貨櫃航運", "第三季歸母淨利 172.3 億人民幣、年增 80.7%，前三季 306.5 億；港股代號 1919", "", 1],
+["0316", "東方海外國際", "港股", "貨櫃航運", "中遠海控旗下 OOCL", "", 0],
+["1308", "海豐國際", "港股", "貨櫃航運", "亞洲近洋線，可與萬海對照", "", 0],
+["601866", "中遠海發", "上證", "貨櫃航運", "貨櫃製造與租賃", "", 0],
+["601872", "招商輪船", "上證", "散裝・油輪・特種船", "VLCC 與散裝；第三季歸母淨利 50.2 億人民幣、年增 327%", "", 1],
+["600026", "中遠海能", "上證", "散裝・油輪・特種船", "油輪與 LNG 船；第三季歸母淨利 28.4 億人民幣、年增 235%；港股代號 1138", "", 1],
+["601975", "招商南油", "上證", "散裝・油輪・特種船", "成品油輪；前三季淨利年增，但第三季年減 13.5%", "", 0],
+["603162", "海通發展", "上證", "散裝・油輪・特種船", "散裝；前三季營收年增 86%", "", 0],
+["600428", "中遠海特", "上證", "散裝・油輪・特種船", "重大件、紙漿與汽車船等特種船", "", 0],
+["2343", "太平洋航運", "港股", "散裝・油輪・特種船", "小靈便與超靈便型散裝，可與慧洋對照", "", 0],
+["601111", "中國國航", "上證", "航空公司", "國航集團，北京樞紐", "", 1],
+["600029", "南方航空", "上證", "航空公司", "機隊規模最大，貨運占比較高", "", 0],
+["600115", "中國東航", "上證", "航空公司", "上海樞紐", "", 0],
+["601021", "春秋航空", "上證", "航空公司", "中國最大低成本航空", "", 0],
+["603885", "吉祥航空", "上證", "航空公司", "上海基地的民營航空", "", 0],
+["600221", "海航控股", "上證", "航空公司", "海南自貿港題材", "", 0],
+["0293", "國泰航空", "港股", "航空公司", "香港樞紐，客貨運並重", "", 1],
+["600150", "中國船舶", "上證", "造船・港口・物流", "中國最大造船上市公司", "", 1],
+["600018", "上港集團", "上證", "造船・港口・物流", "上海港營運", "", 0],
+["601018", "寧波港", "上證", "造船・港口・物流", "寧波舟山港營運", "", 0],
+["600009", "上海機場", "上證", "造船・港口・物流", "浦東、虹橋機場", "", 0],
+["002352", "順豐控股", "深證", "造船・港口・物流", "快遞龍頭，自有貨機機隊", "", 0]
+];
+const etf=[
+["00960", "野村全球航運龍頭", "台股上市", "目前最直接的航運 ETF：全球貨櫃、散裝、油輪；主要持股含商船三井、日本郵船、長榮、馬士基，也有陽明、萬海", "https://www.wantgoo.com/stock/etf/00960/technical-chart"],
+["BOAT", "SonicShares Global Shipping", "美股", "全球航運股，貨櫃、油輪、散裝都有", "https://finance.yahoo.com/quote/BOAT"],
+["BDRY", "Breakwave Dry Bulk Shipping", "美股", "直接買散裝運價期貨，不是股票，貼近運價但波動與轉倉成本都高", "https://finance.yahoo.com/quote/BDRY"],
+["BWET", "Breakwave Tanker Shipping", "美股", "直接買油輪運價期貨，波動很大", "https://finance.yahoo.com/quote/BWET"],
+["JETS", "U.S. Global Jets", "美股", "航空公司為主，含機場與飛機製造商", "https://finance.yahoo.com/quote/JETS"],
+["ITA", "iShares U.S. Aerospace & Defense", "美股", "美國航太與國防，GE Aerospace、RTX、波音等", "https://finance.yahoo.com/quote/ITA"],
+["IYT", "iShares U.S. Transportation Average", "美股", "美國運輸股：鐵路、快遞、航空、卡車", "https://finance.yahoo.com/quote/IYT"]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const TWL=["貨櫃航運", "散裝・油輪", "航空公司", "航空維修・航太製造", "造船・海事工程", "貨運承攬", "貨櫃場・港口物流"];
+const JKL=["貨櫃・綜合航運", "散裝・油輪", "航空公司", "造船・重工", "物流・機場"];
+const CNL=["貨櫃航運", "散裝・油輪・特種船", "航空公司", "造船・港口・物流"];
+const SUF={"東證":".T","KOSPI":".KS","KOSDAQ":".KQ","上證":".SS","深證":".SZ","港股":".HK"};
+const USL=["貨櫃航運・船東", "散裝", "油輪・天然氣船", "航空公司", "航空貨運・快遞・承攬", "飛機・發動機・租賃"];
+const MK={"上市":1,"上櫃":2,"興櫃":3};
+function setup(data,layers,bodyId,chipId,isTw){
+  let f="全部",mk="全部",sk=null,dir=1;
+  const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
+  chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
+  const draw=()=>{
+    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk));
+    if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
+    body.innerHTML=rows.map(d=>{
+      const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
+      const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
+      const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a></td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}</td></tr>`}).join("");
+  };
+  if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
+    mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
+  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3}[b.dataset.k];dir=sk===k?-dir:1;sk=k;draw()}));
+  draw();
+}
+setup(tw,TWL,"twBody","twChips",true);
+setup(us,USL,"usBody","usChips",false);
+setup(jk,JKL,"jkBody","jkChips",false);
+setup(cn,CNL,"cnBody","cnChips",false);
+// ETF 名稱 → 發行投信官網（依名稱開頭判斷）
+const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
+const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
+const etfName=(n,html)=>etfSite(n)?`<a class="" href="${etfSite(n)}" target="_blank" rel="noopener noreferrer" title="連結至投信官網">${html}</a>`:html;
+// 海外 ETF → 發行商／基金公司官網（陸股以代號、其他以名稱判斷）
+const FCODE={"562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc.com/","158036":"https://www.chinaamc.com/","159530":"https://www.efunds.com.cn/","563530":"https://www.efunds.com.cn/","159770":"https://www.thfund.com.cn/","159278":"https://phfund.com.cn/","158057":"https://phfund.com.cn/","159516":"https://www.gtfund.com/","515880":"https://www.gtfund.com/","159583":"https://www.fullgoal.com.cn/","563230":"https://www.fullgoal.com.cn/","515260":"https://www.fsfund.com/","159206":"https://www.maxwealthfund.com/","159218":"https://www.cmfchina.com/","512630":"https://m.gffunds.com.cn/","515790":"https://www.huatai-pb.com/","512480":"https://www.cpicfunds.com/"};
+const FRULE=[["^SonicShares","https://www.sonicshares.com/"],["^Breakwave","https://amplifyetfs.com/"],["^U.S. Global","https://www.usglobaletfs.com/"],["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
+const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
+const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
+document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2]==="台股上市"?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
+const cnt=m=>tw.filter(d=>d[2]===m).length;
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[cn.length,"陸港股檔數"],[etf.length,"相關 ETF"],["3,812.91","SCFI 貨櫃運價（12/18）"],["3,277","BDI 散裝指數（12/22）"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+</script>
+<script>
+{const LD=[...tw,...us,...jk,...cn].filter(d=>d[6]).map(d=>[d[0],d[1]]);
+const st=document.createElement('style');st.textContent='.ldb{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:11.5px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}#ldbtn{background:#111;border:1px solid #ffc23d;color:#ffc23d;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}#ldbtn[aria-pressed=true]{background:#ffc23d;color:#000}html.onlylead table.ldt tbody tr:not(.ldr){display:none}';document.head.appendChild(st);
+const own=e=>e.textContent.trim();
+function mark(){for(const tr of document.querySelectorAll('tbody tr')){if(tr.dataset.ldk)continue;tr.dataset.ldk=1;const tx=tr.textContent;
+ const els=[...tr.querySelectorAll('td,a,span,b')];
+ const hit=LD.find(([c,n])=>tx.includes(n)&&els.some(e=>own(e)===c||own(e)===c+'.T'));if(!hit)continue;
+ tr.classList.add('ldr');tr.closest('table')?.classList.add('ldt');
+ let t=null;for(const e of tr.querySelectorAll('a,b,td,span')){if(own(e).includes(hit[1])&&![...e.children].some(k=>own(k).includes(hit[1]))&&own(e).length<40){t=e;break}}
+ const b=document.createElement('span');b.className='ldb';b.textContent='龍頭';b.title='產業龍頭／指標股';
+ const ce=els.filter(e=>own(e)===hit[0]||own(e)===hit[0]+'.T').pop();if(ce){t=ce;const w=ce.closest('td');if(w&&own(w).length<14)w.style.whiteSpace='nowrap'}if(!t)continue;if(t.tagName==='TD')t.append(b);else t.after(b);}
+ const q=document.getElementById('q')||document.querySelector('table.ldt');if(q&&!document.getElementById('ldbtn')){const x=document.createElement('button');x.id='ldbtn';x.type='button';x.setAttribute('aria-pressed','false');x.textContent='只看龍頭';x.title='只顯示產業龍頭／指標股';x.onclick=()=>{const on=document.documentElement.classList.toggle('onlylead');x.setAttribute('aria-pressed',on)};if(q.tagName==='TABLE'){const w=document.createElement('div');w.style.margin='0 0 10px';w.append(x);(q.closest('.scroll,.tw,div')||q).before(w)}else q.after(x)}}
+let p=0;new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(()=>{p=0;mark()})}}).observe(document.body,{childList:true,subtree:true});mark();}
+</script>
+</body>
+</html>
