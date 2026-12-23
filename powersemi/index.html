@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>功率元件・電源管理概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台股（上市、上櫃、興櫃）、美股、日韓與陸股的功率元件和電源管理 IC 概念股：二極體、MOSFET、IGBT、PMIC、SiC、GaN、晶圓代工、導線架封裝、電源供應器，附相關 ETF、漲價時間軸與股價回檔提醒。可依市場與類別篩選、排序、只看龍頭，代號連到技術分析頁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>功率元件・電源管理概念股</h1>
+<p class="sub">AI 伺服器用電暴增，加上 8 吋晶圓產能縮減，功率元件今年漲了好幾輪，11 月營收多數年增；電源管理 IC 則冷熱分明，靠資料中心的矽力成長，靠 PC 的力智、致新偏弱。股價已從 6 月高點大幅回檔。整理日期 2026/12/23。</p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs"><a href="#tw">台股</a><a href="#us">美股</a><a href="#jk">日韓</a><a href="#cn">陸股</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
+</div></header>
+<style>
+section{padding:28px 0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips.theme button{font-weight:700;padding:9px 18px}.chips.theme button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.chips button:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;font-weight:700;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.code a:hover,td.co a:hover{text-decoration:underline}
+td.co a{text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
+.hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
+td.desc{color:#cfd3d9;min-width:16em}
+.biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+@media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
+</style>
+
+<section id="tw"><div class="wrap">
+<h2>台股</h2>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網或公司資料。市場別與 11 月營收來自證交所、櫃買中心；標「間接」的公司，功率元件或電源管理不是主力。<span class="hot">★</span> = 族群指標股。點欄位標題可排序。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="twMk"></div><div class="chips" id="twChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
+</div></section>
+
+<section id="us"><div class="wrap">
+<h2>美股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="usChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
+</div></section>
+
+<section id="jk"><div class="wrap">
+<h2>日韓</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。日本東證、韓國 KOSPI／KOSDAQ。東芝已下市，所以沒有列入。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="jkChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
+</div></section>
+
+<section id="cn"><div class="wrap">
+<h2>陸股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。含港股 1 檔。營收與獲利金額單位是人民幣。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="cnChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="cnBody"></tbody></table></div>
+</div></section>
+
+<section id="etf"><div class="wrap">
+<h2>相關 ETF</h2>
+<p class="hint">台股沒有專門的功率元件 ETF。強茂在台股 ETF 裡的比重最高只有 0.11%，想靠 ETF 買到功率元件廠很難。台股比重是 2026/12/22 的持股快照。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>特色</th></tr></thead><tbody id="etfBody"></tbody></table></div>
+</div></section>
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>背景與備註</h2>
+<div class="notes">
+<div class="note"><h3>漲價時間軸</h3><p>2～3 月華潤微、士蘭微先漲約 10%；4/1 英飛凌漲 5～15%；7/1 英飛凌第二輪，德州儀器同日啟動 2025 年以來第四輪；第 4 季傳強茂、台半、德微、尼克森調漲 10～15%；瑞薩 2027/1/1 起再漲。</p></div>
+<div class="note"><h3>為什麼漲</h3><p>三件事疊在一起：AI 資料中心用電增加、全球 8 吋產能縮減，以及安世半導體的供應風險讓車廠找替代來源。</p></div>
+<div class="note"><h3>電源管理 IC 冷熱分明</h3><p>11 月營收年增率：矽力 +48.97%，力智 −19.27%，致新 −4.12%，茂達 −3.79%。差別在終端應用，記憶體漲價壓抑了 PC 與顯示卡需求。代工也在漲價，茂達估毛利率會因此少 4～5 個百分點。</p></div>
+<div class="note"><h3>800V HVDC 是下一段</h3><p>輝達推動機櫃改用 800V 直流供電，高壓端會用到更多 SiC 與 GaN。不過台半、朋程都把放量時間放在 2027 年，現在貢獻還小。</p></div>
+<div class="note"><h3>股價已經大幅回檔</h3><p>6 月下旬到 12/22：德微 413 元→201.5 元，台半 132.5 元→69.9 元，都約腰斬。強茂 6 月下旬 195 元，12/8 盤中 93.6 元。以上沒有還原除權息。</p></div>
+<div class="note"><h3>日本三強整合</h3><p>羅姆、東芝、三菱電機 3 月開始談合併功率半導體事業，合計市占約 11.3%，會是全球第二。三菱電機 7 月說希望 9 月前公布，後續結果這裡沒有查證。</p></div>
+<div class="note"><h3>資料怎麼來的</h3><p>台股代號、市場別、11 月營收取自證交所與櫃買中心。業務說明沒附數字的部分，以及美、日、韓、陸股代號，是依一般公司資料整理，沒有逐檔核對，下單前請再確認。</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">整理日期：2026-12-23。資料來源：證交所與櫃買中心 OpenAPI、ETF 資訊網、FinLab、經濟日報、工商時報、時報資訊、MoneyDJ、DIGITIMES、鉅亨網、口袋學堂、富果、股感、PressPlay，以及 MPS、onsemi、Navitas、英飛凌財報等。以上為資訊整理，非投資建議。</div></footer>
+
+<script>
+const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
+const Y=t=>`https://finance.yahoo.com/quote/${t}`;
+const CN=c=>`https://www.cnyes.com/twstock/${c}`;
+const YP=t=>`https://finance.yahoo.com/quote/${t}/profile`;
+const us=[
+["MPWR", "Monolithic Power Systems", "NASDAQ", "電源管理 IC", "AI 伺服器供電龍頭；第三季營收 12.02 億美元、年增 63.1%，企業資料 5.067 億美元、年增 164.6%", "https://www.monolithicpower.com", 1],
+["TXN", "德州儀器 Texas Instruments", "NASDAQ", "電源管理 IC", "類比 IC 龍頭；7/1 啟動 2025 年以來第四輪漲價", "https://www.ti.com", 1],
+["ADI", "亞德諾 Analog Devices", "NASDAQ", "電源管理 IC", "類比與電源 IC，旗下有 Linear、Maxim", "https://www.analog.com", 1],
+["MCHP", "Microchip", "NASDAQ", "電源管理 IC", "微控制器為主，另有類比電源與 SiC 元件", "https://www.microchip.com"],
+["NXPI", "恩智浦 NXP", "NASDAQ", "電源管理 IC", "車用晶片，含車用電源管理", "https://www.nxp.com"],
+["ALGM", "Allegro MicroSystems", "NASDAQ", "電源管理 IC", "磁感測與馬達、電源驅動 IC", "https://www.allegromicro.com"],
+["SMTC", "Semtech", "NASDAQ", "電源管理 IC", "訊號 IC 與 TVS 保護元件；電源不是主力", "https://www.semtech.com"],
+["VICR", "Vicor", "NASDAQ", "電源模組・系統", "高密度電源模組，用在 AI 處理器垂直供電", "https://www.vicorpower.com"],
+["AEIS", "Advanced Energy", "NASDAQ", "電源模組・系統", "半導體設備與資料中心電源", "https://www.advancedenergy.com"],
+["VRT", "Vertiv", "NYSE", "電源模組・系統", "資料中心供電與散熱系統，屬下游（間接）", "https://www.vertiv.com"],
+["ETN", "Eaton", "NYSE", "電源模組・系統", "電力管理大廠，屬下游（間接）", "https://www.eaton.com"],
+["ON", "安森美 onsemi", "NASDAQ", "功率元件", "MOSFET、IGBT、SiC；第三季營收 17.22 億美元，AI 資料中心 1.8 億美元、年增 175%", "https://www.onsemi.com", 1],
+["STM", "意法半導體 STMicro", "NYSE", "功率元件", "SiC、GaN、MOSFET 與車用晶片", "https://www.st.com", 1],
+["IFNNY", "英飛凌 Infineon ADR", "OTC", "功率元件", "全球功率半導體龍頭（主掛牌在德國）；AI 資料中心電源營收 2026 財年估超過 16 億歐元", "https://www.infineon.com", 1],
+["VSH", "Vishay Intertechnology", "NYSE", "功率元件", "MOSFET、二極體加被動元件", "https://www.vishay.com"],
+["DIOD", "達爾 Diodes", "NASDAQ", "功率元件", "二極體、MOSFET、電源 IC；德微母公司", "https://www.diodes.com"],
+["AOSL", "Alpha & Omega Semiconductor", "NASDAQ", "功率元件", "MOSFET、電源 IC 與功率模組", "https://www.aosmd.com"],
+["LFUS", "Littelfuse", "NASDAQ", "功率元件", "保護元件、功率半導體（含 IXYS）", "https://www.littelfuse.com"],
+["MX", "Magnachip", "NYSE", "功率元件", "韓國功率元件廠，在美掛牌", "https://www.magnachip.com"],
+["NVTS", "納微 Navitas", "NASDAQ", "SiC・GaN", "GaN、SiC 純概念股；第三季營收只有 1,400 萬美元，股價波動極大", "https://navitassemi.com", 1],
+["POWI", "Power Integrations", "NASDAQ", "SiC・GaN", "高壓電源轉換 IC，含 GaN 產品", "https://www.power.com"],
+["WOLF", "Wolfspeed", "NYSE", "SiC・GaN", "SiC 材料與元件；2025 年完成破產重整", "https://www.wolfspeed.com"],
+["COHR", "Coherent", "NYSE", "SiC・GaN", "光通訊為主，另有 SiC 基板（間接）", "https://www.coherent.com"]
+];
+const tw=[
+["2481", "強茂", "上市", "二極體・分離式元件", "整流二極體、MOSFET、保護元件都做的 IDM，規劃 2030 年 MOSFET 營收達 5 億美元。11 月營收 14.06 億元、年增 17.87%", "http://www.panjit.com.tw", 1],
+["5425", "台半", "上櫃", "二極體・分離式元件", "整流器、MOSFET，車用比重高；AI 伺服器 800V 電源用 SiC 產品預計 2027 年切入。11 月營收 17.88 億元、年增 24.27%", "http://www.taiwansemi.com", 1],
+["3675", "德微", "上櫃", "二極體・分離式元件", "二極體、TVS 保護元件與 MOSFET，美國達爾（Diodes）集團；第三季毛利率 40.40%、EPS 2.40 元，營收連 6 個月創新高。11 月營收 3.38 億元、年增 46.75%", "http://www.eris.com.tw", 1],
+["8255", "朋程", "上櫃", "二極體・分離式元件", "車用整流二極體大廠，中美晶集團；工業用 IGBT 規劃第 4 季量產，SiC 模組預計 2027 年逐步量產。11 月營收 6.89 億元、年增 25.20%", "http://www.actron.com.tw", 1],
+["6411", "晶焱", "上櫃", "二極體・分離式元件", "ESD、TVS 靜電與突波保護元件設計。11 月營收 2.44 億元、年增 21.39%", "http://www.amazingIC.com"],
+["6573", "虹揚-KY", "上市", "二極體・分離式元件", "整流二極體、橋式整流器。11 月營收 0.68 億元、年減 6.56%", "https://www.hygroup.com.tw"],
+["2302", "麗正", "上市", "二極體・分離式元件", "整流二極體。11 月營收 1.33 億元、年增 122.50%", "http://www.rectron.com.tw"],
+["2434", "統懋", "上市", "二極體・分離式元件", "功率電晶體與二極體；單月營收只有數百萬元，規模很小。11 月營收 300 萬元、年增 5.11%", "http://www.mospec.com.tw/"],
+["8261", "富鼎", "上市", "MOSFET 設計", "中高壓 MOSFET、IGBT，切入伺服器電源；背後有鴻海、國巨集團。11 月營收 2.79 億元、年增 11.82%", "https://www.a-power.com.tw", 1],
+["6435", "大中", "上櫃", "MOSFET 設計", "MOSFET 設計，伺服器散熱風扇應用增加。11 月營收 3.36 億元、年增 16.79%", "http://www.sinopowersemi.com", 1],
+["3317", "尼克森", "上櫃", "MOSFET 設計", "Power MOSFET 設計，另有電源管理 IC；第 4 季傳跟進調價。11 月營收 1.51 億元、年減 34.05%", "http://www.niko-sem.com"],
+["5299", "杰力", "上櫃", "MOSFET 設計", "MOSFET 與電源管理 IC 設計。11 月營收 0.87 億元、年減 13.17%", "http://www.excelliancemos.com"],
+["6693", "廣閎科", "上櫃", "MOSFET 設計", "MOSFET 與馬達驅動 IC；前 11 月累計營收年增 87.15%。11 月營收 2.06 億元、年增 52.11%", "http://www.inergy.com.tw/"],
+["7712", "博盛半導體", "上櫃", "MOSFET 設計", "MOSFET 設計；11 月營收接近翻倍。11 月營收 2.01 億元、年增 99.42%", "http://www.potens-semi.com"],
+["6651", "全宇昕", "上櫃", "MOSFET 設計", "MOSFET、二極體等功率分離式元件。11 月營收 1.74 億元、年增 46.76%", "http://www.cystekec.com"],
+["4923", "力士", "上櫃", "MOSFET 設計", "MOSFET 設計。11 月營收 0.80 億元、年減 0.38%", "http://www.force-mos.com"],
+["6415", "矽力*-KY", "上市", "電源管理 IC", "台股營收最大的電源管理 IC 設計公司；第三季營收 72.59 億元、毛利率 47.4%，資料中心占 17%。11 月營收 26.07 億元、年增 48.97%", "https://www.silergy.com/zh", 1],
+["8081", "致新", "上市", "電源管理 IC", "電源管理 IC、DDR5 PMIC；公司說不會全面漲價，只調整超出約定的量。11 月營收 6.52 億元、年減 4.12%", "http://www.gmt.com.tw", 1],
+["6138", "茂達", "上櫃", "電源管理 IC", "電源管理 IC、風扇馬達驅動 IC、DDR5 PMIC；代工第 4 季漲 10～20%，計畫 2027 年第 1 季再向客戶調價。11 月營收 6.16 億元、年減 3.79%", "https://www.anpec.com.tw", 1],
+["6719", "力智", "上市", "電源管理 IC", "CPU、GPU 供電用電源 IC 與 Power Stage；AI 營收占比破 1 成，但 PC、顯示卡需求弱，第三季營收年減 19%。11 月營收 3.39 億元、年減 19.27%", "http://www.upi-semi.com", 1],
+["7872", "登豐", "上櫃", "電源管理 IC", "顯示卡、主機板降壓與穩壓 IC，4 顆晶片用在輝達 DGX Spark；12/18 剛從興櫃轉上櫃，承銷價 18.88 元", "http://www.gstekic.com"],
+["3588", "通嘉", "上市", "電源管理 IC", "AC/DC 電源控制 IC、快充晶片。11 月營收 1.41 億元、年增 27.71%", "https://www.leadtrend.com.tw"],
+["2436", "偉詮電", "上市", "電源管理 IC", "USB PD 快充控制 IC、馬達控制，也做影像處理。11 月營收 3.16 億元、年減 8.03%", "http://www.weltrend.com.tw"],
+["6799", "來頡", "上市", "電源管理 IC", "電源管理 IC 設計。11 月營收 0.86 億元、年增 8.18%", "http://www.m3tekic.com"],
+["3257", "虹冠電", "上市", "電源管理 IC", "電源供應器用 PFC／PWM 控制 IC；11 月營收腰斬。11 月營收 0.50 億元、年減 50.04%", "http://www.championmicro.com.tw"],
+["6291", "沛亨", "上櫃", "電源管理 IC", "類比與電源管理 IC。11 月營收 2.18 億元、年增 18.37%", "http://www.analog.com.tw"],
+["3438", "類比科", "上櫃", "電源管理 IC", "類比與電源管理 IC。11 月營收 0.53 億元、年減 33.58%", "http://www.aat-ic.com"],
+["2454", "聯發科", "上市", "電源管理 IC", "旗下立錡是電源管理 IC 大廠，占集團營收比重不高（間接）。11 月營收 715.05 億元、年增 52.48%", "http://www.mediatek.com"],
+["4961", "天鈺", "上市", "電源管理 IC", "顯示驅動 IC 為主，另有電源管理 IC（間接）。11 月營收 22.82 億元、年增 71.31%", "https://www.fitipower.com"],
+["6129", "普誠", "上櫃", "電源管理 IC", "消費性與車用類比 IC，含馬達與電源驅動（間接）。11 月營收 1.14 億元、年增 11.57%", "http://www.princeton.com.tw"],
+["3707", "漢磊", "上櫃", "SiC・GaN", "SiC、GaN 晶圓代工；GaN 滿載，SiC 利用率第三季 60%、第四季預估 80%，2027 年 6 吋 SiC 營收目標翻倍。11 月營收 6.85 億元、年增 28.88%", "https://www.episil.com", 1],
+["3016", "嘉晶", "上市", "SiC・GaN", "矽、SiC、GaN 磊晶片，漢磊子公司。11 月營收 5.05 億元、年增 35.60%", "http://www.epi.episil.com"],
+["6930", "盛新", "興櫃", "SiC・GaN", "SiC 晶錠與基板，可量產 6 吋、8 吋；廣運子公司，10/15 登錄興櫃、參考價 35 元。11 月營收 650 萬元、年增 27.77%", "http://www.taisicmaterials.com"],
+["6125", "廣運", "上櫃", "SiC・GaN", "盛新母公司，自製長晶爐；本業是自動化與散熱設備（間接）。11 月營收 3.47 億元、年增 0.95%", "http://www.kenmec.com"],
+["2340", "台亞", "上市", "SiC・GaN", "感測元件為主，轉投資積亞半導體做 SiC 二極體與 MOSFET。11 月營收 4.85 億元、年增 33.11%", "https://www.tascsemi.com/"],
+["3518", "柏騰", "上市", "SiC・GaN", "透過晶成材料做 SiC 基板與晶圓加工；目前營收很小。11 月營收 1,100 萬元、年減 57.64%", "http://www.pttech.com.tw"],
+["4991", "環宇-KY", "上櫃", "SiC・GaN", "化合物半導體代工，含 GaN、SiC；近年題材以光通訊為主（間接）。11 月營收 3.92 億元、年增 92.54%", "http://gcsincorp.com"],
+["3105", "穩懋", "上櫃", "SiC・GaN", "砷化鎵代工龍頭，GaN 用在射頻，不是功率元件（間接）。11 月營收 21.04 億元、年增 29.85%", "http://www.winfoundry.com"],
+["6488", "環球晶", "上櫃", "矽晶圓・晶圓代工", "矽晶圓大廠，另有 SiC、GaN 晶圓。11 月營收 50.35 億元、年增 6.87%", "http://www.sas-globalwafers.com", 1],
+["6182", "合晶", "上櫃", "矽晶圓・晶圓代工", "重摻矽晶圓，用在車用與功率元件，另有 GaN 磊晶。11 月營收 10.56 億元、年增 29.27%", "http://www.waferworks.com"],
+["5483", "中美晶", "上櫃", "矽晶圓・晶圓代工", "環球晶母公司，也是朋程大股東（間接）。11 月營收 70.98 億元、年增 13.12%", "http://www.saswafer.com"],
+["5347", "世界", "上櫃", "矽晶圓・晶圓代工", "8 吋代工，電源管理 IC 是主要產品；第三季毛利率 33.6%，高於去年同期 26.8%。11 月營收 53.02 億元、年增 41.20%", "http://www.vis.com.tw", 1],
+["2342", "茂矽", "上市", "矽晶圓・晶圓代工", "6 吋功率元件代工，朋程轉投資。11 月營收 1.88 億元、年增 34.51%", "http://www.mosel.com.tw"],
+["6770", "力積電", "上市", "矽晶圓・晶圓代工", "成熟製程代工，含 MOSFET、電源管理 IC、GaN；記憶體代工也占不少（間接）。11 月營收 83.11 億元、年增 103.11%", "http://www.powerchip.com"],
+["2303", "聯電", "上市", "矽晶圓・晶圓代工", "成熟製程代工，含 BCD 電源製程（間接）。11 月營收 249.50 億元、年增 17.50%", "http://WWW.UMC.COM"],
+["2330", "台積電", "上市", "矽晶圓・晶圓代工", "有電源管理 IC 製程，但占營收很低；GaN 代工規劃 2027 年中退出（間接）。11 月營收 5,619.07 億元、年增 63.53%", "https://www.tsmc.com"],
+["2351", "順德", "上市", "封裝・導線架", "功率元件導線架大廠。11 月營收 14.41 億元、年增 64.07%", "http://www.sdi.com.tw", 1],
+["6525", "捷敏-KY", "上市", "封裝・導線架", "專做功率半導體封測。11 月營收 5.99 億元、年增 36.23%", "http://www.gemservices.com", 1],
+["5285", "界霖", "上市", "封裝・導線架", "功率元件、車用導線架。11 月營收 5.79 億元、年增 40.82%", "http://www.jihlin.com.tw"],
+["6548", "長科*", "上櫃", "封裝・導線架", "IC 導線架大廠，功率元件是應用之一。11 月營收 17.40 億元、年增 49.03%", "http://www.cwtcglobal.com"],
+["2486", "一詮", "上市", "封裝・導線架", "導線架與均熱片；近年題材以 AI 散熱為主（間接）。11 月營收 8.52 億元、年增 65.55%", "http://www.i-chiun.com.tw"],
+["2441", "超豐", "上市", "封裝・導線架", "打線封裝為主，客戶含電源管理 IC（間接）。11 月營收 21.17 億元、年增 48.14%", "http://www.greatek.com.tw"],
+["2369", "菱生", "上市", "封裝・導線架", "打線封測，含電源管理 IC（間接）。11 月營收 5.46 億元、年增 9.91%", "https://www.lingsen.com.tw"],
+["2308", "台達電", "上市", "電源供應器・系統", "電源供應器全球龍頭，推出 800V HVDC 方案；屬功率元件下游。11 月營收 719.59 億元、年增 42.37%", "https://www.deltaww.com/zh-TW/index", 1],
+["2301", "光寶科", "上市", "電源供應器・系統", "雲端與 AI 伺服器電源、BBU，推出 800V HVDC 方案。11 月營收 220.05 億元、年增 54.46%", "http://www.liteon.com/", 1],
+["6282", "康舒", "上市", "電源供應器・系統", "伺服器、網通電源。11 月營收 43.52 億元、年增 35.92%", "http://www.acbel.com"],
+["6412", "群電", "上市", "電源供應器・系統", "筆電、桌機與雲端電源。11 月營收 24.31 億元、年減 5.59%", "https://www.chiconypower.com/"],
+["3015", "全漢", "上市", "電源供應器・系統", "PC、工控電源供應器。11 月營收 10.17 億元、年增 7.59%", "https://www.fsp-group.com"],
+["6203", "海韻電", "上櫃", "電源供應器・系統", "高階 PC 電源。11 月營收 1.81 億元、年增 1.33%", "http://www.seasonic.com"],
+["3078", "僑威", "上櫃", "電源供應器・系統", "電源供應器；前 11 月累計營收年減 38.39%。11 月營收 6.20 億元、年增 4.93%", "http://www.cwt.com.tw"],
+["8109", "博大", "上櫃", "電源供應器・系統", "DC-DC 電源轉換模組，用在鐵路、工控。11 月營收 2.12 億元、年增 50.83%", "http://www.pduke.com"],
+["2457", "飛宏", "上市", "電源供應器・系統", "電源變壓器，另有充電樁業務。11 月營收 6.92 億元、年減 8.52%", "http://www.phihongtech.com"],
+["6409", "旭隼", "上市", "電源供應器・系統", "不斷電系統（UPS）與逆變器代工。11 月營收 20.44 億元、年增 26.74%", "https://voltronicpower.com/zh-TW"],
+["3617", "碩天", "上市", "電源供應器・系統", "UPS 自有品牌 CyberPower。11 月營收 11.39 億元、年增 18.81%", "http://www.cyberpower.com/tw/zh/investor"],
+["2327", "國巨*", "上市", "集團布局", "被動元件龍頭，富鼎大股東，並收購茂達（間接）。11 月營收 180.31 億元、年增 47.01%", "http://WWW.YAGEO.COM"],
+["2317", "鴻海", "上市", "集團布局", "與國巨布局富鼎，旗下鴻揚半導體做 SiC（間接）。11 月營收 12,607.97 億元、年增 49.33%", "https://www.honhai.com/zh-tw"]
+];
+const jk=[
+["6963", "羅姆 Rohm", "東證", "功率元件", "SiC、MOSFET、電源 IC；3 月與東芝、三菱電機開始談功率半導體整合", "https://www.rohm.co.jp", 1],
+["6503", "三菱電機", "東證", "功率元件", "IGBT、SiC 功率模組；7 月執行長表示希望 9 月前公布三家合資計畫", "https://www.mitsubishielectric.co.jp", 1],
+["6504", "富士電機", "東證", "功率元件", "IGBT、SiC 功率模組，與電裝合作 SiC", "https://www.fujielectric.co.jp", 1],
+["6707", "三墾電氣 Sanken", "東證", "功率元件", "功率模組、電源 IC", "https://www.sanken-ele.co.jp"],
+["6844", "新電元工業 Shindengen", "東證", "功率元件", "二極體、MOSFET、車用電源", "https://www.shindengen.co.jp"],
+["6882", "三社電機製作所", "東證", "功率元件", "功率模組與電源設備", "https://www.sansha.co.jp"],
+["6479", "美蓓亞三美 MinebeaMitsumi", "東證", "功率元件", "軸承、馬達為主，另有類比 IC 與功率元件（間接）", "https://www.minebeamitsumi.com"],
+["6902", "電裝 Denso", "東證", "功率元件", "車用零件大廠，自製 SiC；今年 3 月傳出曾提案收購羅姆（間接）", "https://www.denso.com"],
+["6723", "瑞薩電子 Renesas", "東證", "電源管理 IC", "電源管理 IC、GaN、車用 MCU；新一輪漲價 2027/1/1 生效", "https://www.renesas.com", 1],
+["6616", "Torex 特瑞仕", "東證", "電源管理 IC", "小型電源 IC，旗下有功率元件代工", "https://www.torexsemi.com"],
+["3105", "日清紡控股", "東證", "電源管理 IC", "旗下日清紡微電子做電源與類比 IC（間接）", "https://www.nisshinbo.co.jp"],
+["4004", "Resonac", "東證", "SiC・材料", "SiC 磊晶片與半導體材料", "https://www.resonac.com"],
+["5802", "住友電工", "東證", "SiC・材料", "電線大廠，另有化合物半導體材料（間接）", "https://sumitomoelectric.com"],
+["000990", "DB HiTek", "KOSPI", "晶圓代工", "8 吋代工，電源管理 IC 是主力", "https://www.dbhitek.com", 1],
+["005930", "三星電子", "KOSPI", "電源管理 IC", "自有 PMIC 與 8 吋代工，占比低（間接）", "https://www.samsung.com"],
+["108320", "LX Semicon", "KOSPI", "電源管理 IC", "顯示驅動 IC 為主，布局 PMIC 與散熱基板（間接）", "https://www.lxsemicon.com"],
+["092220", "KEC", "KOSPI", "功率元件", "MOSFET、二極體等分離式元件", "https://www.keccorp.com"],
+["218410", "RFHIC", "KOSDAQ", "SiC・材料", "GaN 射頻元件，不是電源用（間接）", "https://www.rfhic.com"]
+];
+const cn=[
+["688396", "華潤微", "滬市", "功率元件", "IDM；第三季營收 33.62 億元人民幣、年增 17.93%，創單季新高；2/1 起漲價至少 10%", "https://www.crmicro.com", 1],
+["600460", "士蘭微", "滬市", "功率元件", "IDM，IPM 功率模組；前三季營收 109.38 億元人民幣、年增 12.61%", "https://www.silan.com.cn", 1],
+["300373", "揚杰科技", "深市", "功率元件", "二極體、MOSFET、SiC；前三季營收 71.83 億元人民幣", "https://www.21yangjie.com", 1],
+["603290", "斯達半導", "滬市", "功率元件", "IGBT 模組；前三季淨利年減 75.1%，車用競爭激烈", "https://www.powersemi.com"],
+["605111", "新潔能", "滬市", "功率元件", "MOSFET、IGBT；第三季營收年增 58.62%，3/1 起 MOSFET 漲價至少 10%", "https://www.ncepower.com"],
+["300623", "捷捷微電", "深市", "功率元件", "閘流體、保護元件、MOSFET；第三季營收年增 51.55%", "https://www.jjwdz.com"],
+["688187", "時代電氣", "滬市", "功率元件", "軌道交通設備，另有 IGBT、SiC；前三季營收 208.18 億元人民幣", "https://www.tec.crrczic.cc"],
+["688469", "芯聯集成", "滬市", "功率元件", "功率與感測晶圓代工；前三季轉虧為盈", "https://www.unt-c.com"],
+["600745", "聞泰科技", "滬市", "功率元件", "安世半導體的中國母公司，控制權爭議是轉單來源；風險高", "https://www.wingtech.com"],
+["688711", "宏微科技", "滬市", "功率元件", "IGBT 模組，今年擬調漲約 10%", "https://www.macmicst.com"],
+["688261", "東微半導", "滬市", "功率元件", "高壓超接面 MOSFET", "https://www.orientalsemi.com"],
+["688689", "銀河微電", "滬市", "功率元件", "小訊號與功率分離式元件", "https://www.gmesemi.com"],
+["002079", "蘇州固鍀", "深市", "功率元件", "整流二極體，另有太陽能銀漿", "https://www.goodark.com"],
+["605358", "立昂微", "滬市", "SiC・GaN・材料", "矽晶圓與功率元件晶片", "https://www.li-on.com"],
+["688234", "天岳先進", "滬市", "SiC・GaN・材料", "SiC 基板大廠", "https://www.sicc.cc", 1],
+["600703", "三安光電", "滬市", "SiC・GaN・材料", "LED 為主，另有 SiC、GaN", "https://www.sanan-e.com"],
+["2577", "英諾賽科", "港股", "SiC・GaN・材料", "GaN 功率元件 IDM", "https://www.innoscience.com", 1],
+["300661", "聖邦股份", "深市", "電源管理 IC", "類比與電源管理 IC 大廠", "https://www.sg-micro.com", 1],
+["688141", "杰華特", "滬市", "電源管理 IC", "電源管理 IC，含處理器多相供電", "https://www.joulwatt.com"],
+["688536", "思瑞浦", "滬市", "電源管理 IC", "訊號鏈與電源管理 IC", "https://www.3peak.com"],
+["688052", "納芯微", "滬市", "電源管理 IC", "隔離、驅動與車用類比 IC", "https://www.novosns.com"],
+["688368", "晶豐明源", "滬市", "電源管理 IC", "LED 驅動、AC/DC、多相電源 IC", "https://www.bpsemi.com"],
+["688508", "芯朋微", "滬市", "電源管理 IC", "家電與工業用電源 IC", "https://www.chipown.com.cn"],
+["688045", "必易微", "滬市", "電源管理 IC", "AC/DC、馬達驅動電源 IC", "https://www.kiwiinst.com"],
+["688173", "希荻微", "滬市", "電源管理 IC", "手機、車用電源管理 IC", "https://www.halomicro.com"],
+["688601", "力芯微", "滬市", "電源管理 IC", "手機電源管理 IC", "https://www.etek.com.cn"],
+["688798", "艾為電子", "滬市", "電源管理 IC", "音訊、電源、馬達驅動 IC", "https://www.awinic.com"],
+["688209", "英集芯", "滬市", "電源管理 IC", "行動電源、快充晶片", "https://www.injoinic.com"],
+["300671", "富滿微", "深市", "電源管理 IC", "電源管理與 LED 驅動 IC", "https://www.superchip.cn"]
+];
+const etf=[
+["00947", "台新臺灣IC設計動能", "台股上市", "最貼近電源管理 IC：矽力占 2.44%、台達電 9.13%、富鼎 0.13%", "https://www.wantgoo.com/stock/etf/00947/technical-chart"],
+["00904", "台新臺灣半導體30", "台股上市", "矽力占 1.55%", "https://www.wantgoo.com/stock/etf/00904/technical-chart"],
+["00927", "群益半導體收益", "台股上市", "世界占 3.15%", "https://www.wantgoo.com/stock/etf/00927/technical-chart"],
+["00913", "兆豐台灣晶圓製造", "台股上市", "世界占 2.79%", "https://www.wantgoo.com/stock/etf/00913/technical-chart"],
+["009802", "富邦旗艦50", "台股上市", "台達電占 12.82%", "https://www.wantgoo.com/stock/etf/009802/technical-chart"],
+["00920", "富邦ESG綠色電力", "台股上市", "台達電占 10.70%", "https://www.wantgoo.com/stock/etf/00920/technical-chart"],
+["00935", "野村臺灣新科技50", "台股上市", "台達電占 6.55%、矽力 0.34%", "https://www.wantgoo.com/stock/etf/00935/technical-chart"],
+["SOXX", "iShares Semiconductor ETF", "美股", "美國大型半導體，屬廣泛半導體 ETF，比重未查", "https://finance.yahoo.com/quote/SOXX"],
+["XSD", "SPDR S&P Semiconductor ETF", "美股", "等權重，中小型類比與功率股的影響力較大，比重未查", "https://finance.yahoo.com/quote/XSD"],
+["PSI", "Invesco Semiconductors ETF", "美股", "多因子選股的半導體 ETF，比重未查", "https://finance.yahoo.com/quote/PSI"]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const TWL=["二極體・分離式元件", "MOSFET 設計", "電源管理 IC", "SiC・GaN", "矽晶圓・晶圓代工", "封裝・導線架", "電源供應器・系統", "集團布局"];
+const JKL=["功率元件", "電源管理 IC", "SiC・材料", "晶圓代工"];
+const CNL=["功率元件", "SiC・GaN・材料", "電源管理 IC"];
+const SUF={"東證":".T","KOSPI":".KS","KOSDAQ":".KQ","滬市":".SS","深市":".SZ","港股":".HK"};
+const USL=["電源管理 IC", "電源模組・系統", "功率元件", "SiC・GaN"];
+const MK={"上市":1,"上櫃":2,"興櫃":3};
+function setup(data,layers,bodyId,chipId,isTw){
+  let f="全部",mk="全部",sk=null,dir=1;
+  const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
+  chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
+  const draw=()=>{
+    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk));
+    if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
+    body.innerHTML=rows.map(d=>{
+      const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
+      const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
+      const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}</td></tr>`}).join("");
+  };
+  if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
+    mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
+  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3}[b.dataset.k];dir=sk===k?-dir:1;sk=k;draw()}));
+  draw();
+}
+setup(tw,TWL,"twBody","twChips",true);
+setup(us,USL,"usBody","usChips",false);
+setup(jk,JKL,"jkBody","jkChips",false);
+setup(cn,CNL,"cnBody","cnChips",false);
+// ETF 名稱 → 發行投信官網（依名稱開頭判斷）
+const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
+const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
+const etfName=(n,html)=>etfSite(n)?`<a class="" href="${etfSite(n)}" target="_blank" rel="noopener noreferrer" title="連結至投信官網">${html}</a>`:html;
+// 海外 ETF → 發行商／基金公司官網（陸股以代號、其他以名稱判斷）
+const FCODE={"562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc.com/","158036":"https://www.chinaamc.com/","159530":"https://www.efunds.com.cn/","563530":"https://www.efunds.com.cn/","159770":"https://www.thfund.com.cn/","159278":"https://phfund.com.cn/","158057":"https://phfund.com.cn/","159516":"https://www.gtfund.com/","515880":"https://www.gtfund.com/","159583":"https://www.fullgoal.com.cn/","563230":"https://www.fullgoal.com.cn/","515260":"https://www.fsfund.com/","159206":"https://www.maxwealthfund.com/","159218":"https://www.cmfchina.com/","512630":"https://m.gffunds.com.cn/","515790":"https://www.huatai-pb.com/","512480":"https://www.cpicfunds.com/"};
+const FRULE=[["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
+const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
+const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
+document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2]==="台股上市"?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
+const cnt=m=>tw.filter(d=>d[2]===m).length;
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[cn.length,"陸股檔數"],[etf.length,"相關 ETF"],["+46.75%","德微 11 月營收年增"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+</script>
+<script>
+{const LD=[["2481", "強茂"], ["5425", "台半"], ["3675", "德微"], ["8255", "朋程"], ["8261", "富鼎"], ["6435", "大中"], ["6415", "矽力*-KY"], ["8081", "致新"], ["6138", "茂達"], ["6719", "力智"], ["3707", "漢磊"], ["6488", "環球晶"], ["5347", "世界"], ["2351", "順德"], ["6525", "捷敏-KY"], ["2308", "台達電"], ["2301", "光寶科"], ["MPWR", "Monolithic"], ["TXN", "德州儀器"], ["ADI", "亞德諾"], ["ON", "安森美"], ["STM", "意法半導體"], ["IFNNY", "英飛凌"], ["NVTS", "納微"], ["6963", "羅姆"], ["6503", "三菱電機"], ["6504", "富士電機"], ["6723", "瑞薩電子"], ["000990", "DB"], ["688396", "華潤微"], ["600460", "士蘭微"], ["300373", "揚杰科技"], ["688234", "天岳先進"], ["2577", "英諾賽科"], ["300661", "聖邦股份"]];
+const st=document.createElement('style');st.textContent='.ldb{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:11.5px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}#ldbtn{background:#111;border:1px solid #ffc23d;color:#ffc23d;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}#ldbtn[aria-pressed=true]{background:#ffc23d;color:#000}html.onlylead table.ldt tbody tr:not(.ldr){display:none}';document.head.appendChild(st);
+const own=e=>e.textContent.trim();
+function mark(){for(const tr of document.querySelectorAll('tbody tr')){if(tr.dataset.ldk)continue;tr.dataset.ldk=1;const tx=tr.textContent;
+ const els=[...tr.querySelectorAll('td,a,span,b')];
+ const hit=LD.find(([c,n])=>tx.includes(n)&&els.some(e=>own(e)===c||own(e)===c+'.T'));if(!hit)continue;
+ tr.classList.add('ldr');tr.closest('table')?.classList.add('ldt');
+ let t=null;for(const e of tr.querySelectorAll('a,b,td,span')){if(own(e).includes(hit[1])&&![...e.children].some(k=>own(k).includes(hit[1]))&&own(e).length<40){t=e;break}}
+ const b=document.createElement('span');b.className='ldb';b.textContent='龍頭';b.title='產業龍頭／指標股';
+ const ce=els.filter(e=>own(e)===hit[0]||own(e)===hit[0]+'.T').pop();if(ce){t=ce;const w=ce.closest('td');if(w&&own(w).length<14)w.style.whiteSpace='nowrap'}if(!t)continue;if(t.tagName==='TD')t.append(b);else t.after(b);}
+ const q=document.getElementById('q')||document.querySelector('table.ldt');if(q&&!document.getElementById('ldbtn')){const x=document.createElement('button');x.id='ldbtn';x.type='button';x.setAttribute('aria-pressed','false');x.textContent='只看龍頭';x.title='只顯示產業龍頭／指標股';x.onclick=()=>{const on=document.documentElement.classList.toggle('onlylead');x.setAttribute('aria-pressed',on)};if(q.tagName==='TABLE'){const w=document.createElement('div');w.style.margin='0 0 10px';w.append(x);(q.closest('.scroll,.tw,div')||q).before(w)}else q.after(x)}}
+let p=0;new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(()=>{p=0;mark()})}}).observe(document.body,{childList:true,subtree:true});mark();}
+</script>
+</body>
+</html>
