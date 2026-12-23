@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金融保險概念股</title>
+<meta name="claude:search" content="黑底網頁，整理金融保險概念股：台股（上市、上櫃、興櫃）的金控、銀行、壽險、產險、證券、期貨、票券、保險經紀、租賃與支付金融科技，加上美股、日韓金融股與相關 ETF。附 13 家金控獲利排行、收盤價、現金殖利率、EPS 與距季線，可篩選排序，代號連到技術分析頁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>金融保險概念股</h1>
+<p class="sub">13 家金控前 11 月合計賺 6,907 億元，創同期新高，但 11 月單月受股市重挫拖累，只剩約 227 億元。股價也轉弱：名單內 42 檔有報價的金融保險股，12/22 收盤有 38 檔低於季線。這頁把台股依業務分類，附殖利率與 EPS，再列美股、日韓與相關 ETF。</p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs"><a href="#fhc">金控獲利排行</a><a href="#tw">台股</a><a href="#us">美股</a><a href="#jk">日韓</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
+</div></header>
+<style>
+section{padding:28px 0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips.theme button{font-weight:700;padding:9px 18px}.chips.theme button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.chips button:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;font-weight:700;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.code a:hover,td.co a:hover{text-decoration:underline}
+td.co a{text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
+.hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
+td.desc{color:#cfd3d9;min-width:16em}
+.biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.up{color:#ff8a8d}.dn{color:#6fd08c}td.eps,td.co{white-space:nowrap}#us td.co,#jk td.co{white-space:normal}.bar{display:block;height:6px;border-radius:3px;background:var(--acc);margin-top:5px;margin-left:auto}
+@media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
+</style>
+
+<section id="fhc"><div class="wrap">
+<h2>金控前 11 月獲利排行</h2>
+<p class="hint">自結稅後純益，單位億元，依累計獲利排序。殖利率＝近一年現金股利 ÷ 12/22 收盤價，不含股票股利。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>公司</th><th class="num">前 11 月</th><th class="num">年增</th><th class="num">11 月單月</th><th class="num">EPS（元）</th><th class="num">現金殖利率</th></tr></thead><tbody id="fhcBody"></tbody></table></div>
+</div></section>
+
+<section id="tw"><div class="wrap">
+<h2>台股</h2>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網或公司資料。金融保險業名單與市場別取自證交所 ISIN 分類；租賃、支付與金融科技不屬於金融保險類股，是另外加的。EPS 後面的括號是計算期間，不同期間不能直接比大小。點欄位標題可排序。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="twMk"></div><div class="chips" id="twChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="0">代號</button></th><th><button data-k="1">公司</button></th><th><button data-k="2">市場</button></th><th><button data-k="3">類別</button></th><th class="num"><button data-k="4">收盤</button></th><th class="num"><button data-k="5">現金殖利率</button></th><th class="num"><button data-k="6">距季線</button></th><th>EPS（元）</th><th>業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
+</div></section>
+
+<section id="us"><div class="wrap">
+<h2>美股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="usChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
+</div></section>
+
+<section id="jk"><div class="wrap">
+<h2>日韓</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。日本東證、韓國 KOSPI。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="jkChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
+</div></section>
+
+<section id="etf"><div class="wrap">
+<h2>相關 ETF</h2>
+<p class="hint">0055 只買台灣金融股；00998A、00917 買海外金融股；美股可依銀行、保險、券商分別選。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>特色</th></tr></thead><tbody id="etfBody"></tbody></table></div>
+</div></section>
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>背景與備註</h2>
+<div class="notes">
+<div class="note"><h3>台灣整併時間表</h3><p>玉山金 2026/9/1 併入三商壽。台新銀與新光銀、永豐銀與京城銀都暫定 2027/1/1 合併。彰銀與國票金在 12 月傳出將簽 MOU、互相查核，目標是 2027/6 股東會表決，目前還沒有定案。</p></div>
+<div class="note"><h3>11 月獲利為什麼掉</h3><p>台股與海外股市大跌，壽險與券商自營部位出現評價損失：富邦金單月只賺 2.2 億元，致和證、康和證等券商單月虧損。純銀行的彰銀、臺企銀、上海商銀仍比去年同月成長。</p></div>
+<div class="note"><h3>期貨商逆勢</h3><p>股市波動放大，交易量與保證金利息增加，元大期 11 月獲利創單月新高，群益期、凱基期也年月雙增。和一般券商走勢相反，可當作波動升高時的對照。</p></div>
+<div class="note"><h3>美日都在升息</h3><p>Fed 12/9 升息 1 碼到 4.00%～4.25%，日銀 12/18 升到 1.5%。升息通常有利放款利差，但市場擔心壞帳與併購業務降溫，美國 KBW 銀行指數到 12/16 仍比 8 月高點低約 23%。</p></div>
+<div class="note"><h3>不同業務看什麼</h3><p>金控壽險比重高的看股債匯行情；銀行看利差、手續費與逾放；產險看自留損失率與天災；券商看成交量與自營部位；租賃看延滯率與資金成本。</p></div>
+<div class="note"><h3>看殖利率要小心</h3><p>現金股利來自去年獲利，股價跌也會讓殖利率變高。第四季獲利回吐的券商，明年股利未必能維持。股票股利沒有算進殖利率，可看殖利率排行頁。</p></div>
+<div class="note"><h3>名單範圍</h3><p>證交所「金融保險業」普通股全數列入：上市 31、上櫃 9、興櫃 5 檔。南山人壽（5874）只有公開發行、沒有上興櫃，所以不列。三商壽已併入玉山金，也不列。美日韓為代表性個股。</p></div>
+<div class="note"><h3>使用提醒</h3><p>本頁為資訊整理，非投資建議。自結數未經會計師查核，日後財報可能不同。美股、日韓說明以本業簡述為主。</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">整理日期：2026-12-23；台股收盤價、股利與季線為 2026-12-22。資料來源：證交所 ISIN 查詢、公開資訊觀測站自結公告、工商時報、經濟日報、鉅亨網、時報資訊、自由財經、Yahoo 股市、MoneyDJ、Investing.com、Zacks 與日本銀行相關報導。</div></footer>
+
+<script>
+const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
+const Y=t=>`https://finance.yahoo.com/quote/${t}`;
+const CN=c=>`https://www.cnyes.com/twstock/${c}`;
+const YP=t=>`https://finance.yahoo.com/quote/${t}/profile`;
+// 台股欄位：代號,公司,市場,類別,收盤,現金殖利率%,距季線%,EPS,說明,官網
+const tw=[
+["2881", "富邦金", "上市", "金控", 128, 3.32, -12.27, "8.76（前11月）", "壽險、銀行、證券、產險齊全；前 11 月獲利 1,266.9 億元，獲利與 EPS 都是金控第一；11 月受股市評價損失影響只賺 2.2 億元", "http://www.fubon.com"],
+["2882", "國泰金", "上市", "金控", 95.9, 3.65, -9.95, "7.83（前11月）", "國泰人壽與國泰世華銀行為主；前 11 月獲利 1,183.6 億元、年增 8.8%，國壽貢獻 653.3 億元", "http://www.cathayholdings.com"],
+["2891", "中信金", "上市", "金控", 55.1, 4.54, -19.54, "3.73（前11月）", "中信銀行與台灣人壽；11 月賺 55.15 億元為單月金控第一，累計 740.6 億元、年減 0.4%", "https://www.ctbcholding.com"],
+["2887", "台新新光金", "上市", "金控", 31.3, 3.19, -17.14, "2.77（前11月）", "台新金與新光金合併而成；前 11 月獲利年增約 112%，台新銀、新光銀暫定 2027/1/1 合併", "https://www.tsholdings.com.tw/"],
+["2885", "元大金", "上市", "金控", 58.9, 3.06, -11.46, "4.47（前11月）", "元大證券為主的證券型金控，旗下有元大投信與元大期；前 11 月獲利年增 85.9%", "http://www.yuanta.com"],
+["2886", "兆豐金", "上市", "金控", 42.2, 4.15, -16.48, "2.40（前11月）", "公股金控獲利第一，強項在外匯與企業金融；前 11 月 355.3 億元、年增 11.1%", "http://www.megaholdings.com.tw"],
+["2890", "永豐金", "上市", "金控", 32.5, 3.38, -21.06, "2.63（前11月）", "銀行與證券雙引擎；前 11 月年增 56.4%，永豐銀與京城銀暫定 2027/1/1 合併", "https://www.sinopac.com/index.html"],
+["2884", "玉山金", "上市", "金控", 38.05, 3.68, -13.26, "2.22（前11月）", "銀行為主，2026/9/1 併入三商美邦人壽（更名玉山人壽），總資產逾 6.6 兆元、上市金控第五", "https://www.esunfhc.com"],
+["2883", "凱基金", "上市", "金控", 28.4, 3.52, -16.46, "2.31（前11月）", "原開發金，凱基人壽、凱基證券、凱基銀行；前 11 月年增 40.8%", "http://www.kgi.com"],
+["2880", "華南金", "上市", "金控", 34.8, 3.88, -24.02, "2.14（前11月）", "公股金控，華南銀行為主；前 11 月獲利首度突破 300 億元、年增 23%", "http://www.hnfhc.com.tw"],
+["2892", "第一金", "上市", "金控", 33, 3.94, -15.81, "2.04（前11月）", "公股金控，第一銀行為主；前 11 月 293 億元、年增 14.8%", "http://www.firstholding.com.tw"],
+["5880", "合庫金", "上市", "金控", 24.8, 3.23, -7.89, "1.40（前11月）", "公股金控，合作金庫銀行為主；前 11 月 233 億元、年增 17.2%", "http://www.tcfhc.com.tw"],
+["2889", "國票金", "上市", "金控", 13.75, 3.64, -11.77, "1.03（前11月）", "票券與證券為主；12 月媒體報導將與彰銀簽 MOU、互相查核", "http://www.ibf.com.tw"],
+["5876", "上海商銀", "上市", "銀行", 50.1, 3.59, -2.59, "3.60（前11月）", "上市銀行 EPS 第一，持有香港上海商業銀行；前 11 月 176.5 億元、年增 24.6%", "http://www.scsb.com.tw"],
+["2801", "彰銀", "上市", "銀行", 23.05, 3.47, -15.36, "1.70（前11月）", "前 11 月獲利首度突破 200 億元、年增 21.5%；媒體報導將與國票金簽 MOU，目標 2027/6 股東會表決合併案", "http://www.bankchb.com"],
+["2834", "臺企銀", "上市", "銀行", 15.7, 1.91, -7.92, "1.27（前11月）", "以中小企業放款為主的公股銀行；前 11 月 132.2 億元、年增 14%", "http://www.tbb.com.tw"],
+["2812", "台中銀", "上市", "銀行", 15.25, 2.56, -11.57, "1.17（前10月）", "中部區域銀行，中小企業放款", "http://www.tcbbank.com.tw"],
+["2838", "聯邦銀", "上市", "銀行", 18, 2.56, -7.75, "約 1.0（前三季）", "信用卡、車貸等消費金融", "http://www.ubot.com.tw"],
+["2845", "遠東銀", "上市", "銀行", 11.4, 4.51, -9.09, "0.25（Q3 單季）", "遠東集團旗下銀行", "http://www.feib.com.tw"],
+["2836", "高雄銀", "上市", "銀行", 11.15, 3.59, -4.55, "0.22（Q3 單季）", "高雄市政府持股的區域銀行", "http://www.bok.com.tw/"],
+["2849", "安泰銀", "上市", "銀行", 19.95, 2.56, 25.32, "0.23（Q3 單季）", "中小型銀行；12/22 收盤高出季線約 25%，是名單內少數強勢的金融股", "https://www.entiebank.com.tw"],
+["2897", "王道銀行", "上市", "銀行", 9.6, 5.42, -7.84, "0.26（Q3 單季）", "原臺灣工業銀行，轉型為商業銀行並推數位帳戶", "http://www.o-bank.com"],
+["5863", "瑞興銀", "興櫃", "銀行", 11.1, 3.6, 2.16, "0.39（上半年）", "原大台北銀行，雙北區域銀行", "https://www.taipeistarbank.com.tw"],
+["5859", "遠壽", "興櫃", "壽險", null, null, null, "—", "遠雄人壽，興櫃唯一的壽險股；近一年無現金股利資料", ""],
+["2850", "新產", "上市", "產險・再保", 143, 5.08, -9.59, "18.01（前三季）", "新光產物保險；前三季 EPS 為上市產險第一，第三季單季就賺約 30 億元", "http://www.skinsurance.com.tw"],
+["2816", "旺旺保", "上市", "產險・再保", 37.5, 4.0, -5.62, "10.12（前三季）", "旺旺友聯產險；前三季獲利年增約 151%", "http://www.wwunion.com/"],
+["2851", "中再保", "上市", "產險・再保", 42.45, 5.18, -7.23, "8.76（前三季）", "國內專業再保公司；前三季獲利 70.15 億元、年增 339%，多數來自上半年", "https://www.centralre.com"],
+["2832", "台產", "上市", "產險・再保", 49.65, 7.05, -7.51, "5.19（前11月）", "臺灣產物保險；前 11 月獲利 13.16 億元", "https://www.tfmi.com.tw"],
+["2852", "第一保", "上市", "產險・再保", 28, 5.93, 0.49, "3.63（前三季）", "第一產物保險，第三季占前三季獲利約 47%", "http://www.firstins.com.tw"],
+["2855", "統一證", "上市", "證券", 47.9, 4.41, -7.08, "7.83（前11月）", "獲利前五大券商中唯一沒有金控母公司；前 11 月 142.7 億元，11 月單月小虧 0.64 億元", "https://www.pscnet.com.tw/"],
+["6005", "群益證", "上市", "證券", 24, 1.67, -13.65, "4.11（前11月）", "群益金鼎證券；前 11 月獲利 109.3 億元", "http://WWW.CAPITAL.COM.TW"],
+["5864", "致和證", "上櫃", "證券", 20.05, 2.49, -33.4, "3.44（前11月）", "自營部位影響大，11 月單月虧損約 20 億元（每股虧約 4 元）", "http://www.wintan.com.tw"],
+["6016", "康和證", "上櫃", "證券", 15.35, 1.01, -21.63, "2.25（前11月）", "綜合券商；11 月單月虧損 12.5 億元", "https://www.concords.com.tw"],
+["6015", "宏遠證", "上櫃", "證券", 13.8, 3.98, -11.54, "2.74（前11月）", "中型綜合券商；11 月單月虧損 2.9 億元", "http://www.honsec.com.tw"],
+["6020", "大展證", "上櫃", "證券", 18.75, 1.45, -3.84, "2.14（前11月）", "小型券商，自營為主；每股淨值 21.19 元（11 月底）", "http://www.tachan.com.tw"],
+["6021", "美好證", "上櫃", "證券", 39.3, 7.67, -14.97, "0.79（Q3 單季）", "原大慶證券", "http://www.goodfinance.com"],
+["6026", "福邦證", "上櫃", "證券", 14.05, 9.71, -6.61, "1.62（前11月）", "專攻承銷、股務代理與創投；10、11 月回吐約四成獲利", "http://www.gfortune.com.tw"],
+["6027", "德信", "興櫃", "證券", 11.46, null, -8.99, "2.79（上半年）", "德信證券，中小型券商", "http://www.rsc.com.tw"],
+["6023", "元大期", "上櫃", "期貨", 84.5, 4.73, 2.48, "2.78（Q3 單季）", "期貨商龍頭；11 月獲利 4.65 億元創單月新高，前 11 月 33.81 億元", "http://www.yuantafutures.com.tw/"],
+["6024", "群益期", "上市", "期貨", 56.2, 4.98, -1.5, "7.13（前11月）", "前 11 月獲利 18.98 億元，11 月營收年增 158%", "https://www.capitalfutures.com.tw/zh-tw"],
+["2820", "華票", "上市", "票券", 15.75, 5.71, -3.31, "0.42（Q3 單季）", "中華票券金融，票券發行承銷與債券部位，獲利受短期利率影響", "http://www.cbf.com.tw"],
+["5878", "台名", "上櫃", "保險經紀", 31.3, 7.67, -9.82, "0.53（Q3 單季）", "保險經紀人，銷售多家保險公司商品，收取佣金", "http://www.tabc.com.tw"],
+["6028", "公勝保經", "上櫃", "保險經紀", 97, 6.19, -6.43, "2.89（Q3 單季）", "保險經紀人，靠業務組織銷售壽險商品", "http://www.goldennet.com.tw/"],
+["5871", "中租-KY", "上市", "租賃・分期", 95, 6.11, -6.59, "10.57（前11月）", "租賃龍頭，台灣、中國、東協三地布局；前 11 月獲利 190.8 億元、年增約 6%", "http://www.chaileaseholding.com/"],
+["9941", "裕融", "上市", "租賃・分期", 68.2, 6.42, -6.88, "1.93（Q3 單季）", "裕隆集團，汽車分期與租賃融資", "http://www.tac.com.tw"],
+["6592", "和潤企業", "上市", "租賃・分期", 52.3, 5.74, -5.18, "1.39（Q3 單季）", "和泰汽車集團，汽車分期融資", "https://www.hfcfinance.com.tw/"],
+["6035", "悠遊卡", "興櫃", "支付・金融科技", 46.83, 4.86, -5.5, "2.50（上半年）", "悠遊卡與悠遊付電子支付", "https://www.easycard.com.tw"],
+["6878", "歐付寶", "興櫃", "支付・金融科技", null, null, null, "—", "電子支付機構", ""],
+["6763", "綠界科技*", "上櫃", "支付・金融科技", 33.15, null, -8.47, "0.65（Q3 單季）", "網路商店第三方支付與金流服務；每股面額 1 元，今年 EPS 與去年差距大，股利與現價可能不是同一股數基準，殖利率暫不列", "https://www.ecpay.com.tw/"],
+["5478", "智冠", "上櫃", "支付・金融科技", 95.6, 7.85, -0.63, "2.51（Q3 單季）", "遊戲公司，旗下有藍新金流；金流只是集團業務之一", "http://www.soft-world.com"],
+["5490", "同亨", "上櫃", "支付・金融科技", 57.2, 2.62, 94.33, "1.07（Q3 單季）", "刷卡機與電子交易終端；12/22 收盤高出季線約 94%，波動大", "https://www.xac.com.tw"],
+["7721", "微程式", "上市", "支付・金融科技", 55.2, 1.81, 2.37, "0.33（Q3 單季）", "電子支付讀卡設備（YouBike、停車場）", "https://www.program.com.tw/"],
+["8284", "三竹", "上櫃", "支付・金融科技", 64, 6.25, -2.6, "1.37（Q3 單季）", "券商行動下單系統與企業簡訊", "https://www.mitake.com.tw/"],
+["6590", "普鴻", "上櫃", "支付・金融科技", 229, 1.22, 138.17, "0.89（Q3 單季）", "銀行支付清算與加解密系統，兼具 PQC 題材", "http://www.provision.com.tw"],
+["6816", "捷智商訊", "興櫃", "支付・金融科技", 50.91, 4.52, 43.32, "1.30（上半年）", "普鴻子公司；法規報表與洗錢防制系統，客戶以銀行、壽險、證券為主", "http://www.metaedge.com.tw"],
+["7767", "仁大資訊", "上櫃", "支付・金融科技", 91.3, 3.29, 59.54, "1.04（Q3 單季）", "系統整合商，約七成客戶是銀行", "https://www.hpicorp.com.tw"],
+["6865", "偉康科技", "上櫃", "支付・金融科技", 60.1, 2.33, 80.52, "-0.52（Q3 單季）", "無密碼身分認證，客戶含金融業；第三季仍虧損", "https://www.webcomm.com.tw/"]
+];
+const fhc=[
+["2881", "富邦金", 2.2, 1266.9, 4.95, "8.76", 3.32],
+["2882", "國泰金", 39.1, 1183.6, 8.75, "7.83", 3.65],
+["2891", "中信金", 55.15, 740.63, -0.39, "3.73", 4.54],
+["2887", "台新新光金", 28.4, 720.3, 112.42, "2.77", 3.19],
+["2885", "元大金", 23.74, 619.8, 85.91, "4.47", 3.06],
+["2883", "凱基金", 3.56, 397.68, 40.75, "2.31", 3.52],
+["2890", "永豐金", 4.66, 389.98, 56.38, "2.63", 3.38],
+["2884", "玉山金", 16, 368.8, 14.27, "2.22", 3.68],
+["2886", "兆豐金", 11.95, 355.27, 11.06, "2.40", 4.15],
+["2880", "華南金", 15.71, 300.28, 22.98, "2.14", 3.88],
+["2892", "第一金", 12.99, 293, 14.83, "2.04", 3.94],
+["5880", "合庫金", 13.74, 233.03, 17.17, "1.40", 3.23],
+["2889", "國票金", 0.03, 37.75, 82.28, "1.03", 3.64]
+];
+const us=[
+["JPM", "摩根大通", "NYSE", "大型・區域銀行", "美國資產最大銀行；2027 年淨利息收入（不含市場業務）展望維持約 1,070 億美元", "https://www.jpmorganchase.com"],
+["BAC", "美國銀行", "NYSE", "大型・區域銀行", "存款基礎大，對利率敏感；第三季淨利息收入年增 8%", "https://www.bankofamerica.com"],
+["WFC", "富國銀行", "NYSE", "大型・區域銀行", "房貸、商業與消費放款", "https://www.wellsfargo.com"],
+["C", "花旗集團", "NYSE", "大型・區域銀行", "跨國企業金流、市場交易；第三季淨利息收入年增 14%", "https://www.citigroup.com"],
+["USB", "美國合眾銀行", "NYSE", "大型・區域銀行", "大型區域銀行，支付業務比重高", "https://www.usbank.com"],
+["PNC", "PNC 金融", "NYSE", "大型・區域銀行", "大型區域銀行，企業與零售並重", "https://www.pnc.com"],
+["TFC", "Truist", "NYSE", "大型・區域銀行", "美國東南部區域銀行", "https://www.truist.com"],
+["GS", "高盛", "NYSE", "投資銀行・券商", "併購顧問、承銷與交易；12/16 時距 7 月高點約跌 31%", "https://www.goldmansachs.com"],
+["MS", "摩根士丹利", "NYSE", "投資銀行・券商", "投行加財富管理，三菱日聯為策略股東", "https://www.morganstanley.com"],
+["SCHW", "嘉信理財", "NYSE", "投資銀行・券商", "零售券商與資產託管", "https://www.schwab.com"],
+["IBKR", "盈透證券", "NASDAQ", "投資銀行・券商", "全球多市場電子下單券商", "https://www.interactivebrokers.com"],
+["HOOD", "Robinhood", "NASDAQ", "投資銀行・券商", "手機券商，含加密貨幣與預測市場", "https://robinhood.com"],
+["BLK", "貝萊德", "NYSE", "資產管理・私募", "全球最大資產管理公司，iShares ETF 發行商", "https://www.blackrock.com"],
+["BX", "黑石", "NYSE", "資產管理・私募", "另類資產龍頭：不動產、私募股權、私募信貸", "https://www.blackstone.com"],
+["KKR", "KKR", "NYSE", "資產管理・私募", "私募股權與信貸，旗下有保險公司 Global Atlantic", "https://www.kkr.com"],
+["APO", "阿波羅", "NYSE", "資產管理・私募", "私募信貸大廠，旗下有年金保險 Athene", "https://www.apollo.com"],
+["BRK-B", "波克夏 B", "NYSE", "保險", "GEICO 車險與再保險，加上鐵路、能源與大量持股", "https://www.berkshirehathaway.com"],
+["PGR", "前進保險", "NYSE", "保險", "車險大廠，直銷與定價數據見長", "https://www.progressive.com"],
+["CB", "安達保險", "NYSE", "保險", "全球大型產險，台灣有安達人壽與安達產險", "https://www.chubb.com"],
+["TRV", "旅行家", "NYSE", "保險", "美國商業與個人產險", "https://www.travelers.com"],
+["ALL", "好事達", "NYSE", "保險", "車險與住宅險", "https://www.allstate.com"],
+["AIG", "美國國際集團", "NYSE", "保險", "全球商業產險", "https://www.aig.com"],
+["MET", "大都會人壽", "NYSE", "保險", "團體保險、年金與海外壽險", "https://www.metlife.com"],
+["PRU", "保德信金融", "NYSE", "保險", "壽險、退休金與資產管理 PGIM", "https://www.prudential.com"],
+["AFL", "Aflac", "NYSE", "保險", "補充健康險，日本市場比重高", "https://www.aflac.com"],
+["V", "Visa", "NYSE", "支付・消費金融", "全球最大刷卡網路，收手續費、不承擔放款風險", "https://www.visa.com"],
+["MA", "萬事達卡", "NYSE", "支付・消費金融", "全球刷卡網路，跨境交易比重高", "https://www.mastercard.com"],
+["AXP", "美國運通", "NYSE", "支付・消費金融", "自營卡網路加放款，客群偏高收入", "https://www.americanexpress.com"],
+["COF", "第一資本", "NYSE", "支付・消費金融", "信用卡與車貸，2025 年併入 Discover", "https://www.capitalone.com"],
+["PYPL", "PayPal", "NASDAQ", "支付・消費金融", "線上支付與 Venmo", "https://www.paypal.com"],
+["XYZ", "Block", "NYSE", "支付・消費金融", "Square 商家收款與 Cash App", "https://block.xyz"],
+["SOFI", "SoFi", "NASDAQ", "金融科技・加密", "純網銀與個人貸款", "https://www.sofi.com"],
+["AFRM", "Affirm", "NASDAQ", "金融科技・加密", "先買後付（BNPL）", "https://www.affirm.com"],
+["NU", "Nu Holdings", "NYSE", "金融科技・加密", "巴西起家的拉美數位銀行 Nubank", "https://nubank.com.br"],
+["COIN", "Coinbase", "NASDAQ", "金融科技・加密", "美國最大加密貨幣交易所", "https://www.coinbase.com"],
+["SPGI", "標普全球", "NYSE", "交易所・評等數據", "信用評等、指數與金融數據", "https://www.spglobal.com"],
+["MCO", "穆迪", "NYSE", "交易所・評等數據", "信用評等與風險分析", "https://www.moodys.com"],
+["ICE", "洲際交易所", "NYSE", "交易所・評等數據", "紐約證交所母公司，能源期貨與房貸科技", "https://www.ice.com"],
+["CME", "芝商所", "NASDAQ", "交易所・評等數據", "利率、股指期貨；利率波動大時交易量增加", "https://www.cmegroup.com"],
+["NDAQ", "那斯達克", "NASDAQ", "交易所・評等數據", "交易所、指數授權與金融科技軟體", "https://www.nasdaq.com"],
+["MSCI", "MSCI", "NYSE", "交易所・評等數據", "指數授權，調整權重會牽動台股被動資金", "https://www.msci.com"]
+];
+const jk=[
+["8306", "三菱日聯（MUFG）", "東證", "銀行", "日本最大金融集團；年度純益目標 2.8 兆日圓，持有摩根士丹利股權", "https://www.mufg.jp"],
+["8316", "三井住友金融（SMFG）", "東證", "銀行", "三大銀行之一，信用卡與消費金融強；10/1 股票 1 拆 2", "https://www.smfg.co.jp"],
+["8411", "瑞穗金融", "東證", "銀行", "三大銀行之一，企業金融與市場業務", "https://www.mizuhogroup.com"],
+["8308", "Resona 控股", "東證", "銀行", "大型零售銀行，日本國內放款比重高", "https://www.resona-gr.co.jp"],
+["8309", "三井住友信託", "東證", "銀行", "信託與資產管理", "https://www.smtg.jp"],
+["7182", "郵儲銀行（Japan Post Bank）", "東證", "銀行", "日本郵政旗下，存款規模龐大", "https://www.jp-bank.japanpost.jp"],
+["8766", "東京海上", "東證", "保險", "日本產險龍頭，海外保險占比高", "https://www.tokiomarinehd.com"],
+["8725", "MS&AD", "東證", "保險", "三井住友海上與愛和誼產險集團", "https://www.ms-ad-hd.com"],
+["8630", "SOMPO 控股", "東證", "保險", "損保 Japan，兼營長照", "https://www.sompo-hd.com"],
+["8750", "第一生命集團", "東證", "保險", "大型上市壽險，利率上升有利新錢收益率", ""],
+["8795", "T&D 控股", "東證", "保險", "太陽生命、大同生命", "https://www.td-holdings.co.jp"],
+["7181", "簡保生命（Japan Post Insurance）", "東證", "保險", "日本郵政旗下壽險", "https://www.jp-life.japanpost.jp"],
+["8604", "野村控股", "東證", "證券・交易所", "日本最大券商", "https://www.nomuraholdings.com"],
+["8601", "大和證券", "東證", "證券・交易所", "日本第二大券商集團", "https://www.daiwa-grp.jp"],
+["8473", "SBI 控股", "東證", "證券・交易所", "網路券商、銀行與加密資產", "https://www.sbigroup.co.jp"],
+["8697", "日本交易所集團", "東證", "證券・交易所", "東京證交所與大阪交易所母公司", "https://www.jpx.co.jp"],
+["8591", "歐力士（ORIX）", "東證", "租賃・金融科技", "租賃、不動產與投資的綜合金融", "https://www.orix.co.jp"],
+["8253", "Credit Saison", "東證", "租賃・金融科技", "信用卡與海外放款", "https://www.saisoncard.co.jp"],
+["105560", "KB 金融", "KOSPI", "銀行", "國民銀行母公司，韓國大型金融集團", "https://www.kbfg.com"],
+["055550", "新韓金融", "KOSPI", "銀行", "新韓銀行、新韓卡", "https://www.shinhangroup.com"],
+["086790", "韓亞金融", "KOSPI", "銀行", "韓亞銀行，外匯業務強", "https://www.hanafn.com"],
+["316140", "友利金融", "KOSPI", "銀行", "友利銀行母公司", "https://www.woorifg.com"],
+["024110", "企業銀行（IBK）", "KOSPI", "銀行", "政府持股，中小企業放款", "https://www.ibk.co.kr"],
+["032830", "三星生命", "KOSPI", "保險", "韓國最大壽險，持有三星電子股權", "https://www.samsunglife.com"],
+["000810", "三星火災", "KOSPI", "保險", "韓國產險龍頭", "https://www.samsungfire.com"],
+["005830", "DB 損害保險", "KOSPI", "保險", "大型產險", "https://www.idbins.com"],
+["138040", "Meritz 金融", "KOSPI", "保險", "保險加證券的金融控股", "https://www.meritzgroup.com"],
+["006800", "未來資產證券", "KOSPI", "證券・交易所", "韓國大型券商", "https://securities.miraeasset.com"],
+["071050", "韓國投資控股", "KOSPI", "證券・交易所", "韓國投資證券母公司", "https://www.koreaholdings.com"],
+["323410", "Kakao Bank", "KOSPI", "租賃・金融科技", "韓國純網銀", "https://www.kakaobank.com"],
+["377300", "Kakao Pay", "KOSPI", "租賃・金融科技", "行動支付與理財", "https://www.kakaopay.com"]
+];
+const etf=[
+["0055", "元大MSCI金融", "台股上市", "追蹤 MSCI 臺灣金融指數，台股唯一的純金融股 ETF", "https://www.wantgoo.com/stock/etf/0055/technical-chart"],
+["00998A", "主動復華金融股息", "台股上櫃", "主動式，投資市值逾 100 億美元的跨國金融股，季配息", "https://www.wantgoo.com/stock/etf/00998A/technical-chart"],
+["00917", "中信特選金融", "台股上市", "海外金融與金融數據公司，追蹤 NYSE FactSet 特選金融及數據指數", "https://www.wantgoo.com/stock/etf/00917/technical-chart"],
+["020036", "元大金融配息N", "台股 ETN", "ETN 不持有股票，要承擔發行券商的信用風險", "https://www.wantgoo.com/stock/020036"],
+["020037", "元大金融高股息N", "台股 ETN", "同上，追蹤高股息金融股", "https://www.wantgoo.com/stock/020037"],
+["XLF", "Financial Select Sector SPDR", "美股", "S&P 500 金融類股，規模與流動性最大", "https://finance.yahoo.com/quote/XLF"],
+["VFH", "Vanguard Financials", "美股", "美國金融類股全市場", "https://finance.yahoo.com/quote/VFH"],
+["KBWB", "Invesco KBW Bank", "美股", "大型銀行", "https://finance.yahoo.com/quote/KBWB"],
+["KBE", "SPDR S&P Bank", "美股", "銀行股等權重", "https://finance.yahoo.com/quote/KBE"],
+["KRE", "SPDR S&P Regional Banking", "美股", "區域銀行，對信用與存款風險最敏感", "https://finance.yahoo.com/quote/KRE"],
+["KIE", "SPDR S&P Insurance", "美股", "保險股等權重", "https://finance.yahoo.com/quote/KIE"],
+["IAK", "iShares U.S. Insurance", "美股", "美國保險股", "https://finance.yahoo.com/quote/IAK"],
+["IAI", "iShares U.S. Broker-Dealers & Securities Exchanges", "美股", "券商與交易所", "https://finance.yahoo.com/quote/IAI"],
+["IXG", "iShares Global Financials", "美股", "全球金融股", "https://finance.yahoo.com/quote/IXG"],
+["EUFN", "iShares MSCI Europe Financials", "美股", "歐洲銀行與保險", "https://finance.yahoo.com/quote/EUFN"],
+["1615", "NEXT FUNDS 東證銀行業", "日股", "東證銀行業指數", "https://finance.yahoo.com/quote/1615.T"]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const TWL=["金控", "銀行", "壽險", "產險・再保", "證券", "期貨", "票券", "保險經紀", "租賃・分期", "支付・金融科技"];
+const JKL=["銀行", "保險", "證券・交易所", "租賃・金融科技"];
+const SUF={"東證":".T","KOSPI":".KS","KOSDAQ":".KQ"};
+const USL=["大型・區域銀行", "投資銀行・券商", "資產管理・私募", "保險", "支付・消費金融", "金融科技・加密", "交易所・評等數據"];
+const MK={"上市":1,"上櫃":2,"興櫃":3};
+const sg=v=>v==null?"—":(v>0?"+":"")+v.toFixed(1)+"%";
+function setup(data,layers,bodyId,chipId,isTw){
+  let f="全部",mk="全部",sk=null,dir=1;
+  const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
+  chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
+  const draw=()=>{
+    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk));
+    if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);if(x==null||y==null)return (x==null)-(y==null);return (x>y?1:x<y?-1:0)*dir})}
+    body.innerHTML=rows.map(d=>{
+      const sym=d[0]+(SUF[d[2]]||"");const site=d[isTw?9:5]||(isTw?CN(d[0]):YP(sym));
+      const tip=d[isTw?9:5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
+      const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a></td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td>${isTw?`<td class="num">${d[4]??"—"}</td><td class="num">${d[5]==null?"—":d[5].toFixed(2)+"%"}</td><td class="num ${d[6]==null?"":d[6]<0?"dn":"up"}">${sg(d[6])}</td><td class="eps">${esc(d[7])}</td>`:""}<td class="desc">${esc(d[isTw?8:4])}</td></tr>`}).join("");
+  };
+  if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
+    mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
+  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k=isTw?+b.dataset.k:{code:0,name:1,mkt:2,layer:3}[b.dataset.k];dir=sk===k?-dir:(k>3?-1:1);sk=k;draw()}));
+  draw();
+}
+setup(tw,TWL,"twBody","twChips",true);
+setup(us,USL,"usBody","usChips",false);
+setup(jk,JKL,"jkBody","jkChips",false);
+// ETF 名稱 → 發行投信官網（依名稱開頭判斷）
+const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
+const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
+const etfName=(n,html)=>etfSite(n)?`<a class="" href="${etfSite(n)}" target="_blank" rel="noopener noreferrer" title="連結至投信官網">${html}</a>`:html;
+// 海外 ETF → 發行商／基金公司官網（陸股以代號、其他以名稱判斷）
+const FCODE={"562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc.com/","158036":"https://www.chinaamc.com/","159530":"https://www.efunds.com.cn/","563530":"https://www.efunds.com.cn/","159770":"https://www.thfund.com.cn/","159278":"https://phfund.com.cn/","158057":"https://phfund.com.cn/","159516":"https://www.gtfund.com/","515880":"https://www.gtfund.com/","159583":"https://www.fullgoal.com.cn/","563230":"https://www.fullgoal.com.cn/","515260":"https://www.fsfund.com/","159206":"https://www.maxwealthfund.com/","159218":"https://www.cmfchina.com/","512630":"https://m.gffunds.com.cn/","515790":"https://www.huatai-pb.com/","512480":"https://www.cpicfunds.com/"};
+const FRULE=[["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
+const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
+const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
+document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2].startsWith("台股")?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
+document.getElementById("fhcBody").innerHTML=fhc.map(r=>`<tr><td class="code"><a href="${W(r[0])}" target="_blank" rel="noopener">${r[0]}</a></td><td class="co">${esc(r[1])}</td><td class="num">${r[3].toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})}<span class="bar" style="width:${r[3]/fhc[0][3]*100}%"></span></td><td class="num ${r[4]<0?"dn":"up"}">${sg(r[4])}</td><td class="num">${r[2].toFixed(2)}</td><td class="num">${r[5]}</td><td class="num">${r[6].toFixed(2)}%</td></tr>`).join("");
+const cnt=m=>tw.filter(d=>d[2]===m).length;
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],["6,907 億","13 家金控前 11 月獲利（元）"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[etf.length,"相關 ETF／ETN"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+</script>
+<script>
+{const LD=[["2881", "富邦金"], ["2882", "國泰金"], ["2891", "中信金"], ["2886", "兆豐金"], ["5876", "上海商銀"], ["2850", "新產"], ["2851", "中再保"], ["2855", "統一證"], ["6023", "元大期"], ["5871", "中租"], ["JPM", "摩根大通"], ["GS", "高盛"], ["BLK", "貝萊德"], ["BRK-B", "波克夏"], ["V", "Visa"], ["SPGI", "標普全球"], ["8306", "三菱日聯"], ["8766", "東京海上"], ["8604", "野村"], ["105560", "KB"], ["032830", "三星生命"]];
+const st=document.createElement('style');st.textContent='.ldb{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:11.5px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}#ldbtn{background:#111;border:1px solid #ffc23d;color:#ffc23d;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}#ldbtn[aria-pressed=true]{background:#ffc23d;color:#000}html.onlylead table.ldt tbody tr:not(.ldr){display:none}';document.head.appendChild(st);
+const own=e=>e.textContent.trim();
+function mark(){for(const tr of document.querySelectorAll('tbody tr')){if(tr.dataset.ldk)continue;tr.dataset.ldk=1;const tx=tr.textContent;
+ const els=[...tr.querySelectorAll('td,a,span,b')];
+ const hit=LD.find(([c,n])=>tx.includes(n)&&els.some(e=>own(e)===c||own(e)===c+'.T'));if(!hit)continue;
+ tr.classList.add('ldr');tr.closest('table')?.classList.add('ldt');
+ let t=null;for(const e of tr.querySelectorAll('a,b,td,span')){if(own(e).includes(hit[1])&&![...e.children].some(k=>own(k).includes(hit[1]))&&own(e).length<40){t=e;break}}
+ const b=document.createElement('span');b.className='ldb';b.textContent='龍頭';b.title='產業龍頭／指標股';
+ const ce=els.filter(e=>own(e)===hit[0]||own(e)===hit[0]+'.T').pop();if(ce){t=ce;const w=ce.closest('td');if(w&&own(w).length<14)w.style.whiteSpace='nowrap'}if(!t)continue;if(t.tagName==='TD')t.append(b);else t.after(b);}
+ const q=document.getElementById('q')||document.querySelector('table.ldt');if(q&&!document.getElementById('ldbtn')){const x=document.createElement('button');x.id='ldbtn';x.type='button';x.setAttribute('aria-pressed','false');x.textContent='只看龍頭';x.title='只顯示產業龍頭／指標股';x.onclick=()=>{const on=document.documentElement.classList.toggle('onlylead');x.setAttribute('aria-pressed',on)};if(q.tagName==='TABLE'){const w=document.createElement('div');w.style.margin='0 0 10px';w.append(x);(q.closest('.scroll,.tw,div')||q).before(w)}else q.after(x)}}
+let p=0;new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(()=>{p=0;mark()})}}).observe(document.body,{childList:true,subtree:true});mark();}
+</script>
+</body>
+</html>
