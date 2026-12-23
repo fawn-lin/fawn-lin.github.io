@@ -43,7 +43,7 @@ nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
 <div class="kpi"><b>2,145 元</b><span>台積電 12/22 收盤，跌 2.28%</span></div>
 <div class="kpi"><b>+63.5%</b><span>台積電 11 月營收年增</span></div>
 </div>
-<nav class="tabs"><a href="#rank">各類營收成長</a><a href="#list">台股名單</a><a href="#abroad">海外供應商</a><a href="#etf">相關 ETF</a><a href="#notes">重點與備註</a></nav>
+<nav class="tabs"><a href="#rank" title="跳到「各類營收成長」">各類營收成長</a><a href="#list" title="跳到「台股名單」">台股名單</a><a href="#abroad" title="跳到「海外供應商」">海外供應商</a><a href="#etf" title="跳到「相關 ETF」">相關 ETF</a><a href="#notes" title="跳到「重點與備註」">重點與備註</a></nav>
 </div></header>
 <style>
 .bars{display:grid;gap:6px}
@@ -93,7 +93,7 @@ td.gn{min-width:8em}td.desc{color:#cfd3d9;min-width:15em}td.ev{min-width:15em;co
 <div class="ctl"><input id="q" type="search" placeholder="搜尋代號、公司、產品" aria-label="搜尋"><select id="cs" aria-label="選擇類別"></select><button class="lead" id="ld" type="button" aria-pressed="false">只看龍頭</button></div>
 <div class="chips" id="mk"></div><div class="chips" id="ev"></div>
 <p class="hint"><span id="cnt" aria-live="polite"></span> <button class="clr" id="clr" type="button">清除篩選</button></p>
-<div class="tbl"><table><thead><tr><th><button data-k="0">代號</button></th><th><button data-k="1">公司</button></th><th><button data-k="2">市場</button></th><th><button data-k="3">類別</button></th><th>產品</th><th><button data-k="4">與台積電的關係</button></th><th class="n"><button data-k="7">11 月年增</button></th><th class="n"><button data-k="8">累計年增</button></th><th class="n"><button data-k="9">12/22 收盤</button></th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="tbl"><table><thead><tr><th><button data-k="0" title="依代號排序">代號</button></th><th><button data-k="1" title="依公司排序">公司</button></th><th><button data-k="2" title="依市場排序">市場</button></th><th><button data-k="3" title="依類別排序">類別</button></th><th>產品</th><th><button data-k="4" title="依與台積電的關係排序">與台積電的關係</button></th><th class="n"><button data-k="7" title="依11 月年增排序">11 月年增</button></th><th class="n"><button data-k="8" title="依累計年增排序">累計年增</button></th><th class="n"><button data-k="9" title="依12/22 收盤排序">12/22 收盤</button></th></tr></thead><tbody id="tb"></tbody></table></div>
 </div></section>
 <section id="abroad"><div class="wrap">
 <h2>海外供應商</h2>
@@ -122,7 +122,7 @@ footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid
 <div class="note"><h3>名單沒收的公司</h3><p>麗明營造、彰京開發、臺灣納美仕等得獎者未掛牌。台灣紙業也得獎，但交易所 12/22 的公司名單查不到，沒有列入。2025 年得獎名單只標出查得到報導的公司，可能不完整。</p></div>
 <div class="note"><h3>使用提醒</h3><p>本頁為概念整理，非投資建議。興櫃股成交量小、沒有漲跌幅限制，單月營收年增也容易受基期影響；進出前請查最新公告。</p></div>
 </div></div></section>
-<footer><div class="wrap">整理日期：2026-12-23。股價為 12/22 收盤，營收為 2026 年 11 月。資料來源：證交所與櫃買中心 OpenAPI（公司基本資料、月營收、收盤行情、持股逾 10% 大股東）、<a href="https://money.udn.com/money/story/124512/9807393" target="_blank" rel="noopener">經濟日報供應鏈整理</a>、<a href="https://www.managertoday.com.tw/articles/view/73353" target="_blank" rel="noopener">經理人（35 家得獎名單）</a>、<a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=0c93a4b2-b324-46f0-bf16-06b993fa618b" target="_blank" rel="noopener">MoneyDJ</a>、<a href="https://udn.com/news/story/6850/9459845" target="_blank" rel="noopener">萬寶週刊（轉投資持股）</a>、<a href="https://newtalk.tw/news/view/2026-10-15/1065737" target="_blank" rel="noopener">Newtalk（法說）</a>、<a href="https://www.worldjournal.com/wj/story/121208/9955146" target="_blank" rel="noopener">世界新聞網（小摩報告）</a>、<a href="https://money.udn.com/money/story/5618/9812706" target="_blank" rel="noopener">經濟日報（ETF 含積量）</a>、工商時報、中時、Yahoo 股市。</div></footer>
+<footer><div class="wrap">整理日期：2026-12-23。股價為 12/22 收盤，營收為 2026 年 11 月。資料來源：證交所與櫃買中心 OpenAPI（公司基本資料、月營收、收盤行情、持股逾 10% 大股東）、<a href="https://money.udn.com/money/story/124512/9807393" title="開啟原文：經濟日報供應鏈整理" target="_blank" rel="noopener">經濟日報供應鏈整理</a>、<a href="https://www.managertoday.com.tw/articles/view/73353" title="開啟原文：經理人（35 家得獎名單）" target="_blank" rel="noopener">經理人（35 家得獎名單）</a>、<a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=0c93a4b2-b324-46f0-bf16-06b993fa618b" title="開啟原文：MoneyDJ" target="_blank" rel="noopener">MoneyDJ</a>、<a href="https://udn.com/news/story/6850/9459845" title="開啟原文：萬寶週刊（轉投資持股）" target="_blank" rel="noopener">萬寶週刊（轉投資持股）</a>、<a href="https://newtalk.tw/news/view/2026-10-15/1065737" title="開啟原文：Newtalk（法說）" target="_blank" rel="noopener">Newtalk（法說）</a>、<a href="https://www.worldjournal.com/wj/story/121208/9955146" title="開啟原文：世界新聞網（小摩報告）" target="_blank" rel="noopener">世界新聞網（小摩報告）</a>、<a href="https://money.udn.com/money/story/5618/9812706" title="開啟原文：經濟日報（ETF 含積量）" target="_blank" rel="noopener">經濟日報（ETF 含積量）</a>、工商時報、中時、Yahoo 股市。</div></footer>
 <script>
 // 代號,公司,市場,類別,依據,產品,與台積電的關係,11月年增%,累計年增%,收盤,官網,龍頭
 const D=[["2330","台積電","上市","本尊與轉投資","本尊","晶圓代工、CoWoS／SoIC 先進封裝","全球晶圓代工龍頭；第三季 2 奈米占晶圓營收 8%，2026 年資本支出 600～640 億美元",63.5,45.3,2145.0,"https://www.tsmc.com",1],
@@ -258,10 +258,10 @@ const MK=["上市","上櫃","興櫃"],EV=["本尊","2026得獎","2025得獎","�
 let mk="全部",ev="全部",ct="",ld=false,sk=-1,dir=1;
 const mx=Math.max(...M.map(m=>m[1]));
 const pc=v=>`<td class="n ${v>0?"up":v<0?"dn":""}">${v>0?"+":""}${v.toLocaleString("en-US",{minimumFractionDigits:1})}%</td>`;
-$("bars").innerHTML=M.map((m,i)=>`<button type="button" class="${i<2?"top":""}" data-c="${esc(m[0])}"><span>${esc(m[0])}<small>${m[3]} 檔</small></span><div><i style="width:${m[1]/mx*78}%"></i><b>+${m[1].toFixed(1)}%</b></div></button>`).join("");
+$("bars").innerHTML=M.map((m,i)=>`<button type="button" class="${i<2?"top":""}" data-c="${esc(m[0])}" title="只看「${esc(m[0])}」的成員"><span>${esc(m[0])}<small>${m[3]} 檔</small></span><div><i style="width:${m[1]/mx*78}%"></i><b>+${m[1].toFixed(1)}%</b></div></button>`).join("");
 $("cs").innerHTML='<option value="">全部類別</option>'+CT.map(c=>`<option>${esc(c)}</option>`).join("");
-$("fb").innerHTML=F.map(f=>`<tr><td class="code"><a href="https://finance.yahoo.com/quote/${f[0]}" target="_blank" rel="noopener">${f[0]}</a></td><td class="co">${esc(f[1])}</td><td>${f[2]}</td><td class="desc">${esc(f[3])}</td><td class="ev">${esc(f[4])}</td></tr>`).join("");
-$("eb").innerHTML=E.map(f=>`<tr><td class="code"><a href="https://www.wantgoo.com/stock/etf/${f[0]}/technical-chart" target="_blank" rel="noopener">${f[0]}</a></td><td>${f[1]}</td><td class="n">${f[2]}</td><td>${f[3]}</td></tr>`).join("");
+$("fb").innerHTML=F.map(f=>`<tr><td class="code"><a href="https://finance.yahoo.com/quote/${f[0]}" title="前往 Yahoo Finance 看 ${esc(f[1])} 股價" target="_blank" rel="noopener">${f[0]}</a></td><td class="co">${esc(f[1])}</td><td>${f[2]}</td><td class="desc">${esc(f[3])}</td><td class="ev">${esc(f[4])}</td></tr>`).join("");
+$("eb").innerHTML=E.map(f=>`<tr><td class="code"><a href="https://www.wantgoo.com/stock/etf/${f[0]}/technical-chart" title="前往玩股網看 ${f[1]} 技術分析" target="_blank" rel="noopener">${f[0]}</a></td><td>${f[1]}</td><td class="n">${f[2]}</td><td>${f[3]}</td></tr>`).join("");
 const chips=(id,a,cur,set)=>{$(id).innerHTML=["全部",...a].map(x=>`<button type="button" aria-pressed="${x===cur}">${x}</button>`).join("");$(id).onclick=e=>{const b=e.target.closest("button");if(b){set(b.textContent);draw()}}};
 function draw(){
  chips("mk",MK,mk,x=>mk=x);chips("ev",EV,ev,x=>ev=x);$("cs").value=ct;$("ld").setAttribute("aria-pressed",ld);
@@ -269,7 +269,7 @@ function draw(){
  let r=D.filter(d=>(mk==="全部"||d[2]===mk)&&(ev==="全部"||d[4]===ev)&&(!ct||d[3]===ct)&&(!ld||d[11])&&(!q||[0,1,3,5,6].some(i=>d[i].toLowerCase().includes(q))));
  if(sk>=0){const v=d=>sk===2?MK.indexOf(d[2]):sk===3?CT.indexOf(d[3]):sk===4?EV.indexOf(d[4]):d[sk];r=[...r].sort((a,b)=>{const x=v(a),y=v(b);return(typeof x==="string"?x.localeCompare(y,"zh-Hant"):x-y)*dir})}
  $("cnt").textContent=`${ct?ct+"：":""}顯示 ${r.length} 檔`;
- $("tb").innerHTML=r.map(d=>`<tr><td class="code"><a href="https://www.wantgoo.com/stock/${d[0]}/technical-chart" title="前往玩股網技術分析" target="_blank" rel="noopener">${d[0]}</a>${d[11]?'<span class="ldb">龍頭</span>':""}</td><td class="co"><a href="${esc(d[10])}" title="前往官網" target="_blank" rel="noopener">${esc(d[1])}</a></td><td><span class="tag m-${d[2]}">${d[2]}</span></td><td class="gn">${esc(d[3])}</td><td class="desc">${esc(d[5])}</td><td class="ev"><span class="tag e-${d[4]}">${d[4]}</span> ${esc(d[6])}</td>${pc(d[7])}${pc(d[8])}<td class="n">${d[9].toLocaleString("en-US")}</td></tr>`).join("")||'<tr><td colspan="9">沒有符合的股票，換個條件或清除篩選。</td></tr>';
+ $("tb").innerHTML=r.map(d=>`<tr><td class="code"><a href="https://www.wantgoo.com/stock/${d[0]}/technical-chart" title="前往玩股網看 ${esc(d[1])} 技術分析" target="_blank" rel="noopener">${d[0]}</a>${d[11]?'<span class="ldb">龍頭</span>':""}</td><td class="co"><a href="${esc(d[10])}" title="前往 ${esc(d[1])} 官網" target="_blank" rel="noopener">${esc(d[1])}</a></td><td><span class="tag m-${d[2]}">${d[2]}</span></td><td class="gn">${esc(d[3])}</td><td class="desc">${esc(d[5])}</td><td class="ev"><span class="tag e-${d[4]}">${d[4]}</span> ${esc(d[6])}</td>${pc(d[7])}${pc(d[8])}<td class="n">${d[9].toLocaleString("en-US")}</td></tr>`).join("")||'<tr><td colspan="9">沒有符合的股票，換個條件或清除篩選。</td></tr>';
 }
 $("bars").onclick=e=>{const b=e.target.closest("button");if(b){ct=b.dataset.c;draw();$("list").scrollIntoView()}};
 $("cs").onchange=e=>{ct=e.target.value;draw()};$("q").oninput=draw;$("ld").onclick=()=>{ld=!ld;draw()};
