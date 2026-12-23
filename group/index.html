@@ -87,7 +87,7 @@ th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th button{all:unset;cursor:pointer}th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
 tbody tr:hover{background:#121418}
 td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
-td.co{white-space:nowrap}td.co a{text-decoration:none;font-weight:500}td a:hover{text-decoration:underline!important}
+td.co,td.code{white-space:nowrap}td.co a{text-decoration:none;font-weight:500}td a:hover{text-decoration:underline!important}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
 .m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
 .r-持股,.r-龍頭{color:var(--acc);border-color:#2c5a40}.r-同董座{color:#c9b8ff;border-color:#43386b}.r-歸類{color:var(--mute);border-style:dashed}
@@ -645,7 +645,7 @@ function draw(){
  let r=D.filter(d=>tg.has(d[3])&&(!gr||d[3]===gr)&&(mk==="全部"||d[2]===mk)&&(rl==="全部"||d[6]===rl)&&(!ld||d[6]==="龍頭")&&(!q||d.some((x,i)=>i!==5&&String(x).toLowerCase().includes(q))));
  if(sk>=0){const v=d=>sk===2?MK.indexOf(d[2]):sk===3?ord.indexOf(d[3]):sk===6?RL.indexOf(d[6]):d[sk];r=[...r].sort((a,b)=>{const x=v(a),y=v(b);return(typeof x==="string"?x.localeCompare(y,"zh-Hant"):x-y)*dir})}
  $("cnt").textContent=`${gr?gr+"：":""}顯示 ${r.length} 筆`;
- $("tb").innerHTML=r.map(d=>`<tr><td class="code"><a href="https://www.wantgoo.com/stock/${esc(d[0])}/technical-chart" title="前往玩股網技術分析" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(d[5])}" title="前往官網" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]==="龍頭"?'<span class="ldb">龍頭</span>':""}</td><td><span class="tag m-${d[2]}">${d[2]}</span></td><td class="gn">${esc(d[3])}</td><td class="desc">${esc(d[4])}<small>${esc(d[8])}</small></td><td class="ev"><span class="tag r-${d[6]}">${d[6]}</span> ${esc(d[7])}<small>董事長 ${esc(d[9])}</small></td></tr>`).join("")||'<tr><td colspan="6">沒有符合的股票，換個條件或清除篩選。</td></tr>';
+ $("tb").innerHTML=r.map(d=>`<tr><td class="code"><a href="https://www.wantgoo.com/stock/${esc(d[0])}/technical-chart" title="前往玩股網技術分析" target="_blank" rel="noopener">${esc(d[0])}</a>${d[6]==="龍頭"?'<span class="ldb">龍頭</span>':""}</td><td class="co"><a href="${esc(d[5])}" title="前往官網" target="_blank" rel="noopener">${esc(d[1])}</a></td><td><span class="tag m-${d[2]}">${d[2]}</span></td><td class="gn">${esc(d[3])}</td><td class="desc">${esc(d[4])}<small>${esc(d[8])}</small></td><td class="ev"><span class="tag r-${d[6]}">${d[6]}</span> ${esc(d[7])}<small>董事長 ${esc(d[9])}</small></td></tr>`).join("")||'<tr><td colspan="6">沒有符合的股票，換個條件或清除篩選。</td></tr>';
 }
 $("gg").onclick=e=>{const b=e.target.closest("button");if(!b)return;gr=gr===b.dataset.g?"":b.dataset.g;draw();if(gr)$("list").scrollIntoView()};
 $("gs").onchange=e=>{gr=e.target.value;ty="全部";draw()};
