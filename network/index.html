@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>網通概念股</title>
+<meta name="claude:search" content="黑底網頁，整理網通概念股（網路通訊、交換器、Wi-Fi、5G FWA、光通訊、電信）：台股 93 檔含興櫃，加上美股、日韓、陸股與相關 ETF。台股列出 11 月營收年增、累計年增、12/23 收盤價與當日漲跌，可搜尋、依市場與類別篩選、排序、只看龍頭。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>網通概念股</h1>
+<p class="sub">大盤 12/23 重挫 3.61%，網通股卻走成兩條路：智邦因美國實體清單爭議連兩天跌停，光通訊股也多半跌停；做北美寬頻設備的中磊、智易則逆勢大漲。這頁把網通股依產品分成八類，看得出每家公司靠哪一塊賺錢。整理日期 2026/12/23。</p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs"><a href="#tw">台股</a><a href="#us">美股</a><a href="#jk">日韓</a><a href="#cn">陸股</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
+</div></header>
+<style>
+section{padding:28px 0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+#q{display:block;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:100%;max-width:420px;margin-bottom:10px}#ldbtn{margin-bottom:10px}#q:focus-visible{outline:2px solid var(--acc)}
+.m-NASDAQ,.m-NYSE,.m-東證,.m-KOSPI,.m-KOSDAQ,.m-滬市,.m-深市{color:#c9b8ff;border-color:#43386b}
+.chips.theme button{font-weight:700;padding:9px 18px}.chips.theme button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.chips button:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;font-weight:700;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.code a:hover,td.co a:hover{text-decoration:underline}
+td.co a{text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
+.hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
+td.co,#twBody td:nth-child(4){white-space:nowrap}#jk td.co,#cn td.co,#us td.co{white-space:normal}td.n,th.n{text-align:right;white-space:nowrap}td.n{font-family:"Space Grotesk",sans-serif}.up{color:#ff8a80}.dn{color:#6fdc9a}
+td.desc{color:#cfd3d9;min-width:16em}
+.biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+@media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
+</style>
+
+<section id="tw"><div class="wrap">
+<h2>台股</h2>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網。營收年增是 2026 年 11 月，累計是 1～11 月；收盤價與漲跌是 12/23，興櫃為當日均價、與前一日均價比較。漲與年增用紅色，跌與年減用綠色。標「間接」的公司，網通不是主力。<span class="hot">★</span> = 族群指標股。點欄位標題可排序。<a href="#etf">相關 ETF ↓</a></p>
+<input id="q" type="search" placeholder="搜尋代號、公司、產品" aria-label="搜尋台股"><div class="chips" id="twMk"></div><div class="chips" id="twChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="yoy">11 月年增</button></th><th class="n"><button data-k="cum">累計年增</button></th><th class="n"><button data-k="px">12/23 收盤</button></th><th class="n"><button data-k="day">當日漲跌</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
+</div></section>
+
+<section id="us"><div class="wrap">
+<h2>美股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="usChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
+</div></section>
+
+<section id="jk"><div class="wrap">
+<h2>日韓</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。日本東證、韓國 KOSPI／KOSDAQ。日股偏電信設備與光纖，韓股以 5G 設備中小型股為主。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="jkChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
+</div></section>
+
+<section id="cn"><div class="wrap">
+<h2>陸股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。陸廠把交換器叫交換機。華為沒有上市，所以沒有列入。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="cnChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="cnBody"></tbody></table></div>
+</div></section>
+
+<section id="etf"><div class="wrap">
+<h2>相關 ETF</h2>
+<p class="hint">台股沒有專門的網通 ETF，所以列出智邦占比較高的幾檔。比重取自 12/23 的 Yahoo 股市頁面（00876 除外），會隨換股與股價改變；智邦連兩天跌停後，實際比重可能更低。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>特色</th></tr></thead><tbody id="etfBody"></tbody></table></div>
+</div></section>
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>背景與備註</h2>
+<div class="notes">
+<div class="note"><h3>光通訊跌得比網通設備重</h3><p>12/23 這頁的光通訊 16 檔，當日漲跌中位數是 -9.7%，光聖、聯亞、波若威、華星光、上詮等都跌停。寬頻終端類的中位數是 +0.2%。同樣叫網通股，兩者靠的是不同需求：前者看 AI 資料中心，後者看電信商換設備。</p></div>
+<div class="note"><h3>智邦怎麼了</h3><p>美國商務部 12/18 把物流業者華運列入實體清單，別名欄出現智邦的英文名 Accton Technology Corporation。智邦說自己不是列管對象，雙方只有租倉與報關往來，已停止合作並準備申請更正。到 12/23 收盤，美方還沒更正，股價兩天從 1,840 元跌到 1,495 元。</p></div>
+<div class="note"><h3>接下來看什麼</h3><p>看美方何時更正，以及供應商出貨有沒有受影響。市場傳言有供應商只供貨到 2027 年 1 月 19 日，未經證實。智邦前三季有 84% 的銷貨收入來自美洲；美系外資認為衝擊可控。</p></div>
+<div class="note"><h3>北美寬頻升級是真需求</h3><p>中磊的有線電視上網設備與 5G FWA，今年營收都年增逾一倍，有客戶願意多付空運費催貨。法人預估 DOCSIS 4.0 設備 2027 年中開始量產，單價可達上千美元。</p></div>
+<div class="note"><h3>營收大增，毛利不高</h3><p>網通代工的毛利率普遍偏低：啟碁第三季 12.23%，中磊前三季 12.9%，比去年同期少 3.5 個百分點。中磊存貨也比去年 9 月增加近一倍。看營收年增時，要一起看毛利率與存貨。</p></div>
+<div class="note"><h3>記憶體缺貨還沒結束</h3><p>中磊董事長 8 月說，供應鏈會緊到 2027 年全年。合勤控第三季就因為記憶體漲價，大客戶放慢拉貨，營收季減 11.4%。</p></div>
+<div class="note"><h3>PQC 換機題材</h3><p>12/21 啟碁、中磊、智易、合勤控、普萊德、神準一起漲停，理由之一是後量子密碼（PQC）換機。真正推出相關產品的是立端、普萊德等，多數代工廠的 PQC 營收還看不到。</p></div>
+<div class="note"><h3>美國路由器新規</h3><p>FCC 今年 3 月起除非取得豁免，不再核准外國製消費型路由器的新機型；已取得認證的舊機型可以繼續賣。智易的新機種規劃今年底送件，審查約 3 到 6 個月，2027 年影響會比較明顯。</p></div>
+<div class="note"><h3>沒列入的公司</h3><p>台揚 12/21 已終止上市。德晉（3466）自己被列入這次的美國實體清單，不是別名問題，因此只在這裡提醒。榮昌（3684）12/23 櫃買資料沒有成交價。</p></div>
+<div class="note"><h3>資料怎麼來的</h3><p>台股名單以櫃買中心產業價值鏈的「通信網路」為主，刪掉關聯低的公司，再補上網通晶片。營收與股價來自證交所、櫃買中心公開資料。分類是我依產品歸的。沒附數字的業務說明，以及日韓、陸、美股的代號，是依一般公司資料整理，沒有逐檔核對，下單前請再確認。</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">整理日期：2026-12-23。資料來源：櫃買中心產業價值鏈資訊平台、證交所與櫃買中心公開資料、時報資訊、財訊快報、經濟日報、工商時報、自由財經、鉅亨網、富果法說備忘錄、股感、DIGITIMES、理財周刊、口袋學堂、Yahoo 股市、每日經濟新聞、證券之星、Arista／Cisco／Broadcom 財報、StockAnalysis 等。以上為資訊整理，非投資建議。</div></footer>
+
+<script>
+const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
+const Y=t=>`https://finance.yahoo.com/quote/${t}`;
+const CN=c=>`https://www.cnyes.com/twstock/${c}`;
+const YP=t=>`https://finance.yahoo.com/quote/${t}/profile`;
+const us=[
+["ANET", "Arista Networks", "NYSE", "交換器・路由器", "資料中心交換器龍頭；第三季營收 36.6 億美元、年增 58.5%，為上市以來最快。2027 年 AI 網路營收目標約 70 億美元", "https://www.arista.com", 1],
+["CSCO", "Cisco", "NASDAQ", "交換器・路由器", "企業網路龍頭；2027 會計年度第一季營收 185 億美元、年增 24%，網路產品年增 43%，AI 基礎設施全年營收上修到 90 億美元", "https://www.cisco.com", 1],
+["NVDA", "NVIDIA", "NASDAQ", "交換器・路由器", "Spectrum-X 乙太網路與 InfiniBand；IDC 統計第二季資料中心乙太網路交換器營收市占 20.4%，超過 Arista 的 18.7%", "https://www.nvidia.com", 1],
+["HPE", "HPE", "NYSE", "交換器・路由器", "併購 Juniper，擴大企業與資料中心網路", "https://www.hpe.com"],
+["CLS", "Celestica", "NYSE", "交換器・路由器", "白牌交換器與 AI 機櫃代工，與智邦直接競爭；第三季通訊雲端部門營收 48.7 億美元、年增 102%", "https://www.celestica.com", 1],
+["EXTR", "Extreme Networks", "NASDAQ", "交換器・路由器", "企業雲端管理網路", "https://www.extremenetworks.com"],
+["FFIV", "F5", "NASDAQ", "交換器・路由器", "應用交付與網路安全", "https://www.f5.com"],
+["AVGO", "Broadcom", "NASDAQ", "晶片・互連", "Tomahawk 交換器晶片龍頭；2026 會計年度第三季營收 296 億美元、年增 86%", "https://www.broadcom.com", 1],
+["MRVL", "Marvell", "NASDAQ", "晶片・互連", "交換器晶片、光通訊 DSP 與客製化 ASIC", "https://www.marvell.com", 1],
+["CRDO", "Credo", "NASDAQ", "晶片・互連", "主動式電纜（AEC）與高速 SerDes", "https://credosemi.com"],
+["ALAB", "Astera Labs", "NASDAQ", "晶片・互連", "PCIe、乙太網路重定時器與交換晶片", "https://www.asteralabs.com"],
+["QCOM", "Qualcomm", "NASDAQ", "晶片・互連", "Wi-Fi、FWA 晶片，網通是其中一部分", "https://www.qualcomm.com"],
+["CIEN", "Ciena", "NYSE", "光通訊・傳輸", "光傳輸設備；截至 8 月 1 日當季營收 16.7 億美元、年增 37%", "https://www.ciena.com", 1],
+["LITE", "Lumentum", "NASDAQ", "光通訊・傳輸", "雷射與光交換元件", "https://www.lumentum.com"],
+["COHR", "Coherent", "NYSE", "光通訊・傳輸", "光收發模組與雷射", "https://www.coherent.com"],
+["AAOI", "Applied Optoelectronics", "NASDAQ", "光通訊・傳輸", "光收發模組與有線電視放大器", "https://ao-inc.com"],
+["VIAV", "Viavi Solutions", "NASDAQ", "光通訊・傳輸", "網路與光纖測試儀器", "https://www.viavisolutions.com"],
+["NOK", "Nokia ADR", "NYSE", "無線・寬頻", "電信設備與光網路，芬蘭", "https://www.nokia.com", 1],
+["ERIC", "Ericsson ADR", "NASDAQ", "無線・寬頻", "5G 電信設備，瑞典", "https://www.ericsson.com"],
+["UI", "Ubiquiti", "NYSE", "無線・寬頻", "UniFi 品牌，中小企業與家用網路", "https://www.ui.com"],
+["NTGR", "Netgear", "NASDAQ", "無線・寬頻", "消費與商用路由器；FCC 限制外製新機型後，股價一度急漲", "https://www.netgear.com"],
+["CALX", "Calix", "NYSE", "無線・寬頻", "寬頻業者用光纖接取設備與雲端平台", "https://www.calix.com"],
+["ADTN", "Adtran", "NASDAQ", "無線・寬頻", "光纖接取與光傳輸設備", "https://www.adtran.com"],
+["HLIT", "Harmonic", "NASDAQ", "無線・寬頻", "有線電視寬頻局端設備（DOCSIS 虛擬化）", "https://www.harmonicinc.com"],
+["MSI", "Motorola Solutions", "NYSE", "無線・寬頻", "公共安全無線通訊", "https://www.motorolasolutions.com"]
+];
+const tw=[
+["2345", "智邦", "上市", "交換器・資料中心", "資料中心白牌交換器與 AI 加速卡；11 月營收 465.99 億元創新高。英文名被美國列在實體清單「華運」的別名欄，12/22、12/23 連兩天跌停", "http://www.accton.com", 1, 106.6, 69.9, 1495.0, -9.94],
+["3380", "明泰", "上市", "交換器・資料中心", "企業交換器與寬頻設備；1.6T 水冷交換器 12 月起小量出貨。第三季毛利率 21.94%，前三季 EPS 0.11 元", "http://www.alphanetworks.com", 1, 29.5, 15.3, 30.2, -1.15],
+["3558", "神準", "上櫃", "交換器・資料中心", "企業級交換器與無線基地台，自有品牌 EnGenius；12/21 起連三天上漲", "https://www.senaonetworks.com/", 1, 47.9, 5.4, 131.5, 0.77],
+["6142", "友勁", "上市", "交換器・資料中心", "交換器與無線網路設備代工", "http://www.cameo.com.tw", 0, 2.6, 3.1, 8.12, -9.27],
+["3672", "康聯訊", "上櫃", "交換器・資料中心", "光纖交換器、媒體轉換器與工業乙太網路設備", "https://www.ctsystem.com/en/", 0, 19.1, -9.7, 7.0, -2.51],
+["2382", "廣達", "上市", "交換器・資料中心", "旗下雲達供應白牌交換器；本業是 AI 伺服器（間接）", "http://www.quantatw.com", 0, 91.9, 99.1, 289.5, 1.05],
+["2317", "鴻海", "上市", "交換器・資料中心", "代工伺服器與網路設備，網通只占一部分（間接）", "https://www.honhai.com/zh-tw", 0, 49.3, 41.4, 219.5, -2.66],
+["2308", "台達電", "上市", "交換器・資料中心", "本業是電源與散熱，也做資料中心交換器（間接）", "https://www.deltaww.com/zh-TW/index", 0, 42.4, 36.9, 990.0, -6.6],
+["6285", "啟碁", "上市", "寬頻終端・Wi-Fi", "低軌衛星終端、5G FWA、Wi-Fi 7，加上 800G 交換器。前三季 EPS 10.1 元、第三季毛利率 12.23%；1.6T 交換器預計 2027 年送樣", "http://www.wnc.com.tw", 1, 98.2, 49.1, 282.0, 0.89],
+["5388", "中磊", "上市", "寬頻終端・Wi-Fi", "北美有線電視上網設備與 5G FWA，兩者今年營收年增都逾一倍。前三季 EPS 4.34 元；毛利率 12.9%，存貨升到 333.6 億元", "http://www.sercomm.com", 1, 55.0, 55.2, 102.0, 9.44],
+["3596", "智易", "上市", "寬頻終端・Wi-Fi", "電信商家用閘道器；前三季 EPS 9.96 元創同期新高。美國消費型路由器去年約占營收 48%，要留意 FCC 新規", "http://www.arcadyan.com", 1, 8.7, 4.5, 208.0, 9.76],
+["3704", "合勤控", "上市", "寬頻終端・Wi-Fi", "寬頻設備占第三季營收 74%，另有企業網通與國防標案。第三季毛利率 25.5%，前三季 EPS 2.71 元", "http://www.zyxelgroup.com", 1, 78.5, 21.3, 55.9, 0.18],
+["4906", "正文", "上市", "寬頻終端・Wi-Fi", "無線寬頻與 5G FWA，跨入 800G、1.6T 光模組；累計營收仍小幅衰退", "http://www.gemteks.com", 0, 52.7, -1.4, 36.55, -3.69],
+["3062", "建漢", "上市", "寬頻終端・Wi-Fi", "鴻海集團，Wi-Fi 7、企業交換器與 1.6T 水冷交換器。前三季每股虧 1.25 元", "http://www.cybertan.com.tw", 0, 25.9, -2.4, 18.45, -1.34],
+["2419", "仲琦", "上市", "寬頻終端・Wi-Fi", "有線電視寬頻數據機與閘道器（明泰集團）", "http://www.hitrontech.com", 0, 4.3, 21.1, 25.05, 2.66],
+["6674", "鋐寶科技", "上市", "寬頻終端・Wi-Fi", "有線電視寬頻與光纖用戶端設備；12/23 證交所資料沒有收盤價", "http://www.icbn.com.tw/", 0, 133.1, -15.7, null, null],
+["6470", "宇智", "上櫃", "寬頻終端・Wi-Fi", "無線路由器與家用網路設備", "http://www.u-media.com.tw", 0, 94.1, -16.3, 48.7, 6.8],
+["8059", "凱碩", "上櫃", "寬頻終端・Wi-Fi", "寬頻數據機與閘道器；11 月營收只有 0.5 億元，單月起伏很大", "http://www.castlenet.com.tw", 0, -92.7, 13.3, 8.88, -0.22],
+["8089", "康全電訊", "上櫃", "寬頻終端・Wi-Fi", "電信寬頻用戶端設備；單月回升，累計仍衰退三成", "http://www.comtrend.com", 0, 104.8, -32.8, 23.9, -8.25],
+["2485", "兆赫", "上市", "寬頻終端・Wi-Fi", "衛星與有線電視接收設備、射頻元件", "http://www.zinwell.com.tw", 0, -23.5, 28.5, 38.0, 4.4],
+["6152", "百一", "上市", "寬頻終端・Wi-Fi", "數位機上盒與衛星、寬頻接收設備", "http://www.pesi.com.tw", 0, 41.9, 49.9, 17.3, -4.42],
+["3027", "盛達", "上市", "寬頻終端・Wi-Fi", "寬頻路由器起家，也做能源事業，累計營收衰退近四成", "http://www.billion.com", 0, 14.9, -39.5, 13.3, -0.75],
+["3447", "展達", "上市", "寬頻終端・Wi-Fi", "寬頻通訊設備代工；營收仍在衰退，12/23 漲停", "http://www.xavi.com.tw", 0, -31.6, -12.4, 23.1, 10.0],
+["3694", "海華", "上市", "寬頻終端・Wi-Fi", "Wi-Fi 與藍牙無線通訊模組（和碩集團）", "http://www.azurewave.com", 0, -9.1, -2.0, 44.55, 2.41],
+["6546", "正基", "上櫃", "寬頻終端・Wi-Fi", "Wi-Fi、藍牙系統封裝模組", "http://www.ampak.com.tw", 0, -0.4, -0.3, 52.0, -1.52],
+["7935", "安富", "興櫃", "寬頻終端・Wi-Fi", "車用無線通訊模組與軟硬體整合；今年 7 月登興櫃", "https://www.nforetek.com.tw/", 0, 1.1, -8.6, 31.21, -0.29],
+["2332", "友訊", "上市", "品牌・企業工業網路", "D-Link 品牌；Wi-Fi 路由器占營收已降到 5.5%，受 FCC 新規影響有限", "https://company.dlink.com/zh-hant", 1, -6.7, 5.4, 19.65, -2.24],
+["2357", "華碩", "上市", "品牌・企業工業網路", "消費型路由器品牌，本業是電腦與伺服器（間接）；路由器受 FCC 新機型禁令影響", "https://www.asus.com", 0, 43.6, 41.4, 781.0, -1.14],
+["3047", "訊舟", "上市", "品牌・企業工業網路", "Edimax 品牌無線網路產品", "http://www.edimax.com", 0, 61.0, -12.6, 13.6, -4.23],
+["6216", "居易", "上市", "品牌・企業工業網路", "DrayTek 品牌，中小企業 VPN 路由器；累計營收衰退", "http://www.draytek.com", 0, 16.5, -18.4, 19.3, -5.62],
+["6263", "普萊德", "上櫃", "品牌・企業工業網路", "PLANET 品牌工業網通設備，已推出後量子資安閘道器，鎖定政府與關鍵基礎設施", "http://www.planet.com.tw", 1, 28.8, 9.7, 231.5, 6.19],
+["8048", "德勝", "上櫃", "品牌・企業工業網路", "企業與工業用乙太網路交換器", "http://www.rubytech.com.tw", 0, 11.3, 27.1, 50.3, 0.0],
+["8176", "智捷", "上櫃", "品牌・企業工業網路", "無線區域網路設備", "http://www.zcom.com.tw", 0, 5.1, -1.4, 11.45, 0.44],
+["2444", "兆勁", "上市", "品牌・企業工業網路", "網路通訊產品；11 月營收僅 0.68 億元", "http://www.abocom.com.tw", 0, 26.2, -9.7, 11.2, -1.75],
+["6277", "宏正", "上市", "品牌・企業工業網路", "ATEN 品牌，機房用 KVM 多電腦切換器與影音傳輸", "http://www.aten.com/tw/zh/", 0, 10.0, 13.5, 85.0, 0.12],
+["3025", "星通", "上市", "品牌・企業工業網路", "電信與電力專網傳輸設備，客戶含台電、軌道與國防單位，另有工控防火牆", "http://www.looptelecom.com", 0, 7.8, 0.6, 54.6, -7.61],
+["3473", "智通聯網", "興櫃", "品牌・企業工業網路", "數位微波、光纖多工機與電信網管系統（明泰集團）", "http://www.fiberlogic.com", 0, 75.4, 172.5, 68.5, -0.72],
+["6245", "立端", "上櫃", "資安網路平台", "網安設備硬體平台龍頭；已推出後量子版 SD-WAN，售價比一般機種高", "http://www.lannerinc.com", 1, 67.4, 22.9, 155.0, -3.12],
+["6416", "瑞祺電通", "上市", "資安網路平台", "樺漢集團網安硬體平台，網路安全占前三季營收 66%", "http://www.cas-well.com", 1, 61.8, 39.7, 169.5, 0.59],
+["3564", "其陽", "上櫃", "資安網路平台", "防火牆等白牌設備，網路安全平台約占 86%（佳世達集團）", "http://www.aewin.com", 0, 24.5, 30.0, 65.3, -6.45],
+["2397", "友通", "上市", "資安網路平台", "佳世達集團工業電腦廠，其陽的集團夥伴（間接）", "http://www.dfi.com", 0, 55.5, 33.0, 65.8, -1.35],
+["3664", "安瑞-KY", "上櫃", "資安網路平台", "應用交付控制器與 SSL VPN；PQC 閘道器開發中，12/23 漲停", "http://www.arraynetworks.com.tw", 0, 18.7, -12.6, 7.74, 9.94],
+["6241", "鑫永洋", "上櫃", "資安網路平台", "原易通展，櫃買列在網路設備；11 月營收 0.84 億元，規模小", "http://www.amigo.com.tw", 0, 84.1, 5.2, 28.5, 0.71],
+["2379", "瑞昱", "上市", "網通晶片", "乙太網路與 Wi-Fi 晶片；第三季營收 377.3 億元、EPS 8.05 元，Wi-Fi 8 預計 2027 年下半年量產", "https://www.realtek.com", 1, 55.1, 20.2, 856.0, 0.71],
+["2454", "聯發科", "上市", "網通晶片", "Wi-Fi、5G FWA 晶片；目前股價主要看手機晶片與 ASIC", "http://www.mediatek.com", 1, 52.5, 9.4, 3510.0, -5.9],
+["4968", "立積", "上市", "網通晶片", "Wi-Fi 射頻前端；Wi-Fi 7 占第三季 Wi-Fi 營收 48%，但毛利率降到 33%，EPS 0.38 元", "https://www.richwave.com.tw", 1, 6.4, 2.6, 88.4, -0.9],
+["3169", "亞信", "上櫃", "網通晶片", "工業乙太網路與 USB 網路晶片", "https://www.asix.com.tw", 0, 13.6, 8.1, 106.0, 1.44],
+["3105", "穩懋", "上櫃", "網通晶片", "砷化鎵晶圓代工，供射頻功率放大器與光通訊元件", "http://www.winfoundry.com", 1, 29.8, 32.2, 518.0, -9.91],
+["8086", "宏捷科", "上櫃", "網通晶片", "砷化鎵代工，手機與 Wi-Fi 功率放大器", "http://www.awsc.com.tw", 0, -4.5, 24.7, 83.3, -6.4],
+["2455", "全新", "上市", "網通晶片", "砷化鎵、磷化銦磊晶，供射頻與光通訊", "http://www.vpec.com.tw", 0, 64.0, 37.4, 266.5, -9.97],
+["6442", "光聖", "上市", "光通訊", "資料中心高芯數光纖產品，另有射頻連接器", "http://www.ezconn.com", 1, 100.9, 58.1, 889.0, -9.93],
+["3081", "聯亞", "上櫃", "光通訊", "光通訊雷射磊晶，11 月營收創新高；12/23 跌停", "https://www.lmoc.com.tw/", 1, 202.4, 148.1, 1345.0, -9.73],
+["3163", "波若威", "上櫃", "光通訊", "光纖被動元件；第三季毛利率只有 15%", "http://www.browave.com", 1, 45.8, 21.1, 337.5, -9.88],
+["4979", "華星光", "上櫃", "光通訊", "雷射晶片加工與光收發元件；12/23 跌停", "http://www.luxnetcorp.com.tw", 0, 37.9, 32.3, 278.5, -9.87],
+["3363", "上詮", "上櫃", "光通訊", "光纖連接與 CPO 用光纖陣列；12/23 跌停", "http://www.foci.com.tw", 0, 71.0, 5.3, 215.5, -9.83],
+["4908", "前鼎", "上櫃", "光通訊", "光收發模組與主動元件；12/23 跌停", "http://www.apacoe.com.tw", 0, 71.6, 32.0, 123.0, -9.89],
+["4977", "眾達-KY", "上市", "光通訊", "光收發模組，切入 CPO 外部光源", "http://www.pcltech.com", 0, 118.8, 44.5, 128.5, -6.2],
+["3234", "光環", "上櫃", "光通訊", "雷射與光電元件；第三季剛轉虧為盈", "http://www.truelight.com.tw", 0, 146.5, 57.3, 111.5, -9.72],
+["6426", "統新", "上市", "光通訊", "光學鍍膜與濾光片；11 月營收創新高", "http://www.nextapogee.com.tw", 0, 87.1, 67.9, 240.5, -9.93],
+["7717", "萊德光電-KY", "上櫃", "光通訊", "光纖被動元件，衛星產品占第三季營收 57%", "http://www.lightel-ky.com", 0, 104.4, 50.3, 712.0, -6.44],
+["8045", "達運光電", "上市", "光通訊", "有線電視光纖傳輸與寬頻設備", "http://www.twoway.com.tw", 0, 225.7, 43.7, 42.0, 0.48],
+["4903", "聯光通", "上櫃", "光通訊", "光纖光纜與網路工程", "http://www.ufoc.com.tw", 0, 58.7, 29.5, 38.2, -0.65],
+["8011", "台通", "上市", "光通訊", "光纖光纜與光通訊元件", "http://www.ttcc.com.tw", 0, 20.0, -15.5, 14.55, -1.36],
+["7917", "源傑科技", "興櫃", "光通訊", "高速光收發模組；去年 11 月基期低，單月年增失真", "https://www.centera-photonics.com/tw", 0, 572.1, 70.4, 195.7, -6.88],
+["7930", "威世波", "興櫃", "光通訊", "光纖被動元件與光收發模組", "http://www.wavesplitter.com", 0, -6.5, 28.5, 141.63, -10.51],
+["6820", "連訊", "興櫃", "光通訊", "光纖連接產品；櫃買列在通信元件", "http://www.aconoptics.com", 0, 73.7, 52.0, 159.31, -4.24],
+["3491", "昇達科", "上櫃", "天線・射頻・線材", "微波、毫米波濾波器與天線，低軌衛星占比高", "http://www.umt-tw.com", 1, 21.8, 58.9, 1525.0, -5.86],
+["3665", "貿聯-KY", "上市", "天線・射頻・線材", "資料中心高速銅纜、電源線束與連接線", "http://www.bizlinktech.com", 1, 68.9, 46.9, 1145.0, -9.49],
+["3152", "璟德", "上櫃", "天線・射頻・線材", "低溫共燒陶瓷（LTCC）濾波器與天線模組，用在 Wi-Fi 與衛星", "http://www.acxc.com.tw", 0, 28.9, 16.7, 205.0, 0.74],
+["3138", "耀登", "上市", "天線・射頻・線材", "天線設計與射頻測試", "http://www.auden.com.tw", 0, -5.3, -0.2, 75.5, -4.43],
+["6792", "詠業", "上市", "天線・射頻・線材", "陶瓷天線與無線通訊元件", "https://www.unictron.com/", 0, 9.8, 9.9, 45.9, -3.16],
+["3419", "譁裕", "上市", "天線・射頻・線材", "無線通訊天線", "https://www.whayu.com", 0, 1.6, 6.9, 9.6, -1.03],
+["6980", "鐳洋科技", "興櫃", "天線・射頻・線材", "衛星通訊天線、終端與地面站", "https://www.rapidtek.net/tw", 0, 72.8, 74.4, 106.4, -1.0],
+["6818", "連騰", "興櫃", "天線・射頻・線材", "無線通訊天線", "http://www.awan-ant.com/zh-tw", 0, -5.8, 4.6, 26.95, -0.22],
+["7812", "稜研科技*", "上市", "天線・射頻・線材", "毫米波相位陣列天線，創新板；11 月營收僅 0.05 億元", "https://www.tmytek.com/", 0, -42.6, -4.5, 40.55, -7.0],
+["6197", "佳必琪", "上市", "天線・射頻・線材", "連接器、高速傳輸線", "http://www.jpcco.com", 0, 45.3, 24.2, 191.0, -4.98],
+["6913", "鴻呈", "上櫃", "天線・射頻・線材", "伺服器等用連接線組", "https://www.vso-corp.com", 0, 49.3, 37.1, 116.0, -1.28],
+["6190", "萬泰科", "上櫃", "天線・射頻・線材", "網路線與通訊線材，也供應衛星終端電源線", "http://www.wontex.com", 0, 61.5, 37.5, 59.1, -4.68],
+["6220", "岳豐", "上櫃", "天線・射頻・線材", "網路線、電子線材", "http://www.cables.com.tw", 0, 7.9, 22.8, 20.35, -2.16],
+["6784", "天凱科技", "興櫃", "天線・射頻・線材", "櫃買列在通信線材", "http://www.tsky.com.tw", 0, 11.9, 10.4, 20.18, -1.94],
+["7915", "廌家", "興櫃", "天線・射頻・線材", "低軌衛星電池模組，另有高頻寬傳輸元件", "http://www.u-leam.com", 0, -19.0, 99.0, 197.43, -3.81],
+["2412", "中華電", "上市", "電信・機房・整合", "電信龍頭，也經營機房與海纜", "https://www.cht.com.tw", 1, 8.8, 10.9, 169.5, -1.74],
+["3045", "台灣大", "上市", "電信・機房・整合", "電信、有線寬頻與 momo 購物", "http://www.taiwanmobile.com", 0, 19.7, 7.5, 125.5, -0.79],
+["4904", "遠傳", "上市", "電信・機房・整合", "電信與企業資通訊服務", "http://www.fareastone.com.tw", 0, 8.7, 10.2, 102.0, -0.49],
+["6561", "是方", "上櫃", "電信・機房・整合", "機房與網路交換中心，中華電信子公司", "http://www.chief.com.tw", 1, 24.6, 6.0, 387.0, 2.65],
+["7901", "大大寬頻", "上市", "電信・機房・整合", "有線電視寬頻業者；公開月營收彙總表查不到這檔", "https://www.dadabroadband.com/", 0, null, null, 55.0, 2.61],
+["6163", "華電網", "上櫃", "電信・機房・整合", "電信與政府網路系統整合", "http://www.hwacom.com", 0, -21.7, 47.9, 41.15, -5.07],
+["6486", "互動", "上櫃", "電信・機房・整合", "電信與寬頻網路系統整合（明泰子公司）", "http://www.idtech.com.tw/", 0, -28.3, 71.5, 81.8, -0.73],
+["8099", "大世科", "上櫃", "電信・機房・整合", "網路與資訊系統整合（大同集團）", "https://www.etatung.com", 0, -24.2, 23.2, 161.5, -6.1],
+["6140", "訊達電腦", "上櫃", "電信・機房・整合", "企業網路系統整合；12/23 漲停", "http://www.dimension.com.tw", 0, 181.8, 17.5, 34.95, 9.91],
+["5353", "台林", "上櫃", "電信・機房・整合", "通訊設備與工程；12/23 漲停", "http://www.tailyn.com.tw", 0, 37.1, 10.4, 31.75, 9.86],
+["6218", "豪勉", "上櫃", "電信・機房・整合", "網路與資安系統整合，代理 Fortinet 等產品", "http://www.hauman.com.tw", 0, -17.1, 16.4, 30.85, -7.22],
+["6170", "統振", "上櫃", "電信・機房・整合", "預付卡等電信服務與通路", "http://www.welldone.com.tw", 0, 1.8, 1.3, 52.0, 0.19]
+];
+const jk=[
+["6701", "NEC", "東證", "網通設備・天線", "5G 基地台、海底電纜與企業網路", "https://www.nec.com", 1],
+["6702", "富士通", "東證", "網通設備・天線", "光傳輸與網路設備，本業是 IT 服務", "https://www.fujitsu.com"],
+["6835", "Allied Telesis", "東證", "網通設備・天線", "企業交換器與網路設備", "https://www.allied-telesis.co.jp"],
+["6676", "BUFFALO", "東證", "網通設備・天線", "日本家用路由器與儲存品牌", "https://www.buffalo.jp"],
+["7951", "山葉", "東證", "網通設備・天線", "中小企業路由器（RTX 系列），本業是樂器（間接）", "https://www.yamaha.com"],
+["6750", "Elecom", "東證", "網通設備・天線", "電腦周邊與無線網路產品", "https://www.elecom.co.jp"],
+["6754", "安立知", "東證", "光通訊・測試", "5G 與光通訊測試儀器龍頭", "https://www.anritsu.com", 1],
+["5801", "古河電工", "東證", "光通訊・測試", "光纖、雷射與網路設備", "https://www.furukawa.co.jp"],
+["5802", "住友電工", "東證", "光通訊・測試", "光纖纜線與光元件，也做寬頻接取設備", "https://sumitomoelectric.com"],
+["5803", "藤倉", "東證", "光通訊・測試", "資料中心高密度光纖纜線", "https://www.fujikura.co.jp", 1],
+["9432", "NTT", "東證", "電信・網路服務", "日本電信龍頭，推動 IOWN 全光網路", "https://group.ntt", 1],
+["9433", "KDDI", "東證", "電信・網路服務", "電信服務", "https://www.kddi.com"],
+["9434", "軟銀", "東證", "電信・網路服務", "電信服務（SoftBank Corp.）", "https://www.softbank.jp"],
+["3774", "IIJ", "東證", "電信・網路服務", "企業網路與雲端服務", "https://www.iij.ad.jp"],
+["005930", "三星電子", "KOSPI", "網通設備・天線", "5G 基地台設備，占集團比重小（間接）", "https://www.samsung.com"],
+["032500", "KMW", "KOSDAQ", "網通設備・天線", "基地台天線與濾波器", ""],
+["230240", "HFR", "KOSDAQ", "網通設備・天線", "5G 前傳設備", ""],
+["039560", "Dasan Networks", "KOSDAQ", "網通設備・天線", "寬頻接取設備", ""],
+["264450", "Ubiquoss", "KOSDAQ", "網通設備・天線", "交換器與光纖接取設備", ""],
+["050890", "Solid", "KOSDAQ", "網通設備・天線", "行動通訊中繼器與光傳輸", ""],
+["218410", "RFHIC", "KOSDAQ", "網通設備・天線", "氮化鎵射頻功率元件，供基地台與國防", "https://rfhic.com", 1],
+["138080", "OE Solutions", "KOSDAQ", "光通訊・測試", "光收發模組", ""],
+["073490", "Innowireless", "KOSDAQ", "光通訊・測試", "行動網路測試與小型基地台", ""],
+["017670", "SK Telecom", "KOSPI", "電信・網路服務", "韓國電信龍頭", "https://www.sktelecom.com", 1],
+["030200", "KT", "KOSPI", "電信・網路服務", "電信服務", "https://www.kt.com"],
+["032640", "LG Uplus", "KOSPI", "電信・網路服務", "電信服務", "https://www.lguplus.com"]
+];
+const cn=[
+["301165", "銳捷網絡", "深市", "交換器・網路設備", "數據中心交換機龍頭；上半年營收 88.32 億元人民幣、年增 32.83%，海外年增 84.95%", "https://www.ruijie.com.cn", 1],
+["000938", "紫光股份", "深市", "交換器・網路設備", "旗下新華三（H3C）是交換機主要廠商；第一季營收 279.8 億元人民幣、年增 34.61%", "https://www.unisplendour.com", 1],
+["000063", "中興通訊", "深市", "交換器・網路設備", "電信設備大廠轉向算力；前三季營收 1,168.38 億元人民幣、年增 16.23%，但淨利年減 23.71%", "https://www.zte.com.cn", 1],
+["002396", "星網銳捷", "深市", "交換器・網路設備", "銳捷網絡母公司", "https://www.star-net.cn"],
+["603803", "瑞斯康達", "滬市", "交換器・網路設備", "電信接取與傳輸設備", ""],
+["688618", "三旺通信", "滬市", "交換器・網路設備", "工業乙太網路交換機", ""],
+["688080", "映翰通", "滬市", "交換器・網路設備", "工業物聯網路由器與閘道器", ""],
+["688702", "盛科通信", "滬市", "晶片・代工", "乙太網路交換晶片，國產替代題材", "https://www.centec.com", 1],
+["688515", "裕太微", "滬市", "晶片・代工", "乙太網路實體層（PHY）晶片", ""],
+["301191", "菲菱科思", "深市", "晶片・代工", "交換機代工", ""],
+["603118", "共進股份", "滬市", "晶片・代工", "寬頻終端與交換機代工；曾多次公告提醒炒作風險", ""],
+["601138", "工業富聯", "滬市", "晶片・代工", "鴻海旗下，AI 伺服器與高速交換機代工", "https://www.fii-foxconn.com", 1],
+["300308", "中際旭創", "深市", "光模組・光傳輸", "光模組龍頭", "https://www.zj-innolight.com", 1],
+["300502", "新易盛", "深市", "光模組・光傳輸", "高速光模組", "https://www.eoptolink.com", 1],
+["300394", "天孚通信", "深市", "光模組・光傳輸", "光器件與光引擎", "https://www.tfcsz.com"],
+["603083", "劍橋科技", "滬市", "光模組・光傳輸", "光模組與寬頻接取設備", "https://www.cigtech.com"],
+["600498", "烽火通信", "滬市", "光模組・光傳輸", "光傳輸設備與光纖光纜", "https://www.fiberhome.com"],
+["600522", "中天科技", "滬市", "光模組・光傳輸", "光纖光纜與海纜", "https://www.chinaztt.com"],
+["603236", "移遠通信", "滬市", "模組・電信", "蜂巢式物聯網與 5G 模組龍頭", "https://www.quectel.com", 1],
+["300638", "廣和通", "深市", "模組・電信", "無線通訊模組，含 FWA", "https://www.fibocom.com"],
+["002792", "通宇通訊", "深市", "模組・電信", "基地台天線與衛星通訊", ""],
+["600941", "中國移動", "滬市", "模組・電信", "電信龍頭", "https://www.chinamobileltd.com", 1],
+["601728", "中國電信", "滬市", "模組・電信", "電信與雲端服務", "https://www.chinatelecom-h.com"],
+["600050", "中國聯通", "滬市", "模組・電信", "電信服務", "https://www.chinaunicom.com.cn"]
+];
+const etf=[
+["00992A", "主動群益科技創新", "台股上市", "智邦占 5.23%", "https://www.wantgoo.com/stock/etf/00992A/technical-chart"],
+["00405A", "主動富邦台灣龍耀", "台股上市", "智邦占 4.83%", "https://www.wantgoo.com/stock/etf/00405A/technical-chart"],
+["00981A", "主動統一台股增長", "台股上市", "智邦占 4.47%", "https://www.wantgoo.com/stock/etf/00981A/technical-chart"],
+["00406A", "主動中信台灣收益", "台股上市", "智邦占 3.16%", "https://www.wantgoo.com/stock/etf/00406A/technical-chart"],
+["00881", "國泰台灣科技龍頭", "台股上市", "智邦占 2.45%；涵蓋台灣 5G 上中下游", "https://www.wantgoo.com/stock/etf/00881/technical-chart"],
+["00876", "元大全球5G", "台股上市", "全球 5G 關鍵科技；11 月底智邦占 0.81%", "https://www.wantgoo.com/stock/etf/00876/technical-chart"],
+["00877", "復華中國5G", "台股上市", "追蹤中證 5G 通信指數，前兩大是光模組的中際旭創、新易盛", "https://www.wantgoo.com/stock/etf/00877/technical-chart"],
+["XTL", "SPDR S&P Telecom ETF", "美股", "最接近純網通；各股權重平均，12/18 Arista 占 3.50%、Extreme 占 3.47%", "https://finance.yahoo.com/quote/XTL"],
+["FIVG", "Defiance Connective Technologies ETF", "美股", "5G 與連網技術，大型晶片股權重高於設備廠", "https://finance.yahoo.com/quote/FIVG"],
+["IDGT", "iShares U.S. Digital Infrastructure and Real Estate ETF", "美股", "原本是網路設備 ETF（IGN），改為數位基礎設施，含資料中心與通訊設備", "https://finance.yahoo.com/quote/IDGT"],
+["515880", "國泰通信設備ETF", "陸股", "追蹤中證全指通信設備指數", "https://finance.yahoo.com/quote/515880.SS"],
+["515050", "華夏5G通信ETF", "陸股", "與 00877 同樣追蹤中證 5G 通信主題指數", "https://finance.yahoo.com/quote/515050.SS"]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const TWL=["交換器・資料中心", "寬頻終端・Wi-Fi", "品牌・企業工業網路", "資安網路平台", "網通晶片", "光通訊", "天線・射頻・線材", "電信・機房・整合"];
+const JKL=["網通設備・天線", "光通訊・測試", "電信・網路服務"];
+const CNL=["交換器・網路設備", "晶片・代工", "光模組・光傳輸", "模組・電信"];
+const SUF={"東證":".T","KOSPI":".KS","KOSDAQ":".KQ","滬市":".SS","深市":".SZ"};
+const USL=["交換器・路由器", "晶片・互連", "光通訊・傳輸", "無線・寬頻"];
+const MK={"上市":1,"上櫃":2,"興櫃":3};
+const pc=v=>v==null?`<td class="n">—</td>`:`<td class="n ${v>=0?"up":"dn"}">${v>0?"+":""}${v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})}%</td>`;
+function setup(data,layers,bodyId,chipId,isTw){
+  let qs="";if(isTw)document.getElementById("q").addEventListener("input",e=>{qs=e.target.value.trim().toLowerCase();draw()});
+  let f="全部",mk="全部",sk=null,dir=1;
+  const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
+  chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
+  const draw=()=>{
+    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(!qs||(d[0]+d[1]+d[3]+d[4]).toLowerCase().includes(qs)));
+    if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);if(x==null||y==null)return (x==null)-(y==null);return (x>y?1:x<y?-1:0)*dir})}
+    if(!rows.length){body.innerHTML=`<tr><td colspan="9">沒有符合的股票，換個關鍵字或類別試試。</td></tr>`;return}
+    body.innerHTML=rows.map(d=>{
+      const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
+      const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
+      const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td>${isTw?pc(d[7])+pc(d[8])+`<td class="n">${d[9]==null?"—":d[9].toLocaleString("en-US")}</td>`+pc(d[10]):""}<td class="desc">${esc(d[4])}</td></tr>`}).join("");
+  };
+  if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
+    mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
+  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3,yoy:7,cum:8,px:9,day:10}[b.dataset.k];dir=sk===k?-dir:k>6?-1:1;sk=k;draw()}));
+  draw();
+}
+setup(tw,TWL,"twBody","twChips",true);
+setup(us,USL,"usBody","usChips",false);
+setup(jk,JKL,"jkBody","jkChips",false);
+setup(cn,CNL,"cnBody","cnChips",false);
+// ETF 名稱 → 發行投信官網（依名稱開頭判斷）
+const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
+const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
+const etfName=(n,html)=>etfSite(n)?`<a class="" href="${etfSite(n)}" target="_blank" rel="noopener noreferrer" title="連結至投信官網">${html}</a>`:html;
+// 海外 ETF → 發行商／基金公司官網（陸股以代號、其他以名稱判斷）
+const FCODE={"562590":"https://www.chinaamc.com/","159558":"https://www.efunds.com.cn/","562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc.com/","158036":"https://www.chinaamc.com/","159530":"https://www.efunds.com.cn/","563530":"https://www.efunds.com.cn/","159770":"https://www.thfund.com.cn/","159278":"https://phfund.com.cn/","158057":"https://phfund.com.cn/","159516":"https://www.gtfund.com/","515880":"https://www.gtfund.com/","159583":"https://www.fullgoal.com.cn/","563230":"https://www.fullgoal.com.cn/","515260":"https://www.fsfund.com/","159206":"https://www.maxwealthfund.com/","159218":"https://www.cmfchina.com/","512630":"https://m.gffunds.com.cn/","515790":"https://www.huatai-pb.com/","512480":"https://www.cpicfunds.com/"};
+const FRULE=[["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
+const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
+const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
+document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2].startsWith("台股")?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
+const cnt=m=>tw.filter(d=>d[2]===m).length;
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[cn.length,"陸股檔數"],[etf.length,"相關 ETF"],["+18.9%","台股前 11 月累計營收年增中位數"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+</script>
+<script>
+{const LD=[["2345", "智邦"], ["3380", "明泰"], ["3558", "神準"], ["6285", "啟碁"], ["5388", "中磊"], ["3596", "智易"], ["3704", "合勤控"], ["2332", "友訊"], ["6263", "普萊德"], ["6245", "立端"], ["6416", "瑞祺電通"], ["2379", "瑞昱"], ["2454", "聯發科"], ["4968", "立積"], ["3105", "穩懋"], ["6442", "光聖"], ["3081", "聯亞"], ["3163", "波若威"], ["3491", "昇達科"], ["3665", "貿聯-KY"], ["2412", "中華電"], ["6561", "是方"], ["6701", "NEC"], ["6754", "安立知"], ["5803", "藤倉"], ["9432", "NTT"], ["218410", "RFHIC"], ["017670", "SK"], ["301165", "銳捷網絡"], ["000938", "紫光股份"], ["000063", "中興通訊"], ["688702", "盛科通信"], ["601138", "工業富聯"], ["300308", "中際旭創"], ["300502", "新易盛"], ["603236", "移遠通信"], ["600941", "中國移動"], ["ANET", "Arista"], ["CSCO", "Cisco"], ["NVDA", "NVIDIA"], ["CLS", "Celestica"], ["AVGO", "Broadcom"], ["MRVL", "Marvell"], ["CIEN", "Ciena"], ["NOK", "Nokia"]];
+const st=document.createElement('style');st.textContent='.ldb{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:11.5px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}#ldbtn{background:#111;border:1px solid #ffc23d;color:#ffc23d;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}#ldbtn[aria-pressed=true]{background:#ffc23d;color:#000}html.onlylead table.ldt tbody tr:not(.ldr){display:none}';document.head.appendChild(st);
+const own=e=>e.textContent.trim();
+function mark(){for(const tr of document.querySelectorAll('tbody tr')){if(tr.dataset.ldk)continue;tr.dataset.ldk=1;const tx=tr.textContent;
+ const els=[...tr.querySelectorAll('td,a,span,b')];
+ const hit=LD.find(([c,n])=>tx.includes(n)&&els.some(e=>own(e)===c||own(e)===c+'.T'));if(!hit)continue;
+ tr.classList.add('ldr');tr.closest('table')?.classList.add('ldt');
+ let t=null;for(const e of tr.querySelectorAll('a,b,td,span')){if(own(e).includes(hit[1])&&![...e.children].some(k=>own(k).includes(hit[1]))&&own(e).length<40){t=e;break}}
+ const b=document.createElement('span');b.className='ldb';b.textContent='龍頭';b.title='產業龍頭／指標股';
+ const ce=els.filter(e=>own(e)===hit[0]||own(e)===hit[0]+'.T').pop();if(ce){t=ce;const w=ce.closest('td');if(w&&own(w).length<14)w.style.whiteSpace='nowrap'}if(!t)continue;if(t.tagName==='TD')t.append(b);else t.after(b);}
+ const q=document.getElementById('q')||document.querySelector('table.ldt');if(q&&!document.getElementById('ldbtn')){const x=document.createElement('button');x.id='ldbtn';x.type='button';x.setAttribute('aria-pressed','false');x.textContent='只看龍頭';x.title='只顯示產業龍頭／指標股';x.onclick=()=>{const on=document.documentElement.classList.toggle('onlylead');x.setAttribute('aria-pressed',on)};if(q.tagName==='TABLE'){const w=document.createElement('div');w.style.margin='0 0 10px';w.append(x);(q.closest('.scroll,.tw,div')||q).before(w)}else q.after(x)}}
+let p=0;new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(()=>{p=0;mark()})}}).observe(document.body,{childList:true,subtree:true});mark();}
+</script>
+</body>
+</html>
