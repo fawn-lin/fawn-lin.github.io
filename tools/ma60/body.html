@@ -55,7 +55,7 @@ const YM=__YM__;
 function row(r){const u=`https://www.wantgoo.com/stock/${r.c}/technical-chart`;
 return `<tr class="${r.turn?"turn":""}">
 <td class="l hd" data-h="代號"><a class="cd tip" href="${u}" target="_blank" rel="noopener" data-tip="玩股網技術分析：${r.c} ${r.n}" aria-label="${r.c} 玩股網技術分析">${r.c}</a><span class="mk">${r.m==="ETF"?r.lm:r.m}</span></td>
-<td class="l" data-h="名稱">${r.w?`<a class="nm tip" href="${r.w}" target="_blank" rel="noopener" data-tip="公司官網：${r.w.replace(/^https?:\/\//,"")}" aria-label="${r.n} 公司官網">${r.n}</a>`:`<span class="nm plain" title="ETF 無公司官網">${r.n}</span>`}</td>
+<td class="l" data-h="名稱">${r.w?`<a class="nm tip" href="${r.w}" target="_blank" rel="noopener" data-tip="${r.m==="ETF"?"投信官網":"公司官網"}：${r.w.replace(/^https?:\/\//,"")}" aria-label="${r.n} ${r.m==="ETF"?"投信":"公司"}官網">${r.n}</a>`:`<span class="nm plain" title="尚無官網資料">${r.n}</span>`}</td>
 <td class="l ind" data-h="產業">${r.ind||"—"}</td>
 <td class="close" data-h="收盤">${px(r.p)}</td>
 <td class="ma sep" data-h="60日均">${px(r.a)}<small>${ar(r.ua)} +${r.da.toFixed(2)}%</small></td>

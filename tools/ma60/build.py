@@ -68,6 +68,12 @@ if top_ym:
     revnote = f"多數公司採 {ymtxt(top_ym)}營收" + (f"，尚未公布者用 {'、'.join(ymtxt(k) for k in sorted(others))}" if others else "") + "（欄位標月份）；"
 
 h = open(os.path.join(here, 'head.html')).read() + open(os.path.join(here, 'body.html')).read()
+# ETF 沒有公司官網，名稱連到發行投信官網
+ISSUER = {'元大': 'https://www.yuantafunds.com', '國泰': 'https://www.cathaysite.com.tw', '富邦': 'https://www.fubon.com/asset-management/', '群益': 'https://www.capitalfund.com.tw', '中信': 'https://www.ctbcinvestments.com', '復華': 'https://www.fhtrust.com.tw', '統一': 'https://www.ezmoney.com.tw', '兆豐': 'https://www.megafunds.com.tw/MEGA/', '永豐': 'https://sitc.sinopac.com', '凱基': 'https://www.kgifund.com.tw', '第一金': 'https://www.fsitc.com.tw', '台新': 'https://www.tsit.com.tw', '新光': 'https://www.tsit.com.tw', '野村': 'https://www.nomurafunds.com.tw', 'FT': 'https://www.ftft.com.tw', '大華': 'https://www.uobam.com.tw', '聯博': 'https://www.abfunds.com.tw', '聯邦': 'https://www.usitc.com.tw', '安聯': 'https://tw.allianzgi.com', '摩根': 'https://am.jpmorgan.com/tw/zh/asset-management/per/', '貝萊德': 'https://www.blackrock.com/tw', '街口': 'http://www.jkoam.com', '華南永昌': 'https://www.hnfunds.com.tw', '玉山': 'https://www.esunam.com'}
+for r in data:
+    if r['m'] == 'ETF':
+        n = re.sub(r'^(主動|平衡|期)', '', r['n'])
+        r['w'] = next((u for k, u in ISSUER.items() if n.startswith(k)), None)
 rep = {
     '__PDATE__': lastd, '__PDATE2__': lastd.replace('-', '/'), '__FIN__': fin_txt,
     '__REVM__': ymtxt(top_ym) if top_ym else '—',
