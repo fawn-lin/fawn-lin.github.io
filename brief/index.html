@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>財經晨報 2026-12-23</title>
-<meta name="claude:search" content="每日財經晨報，給關心台股的投資人在開盤前快速掌握昨夜美股、VIX 恐慌指數、日韓股市、台股大盤與個股新聞、國際市場、今日行事曆與展覽時間表。黑色背景的財經早報頁面，有指數數字卡片、個股新聞卡片與關聯族群表格，上漲紅色、下跌綠色。">
+<meta name="claude:search" content="每日財經晨報，給關心台股的投資人在開盤前快速掌握昨夜美股、VIX 恐慌指數、日韓股市、台股大盤與個股新聞、國際市場、國際經濟數據、今日行事曆與展覽時間表。黑色背景的財經早報頁面，有指數數字卡片、個股新聞卡片與關聯族群表格，上漲紅色、下跌綠色。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -90,7 +90,7 @@ a.tip:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radiu
 </header>
 
 <nav aria-label="快速跳轉"><div class="w">
-  <a href="#sum">重點摘要</a><a href="#vix">VIX</a><a href="#us">美股</a><a href="#jp">日股</a><a href="#kr">韓股</a><a href="#tw">台股大盤</a><a href="#news">台股個股</a><a href="#intl">國際市場</a><a href="#rel">關聯個股</a><a href="#today">今日關注</a><a href="#expo">展覽／四巫日</a><a href="#src">來源</a>
+  <a href="#sum">重點摘要</a><a href="#vix">VIX</a><a href="#us">美股</a><a href="#jp">日股</a><a href="#kr">韓股</a><a href="#tw">台股大盤</a><a href="#news">台股個股</a><a href="#intl">國際市場</a><a href="#econ">經濟數據</a><a href="#rel">關聯個股</a><a href="#today">今日關注</a><a href="#expo">展覽／四巫日</a><a href="#src">來源</a>
 </div></nav>
 
 <main class="w">
@@ -179,6 +179,14 @@ a.tip:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radiu
 <p class="note">新台幣「貶」以綠色 ▼ 表示台幣走弱。上證指數兩個來源分別為 3,603.1 與 3,597.08，取較可信者並標「約」。</p>
 </section>
 
+<section id="econ"><h2>國際經濟數據 <small>近一週已公布與未來約兩週行事曆，台北時間</small></h2>
+<h3 style="font-size:16px;margin:0 0 10px">近期已公布（12/16–12/22）</h3>
+<div class="tw"><table><thead><tr><th>公布日</th><th>國家／地區</th><th>指標</th><th>實際</th><th>預期</th><th>前值</th><th>解讀</th></tr></thead><tbody id="econA"></tbody></table></div>
+<p class="note">「優於／遜於」是與市場預期相比，以景氣強弱來看；通膨與利率決議以中性標示。日本全國核心 CPI（2.6%）與日股區塊提到的日銀核心 CPI（3.8%）是不同指標。</p>
+<h3 style="font-size:16px;margin:18px 0 10px">即將公布（12/23–2027/1/8）</h3>
+<div class="tw"><table><thead><tr><th>台北時間</th><th>國家／地區</th><th>指標或事件</th><th>預期</th><th>前值</th></tr></thead><tbody id="econB"></tbody></table></div>
+<p class="note">各家預期值不一時以區間呈現；1 月日期可能調整，以主辦單位公告為準。</p></section>
+
 <section id="rel"><h2>國際新聞對台股的影響與關聯個股</h2><div class="tw"><table><thead><tr><th>族群</th><th>個股（代號）</th><th>關聯新聞</th><th>可能影響</th></tr></thead><tbody id="reltb"></tbody></table></div>
 <p class="note">偏多／偏空為依新聞題材與同業連動的推論，不代表股價必然走勢。</p></section>
 
@@ -252,6 +260,40 @@ const S=[
 ];
 document.getElementById('stocks').innerHTML=S.map(s=>`<article class="st"><h3>${s[0].split("／").map((n,i)=>nameL(s[1].split("／")[i],n)).join("／")}（${s[1].split("／").map(codeL).join("／")}）</h3><div class="tags"><span class="tag">${s[2]}</span><span class="tag m">${s[3]}</span></div><p>${s[4]}</p><div class="px">12/22 收盤：${s[5]}</div><span class="imp ${s[6]}">可能影響：${s[6]==='b'?'▲ ':s[6]==='r'?'▼ ':''}${s[7]}</span><div class="src">來源：<a href="${s[8]}" target="_blank" rel="noopener">${s[9]}</a></div></article>`).join('');
 
+const EA=[
+["12/22","美國","經濟諮商會消費者信心（12 月）","92.2","101.5–103.7","102.4","r","遜於預期"],
+["12/22","英國","第三季 GDP 終值（季增）","0.6%","0.7%","0.5%","r","略遜預期"],
+["12/21","中國","LPR 1 年期／5 年期","3.00%／3.50%","不變","3.00%／3.50%","n","符合，連 19 個月不動"],
+["12/18","美國","密大消費者信心（12 月終值）","56.4","55.7","51.5","b","優於預期"],
+["12/18","日本","日銀利率決議","升至 1.5%","升息","未查得","n","符合，7 比 2 通過"],
+["12/18","日本","全國核心 CPI（11 月，年增）","2.6%","2.6%","2.2%","n","符合，通膨升溫"],
+["12/17","歐元區","歐洲央行利率決議","存款利率升至 2.75%","升息","未查得","n","符合預期"],
+["12/17","英國","英國央行利率決議","維持 4.00%","升至 4.25%","4.00%","n","意外按兵不動"],
+["12/17","德國","Ifo 商業景氣（12 月）","90.7","90.7","90.6","n","符合預期"],
+["12/17","美國","新屋開工（11 月，年化）","119.1 萬戶","125.5 萬戶","未查得","r","遜於預期"],
+["12/16","美國","零售銷售（11 月，月增）","0.0%","0.0%","0.3%","n","符合預期"],
+["12/16","美國","S&P 製造業／服務業 PMI 初值（12 月）","52.2／51.7","54.0／54.5","53.8／53.8","r","遜於預期"],
+["12/16","歐元區","綜合 PMI 初值（12 月）","51.3","52.0","51.9","r","遜於預期"],
+["12/16","日本","出口（11 月，年增）","+11.5%","+15.1%","未查得","r","遜於預期"]
+];
+document.getElementById('econA').innerHTML=EA.map(r=>`<tr>${r.slice(0,6).map((c,i)=>`<td${i===0||i===3?' style="white-space:nowrap"':''}>${i===3?'<b>'+c+'</b>':c}</td>`).join('')}<td><span class="imp ${r[6]}">${r[6]==='b'?'▲ ':r[6]==='r'?'▼ ':''}${r[7]}</span></td></tr>`).join('');
+const EB=[
+["12/23 21:30","美國","11 月核心 PCE（月增／年增）","0.2%／3.2–3.4%","0.3%／3.3%"],
+["12/23 21:30","美國","第三季 GDP 第三次估值（年化）","4.3%","4.3%"],
+["12/23 21:30","美國","11 月耐久財訂單（月增）","−0.5% 至 +0.1%","0.2%"],
+["12/23 21:30","美國","初領失業金（假期提前公布）","18.8–19 萬人","18.1 萬人"],
+["12/23 23:00","美國","11 月新屋銷售（年化）","65.5–66 萬戶","70.1 萬戶"],
+["12/25 07:30","日本","12 月東京核心 CPI（年增）","3.2%（單一來源）","未查得"],
+["12/31 03:00","美國","Fed 12/8–9 會議紀要","—","—"],
+["12/31 09:30","中國","12 月官方製造業／非製造業 PMI","未查得","49.4／49.7"],
+["1/1","南韓","12 月出口（年增）","未查得","+100.2%"],
+["1/4 23:00（預計）","美國","12 月 ISM 製造業指數","未查得","55.4"],
+["1 月上旬（日期未查得）","美國","12 月 ISM 服務業指數","未查得","55.8"],
+["1/6 18:00","歐元區","12 月 HICP 通膨初值（年增）","尚無共識","3.7%"],
+["1/8 21:30","美國","12 月非農就業／失業率","尚無共識","−6,000 人／4.0%"]
+];
+document.getElementById('econB').innerHTML=EB.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
 const R=[
 ["晶圓代工", "台積電（2330）、聯電（2303）", "晶片出口管制法案過關、費半 ▼4.57%，台積電 ADR ▼約 3%", "r", "偏空"],
 ["AI 伺服器／ASIC", "鴻海（2317）、廣達（2382）、緯穎（6669）、世芯-KY（3661）、創意（3443）", "輝達 ▼4.6% 並遭調降信評，邁威爾 ▼7.6%、博通 ▼2.7%", "r", "偏空"],
@@ -294,6 +336,23 @@ const md=s=>{const d=pd(s);return (d.getMonth()+1)+'/'+d.getDate()};
 document.getElementById('expotb').innerHTML=E.filter(e=>pd(e[1])>=t0).map(e=>{const a=Math.round((pd(e[0])-t0)/864e5);const c=a<=0?'<b style="color:var(--acc)">進行中</b>':`<b>${a}</b> 天`;return `<tr${e[2].includes('四巫')?' style="background:#1d1a12"':''}><td style="white-space:nowrap">${e[0]===e[1]?md(e[0]):md(e[0])+'–'+md(e[1])}</td><td style="white-space:nowrap">${c}</td><td><b>${e[2]}</b><br><span class="fl" style="font-size:13px">${e[3]}</span></td><td>${e[4]}</td><td>${e[5]}</td></tr>`}).join('');
 
 const L=[
+["Macro Week in Review 12/14–18", "https://analysisofficial.substack.com/p/global-macro-week-in-review-dec-1418"],
+["MLQ：US flash PMI falls to 51.3", "https://mlq.ai/news/us-flash-pmi-falls-to-513-as-services-and-factories-miss-forecasts/"],
+["FXBrokerTrust：Eurozone December flash PMI", "https://www.fxbrokertrust.com/insights/eurozone-december-flash-pmi-misses-forecasts-as-growth-slows"],
+["ActionForex：德國 Ifo 12 月", "https://www.actionforex.com/live-comments/664436-german-ifo-business-climate-edges-up-to-90-7-as-expectations-deteriorate/"],
+["StockAnalysis：日本 11 月貿易收支", "https://stockanalysis.com/news/japan-trade-balance-november-2026/"],
+["Finscans：日本 11 月核心 CPI", "https://finscans.com/news/2026/12/18/japan-core-cpi-hits-26-in-november-as-energy-costs-drive"],
+["NGlobe：中國 LPR 12 月不變", "https://nglobenews.com/en/article/china-lpr-december-2026-unchanged-19th-month-2026-12-21"],
+["WForex：12/21–25 經濟行事曆", "https://wforex.com/news/economic-calendar-december-21-25-2026-us-gdp-core-pce-and-christmas-holiday"],
+["FXEmpire：The week ahead, PCE", "https://www.fxempire.com/forecasts/article/the-week-ahead-pce-inflation-test-follows-stock-market-rebound-1653770"],
+["Macro Week Ahead 12/21–25", "https://analysisofficial.substack.com/p/global-macro-week-ahead-dec-2125"],
+["Investing.com：PCE、GDP、初領失業金", "https://www.investing.com/news/stock-market-news/key-data-and-fed-signals-to-watch-pce-gdp-and-jobless-claims-93CH-5098825"],
+["FXStreet：中國官方 PMI", "https://www.fxstreet.com/news/chinas-nbs-manufacturing-pmi-rises-to-494-in-november-non-manufacturing-pmi-steadies-at-497-202611300132"],
+["LiteFinance：12/28–1/3 經濟行事曆", "https://www.litefinance.org/blog/analysts-opinions/weekly-economic-calendar-for-28122026-03012027/"],
+["Seoul Economic Daily：韓國 11 月出口", "https://en.sedaily.com/economy/2026/12/01/koreas-november-exports-hit-record-1216-billion-doubling"],
+["ISM PMI 公布時程", "https://stockmarkethours.org/events/us-ism-pmi"],
+["Finance Calendar：歐元區 CPI 初值", "https://www.financecalendar.com/event/eurozone-flash-cpi-january-2027/"],
+["Admiral Markets：12 月非農前瞻", "https://admiralmarkets.com/analytics/traders-blog/nonfarm-payrolls-preview-8-january-2027"],
 ["Yahoo Finance：How major US stock indexes fared 12/22/2026", "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212427266.html"],
 ["The Company Chronicle：Stocks close, chips, Nvidia, Cadence", "https://thecompanychronicle.com/story/stocks-close-chips-nvidia-cadence-sp500-december-22-2026"],
 ["經濟日報：美股收盤與費半", "https://money.udn.com/money/story/123398/9956801"],
