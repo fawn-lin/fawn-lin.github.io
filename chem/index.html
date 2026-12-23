@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>特化概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台股（上市、上櫃、興櫃）、日韓、陸股與美股的特化（特用化學）概念股：光阻微影、特殊氣體與前驅物、濕式化學品、先進封裝膠材、研磨與靶材、CCL 樹脂、設備通路，附相關 ETF。台股列出 11 月營收年增、累計年增與收盤價，可依市場與類別篩選、排序、只看龍頭。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>特化概念股</h1>
+<p class="sub">2 奈米與 CoWoS 擴產，讓光阻周邊、特殊氣體、電子級溶劑和剝離劑的用量變多，加上晶圓廠要在地供應，台灣特化廠開始接手原本由日美廠商供應的材料。這頁依材料類別整理台股、日韓、陸股與美股，標出龍頭與間接相關的公司。整理日期 2026/12/23。</p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs"><a href="#tw">台股</a><a href="#us">美股</a><a href="#jk">日韓</a><a href="#cn">陸股</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
+</div></header>
+<style>
+section{padding:28px 0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips.theme button{font-weight:700;padding:9px 18px}.chips.theme button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.chips button:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;font-weight:700;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.code a:hover,td.co a:hover{text-decoration:underline}
+td.co a{text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
+.hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
+td.co,#twBody td:nth-child(4){white-space:nowrap}#jk td.co,#cn td.co,#us td.co{white-space:normal}td.n,th.n{text-align:right;white-space:nowrap}td.n{font-family:"Space Grotesk",sans-serif}.up{color:#ff8a80}.dn{color:#6fdc9a}
+td.desc{color:#cfd3d9;min-width:16em}
+.biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+@media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
+</style>
+
+<section id="tw"><div class="wrap">
+<h2>台股</h2>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網。營收年增是 2026 年 11 月，累計是 1～11 月；收盤價是 12/22，興櫃為當日均價或成交價。標「間接」的公司，特化不是主力。<span class="hot">★</span> = 族群指標股。點欄位標題可排序。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="twMk"></div><div class="chips" id="twChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="yoy">11 月年增</button></th><th class="n"><button data-k="cum">累計年增</button></th><th class="n"><button data-k="px">12/22 收盤</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
+</div></section>
+
+<section id="us"><div class="wrap">
+<h2>美股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="usChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
+</div></section>
+
+<section id="jk"><div class="wrap">
+<h2>日韓</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。日本東證、韓國 KOSPI／KOSDAQ。光阻仍由日商主導；JSR 已下市，所以沒有列入。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="jkChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
+</div></section>
+
+<section id="cn"><div class="wrap">
+<h2>陸股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。陸廠把光阻叫光刻膠、前驅物叫前驅體。上半年營收普遍成長，但不是每家都賺更多。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="cnChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="cnBody"></tbody></table></div>
+</div></section>
+
+<section id="etf"><div class="wrap">
+<h2>相關 ETF</h2>
+<p class="hint">台股沒有專門的特化 ETF，特化股在各檔的比重都很低。台股部分列持有新應材的 ETF，比重取自 Goodinfo 2026 年 12 月頁面，會隨換股改變。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>特色</th></tr></thead><tbody id="etfBody"></tbody></table></div>
+</div></section>
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>背景與備註</h2>
+<div class="notes">
+<div class="note"><h3>需求從哪裡來</h3><p>法人估台積電 2 奈米月產能會從 2026 年底約 9 萬片，增到 2027 年中約 11 萬片。製程越細，清洗、沉積、微影的次數越多，化學品用量與純度要求一起提高。</p></div>
+<div class="note"><h3>先進封裝是第二條線</h3><p>三福化 12/22 法說預期 2027 年先進封裝業務再增 50～80%。達興材料的半導體營收中，先進製程與先進封裝約各半；長興、永光、南寶也在切入封裝膠材與光阻。</p></div>
+<div class="note"><h3>光阻還沒真正國產化</h3><p>目前台廠供應的多半是光阻「周邊」材料，例如表面改質劑、洗邊劑。新應材的 KrF 光阻還在客戶驗證，預計 2027 年通過，2030 年營收目標 3,000 萬美元。</p></div>
+<div class="note"><h3>業績好，股價不一定漲</h3><p>新應材第三季 EPS 年增 83.2%，但股價在 11/3 單日跌 8.09%；12/22 收 625 元，低於 12/1 的 709 元。各家投顧今年給的目標價從 842 元到 1,280 元都有，差距很大。</p></div>
+<div class="note"><h3>原料漲價會美化數字</h3><p>中華化受惠硫酸報價上漲，中船特氣受惠六氟化鎢漲價，華特氣體有氦氣漲價。這類獲利會隨報價回落，跟出貨量成長要分開看。</p></div>
+<div class="note"><h3>年增率失真的三檔</h3><p>創鉅材料 2025 年 10 月才從光洋科分拆，富宸材料去年 11 月幾乎沒有營收，數字都不能直接比。宇川精材單月營收不到 3,000 萬元，波動也會很大。</p></div>
+<div class="note"><h3>資料怎麼來的</h3><p>台股名單以櫃買中心產業價值鏈的「化學品」為主，加上媒體的特化名單。營收與股價來自證交所、櫃買中心公開資料。日韓、陸、美股的代號與沒附數字的業務說明，是依一般公司資料整理，沒有逐檔核對，下單前請再確認。</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">整理日期：2026-12-23。資料來源：櫃買中心產業價值鏈資訊平台、證交所與櫃買中心公開資料、經濟日報、工商時報、中時旺得富、財訊快報、MoneyDJ、富果法說備忘錄、FinLab、Goodinfo、財聯社、界面新聞、日本經濟新聞、韓國先驅經濟、Entegris 與 Qnity 財報等。以上為資訊整理，非投資建議。</div></footer>
+
+<script>
+const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
+const Y=t=>`https://finance.yahoo.com/quote/${t}`;
+const CN=c=>`https://www.cnyes.com/twstock/${c}`;
+const YP=t=>`https://finance.yahoo.com/quote/${t}/profile`;
+const us=[
+["ENTG", "Entegris", "NASDAQ", "半導體材料", "過濾、CMP、特殊化學品與晶圓載具；第三季營收首度破 10 億美元（10.06 億）、年增 25%", "https://www.entegris.com", 1],
+["Q", "Qnity Electronics", "NYSE", "半導體材料", "從杜邦分拆的 CMP 與微影材料廠；第三季營收 15.56 億美元、年增 22%，並上調全年財測", "https://www.qnityelectronics.com", 1],
+["MKSI", "MKS", "NASDAQ", "半導體材料", "真空與雷射設備，旗下 Atotech 做電鍍藥水", "https://www.mks.com"],
+["ESI", "Element Solutions", "NYSE", "半導體材料", "電子組裝、封裝與電鍍化學品", "https://www.elementsolutionsinc.com"],
+["SOLS", "Solstice Advanced Materials", "NASDAQ", "半導體材料", "從漢威分拆；冷媒為主，也有電子材料與靶材", "https://www.solstice.com"],
+["LIN", "Linde", "NASDAQ", "氣體", "工業與電子氣體全球龍頭", "https://www.linde.com", 1],
+["APD", "Air Products", "NYSE", "氣體", "工業氣體，供應晶圓廠大宗氣體", "https://www.airproducts.com"],
+["DD", "DuPont", "NYSE", "多角化化工", "電子業務已分拆成 Qnity，關聯降低", "https://www.dupont.com"],
+["CC", "Chemours", "NYSE", "多角化化工", "高純度氟聚合物（PFA）用於晶圓廠管件", "https://www.chemours.com"],
+["MKKGY", "Merck KGaA ADR", "OTC", "歐日股 ADR", "德國默克，電子材料事業含光阻、前驅物與特殊氣體；生技與製藥占比更大", "https://www.merckgroup.com"],
+["AIQUY", "Air Liquide ADR", "OTC", "歐日股 ADR", "法國液空，電子特殊氣體與前驅物", "https://www.airliquide.com"],
+["SHECY", "信越化學 ADR", "OTC", "歐日股 ADR", "信越化學的美國場外存託憑證", "https://www.shinetsu.co.jp"]
+];
+const tw=[
+["4749", "新應材", "上櫃", "微影・光阻", "黃光周邊材料：表面改質劑（Rinse）、洗邊劑、底部抗反射層。第三季 EPS 5.62 元、前三季 12.56 元，超過去年全年；KrF 光阻客戶驗證中，預計 2027 年通過", "http://www.aemc.com.tw", 1, 48.1, 22.9, 625],
+["5234", "達興材料", "上市", "微影・光阻", "面板材料跨入半導體；前三季半導體材料營收 8.96 億元、年增 60.3%，第三季占 27.1%；中港二廠擴增 10 條產線", "https://www.daxinmat.com/", 1, 25.1, 13.5, 215],
+["1711", "永光", "上市", "微影・光阻", "光阻、感光聚醯亞胺（PSPI）；電子化學品前 11 月營收年增 41%，占集團 29.1%", "https://www.ecic.com/", 1, 28.6, 15.4, 31.5],
+["3430", "奇鈦科", "上櫃", "微影・光阻", "紫外光吸收劑、光安定劑、光引發劑；市場看它往電子化學品轉型", "http://www.chitec.com", 0, 13.2, 20.1, 77.2],
+["4716", "大立", "上櫃", "微影・光阻", "合成樹脂、電子化學材料；過去常跟著特化族群比價", "http://www.daily-polymer.com", 0, 14.1, -0.6, 12.4],
+["4772", "台特化", "上櫃", "特殊氣體・前驅物", "矽乙烷、無水氟化氫（AHF），加上子公司弘潔的清洗與鍍膜。矽乙烷稼動率逾 90%，年產規劃升到 40 噸、2027 年第三季投產", "https://www.tscs.com.tw", 1, 20.7, 106.2, 178.5],
+["4768", "晶呈科技", "上櫃", "特殊氣體・前驅物", "特殊氣體加去光阻液、TGV 玻璃基板。11 月外銷日韓放大、月增 34%，但去年同期基期高，所以年減", "http://www.ingenteccorp.com", 1, -14.6, 59.0, 214.5],
+["7887", "宇川精材", "興櫃", "特殊氣體・前驅物", "ALD／CVD 前驅物；11 月營收 2,761 萬元創單月新高，南科二期 12/17 動土。規模還小", "https://www.ppmiglobal.com/", 0, 35.8, 66.6, 84.03],
+["6959", "兆捷科技", "興櫃", "特殊氣體・前驅物", "電子用特殊氣體；櫃買產業鏈同時列在半導體與面板化學品", "https://www.iemtw.com/tw", 0, -6.5, 0.5, 94.03],
+["1773", "勝一", "上市", "濕式化學品・溶劑", "電子級溶劑占 73.6%，主力是晶邊清洗劑與電子級異丙醇。前三季 EPS 6.82 元，超過去年全年；再投 35.82 億元擴產與購槽車", "http://www.shinychem.com.tw/", 1, 30.8, 27.2, 137.5],
+["4755", "三福化", "上市", "濕式化學品・溶劑", "CoWoS 光阻剝離劑、TMAH 顯影劑回收。12/22 法說：2027 年先進封裝看增 50～80%，半導體營收目標 15～18 億元", "http://www.sfchem.com.tw", 1, 10.5, 4.2, 113],
+["1727", "中華化", "上市", "濕式化學品・溶劑", "電子級硫酸；新產線 5 月起對大客戶出貨，前三季 EPS 0.99 元，也受惠硫酸報價上漲與軍工特化品標案", "http://www.chciw.com.tw", 1, 18.4, 30.6, 60.1],
+["7858", "芝普", "興櫃", "濕式化學品・溶劑", "蝕刻液、去光阻液、先進封裝清洗劑；HBM 蝕刻添加劑去年第四季量產", "https://www.echemsemi.com/", 0, 3.9, 30.8, 82.61],
+["8438", "昶昕", "上市", "濕式化學品・溶劑", "PCB 製程化學品與廢液再生，不是晶圓製程用", "https://www.persee.com.tw", 0, 45.9, 40.8, 52.6],
+["1722", "台肥", "上市", "濕式化學品・溶劑", "肥料大廠，也做電子級氨水與硝酸；特化占比要自己查（間接）", "http://www.taifer.com.tw", 0, 0.3, 3.3, 36.55],
+["1717", "長興", "上市", "先進封裝・膠材", "乾膜光阻、晶圓級液態封裝材料，子公司長廣做真空壓膜機。前三季 EPS 1.54 元，超過去年全年", "https://www.eternal-group.com/Home", 1, 25.6, 16.2, 48.25],
+["7795", "長廣", "上市", "先進封裝・膠材", "長興子公司，真空壓膜機用在 ABF 載板；屬設備，與長興一起看", "https://www.eternal-epm.com", 0, 153.8, 62.8, 225.5],
+["3595", "山太士", "興櫃", "先進封裝・膠材", "封裝與載板用膜材（抗翹曲、研磨保護膠膜）；股價高、波動大", "http://www.amctape.com", 0, 162.2, 73.7, 488.78],
+["4766", "南寶", "上市", "先進封裝・膠材", "接著劑大廠；與新應材、信紘科合資新寶紘，做先進封裝膠材", "http://www.nanpao.com.tw", 0, 16.3, 12.9, 290.5],
+["7959", "富宸材料", "興櫃", "先進封裝・膠材", "半導體特用化學材料；去年 11 月營收只有 85 萬元，年增率失真，看累計較準", "https://www.full-chain.com/tw/home.html", 0, 5116.5, -10.5, 66.22],
+["7896", "喬越", "興櫃", "先進封裝・膠材", "電子膠材、導熱材料與特用塑料", "http://www.silmore.com.tw", 0, 36.6, 35.4, 124.83],
+["4720", "德淵", "上市", "先進封裝・膠材", "熱熔膠與電子業特用化學品", "http://www.texyear.com", 0, 8.2, 15.5, 19],
+["3305", "昇貿", "上市", "先進封裝・膠材", "錫球、錫膏等封裝銲錫材料，屬金屬材料（間接）", "http://www.shenmao.com", 0, 38.8, 56.9, 109.5],
+["7918", "創鉅材料", "興櫃", "研磨・靶材", "銅合金、釕等濺鍍靶材；10/2025 從光洋科分拆，所以年增率失真。5/11 登興櫃，曾衝上千元", "https://www.xalloy.com.tw/", 1, 340.9, 2079.9, 491.02],
+["1785", "光洋科", "上櫃", "研磨・靶材", "貴金屬與靶材，創鉅材料的母公司", "http://www.solartech.com.tw/tw/index.html", 0, 28.5, 57.3, 80.9],
+["3663", "鑫科", "上櫃", "研磨・靶材", "薄膜濺鍍靶材、貴金屬材料加工", "http://www.e-ttmc.com.tw", 0, -5.6, 31.0, 40.95],
+["1560", "中砂", "上市", "研磨・靶材", "CMP 用鑽石碟與再生晶圓，先進製程耗材；不是化學品，但常一起看", "http://www.kinik.com.tw", 1, 30.7, 26.2, 605],
+["4722", "國精化", "上市", "樹脂・CCL 材料", "AI 伺服器 CCL 用高階樹脂、UV 光固化材料", "http://www.qualipoly.com.tw", 1, 21.8, 10.8, 92.5],
+["4764", "雙鍵", "上市", "樹脂・CCL 材料", "塑膠添加劑、UV 光固化產品，CCL 用樹脂；11 月年減，累計仍成長", "http://www.dbc.com.tw/", 1, -13.3, 18.1, 76.4],
+["7932", "昱鐳應材", "興櫃", "樹脂・CCL 材料", "高階 CCL 用樹脂與有機金屬觸媒，早期做 OLED 材料；8/28 登興櫃", "http://www.eray-tech.com", 0, 37.8, 71.4, 167.42],
+["7763", "崇舜", "興櫃", "樹脂・CCL 材料", "特殊胺類、異氰酸酯固化劑；櫃買列在半導體化學品", "https://www.johnson-fine.com/", 0, -7.2, 15.2, 100.28],
+["3645", "達邁", "上市", "樹脂・CCL 材料", "聚醯亞胺（PI）薄膜，軟板用", "http://www.taimide.com.tw", 0, -8.8, -5.4, 51.5],
+["7419", "達勝", "興櫃", "樹脂・CCL 材料", "高性能聚醯亞胺薄膜", "http://www.mortech.com.tw", 0, 23.3, 62.1, 39.16],
+["1303", "南亞", "上市", "樹脂・CCL 材料", "環氧樹脂、銅箔、玻纖布與 CCL；台塑集團，特化只是一部分（間接）", "http://www.npc.com.tw", 0, 80.5, 34.9, 191],
+["4739", "康普", "上市", "化工轉型（間接）", "氧化觸媒、電池與先進材料", "http://www.coremaxcorp.com", 0, 48.3, 83.8, 63.9],
+["1708", "東鹼", "上市", "化工轉型（間接）", "硫酸鉀、鹽酸；媒體列特化族群，本業是基礎化工", "http://www.sesoda.com.tw", 0, 14.4, 16.4, 45.85],
+["1709", "和益", "上市", "化工轉型（間接）", "烷基苯、壬酚、石油樹脂；媒體列特化名單，電子占比不明", "http://www.fucc.com.tw", 0, 70.6, 29.1, 35.1],
+["1723", "中碳", "上市", "化工轉型（間接）", "煤化學品、負極材料；本業是煤焦油深加工", "http://www.cscc.com.tw", 0, 106.3, 27.9, 69.3],
+["4721", "美琪瑪", "上櫃", "化工轉型（間接）", "鈷、錳氧化觸媒與電池材料", "http://www.mechema.com", 0, 2.2, 16.9, 56.4],
+["6509", "聚和", "上櫃", "化工轉型（間接）", "特用化學品、精密化學品，含生技緩衝劑與便條紙", "http://www.hopax.com", 0, 42.7, 10.1, 43.3],
+["4707", "磐亞", "上櫃", "化工轉型（間接）", "非離子界面活性劑", "http://www.pacc.com.tw", 0, 25.3, -7.2, 22.45],
+["1710", "東聯", "上市", "化工轉型（間接）", "乙二醇、環氧乙烷與工業氣體", "http://www.oucc.com.tw", 0, 107.4, 19.9, 14.6],
+["1714", "和桐", "上市", "化工轉型（間接）", "石化原料、清潔劑原料", "http://www.htgroup.com.tw", 0, 39.6, 56.1, 12.3],
+["1721", "國慶科技", "上市", "化工轉型（間接）", "合成樹脂、化學製品；11 月年增高，累計仍衰退", "http://www.sunko.com.tw", 0, 57.9, -5.6, 14.35],
+["1742", "台蠟", "上櫃", "化工轉型（間接）", "蠟與製蠟特用化學品；櫃買列在半導體化學品，今年營收衰退", "http://www.wax.com.tw/", 0, -11.5, -31.2, 18.2],
+["4770", "上品", "上市", "設備・通路", "氟素樹脂內襯設備、化學品槽車。在手訂單從年初 38 億元增到 11 月的 80 億元，多數 2027 年交付", "https://www.alliedsupreme.com", 1, 107.1, 19.6, 248],
+["5434", "崇越", "上市", "設備・通路", "代理信越光阻、矽晶圓、CMP 研磨液，另有廠務工程", "http://www.topco-global.com", 1, 50.1, 30.6, 418],
+["3010", "華立", "上市", "設備・通路", "代理日系與美系光阻、CMP 研磨液、製程化學品", "http://www.wahlee.com", 1, 12.2, 21.6, 112],
+["2493", "揚博", "上市", "設備・通路", "PCB、面板製程設備與化學藥水", "http://www.ampoc.com.tw", 0, 53, 23.4, 117],
+["3444", "利機", "上櫃", "設備・通路", "半導體封裝材料代理，自製燒結銀、銀膠", "http://www.niching.com.tw", 0, 7.2, 14.4, 59.9],
+["8070", "長華*", "上市", "設備・通路", "封裝材料與設備銷售，導線架集團", "http://www.cwei.com.tw", 0, 52.7, 31.7, 40.2],
+["6967", "汎瑋材料", "上櫃", "設備・通路", "電子功能材料經銷", "https://www.trans-sun.com.tw/", 0, 8.2, 16.8, 61.9],
+["6613", "朋億*", "上櫃", "設備・通路", "化學品供應系統工程，特化廠與晶圓廠擴產受惠（間接）", "http://www.novatech.com.tw", 0, 170.7, 84.6, 224.5]
+];
+const jk=[
+["4186", "東京應化工業 TOK", "東證", "光阻・微影", "光阻全球龍頭之一；2026 年前三季營收 2,175 億日圓、營益 460 億日圓，都比去年同期成長", "https://www.tok.co.jp", 1],
+["4063", "信越化學 Shin-Etsu", "東證", "光阻・微影", "矽晶圓全球龍頭，也做光阻；2026 年 4～9 月淨利年增 11%，半導體材料創高", "https://www.shinetsu.co.jp", 1],
+["4901", "富士軟片 Fujifilm", "東證", "光阻・微影", "光阻、顯影液、CMP 研磨液；影像與醫療也占很大", "https://www.fujifilm.com"],
+["4005", "住友化學 Sumitomo Chemical", "東證", "光阻・微影", "光阻與高純度化學品，集團另有農化、石化", "https://www.sumitomo-chem.co.jp"],
+["4021", "日產化學 Nissan Chemical", "東證", "光阻・微影", "微影用底部抗反射層（BARC）", "https://www.nissanchem.co.jp"],
+["4970", "東洋合成工業", "東證", "光阻・微影", "光阻用感光材（光酸產生劑）與高純度溶劑", "https://www.toyogosei.co.jp"],
+["4187", "大阪有機化學工業", "東證", "光阻・微影", "ArF 光阻單體", "https://www.ooc.co.jp"],
+["4229", "群榮化學工業", "東證", "光阻・微影", "光阻用酚醛樹脂", "https://www.gunei-chemical.co.jp"],
+["4992", "北興化學工業", "東證", "光阻・微影", "農藥，加上光阻原料等精密化學品", "https://www.hokkochem.co.jp"],
+["4091", "日本酸素控股", "東證", "氣體・濕式・前驅物", "工業與電子特殊氣體", "https://www.nipponsanso-hd.co.jp", 1],
+["4088", "Air Water", "東證", "氣體・濕式・前驅物", "工業氣體與電子用化學品", "https://www.awi.co.jp"],
+["4047", "關東電化工業", "東證", "氣體・濕式・前驅物", "三氟化氮、六氟化鎢等氟系特殊氣體", "https://www.kantodenka.co.jp"],
+["4369", "Tri Chemical 研究所", "東證", "氣體・濕式・前驅物", "高介電等沉積用前驅物", "https://www.trichemical.com", 1],
+["4401", "ADEKA", "東證", "氣體・濕式・前驅物", "DRAM 高介電前驅物、光阻材料，也做食品", "https://www.adeka.co.jp"],
+["4109", "Stella Chemifa", "東證", "氣體・濕式・前驅物", "超高純度氫氟酸", "https://www.stella-chemifa.co.jp", 1],
+["4182", "三菱瓦斯化學 MGC", "東證", "氣體・濕式・前驅物", "超純雙氧水、BT 樹脂載板材料", "https://www.mgc.co.jp"],
+["4043", "德山 Tokuyama", "東證", "氣體・濕式・前驅物", "多晶矽、高純度異丙醇", "https://www.tokuyama.co.jp"],
+["4004", "力森諾科 Resonac", "東證", "研磨・封裝材料", "封裝材料、CMP 研磨液；2026 上半年核心營益年增 156.5%", "https://www.resonac.com", 1],
+["5384", "福吉米 Fujimi", "東證", "研磨・封裝材料", "CMP 研磨液專業廠，2026 年獲台積電優良供應商獎", "https://www.fujimiinc.co.jp", 1],
+["2802", "味之素 Ajinomoto", "東證", "研磨・封裝材料", "ABF 增層膜；本業是食品", "https://www.ajinomoto.co.jp"],
+["4203", "住友電木 Sumitomo Bakelite", "東證", "研磨・封裝材料", "半導體環氧封裝材料", "https://www.sumibe.co.jp"],
+["4971", "MEC", "東證", "研磨・封裝材料", "載板用銅表面處理藥液", "https://www.mec-co.com"],
+["4975", "JCU", "東證", "研磨・封裝材料", "電鍍藥液，用在載板與 PCB", "https://www.jcu-i.com"],
+["6988", "日東電工 Nitto Denko", "東證", "研磨・封裝材料", "切割膠帶、電子膠材", "https://www.nitto.com"],
+["5016", "JX 金屬", "東證", "研磨・封裝材料", "濺鍍靶材龍頭之一", "https://www.jx-nmm.com"],
+["005290", "東進世美肯 Dongjin Semichem", "KOSDAQ", "光阻・微影", "光阻、稀釋劑、抗反射層；第三季營收 3,708 億韓元、年增 23.6%，營益年增 51.2%", "https://www.dongjin.com", 1],
+["112290", "YC Chem", "KOSDAQ", "光阻・微影", "光阻與製程化學品", ""],
+["357780", "秀博瑞殷 Soulbrain", "KOSDAQ", "氣體・濕式・前驅物", "蝕刻液大廠；11/20 族群重挫時單日跌 9.16%", "https://www.soulbrain.co.kr", 1],
+["102710", "ENF Technology", "KOSDAQ", "氣體・濕式・前驅物", "製程化學品；第三季營收 1,936 億韓元、年增 12.5%，營益年增 15.9%", "https://www.enftech.com"],
+["014680", "韓松化學 Hansol Chemical", "KOSPI", "氣體・濕式・前驅物", "半導體雙氧水、前驅物", "https://www.hansolchemical.com", 1],
+["092070", "DNF", "KOSDAQ", "氣體・濕式・前驅物", "前驅物", ""],
+["489500", "LK Chem", "KOSDAQ", "氣體・濕式・前驅物", "前驅物用配體材料", ""],
+["104830", "Wonik Materials", "KOSDAQ", "氣體・濕式・前驅物", "電子特殊氣體", ""],
+["425040", "TEMC", "KOSDAQ", "氣體・濕式・前驅物", "特殊氣體", ""],
+["171010", "Ram Technology", "KOSDAQ", "氣體・濕式・前驅物", "蝕刻液、氫氟酸", ""],
+["004000", "樂天精密化學 Lotte Fine Chemical", "KOSPI", "氣體・濕式・前驅物", "TMAH 等精密化學品，本業含氯鹼系列", ""],
+["281820", "KCTech", "KOSPI", "研磨・封裝材料", "CMP 設備與研磨液", ""]
+];
+const cn=[
+["300346", "南大光電", "深市", "光刻膠・微影", "前驅體、氫類特氣、ArF 光刻膠；前三季營收 21.32 億元人民幣、年增 13.12%，淨利年增 19.44%", "https://www.natachem.com", 1],
+["603650", "彤程新材", "滬市", "光刻膠・微影", "上半年半導體光刻膠與試劑營收 2.86 億元人民幣、年增近 50%；另有橡膠助劑本業", "https://www.rachem.com", 1],
+["300236", "上海新陽", "深市", "光刻膠・微影", "電鍍液、清洗液、光刻膠", "https://www.sinyang.com.cn"],
+["300655", "晶瑞電材", "深市", "光刻膠・微影", "光刻膠與高純濕電子化學品", ""],
+["688727", "恒坤新材", "滬市", "光刻膠・微影", "光刻材料；上半年淨利倍增", ""],
+["300576", "容大感光", "深市", "光刻膠・微影", "PCB 油墨與光刻膠", ""],
+["300429", "強力新材", "深市", "光刻膠・微影", "光刻膠用光引發劑；上半年虧損擴大", ""],
+["688199", "久日新材", "滬市", "光刻膠・微影", "光引發劑龍頭，跨入光刻膠", ""],
+["300398", "飛凱材料", "深市", "光刻膠・微影", "光纖塗料、封裝材料；上半年淨利年增 23.2%", ""],
+["300537", "廣信材料", "深市", "光刻膠・微影", "PCB 油墨與光刻膠", ""],
+["688146", "中船特氣", "滬市", "電子特氣", "三氟化氮、六氟化鎢；上半年營收 19.04 億元人民幣、年增 83.13%。第二季股價漲近 9 倍，營業現金流為負", "https://www.pericsg.com", 1],
+["688268", "華特氣體", "滬市", "電子特氣", "上半年營收 8.72 億元人民幣、年增 28.95%，淨利年增 19.16%；部分來自氦氣漲價", "https://www.huategas.com", 1],
+["688106", "金宏氣體", "滬市", "電子特氣", "上半年營收年增 12.1%，但淨利年減 17.4%", ""],
+["688548", "廣鋼氣體", "滬市", "電子特氣", "電子大宗氣體、氦氣", ""],
+["002409", "雅克科技", "深市", "前驅體・濕化學品", "前驅體、光刻膠、特氣，另有 LNG 保溫材料", "https://www.yokechem.com", 1],
+["688545", "興福電子", "滬市", "前驅體・濕化學品", "電子級磷酸、硫酸", ""],
+["603078", "江化微", "滬市", "前驅體・濕化學品", "濕電子化學品", ""],
+["603931", "格林達", "滬市", "前驅體・濕化學品", "TMAH 顯影液", ""],
+["688549", "中巨芯", "滬市", "前驅體・濕化學品", "電子級氫氟酸等濕化學品與特氣", ""],
+["688019", "安集科技", "滬市", "研磨・封裝・靶材", "CMP 拋光液龍頭；上半年營收 15.26 億元人民幣、年增 33.72%，淨利年增 41.56%", "https://www.anjimicro.com", 1],
+["300054", "鼎龍股份", "深市", "研磨・封裝・靶材", "CMP 拋光墊、面板 PI 材料", "https://www.dl-kg.com", 1],
+["688720", "艾森股份", "滬市", "研磨・封裝・靶材", "封裝電鍍液與光刻膠；上半年淨利年增 30.12%", ""],
+["688603", "天承科技", "滬市", "研磨・封裝・靶材", "PCB 與載板電鍍藥水", ""],
+["688535", "華海誠科", "滬市", "研磨・封裝・靶材", "環氧封裝料", ""],
+["300666", "江豐電子", "深市", "研磨・封裝・靶材", "超高純濺射靶材", "https://www.kfmic.com"],
+["600206", "有研新材", "滬市", "研磨・封裝・靶材", "靶材與稀土材料", ""]
+];
+const etf=[
+["00410A", "主動永豐科技趨勢", "台股上市", "新應材占 1.80%", "https://www.wantgoo.com/stock/etf/00410A/technical-chart"],
+["006201", "元大富櫃50", "台股上櫃", "新應材占 0.98%", "https://www.wantgoo.com/stock/etf/006201/technical-chart"],
+["00928", "中信上櫃ESG30", "台股上市", "新應材占 0.70%", "https://www.wantgoo.com/stock/etf/00928/technical-chart"],
+["00405A", "主動富邦台灣龍耀", "台股上市", "新應材占 0.28%", "https://www.wantgoo.com/stock/etf/00405A/technical-chart"],
+["00996A", "主動兆豐台灣豐收", "台股上市", "新應材占 0.10%", "https://www.wantgoo.com/stock/etf/00996A/technical-chart"],
+["159516", "國泰半導體材料設備ETF", "陸股", "追蹤中證半導體材料設備指數，含光刻膠、特氣、靶材；第一大持股是設備商中微公司", "https://finance.yahoo.com/quote/159516.SZ"],
+["562590", "華夏半導體材料設備ETF", "陸股", "同一指數，設備權重高於材料", "https://finance.yahoo.com/quote/562590.SS"],
+["159558", "易方達半導體設備ETF", "陸股", "同一指數", "https://finance.yahoo.com/quote/159558.SZ"]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const TWL=["微影・光阻", "特殊氣體・前驅物", "濕式化學品・溶劑", "先進封裝・膠材", "研磨・靶材", "樹脂・CCL 材料", "化工轉型（間接）", "設備・通路"];
+const JKL=["光阻・微影", "氣體・濕式・前驅物", "研磨・封裝材料"];
+const CNL=["光刻膠・微影", "電子特氣", "前驅體・濕化學品", "研磨・封裝・靶材"];
+const SUF={"東證":".T","KOSPI":".KS","KOSDAQ":".KQ","滬市":".SS","深市":".SZ"};
+const USL=["半導體材料", "氣體", "多角化化工", "歐日股 ADR"];
+const MK={"上市":1,"上櫃":2,"興櫃":3};
+const pc=v=>`<td class="n ${v>=0?"up":"dn"}">${v>0?"+":""}${v.toLocaleString("en-US",{minimumFractionDigits:1})}%</td>`;
+function setup(data,layers,bodyId,chipId,isTw){
+  let f="全部",mk="全部",sk=null,dir=1;
+  const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
+  chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
+  const draw=()=>{
+    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk));
+    if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
+    body.innerHTML=rows.map(d=>{
+      const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
+      const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
+      const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td>${isTw?pc(d[7])+pc(d[8])+`<td class="n">${d[9].toLocaleString("en-US")}</td>`:""}<td class="desc">${esc(d[4])}</td></tr>`}).join("");
+  };
+  if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
+    mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
+  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3,yoy:7,cum:8,px:9}[b.dataset.k];dir=sk===k?-dir:k>6?-1:1;sk=k;draw()}));
+  draw();
+}
+setup(tw,TWL,"twBody","twChips",true);
+setup(us,USL,"usBody","usChips",false);
+setup(jk,JKL,"jkBody","jkChips",false);
+setup(cn,CNL,"cnBody","cnChips",false);
+// ETF 名稱 → 發行投信官網（依名稱開頭判斷）
+const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
+const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
+const etfName=(n,html)=>etfSite(n)?`<a class="" href="${etfSite(n)}" target="_blank" rel="noopener noreferrer" title="連結至投信官網">${html}</a>`:html;
+// 海外 ETF → 發行商／基金公司官網（陸股以代號、其他以名稱判斷）
+const FCODE={"562590":"https://www.chinaamc.com/","159558":"https://www.efunds.com.cn/","562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc.com/","158036":"https://www.chinaamc.com/","159530":"https://www.efunds.com.cn/","563530":"https://www.efunds.com.cn/","159770":"https://www.thfund.com.cn/","159278":"https://phfund.com.cn/","158057":"https://phfund.com.cn/","159516":"https://www.gtfund.com/","515880":"https://www.gtfund.com/","159583":"https://www.fullgoal.com.cn/","563230":"https://www.fullgoal.com.cn/","515260":"https://www.fsfund.com/","159206":"https://www.maxwealthfund.com/","159218":"https://www.cmfchina.com/","512630":"https://m.gffunds.com.cn/","515790":"https://www.huatai-pb.com/","512480":"https://www.cpicfunds.com/"};
+const FRULE=[["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
+const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
+const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
+document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2].startsWith("台股")?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
+const cnt=m=>tw.filter(d=>d[2]===m).length;
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[cn.length,"陸股檔數"],[etf.length,"相關 ETF"],["+22.9%","台股前 11 月累計營收年增中位數"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+</script>
+<script>
+{const LD=[["4749", "新應材"], ["5234", "達興材料"], ["1711", "永光"], ["4772", "台特化"], ["4768", "晶呈科技"], ["1773", "勝一"], ["4755", "三福化"], ["1727", "中華化"], ["1717", "長興"], ["7918", "創鉅材料"], ["1560", "中砂"], ["4722", "國精化"], ["4764", "雙鍵"], ["4770", "上品"], ["5434", "崇越"], ["3010", "華立"], ["4186", "東京應化工業"], ["4063", "信越化學"], ["4091", "日本酸素控股"], ["4369", "Tri"], ["4109", "Stella"], ["4004", "力森諾科"], ["5384", "福吉米"], ["005290", "東進世美肯"], ["357780", "秀博瑞殷"], ["014680", "韓松化學"], ["300346", "南大光電"], ["603650", "彤程新材"], ["688146", "中船特氣"], ["688268", "華特氣體"], ["002409", "雅克科技"], ["688019", "安集科技"], ["300054", "鼎龍股份"], ["ENTG", "Entegris"], ["Q", "Qnity"], ["LIN", "Linde"]];
+const st=document.createElement('style');st.textContent='.ldb{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:11.5px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}#ldbtn{background:#111;border:1px solid #ffc23d;color:#ffc23d;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}#ldbtn[aria-pressed=true]{background:#ffc23d;color:#000}html.onlylead table.ldt tbody tr:not(.ldr){display:none}';document.head.appendChild(st);
+const own=e=>e.textContent.trim();
+function mark(){for(const tr of document.querySelectorAll('tbody tr')){if(tr.dataset.ldk)continue;tr.dataset.ldk=1;const tx=tr.textContent;
+ const els=[...tr.querySelectorAll('td,a,span,b')];
+ const hit=LD.find(([c,n])=>tx.includes(n)&&els.some(e=>own(e)===c||own(e)===c+'.T'));if(!hit)continue;
+ tr.classList.add('ldr');tr.closest('table')?.classList.add('ldt');
+ let t=null;for(const e of tr.querySelectorAll('a,b,td,span')){if(own(e).includes(hit[1])&&![...e.children].some(k=>own(k).includes(hit[1]))&&own(e).length<40){t=e;break}}
+ const b=document.createElement('span');b.className='ldb';b.textContent='龍頭';b.title='產業龍頭／指標股';
+ const ce=els.filter(e=>own(e)===hit[0]||own(e)===hit[0]+'.T').pop();if(ce){t=ce;const w=ce.closest('td');if(w&&own(w).length<14)w.style.whiteSpace='nowrap'}if(!t)continue;if(t.tagName==='TD')t.append(b);else t.after(b);}
+ const q=document.getElementById('q')||document.querySelector('table.ldt');if(q&&!document.getElementById('ldbtn')){const x=document.createElement('button');x.id='ldbtn';x.type='button';x.setAttribute('aria-pressed','false');x.textContent='只看龍頭';x.title='只顯示產業龍頭／指標股';x.onclick=()=>{const on=document.documentElement.classList.toggle('onlylead');x.setAttribute('aria-pressed',on)};if(q.tagName==='TABLE'){const w=document.createElement('div');w.style.margin='0 0 10px';w.append(x);(q.closest('.scroll,.tw,div')||q).before(w)}else q.after(x)}}
+let p=0;new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(()=>{p=0;mark()})}}).observe(document.body,{childList:true,subtree:true});mark();}
+</script>
+</body>
+</html>
