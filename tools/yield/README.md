@@ -9,4 +9,5 @@ Claude 頁面：https://claude.ai/artifact/2c3VBXRNJLuNQfWJTZq3bS（同樣兩個
 3. tpex 分頁執行 b_tpex.js（__CODES__ 填 codes 輸出），股價完成後 b_tpex_out.js → tp.txt，興櫃完成後 b_em_out.js → emma.json。
 4. 長輸出會被存成工具結果檔，用 `python3 ld.py 結果檔 輸出檔` 解出；fin、rev、bc 各自兩段合併（第二段去掉第一行標題），bc 存成 bc.txt（沒有 bc.txt 時 calc.py 照跑，負債比與現金流留空），去掉 # 開頭的填充行；ind 輸出去掉開頭 IND 與 # 填充後存成 ind.json；emma 只取第一行存成 emma.json。
 5. `python3 calc.py 股價日 股利期間 營收月 營收說明 更新時間` → data.js（含 window.META）。
-6. 版面有改時才需要 `python3 build.py`（由 head.html、body.html、app.js 組出 index.html）。
+公司官網連結在 yield/sites.js（window.SITES，代號→網址），不用每天更新；有新掛牌公司時，在 mopsov 分頁用 ajax_t51sb01（TYPEK=sii/otc/rotc）重抓「公司網址」欄。
+6. 版面有改時才需要 `python3 build.py`（由 head.html、body.html、app.js 組出 index.html，在 tools/yield 執行後複製到 yield/）。

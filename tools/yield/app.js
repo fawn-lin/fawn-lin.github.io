@@ -43,9 +43,12 @@ const epsCell=(v,ref)=>{ if(v==null) return NA; let t='';
   return `<span class="${v<0?'dn':''}">${fmt(v)}</span>${t}`; };
 const distCell=x=>{ if(x.dist==null) return NA; const v=x.dist, w=Math.min(50,Math.abs(v)/30*50);
   return `<span class="dist" title="60 日均價 ${fmt(x.ma)}">${pct(v,1)}<span class="gauge"><i style="${v>=0?`left:50%;width:${w}%;background:var(--cash)`:`right:50%;width:${w}%;background:#2fbf71`}"></i></span></span>`; };
+// 公司官網（sites.js，取自公開資訊觀測站公司基本資料）；沒有網址的（如 ETF）名稱不加連結
+const SITES=window.SITES||{};
+const coName=x=>{const u=SITES[x.c]; return u&&/^https?:\/\//i.test(u)?`<a class="nm" href="${u.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}" target="_blank" rel="noopener noreferrer" title="連結至官網">${x.n}</a>`:x.n;};
 const C={
  rk:{t:'#',cls:'rk',r:(x,i)=>i+1},
- c:{t:'名稱',cls:'l name',sort:'c',r:x=>`<a class="nm" href="https://www.wantgoo.com/stock/${st.tab==='ETF'?'etf/':''}${encodeURIComponent(x.c)}/technical-chart" target="_blank" rel="noopener" title="玩股網技術分析"><span class="code">${x.c}</span>${x.n}</a>${x.turn?`<span class="tbadge" title="${x.turnQ?'較前季':''}${x.turnQ&&x.turnY?'、':''}${x.turnY?'較去年同期':''}由虧轉盈">EPS轉正</span>`:''}${st.tab==='全部'?`<span class="mk mk${SRC.indexOf(x.mkt)}">${x.mkt}</span>`:x.mk?`<span class="mk">${x.mk}</span>`:''}${x.flag==='S'?'<span class="flag">類分割</span>':x.flag==='F'?'<span class="flag">面額變更</span>':''}${st.indInline&&x.ind?`<button type="button" class="indb indsub" data-ind="${x.ind}" title="只看${x.ind}">${x.ind}</button>`:''}`},
+ c:{t:'名稱',cls:'l name',sort:'c',r:x=>`<a class="nm code" href="https://www.wantgoo.com/stock/${st.tab==='ETF'?'etf/':''}${encodeURIComponent(x.c)}/technical-chart" target="_blank" rel="noopener" title="連結到玩股網技術面">${x.c}</a>${coName(x)}${x.turn?`<span class="tbadge" title="${x.turnQ?'較前季':''}${x.turnQ&&x.turnY?'、':''}${x.turnY?'較去年同期':''}由虧轉盈">EPS轉正</span>`:''}${st.tab==='全部'?`<span class="mk mk${SRC.indexOf(x.mkt)}">${x.mkt}</span>`:x.mk?`<span class="mk">${x.mk}</span>`:''}${x.flag==='S'?'<span class="flag">類分割</span>':x.flag==='F'?'<span class="flag">面額變更</span>':''}${st.indInline&&x.ind?`<button type="button" class="indb indsub" data-ind="${x.ind}" title="只看${x.ind}">${x.ind}</button>`:''}`},
  ind:{t:'產業別',cls:'l indc',sort:'ind',r:x=>x.ind?`<button type="button" class="indb" data-ind="${x.ind}" title="只看${x.ind}">${x.ind}</button>`:NA},
  p:{t:'股價',sub:'元',sort:'p',r:x=>fmt(x.p)},
  dist:{t:'距季線',sub:'60MA',sort:'dist',r:distCell},
