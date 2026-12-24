@@ -156,7 +156,7 @@ a.tip:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radiu
 <div class="card" style="margin-top:12px"><b>上市三大法人合計賣超 32.03 億元</b>
 <div class="flow"><div>外資<b class="up">▲103.90 億</b></div><div>投信<b class="dn">▼77.19 億</b></div><div>自營商<b class="dn">▼58.74 億</b></div></div>
 <p class="note">上漲 191 家、下跌 851 家、平盤 59 家。外資由賣轉買，新台幣逆勢升值。上櫃法人買賣超未查得。</p></div>
-<ul class="news" style="margin-top:12px"><li><b>弱勢：</b>電子零組件類 ▼6.96%、光電類 ▼5.51%；跌停潮遍及高價股，創意、智邦、奇鋐、世芯-KY、信驊、旺矽、精測跌停，光通訊聯亞、華星光、上詮、光聖、穩懋同步跌停。</li><li><b>強勢：</b>生技醫療類 ▲4.36%、資訊服務類 ▲2.73%；中華資安、精誠漲停，藥華藥 ▲9.06%，北極星藥業-KY、泰福-KY 名列漲幅前段。</li><li><b>政策：</b>立法院財委會初審通過國安基金可動用額度從 5,000 億元提高到 1 兆元；11 月工業生產指數 156.91，創單月新高。</li><li><b>新台幣：</b>收 33.096 元兌 1 美元，升值 2.4 分。</li></ul>
+<ul class="news" style="margin-top:12px"><li><b>弱勢：</b>電子零組件類 ▼6.96%、光電類 ▼5.51%；跌停潮遍及高價股，創意（3443）、智邦（2345）、奇鋐（3017）、世芯-KY（3661）、信驊（5274）、旺矽（6223）、精測（6510）跌停；光通訊：聯亞（3081）、華星光（4979）、上詮（3363）、光聖（6442）、穩懋（3105）同步跌停。</li><li><b>強勢：</b>生技醫療類 ▲4.36%、資訊服務類 ▲2.73%；中華資安（7765）、精誠（6214）漲停，藥華藥（6446）▲9.06%，北極星藥業-KY（6550）、泰福-KY（6541）名列漲幅前段。</li><li><b>政策：</b>立法院財委會初審通過國安基金可動用額度從 5,000 億元提高到 1 兆元；11 月工業生產指數 156.91，創單月新高。</li><li><b>新台幣：</b>收 33.096 元兌 1 美元，升值 2.4 分。</li></ul>
 </section>
 
 <section id="news"><h2>台股個股新聞 <small>12/23 盤後至 12/24 晨</small></h2><div class="stocks" id="stocks"></div>
@@ -193,7 +193,7 @@ a.tip:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radiu
 <div class="card"><h3>台灣</h3><ul>
 <li>耶誕連假前最後交易日：12/25（行憲紀念日）至 12/27 休市，12/28（一）恢復交易</li>
 <li>除權息：系微（6417）</li>
-<li>法說會：東森（2614）、力特（3051）、亞翔（6139）、桓鼎-KY、鑽石投資、心誠鎂</li>
+<li>法說會：東森（2614）、力特（3051）、亞翔（6139）、桓鼎-KY（5543）、鑽石投資、心誠鎂</li>
 <li>處置股 11 檔：新增：鑫創（3259）、精誠金融（7819），處置至 12/31；美時（1795）今天最後一天；億而得（6423）今天出關</li>
 <li>碩正科技（先進封裝離型膜）12/24–29 競價拍賣，預計 2027/1/12 上櫃</li></ul></div>
 <div class="card"><h3>國際（台北時間）</h3><ul>
@@ -420,15 +420,15 @@ const L=[
 ];
 
 /* 晨報專用：補國際名稱→TradingView 代碼、指數期貨，以及台股「名稱（代號）」自動連結 */
-Object.assign(FX,{"道瓊工業":"TVC:DJI","標普 500":"SP:SPX","標普":"SP:SPX","東證指數":"TSE:TOPIX","KOSDAQ":"KRX:KOSDAQ","恆生指數":"TVC:HSI","德國 DAX":"XETR:DAX","英國 FTSE 100":"TVC:UKX","法國 CAC 40":"EURONEXT:PX1","美元指數":"TVC:DXY","美債 10 年期殖利率":"TVC:US10Y","WTI 原油":"NYMEX:CL1!","布蘭特原油":"ICEEUR:BRN1!","黃金":"TVC:GOLD","比特幣":"BITSTAMP:BTCUSD","新台幣／美元":"FX_IDC:USDTWD","美元／日圓":"FX:USDJPY","VIX":"TVC:VIX","特斯拉":"NASDAQ:TSLA","益華":"NASDAQ:CDNS","新思":"NASDAQ:SNPS","邁威爾":"NASDAQ:MRVL","Ibiden":"TSE:4062","IHI":"TSE:7013","Meta":"NASDAQ:META","ASML":"NASDAQ:ASML","SK 海力士":"KRX:000660","加權指數":"TWSE:TAIEX","威騰":"NASDAQ:WDC","希捷":"NASDAQ:STX","萊茵金屬":"XETR:RHM","泰爾茂":"TSE:4543","韓華航太":"KRX:012450","浦項國際":"KRX:047050","三星 SDI":"KRX:006400","STOXX 600":"TVC:SXXP"});
+Object.assign(FX,{"道瓊工業":"TVC:DJI","標普 500":"SP:SPX","標普":"SP:SPX","東證指數":"TSE:TOPIX","KOSDAQ":"KRX:KOSDAQ","恆生指數":"TVC:HSI","德國 DAX":"XETR:DAX","英國 FTSE 100":"TVC:UKX","法國 CAC 40":"EURONEXT:PX1","美元指數":"TVC:DXY","美債 10 年期殖利率":"TVC:US10Y","WTI 原油":"NYMEX:CL1!","布蘭特原油":"ICEEUR:BRN1!","黃金":"TVC:GOLD","比特幣":"BITSTAMP:BTCUSD","新台幣／美元":"FX_IDC:USDTWD","美元／日圓":"FX:USDJPY","VIX":"TVC:VIX","特斯拉":"NASDAQ:TSLA","益華":"NASDAQ:CDNS","新思":"NASDAQ:SNPS","邁威爾":"NASDAQ:MRVL","Ibiden":"TSE:4062","IHI":"TSE:7013","Meta":"NASDAQ:META","ASML":"NASDAQ:ASML","SK 海力士":"KRX:000660","加權指數":"TWSE:TAIEX","威騰":"NASDAQ:WDC","希捷":"NASDAQ:STX","萊茵金屬":"XETR:RHM","泰爾茂":"TSE:4543","韓華航太":"KRX:012450","浦項國際":"KRX:047050","三星 SDI":"KRX:006400","STOXX 600":"TVC:SXXP","Socionext":"TSE:6526","日揮":"TSE:1963","馬自達":"TSE:7261","東京威力科創":"TSE:8035","布蘭特":"ICEEUR:BRN1!","希捷 STX":"NASDAQ:STX"});
 const FUT2={"道瓊工業":["CBOT_MINI:YM1!","道瓊期貨"],"標普 500":["CME_MINI:ES1!","S&P 500 期貨"],"那斯達克":["CME_MINI:NQ1!","那斯達克 100 期貨"],"費城半導體":["CME_MINI:SOX1!","費城半導體期貨"],"日經 225":["OSE:NK2251!","日經 225 期貨"],"KOSPI":["KRX:K2I1!","KOSPI 200 期貨"],"恆生指數":["HKEX:HSI1!","恆生指數期貨"],"德國 DAX":["EUREX:FDAX1!","DAX 期貨"],"上證指數":["SGX:CN1!","富時中國 A50 期貨"],"美元指數":["ICEUS:DX1!","美元指數期貨"],"黃金":["COMEX:GC1!","黃金期貨"],"比特幣":["CME:BTC1!","比特幣期貨"],"美債 10 年期殖利率":["CBOT:ZN1!","10 年期美債期貨"]};
 const fxRe2=new RegExp(Object.keys(FX).sort((a,b)=>b.length-a.length).map(k=>{const e=k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return (/^[A-Za-z]/.test(k)?"(?<![A-Za-z])":"")+e+(/[A-Za-z]$/.test(k)?"(?![A-Za-z])":"")}).join("|"),"g");
 const twRe=/([\u4e00-\u9fffA-Za-z0-9*\-]{2,10}?)（(\d{4}[A-Z]?)）/g;
 const walk=(el,fn)=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())if(!w.currentNode.parentElement.closest("a"))ns.push(w.currentNode);ns.forEach(n=>{const h=fn(n.data);if(h!=null){const f=document.createElement("template");f.innerHTML=h;n.replaceWith(f.content)}})};
 /* 台股：名稱→官網、代號→玩股網技術面 */
-document.querySelectorAll("#reltb td:nth-child(2),#expotb td:nth-child(5),#today li,#tw .k .n").forEach(el=>walk(el,t=>{let h="",i=0;for(const m of t.matchAll(twRe)){h+=escA(t.slice(i,m.index))+nameL(m[2],m[1])+"（"+codeL(m[2])+"）";i=m.index+m[0].length}return i?h+escA(t.slice(i)):null}));
+document.querySelectorAll("#reltb td:nth-child(2),#expotb td:nth-child(5),#today li,#tw .k .n,#tw .news li").forEach(el=>walk(el,t=>{let h="",i=0;for(const m of t.matchAll(twRe)){h+=escA(t.slice(i,m.index))+nameL(m[2],m[1])+"（"+codeL(m[2])+"）";i=m.index+m[0].length}return i?h+escA(t.slice(i)):null}));
 /* 國際：指數、個股、原物料、匯率→TradingView；同一區塊每檔只連第一次 */
-document.querySelectorAll("#vix h2,.k .n,#us .news li,#jp .news li,#kr .news li,#reltb td:nth-child(3)").forEach(el=>{if(el.closest("#tw")&&!/台指期|加權/.test(el.textContent))return;const seen=new Set();walk(el,t=>{let h="",i=0;for(const m of t.matchAll(fxRe2)){const y=FX[m[0]];if(seen.has(y))continue;seen.add(y);h+=escA(t.slice(i,m.index))+tvL(y,m[0],m[0]);i=m.index+m[0].length}return i?h+escA(t.slice(i)):null})});
+document.querySelectorAll("#vix h2,.k .n,.k .s,#us .news li,#jp .news li,#kr .news li,#reltb td:nth-child(3)").forEach(el=>{if(el.closest("#tw")&&!/台指期|加權/.test(el.textContent))return;const seen=new Set();walk(el,t=>{let h="",i=0;for(const m of t.matchAll(fxRe2)){const y=FX[m[0]];if(seen.has(y))continue;seen.add(y);h+=escA(t.slice(i,m.index))+tvL(y,m[0],m[0]);i=m.index+m[0].length}return i?h+escA(t.slice(i)):null})});
 document.querySelectorAll(".k .n").forEach(e=>{const k=Object.keys(FUT2).find(k=>e.textContent.trim().startsWith(k));if(k){e.insertAdjacentHTML("beforeend"," ");e.insertAdjacentHTML("beforeend",tvL(FUT2[k][0],FUT2[k][1],"期貨"));e.lastElementChild.classList.add("fut")}});
 {const v=document.querySelector("#vix h2");v.insertAdjacentHTML("beforeend",tvL("CBOE:VX1!","VIX 期貨","期貨"));v.lastElementChild.classList.add("fut")}
 
