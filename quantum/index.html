@@ -91,6 +91,7 @@ tbody tr:hover{background:#0f0f0f}
 .tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;border:1px solid #444;white-space:nowrap}
 .t-hw{border-color:var(--acc);color:var(--acc)}.t-cr{border-color:#6fc3ff;color:#6fc3ff}.t-chip{border-color:#ffa36b;color:#ffa36b}.t-opt{border-color:#7fe0a0;color:#7fe0a0}.t-sw{border-color:#c9a3ff;color:#c9a3ff}.t-qkd{border-color:#ffe066;color:#ffe066}.t-mat{border-color:#d0b090;color:#d0b090}.t-inv{border-color:#999;color:#ccc}
 .ev{white-space:nowrap;color:var(--acc);letter-spacing:2px}.ev i{color:#444;font-style:normal}.ev small{display:block;letter-spacing:0;color:var(--dim);font-size:13px}
+.gov{display:inline-block;margin-top:4px;padding:0 6px;border-radius:4px;border:1px solid #7fe0a0;color:#7fe0a0;font-size:13px;font-weight:500;line-height:1.5}.gov.nt{background:#7fe0a0;color:#000;font-weight:700}
 .lead{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:13px;font-weight:700;line-height:1.5}
 h2{font-size:28px;line-height:1.15;margin:44px 0 10px;scroll-margin-top:calc(var(--ctlh,64px) + 12px)}@media(max-width:700px){.ctl{position:static!important}h2{scroll-margin-top:12px}}.hint{color:var(--dim);margin:0 0 14px;max-width:72ch}
 .plain thead th{position:static;cursor:default}
@@ -138,7 +139,7 @@ footer ul{padding-left:1.2em;margin:8px 0}
 <ul>
 <li>實證程度：●●● 已出貨、量子本身就是本業，或 PQC 已有 NIST 演算法驗證或量產產品；●●○ 入股、原型、正式合作、已公開產品或時程；●○○ 參與研究計畫、供應鏈名單，或 PQC 間接受惠；○○○ 技術可延伸或媒體點名，查不到實際業務。這是依公開資訊的人工分級，不是官方評等。</li>
 <li>PQC 的演算法驗證（CAVP）只證明演算法寫對了，不等於模組認證、量產或拿到訂單。PQC 個股資料多沿用「資安與 PQC 概念股」頁 12/23～24 的整理。</li>
-<li>「量子國家隊」名單取自 2022 年成軍時的報導，現況各公司多未更新。陸股標「財經媒體列入」者，未逐一核對公司公告。</li>
+<li>「國家隊」標籤是 2022 年第一期成軍名單中的 9 檔台股；「經濟部點名」是 2026 年 4 月經濟部盤點的供應鏈廠商，共 8 檔，兩份名單不同。入列都不代表有量子訂單或營收，現況各公司多未更新。陸股標「財經媒體列入」者，未逐一核對公司公告。</li>
 <li>美股市值為 2026-12-21 的資料，之後會變動。多數量子純股仍虧損、股價波動大。本頁為公開資訊整理，非投資建議。</li>
 </ul>
 <p>主要來源：經濟日報、工商時報、數位時代、優分析、觀點網、星島財訊、Zacks、聯合新聞網、鉅亨網、中時新聞網、TVBS、CMoney、理財周刊、世界日報、口袋證券、PTT Stock、quantummarketcap.com、Benzinga、Motley Fool、IonQ 公告（SEC）、ko-invest.net、AlphaSquare、中國證券報、東方財富。</p>
@@ -151,12 +152,13 @@ const M={tw:['台灣','var(--tw)'],us:['美國','var(--us)'],jp:['日本','var(-
 const E=['題材連動','研究・間接布局','產品・原型・合作','出貨・認證・本業'];
 const K={qc:['量子電腦','整機、低溫控制、晶片、光學、軟體'],pqc:['抗量子密碼 PQC','換演算法就能升級，商機最近'],qkd:['QKD 量子金鑰分發','用光子傳金鑰，多屬早期題材']};
 const PQ=new Set(['2412','2454','IBM','IONQ','6701','017670','688027']);
+const NT=new Set(['2317','2454','2360','3711','3587','2412','3081','6842','8436']),MO=new Set(['6274','1711','2312','3231','2382','6829','2324','1301']);
 const inK=(r,k)=>k==='all'||(k==='pqc'?/^p(chip|dev|svc)$/.test(r.cat)||PQ.has(r.code):k==='qkd'?r.cat==='qkd'||(!/^p/.test(r.cat)&&/QKD/.test(r.note)&&r.code!=='IBM'):!/^p|^qkd$/.test(r.cat)||['688027'].includes(r.code));
 const D=[["tw", "6829", "千附精密", "", "上櫃", "cr", 3, 1, "目前查到唯一有量子硬體出貨紀錄的台廠：今年第 1 季與 8 月各交付一套量子電腦超低溫真空腔體並認列營收。新一代產品 2027 年進入測試驗證；客戶提出每年 400～800 套潛在需求，尚非訂單。前三季 EPS 4.57 元。"],
 ["tw", "8383", "千附", "", "上櫃", "inv", 2, 0, "千附精密母公司，量子業務都在子公司千附精密。"],
 ["tw", "2312", "金寶", "https://www.kinpo.com.tw", "上市", "cr", 2, 1, "2025/11 以 1,000 萬美元入股美國 SEEQC，負責超導量子電腦的室溫位元控制系統。第一代單機已完成，原訂 10 月底軟硬體驗證；2027 年擴至數十台，2028～2029 年才大量生產。IBM、Google 列為潛在客戶，尚無訂單。"],
 ["tw", "2382", "廣達", "https://www.quantatw.com", "上市", "hw", 2, 1, "2025 年以 3,500 萬美元入股 Rigetti，雙方約定 5 年內各投入逾 1 億美元開發超導量子技術；2019 年起投入量子電腦研究。"],
-["tw", "2317", "鴻海", "https://www.foxconn.com", "上市", "hw", 2, 0, "鴻海研究院自主開發離子阱量子電腦，目標 2027 年前推出 5～10 量子位元可編程原型；也有量子光通訊（QKD 相關）研究實驗成果。12/24 高盛量子運算報告點名看好，明年 1/6 將與鴻海量子計算研究所所長辦線上研討會。"],
+["tw", "2317", "鴻海", "https://www.foxconn.com", "上市", "hw", 2, 0, "鴻海研究院自主開發離子阱量子電腦，目標 2027 年前推出 5～10 量子位元可編程原型；也有量子光通訊（QKD 相關）研究實驗成果。量子國家隊中唯一三個領域都參與的台股。12/24 高盛量子運算報告點名看好，明年 1/6 將與鴻海量子計算研究所所長辦線上研討會。"],
 ["tw", "2324", "仁寶", "https://www.compal.com", "上市", "sw", 2, 0, "CGA-QX 量子運算平台，用 GPU 跑「量子啟發」演算法，並非真正的量子電腦；與馬偕醫院合作腫瘤用藥模擬。"],
 ["tw", "2330", "台積電", "https://www.tsmc.com", "上市", "chip", 1, 0, "以先進製程協助國際客戶研發矽量子點晶片，投入低溫 CMOS；沒有揭露量子訂單或營收。"],
 ["tw", "3711", "日月光投控", "https://www.aseglobal.com", "上市", "chip", 1, 0, "2022 年量子國家隊成員，開發可用於極低溫的量子處理器封裝技術；沒有揭露量子營收。"],
@@ -172,7 +174,7 @@ const D=[["tw", "6829", "千附精密", "", "上櫃", "cr", 3, 1, "目前查到�
 ["tw", "2337", "旺宏", "https://www.macronix.com", "上市", "chip", 0, 0, "與 IBM 合作相變化記憶體逾 20 年，被視為 IBM 量子題材連動股；沒有正式量子專案公告。"],
 ["tw", "3363", "上詮", "https://www.foci.com.tw", "上櫃", "opt", 0, 0, "光纖連接與 CPO，被認為技術可延伸到量子光學；沒有公開的量子合作。"],
 ["tw", "3008", "大立光", "https://www.largan.com.tw", "上市", "opt", 0, 0, "精密光學元件，技術可延伸到量子感測與通訊；沒有具體量子案。"],
-["tw", "1301", "台塑", "https://www.fpc.com.tw", "上市", "mat", 0, 0, "媒體列入，稱其研發低溫環境用複合材料；未見量子訂單。"],
+["tw", "1301", "台塑", "https://www.fpc.com.tw", "上市", "mat", 1, 0, "經濟部列為量子軟硬整合廠商之一；媒體稱其研發低溫環境用複合材料，未見量子訂單。"],
 ["tw", "6442", "光聖", "https://www.ezconn.com", "上市", "qkd", 2, 1, "QKD 光學次模組，被點名台廠中唯一已有相關產品布局者；未揭露 QKD 營收。11 月營收年增 101%，靠的是 AI 光通訊。"],
 ["tw", "2412", "中華電", "https://www.cht.com.tw", "上市", "qkd", 1, 1, "研究 QKD 協定，與富士通、1Finity 合作探索量子安全網路；也是量子國家隊光量子領域成員。硬體 QKD 仍在研究階段。PQC 方面，研究院已實作 NIST 演算法並持有中華資安。"],
 ["tw", "2313", "華通", "https://www.compeq.com.tw", "上市", "qkd", 1, 0, "經濟部報告點名具切入 QKD 潛力的兩家台廠之一，以低軌衛星板材為切入點；目前無量子營收。"],
@@ -295,21 +297,21 @@ const qlink=r=>{if(!r.code)return'—';let u,t;
  else{const x=r.m==='jp'?'TSE:':r.m==='kr'?'KRX:':r.m==='cn'?(r.code[0]==='6'?'SSE:':'SZSE:'):/^(NASDAQ|NYSE)$/.test(r.board)?r.board+':':'';u='https://tw.tradingview.com/chart/?symbol='+encodeURIComponent(x+r.code);t='前往 TradingView 技術分析線圖'}
  return `<a href="${u}" target="_blank" rel="noopener" title="${t}">${esc(r.code)}</a>`};
 
-let ft='all',fm='all',fc='all',fe=-1,lo=false,q='',sk='m',sd=1;
+let fg='',ft='all',fm='all',fc='all',fe=-1,lo=false,q='',sk='m',sd=1;
 const order={m:{tw:0,us:1,jp:2,kr:3,cn:4},cat:{hw:0,cr:1,chip:2,opt:3,sw:4,qkd:5,mat:6,inv:7,pchip:8,pdev:9,psvc:10}};
 
 const ctl=document.getElementById('ctl');
 const mk=(g,v,l)=>`<button class="chip" data-g="${g}" data-v="${v}" aria-pressed="${v==='all'}">${l}</button>`;
-ctl.innerHTML=mk('m','all','全部市場')+Object.entries(M).map(([k,v])=>mk('m',k,v[0])).join('')+'<select id="cs" aria-label="類別"></select><button class="chip" id="lo" aria-pressed="false">只看龍頭</button><input id="q" type="search" placeholder="搜尋代號、公司、題材" aria-label="搜尋">';
+ctl.innerHTML=mk('m','all','全部市場')+Object.entries(M).map(([k,v])=>mk('m',k,v[0])).join('')+'<button class="chip gt" data-t="nt" aria-pressed="false">量子國家隊</button><button class="chip gt" data-t="mo" aria-pressed="false">經濟部點名</button><select id="cs" aria-label="類別"></select><button class="chip" id="lo" aria-pressed="false">只看龍頭</button><input id="q" type="search" placeholder="搜尋代號、公司、題材" aria-label="搜尋">';
 
 function draw(){
- let L=D.filter(r=>(fm==='all'||r.m===fm)&&inK(r,ft)&&(fc==='all'||r.cat===fc)&&(fe<0||r.ev===fe)&&(!lo||r.lead)&&(!q||(r.code+r.name+r.note+r.board).toLowerCase().includes(q)));
+ let L=D.filter(r=>(!fg||(r.m==='tw'&&(fg==='nt'?NT:MO).has(r.code)))&&(fm==='all'||r.m===fm)&&inK(r,ft)&&(fc==='all'||r.cat===fc)&&(fe<0||r.ev===fe)&&(!lo||r.lead)&&(!q||(r.code+r.name+r.note+r.board).toLowerCase().includes(q)));
  L.sort((a,b)=>{const o=order[sk];let x=o?o[a[sk]]:a[sk],y=o?o[b[sk]]:b[sk];
   if(x<y)return-sd;if(x>y)return sd;return(order.m[a.m]-order.m[b.m])||(b.ev-a.ev)||(b.lead-a.lead)||(order.cat[a.cat]-order.cat[b.cat])});
  document.getElementById('rows').innerHTML=L.length?L.map(r=>`<tr>
 <td class="mk" style="color:${M[r.m][1]}">${M[r.m][0]}</td>
 <td class="code">${qlink(r)}</td>
-<td class="nm">${r.url?`<a href="${r.url}" target="_blank" rel="noopener" title="前往 ${esc(r.name)} 官網">${esc(r.name)}</a>`:esc(r.name)}${r.lead?'<span class="lead" title="族群指標股">龍頭</span>':''}</td>
+<td class="nm">${r.url?`<a href="${r.url}" target="_blank" rel="noopener" title="前往 ${esc(r.name)} 官網">${esc(r.name)}</a>`:esc(r.name)}${r.lead?'<span class="lead" title="族群指標股">龍頭</span>':''}${r.m==='tw'&&NT.has(r.code)?'<br><span class="gov nt" title="2022 年第一期量子國家隊成員">國家隊</span>':r.m==='tw'&&MO.has(r.code)?'<br><span class="gov" title="2026 年 4 月經濟部點名的供應鏈廠商">經濟部點名</span>':''}</td>
 <td>${esc(r.board)}</td>
 <td><span class="tag ${C[r.cat][1]}">${C[r.cat][0]}</span></td>
 <td class="ev" aria-label="實證 ${r.ev} 級">${'●'.repeat(r.ev)}<i>${'○'.repeat(3-r.ev)}</i><small>${E[r.ev]}</small></td>
@@ -322,6 +324,7 @@ const mx=Math.max(...Object.keys(M).map(k=>D.filter(r=>r.m===k).length));
 document.getElementById('bars').innerHTML=Object.entries(M).map(([k,v])=>{const n=D.filter(r=>r.m===k).length;return `<div><span>${v[0]}</span><i style="width:${n/mx*100}%;background:${v[1]}"></i><span>${n}</span></div>`}).join('');
 
 ctl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+ if(b.dataset.t){fg=fg===b.dataset.t?'':b.dataset.t;ctl.querySelectorAll('.gt').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===fg));draw();return}
  if(b.id==='lo'){lo=!lo;b.setAttribute('aria-pressed',lo);draw();return}
  fm=b.dataset.v;
  ctl.querySelectorAll(`.chip[data-g="${b.dataset.g}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
@@ -361,6 +364,7 @@ dl('nw',[['12/25','國際證監會組織（IOSCO）呼籲加快 PQC 遷移規劃
 ['12/2','美國 NSA 要求國家安全系統立即加速轉向 PQC；OpenAI、Google、微軟、蘋果、亞馬遜等科技大廠聯合聲明支持，量子與資安股齊漲；同日千附精密法說會公布已交付兩套腔體。'],
 ['7/31','IonQ 完成收購晶圓代工廠 SkyWater，量子公司首度握有自己的晶圓廠。'],
 ['6/22','川普簽署行政命令，要求 2028 年前打造可用於科學研究的高性能量子電腦。'],
+['10/5','國科會徵求量子國家隊第二期「量子躍昇專案」（2027～2031 年），目標五年內做出能實際運算的量子硬體與長距離量子通訊網路；尚未查到入選廠商名單。'],
 ['4/27','經濟部成立「量子產業技術推動辦公室」。']]);
 dl('un',[['SEEQC','美國，數位化超導量子控制晶片；金寶以 1,000 萬美元入股。'],['PsiQuantum','美國光量子路線，名列美國政府支持的 9 家量子企業。'],['本源量子','中國超導量子電腦代表廠商，「本源悟空-180」5 月上線；2025 年啟動 IPO 輔導，6 月完成近 30 億人民幣上市前融資。'],['玻色量子、圖靈量子','中國光量子路線，7、8 月先後完成上市輔導備案。'],['SDT','韓國量子運算公司，與 IonQ 擴大合作；林業紙漿股 Moorim P&P 因持股成為連動股。'],['東芝','日本 QKD 設備主要供應商之一，2023 年底已下市，無法直接投資。']]);
 const setH=()=>document.documentElement.style.setProperty('--ctlh',document.querySelector('.ctl').offsetHeight+'px');
