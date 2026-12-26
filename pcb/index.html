@@ -75,6 +75,15 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <div><b>設備交期拉長：</b>台灣 PCB 設備上半年產值年增近 28%，部分關鍵設備交期長達 30 個月；大量的背鑽機、群翊的壓膜塗佈設備訂單都看到 2027～2028 年。</div>
 </div>
 
+<style>.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mg>div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:14px 16px}.mg h3{margin:0 0 6px;font-size:20px;color:var(--c)}.mg p{margin:6px 0 0;font-size:14px;color:#cfcfcf}.mg b{color:var(--ink)}@media(max-width:900px){.mg{grid-template-columns:1fr}}</style>
+<h2 id="mgrade">CCL 材料等級：M8・M9・M10</h2>
+<p class="sub" style="margin-bottom:12px">數字越大，訊號損耗越低，單價和門檻也越高。整理日 2026-12-26；按下方「M8–M10 材料」可只看相關個股。</p>
+<div class="mg">
+<div style="--c:#4ea3ff"><h3>M8｜現在的主流</h3><p><b>用途：</b>GPU／ASIC AI 伺服器、800G 交換器</p><p><b>材料：</b>Low Dk 玻纖布＋HVLP 銅箔</p><p><b>進度：</b>已大量出貨</p><p><b>CCL 廠：</b>台光電、台燿、聯茂、南亞、斗山、生益科技、Panasonic</p></div>
+<div style="--c:#35e0a1"><h3>M9｜小量出貨，2027 放量</h3><p><b>用途：</b>輝達 Rubin 世代、1.6T 交換器</p><p><b>材料：</b>石英布（Q 布）或 Low Dk-2 玻纖布＋HVLP4 銅箔＋碳氫樹脂</p><p><b>進度：</b>台光電、聯茂已小量出貨；南亞認證中，拚年底小量生產；生益科技稱已通過輝達認證</p></div>
+<div style="--c:#ffc23d"><h3>M10｜送樣認證中</h3><p><b>用途：</b>Rubin Ultra／Feynman 的正交背板、交換器主板</p><p><b>材料：</b>目前用石英布，日後可能改 Low Dk-2；另有與 PTFE 混壓的方案</p><p><b>進度：</b>台光電目標年底完成認證、2027 年量產；南亞拚 2027 上半年出貨；聯茂、生益科技已送樣。分析師郭明錤估 2027 下半年量產</p></div>
+</div>
+
 <h2>各市場檔數</h2>
 <div class="bars" id="bars"></div>
 <h2>個股清單</h2>
@@ -97,6 +106,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <button class="chip" data-g="c" data-v="sub" aria-pressed="false">IC 載板</button>
 <button class="chip" data-g="c" data-v="eq" aria-pressed="false">設備・耗材・化學</button>
 <button class="chip" data-g="c" data-v="drill" aria-pressed="false">⚙ 鑽孔相關</button>
+<button class="chip" data-g="c" data-v="mg" aria-pressed="false">M8–M10 材料</button>
 <input id="q" type="search" placeholder="搜尋代號、公司、產品…" aria-label="搜尋">
 <span id="cnt"></span>
 </div>
@@ -139,16 +149,16 @@ const M={tw:['台灣','var(--tw)'],cn:['中國','var(--cn)'],jp:['日本','var(-
 const C={ccl:['CCL 銅箔基板','#35e0a1','台光電、台燿、斗山'],mat:['玻纖布・銅箔・樹脂','#ff9f43','日東紡、味之素 ABF'],pcb:['PCB 板廠','#4ea3ff','金像電、TTM、Meiko'],sub:['IC 載板','#ff6fb1','欣興、Ibiden、三星電機'],eq:['設備・耗材・化學','#c9c9c9','大量、尖點、MKS']};
 const D=[
 // 台灣
-['tw','2383','台光電','上市','ccl','高速／極低損耗 CCL','全球高速 CCL 龍頭，供應輝達 Switch tray；新增產能以中國為主，花旗目標價 5,100 元','https://www.emctw.com'],
+['tw','2383','台光電','上市','ccl','高速／極低損耗 CCL','全球高速 CCL 龍頭，供應輝達 Switch tray；M9 已小量量產、2027 年放量，M10 目標年底完成認證；新增產能以中國為主，花旗目標價 5,100 元','https://www.emctw.com'],
 ['tw','6274','台燿','上櫃','ccl','高速 CCL','法人點名 PCB 四強之一；泰國廠因設備遞延，延到今年第 3 季末才認列營收','https://www.tuc.com.tw'],
-['tw','6213','聯茂','上市','ccl','CCL、高速材料','台系 CCL 三雄之一，亞泰金屬的追單客戶','https://www.iteq.com.tw'],
+['tw','6213','聯茂','上市','ccl','CCL、高速材料','台系 CCL 三雄之一；M9 已通過美系 AI GPU 大廠認證並小量出貨，M10（IT-Q10GSE4）送樣中；2029 年月產能規劃 915 萬張','https://www.iteq.com.tw'],
 ['tw','6672','騰輝電子-KY','上市','ccl','CCL、PP 膠片','歐美通路、車用與航太材料','https://www.ventec-group.com'],
-['tw','1303','南亞','上市','mat','玻纖布、銅箔、CCL','與日東紡合作生產高階玻纖布，不排除增產；集團內優先供料給南電','https://www.npc.com.tw'],
+['tw','1303','南亞','上市','mat','玻纖布、銅箔、CCL','M7、M8 CCL 已出貨，M9 認證中，M10 拚 2027 上半年出貨；與日東紡合作生產高階玻纖布；集團內優先供料給南電','https://www.npc.com.tw'],
 ['tw','1802','台玻','上市','mat','玻纖布、平板玻璃','高階玻纖布產線由 4 條擴到 12 條，三款高階布通過認證；法人預期第 4 季底玻纖布營收比重過半',''],
 ['tw','1815','富喬','上櫃','mat','玻纖紗、玻纖布','Low-Dk／Low-CTE 營收比重 2026 年拉高到約六成；泰國新廠 2027 下半年量產',''],
 ['tw','5340','建榮','上櫃','mat','玻纖布','日東紡持股 47.65%，2026 年第 2 季起以日東紡品牌 OEM 量產 T-glass',''],
-['tw','5475','德宏','上櫃','mat','電子級玻纖布','受惠玻纖布缺貨與漲價，7 月營收年增逾 2.6 倍',''],
-['tw','8358','金居','上櫃','mat','高階電解銅箔','AI 伺服器板改用 HVLP 低粗糙度銅箔，高階銅箔受惠',''],
+['tw','5475','德宏','上櫃','mat','電子級玻纖布','另有石英纖維紗與石英布（M9 用料）產品；受惠玻纖布缺貨與漲價，7 月營收年增逾 2.6 倍',''],
+['tw','8358','金居','上櫃','mat','高階電解銅箔','M9 需要的 HVLP4 銅箔台廠指標，已小量生產，可與 HVLP3 產線切換',''],
 ['tw','2368','金像電','上市','pcb','伺服器板、交換器板','伺服器板龍頭，ASIC 與 800G 交換器板；2027～2029 年每年新增一座廠，花旗目標價 1,650 元','https://www.gce.com.tw'],
 ['tw','4958','臻鼎-KY','上市','pcb','HDI、軟板、載板','全球 PCB 龍頭，HDI 轉向 AI 伺服器與車用；2025～26 年每年資本支出 300 億元以上','https://www.zdtco.com'],
 ['tw','3044','健鼎','上市','pcb','多層板、HDI','大型板廠，伺服器、車用與網通板','https://www.tripod-tech.com'],
@@ -246,7 +256,7 @@ const D=[
 ['tw','8213','志超','上市','pcb','HDI、車用板','櫃買產業價值鏈歸類：硬板、軟板、IC 載板製造',''],
 // 中國（陸股）
 ['cn','300476','勝宏科技','深交所','pcb','AI 伺服器板、高階 HDI','輝達運算托盤 PCB 主要供應商；高多層、高階 HDI 訂單排到 2028 年',''],
-['cn','002463','滬電股份','深交所','pcb','交換器板、伺服器板','輝達交換器托盤 PCB 主供；2026 年第一季淨利預增約 55～65%',''],
+['cn','002463','滬電股份','深交所','pcb','交換器板、伺服器板','輝達交換器托盤 PCB 主供，也是與輝達測試 M10 的板廠；2026 年第一季淨利預增約 55～65%',''],
 ['cn','002916','深南電路','深交所','sub','PCB、IC 載板、封裝','內資 PCB 龍頭；2025 年營收 236 億人民幣，淨利年增 73%',''],
 ['cn','002938','鵬鼎控股','深交所','pcb','軟板、HDI、AI 伺服器板','連續九年全球最大 PCB 廠；19 座廠房在建，高階產能 2027 年起陸續投產',''],
 ['cn','001389','廣合科技','深交所','pcb','伺服器 CPU 主板 PCB','全球伺服器 CPU 主板 PCB 第三；2026 上半年營收年增約 81%',''],
@@ -255,9 +265,12 @@ const D=[
 ['cn','002384','東山精密','深交所','pcb','軟板 FPC','大型軟板廠',''],
 ['cn','002579','中京電子','深交所','pcb','HDI、軟硬結合板','2026 年 11 月股價走出五連板',''],
 ['cn','002436','興森科技','深交所','sub','IC 載板、樣板','布局 ABF／BT 載板',''],
-['cn','600183','生益科技','上交所','ccl','CCL','陸系 CCL 龍頭；與台光電同為輝達交換器托盤 CCL 供應商',''],
+['cn','600183','生益科技','上交所','ccl','CCL','陸系 CCL 龍頭；與台光電同為輝達交換器托盤 CCL 供應商；公司稱 M9 已通過輝達認證、M10 已送樣',''],
 ['cn','603186','華正新材','上交所','ccl','CCL','高速 CCL 廠',''],
-['cn','688519','南亞新材','上交所','ccl','CCL','高速 CCL 廠',''],
+['cn','688519','南亞新材','上交所','ccl','CCL','高速 CCL 廠；市場點名為 M10 方案的陸系參與者，未獲公司證實',''],
+['cn','300395','菲利華','深交所','mat','石英纖維、石英布（Q 布）','M9 石英布主要供應商，生益科技稱其為 Q 布主力來源；M10 若改用 Low Dk-2 玻纖布，需求會受影響',''],
+['cn','601208','東材科技','上交所','mat','碳氫樹脂、電子樹脂','市場點名的 M9 級碳氫樹脂供應商',''],
+['cn','688300','聯瑞新材','上交所','mat','球形矽微粉','高階 CCL 填料；M8／M9 的填料用量約為 M7 的兩倍',''],
 ['cn','002080','中材科技','深交所','mat','玻纖、電子布','旗下泰山玻纖生產電子級玻纖布',''],
 ['cn','603256','宏和科技','上交所','mat','電子級玻纖布','極薄、低介電電子布',''],
 ['cn','301217','銅冠銅箔','深交所','mat','電解銅箔（HVLP）','高階 PCB 銅箔',''],
@@ -302,6 +315,7 @@ const D=[
 ['us','ESI','Element Solutions','NYSE','eq','MacDermid Alpha 化學','PCB 製程化學與焊材','https://www.elementsolutions.com'],
 ['us','KLAC','KLA','NASDAQ','eq','Orbotech PCB AOI／直描','PCB 與載板檢測、直接成像','https://www.kla.com']
 ];
+const MG=new Set(['tw2383','tw6274','tw6213','tw1303','tw8358','tw1802','tw1815','tw5475','cn600183','cn688519','cn002080','cn603256','cn301217','cn301511','cn300395','cn601208','cn688300','cn002463','jp3110','jp6752','kr000150','kr336370']);
 const DR=new Set(['tw3167','tw8021','tw5498','tw4526','tw8074','jp6278','usMKSI','tw4577','cn301200','cn301377']);
 const K=['m','code','name','ex','c','prod','note','url'];
 const R=D.map(a=>Object.fromEntries(K.map((k,i)=>[k,a[i]])));
@@ -312,7 +326,7 @@ document.getElementById('chain').innerHTML=Object.values(C).map(v=>`<div style="
 let fm='all',fc='all',q='',sk='',sd=1;
 const order={tw:0,cn:1,jp:2,kr:3,us:4},corder={ccl:0,mat:1,pcb:2,sub:3,eq:4};
 function draw(){
- let L=R.filter(r=>(fm==='all'||(fm==='emg'?r.ex==='興櫃':r.m===fm))&&(fc==='all'||(fc==='drill'?DR.has(r.m+r.code):r.c===fc))&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
+ let L=R.filter(r=>(fm==='all'||(fm==='emg'?r.ex==='興櫃':r.m===fm))&&(fc==='all'||(fc==='drill'?DR.has(r.m+r.code):fc==='mg'?MG.has(r.m+r.code):r.c===fc))&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
  if(sk)L.sort((a,b)=>{let x=a[sk],y=b[sk];if(sk==='m'){x=order[x];y=order[y]}if(sk==='c'){x=corder[x];y=corder[y]}return(x>y?1:x<y?-1:0)*sd});
  document.getElementById('tb').innerHTML=L.map(r=>{const [u,t]=chart(r);
   const nm=r.url?`<a href="${r.url}" target="_blank" rel="noopener" title="開啟 ${esc(r.name)} 官網">${esc(r.name)}</a>`:esc(r.name);
