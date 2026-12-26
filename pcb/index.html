@@ -76,9 +76,11 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 </div>
 
 <style>.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mg>div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:14px 16px}.mg h3{margin:0 0 6px;font-size:20px;color:var(--c)}.mg p{margin:6px 0 0;font-size:14px;color:#cfcfcf}.mg b{color:var(--ink)}@media(max-width:900px){.mg{grid-template-columns:1fr}}</style>
-<h2 id="mgrade">CCL 材料等級：M8・M9・M10</h2>
-<p class="sub" style="margin-bottom:12px">數字越大，訊號損耗越低，單價和門檻也越高。整理日 2026-12-26；按下方「M8–M10 材料」可只看相關個股。</p>
+<h2 id="mgrade">CCL 材料等級：M6～M10</h2>
+<p class="sub" style="margin-bottom:12px">數字越大，訊號損耗越低，單價和門檻也越高。整理日 2026-12-26；名稱沿用 Panasonic MEGTRON 系列，各廠分級不完全相同。按下方「M6–M10 材料」可只看相關個股。</p>
 <div class="mg">
+<div style="--c:#9a9a9a"><h3>M6｜通用伺服器現行規格</h3><p><b>用途：</b>PCIe Gen5 通用伺服器、400G 交換器</p><p><b>材料：</b>一般或 Low Dk 玻纖布＋VLP／HVLP 銅箔</p><p><b>進度：</b>成熟量產；玻纖布缺料帶動 M6 以下也在漲價</p><p><b>最相關：</b>聯茂（M6 以下占營收九成以上）</p></div>
+<div style="--c:#ff6fb1"><h3>M7｜通用伺服器升級中</h3><p><b>用途：</b>PCIe Gen6 通用伺服器、部分 AI 伺服器與 400G／800G 交換器</p><p><b>材料：</b>Low Dk 玻纖布＋HVLP 銅箔</p><p><b>進度：</b>已量產，正取代 M6，平均單價約高 30%</p><p><b>最相關：</b>台燿、台光電、聯茂（IT-988GL）、南亞；樹脂端國精化、昱鐳應材</p></div>
 <div style="--c:#4ea3ff"><h3>M8｜現在的主流</h3><p><b>用途：</b>GPU／ASIC AI 伺服器、800G 交換器</p><p><b>材料：</b>Low Dk 玻纖布＋HVLP 銅箔</p><p><b>進度：</b>已大量出貨</p><p><b>CCL 廠：</b>台光電、台燿、聯茂、南亞、斗山、生益科技、Panasonic</p></div>
 <div style="--c:#35e0a1"><h3>M9｜小量出貨，2027 放量</h3><p><b>用途：</b>輝達 Rubin 世代、1.6T 交換器</p><p><b>材料：</b>石英布（Q 布）或 Low Dk-2 玻纖布＋HVLP4 銅箔＋碳氫樹脂</p><p><b>進度：</b>台光電、聯茂已小量出貨；南亞認證中，拚年底小量生產；生益科技稱已通過輝達認證</p></div>
 <div style="--c:#ffc23d"><h3>M10｜送樣認證中</h3><p><b>用途：</b>Rubin Ultra／Feynman 的正交背板、交換器主板</p><p><b>材料：</b>目前用石英布，日後可能改 Low Dk-2；另有 PTFE 路線（台虹、騰輝、亞電、台郡、律勝投入）及與 PTFE 混壓的方案</p><p><b>進度：</b>台光電目標年底完成認證、2027 年量產；南亞拚 2027 上半年出貨；聯茂、生益科技已送樣。分析師郭明錤估 2027 下半年量產</p></div>
@@ -114,7 +116,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <button class="chip" data-g="c" data-v="sub" aria-pressed="false">IC 載板</button>
 <button class="chip" data-g="c" data-v="eq" aria-pressed="false">設備・耗材・化學</button>
 <button class="chip" data-g="c" data-v="drill" aria-pressed="false">⚙ 鑽孔相關</button>
-<button class="chip" data-g="c" data-v="mg" aria-pressed="false">M8–M10 材料</button>
+<button class="chip" data-g="c" data-v="mg" aria-pressed="false">M6–M10 材料</button>
 <button class="chip" data-g="c" data-v="pt" aria-pressed="false">PTFE</button>
 <input id="q" type="search" placeholder="搜尋代號、公司、產品…" aria-label="搜尋">
 <span id="cnt"></span>
@@ -160,7 +162,7 @@ const D=[
 // 台灣
 ['tw','2383','台光電','上市','ccl','高速／極低損耗 CCL','全球高速 CCL 龍頭，供應輝達 Switch tray；M9 已小量量產、2027 年放量，M10 目標年底完成認證；新增產能以中國為主，花旗目標價 5,100 元','https://www.emctw.com'],
 ['tw','6274','台燿','上櫃','ccl','高速 CCL','法人點名 PCB 四強之一；管理層預期 AI 伺服器、交換器專案 2027 年導入 M9；泰國廠因設備遞延，延到今年第 3 季末才認列營收','https://www.tuc.com.tw'],
-['tw','6213','聯茂','上市','ccl','CCL、高速材料','台系 CCL 三雄之一；M9 已通過美系 AI GPU 大廠認證並小量出貨，M10（IT-Q10GSE4）送樣中；2029 年月產能規劃 915 萬張','https://www.iteq.com.tw'],
+['tw','6213','聯茂','上市','ccl','CCL、高速材料','台系 CCL 三雄之一，通用伺服器材料為主；M7（IT-988GL）目標年底占比逾 10%，M9 已通過美系 AI GPU 大廠認證並小量出貨，M10（IT-Q10GSE4）送樣中；2029 年月產能規劃 915 萬張','https://www.iteq.com.tw'],
 ['tw','6672','騰輝電子-KY','上市','ccl','CCL、PP 膠片','歐美通路、車用與航太材料；法人指 PTFE 已進入輝達 Rubin Ultra 交換器托盤材料認證，PTFE 樹脂可自行合成','https://www.ventec-group.com'],
 ['tw','1303','南亞','上市','mat','玻纖布、銅箔、CCL','M7、M8 CCL 已出貨，M9 認證中，M10 拚 2027 上半年出貨；與日東紡合作生產高階玻纖布；集團內優先供料給南電','https://www.npc.com.tw'],
 ['tw','1802','台玻','上市','mat','玻纖布、平板玻璃','高階玻纖布產線由 4 條擴到 12 條，三款高階布通過認證；法人預期第 4 季底玻纖布營收比重過半',''],
@@ -225,7 +227,8 @@ const D=[
 ['tw','1717','長興','上市','mat','電子樹脂、乾膜光阻','櫃買產業價值鏈歸類：環氧樹脂、酚醛樹脂、PI 樹脂、銅箔基板',''],
 ['tw','3388','崇越電','上櫃','mat','玻纖布、銅箔','櫃買產業價值鏈歸類：玻纖布、銅箔',''],
 ['tw','3645','達邁','上市','mat','PI 薄膜','櫃買產業價值鏈歸類：PI 樹脂',''],
-['tw','4764','雙鍵','上市','mat','電子級環氧樹脂','櫃買產業價值鏈歸類：環氧樹脂、PI 樹脂',''],
+['tw','4764','雙鍵','上市','mat','CCL 用電子樹脂','由塑膠添加劑跨入高頻高速電子樹脂，公司稱 2026 年電子材料營收占比約 30%，擴充宜蘭廠',''],
+['tw','4722','國精化','上市','mat','M7 以上 CCL 樹脂（HC 材）、PSMA 樹脂','樹脂已供貨台光電、台燿、斗山、生益科技；M9 樹脂傳已通過客戶驗證，與日本 JSR 合作',''],
 ['tw','4989','榮科','上市','mat','銅箔','櫃買產業價值鏈歸類：銅箔',''],
 ['tw','7419','達勝','興櫃','mat','PI 樹脂','櫃買產業價值鏈歸類：PI 樹脂',''],
 ['tw','2316','楠梓電','上市','pcb','多層板','櫃買產業價值鏈歸類：硬板、軟板、IC 載板製造、基板組裝加工',''],
@@ -275,7 +278,7 @@ const D=[
 ['cn','002579','中京電子','深交所','pcb','HDI、軟硬結合板','2026 年 11 月股價走出五連板',''],
 ['cn','002436','興森科技','深交所','sub','IC 載板、樣板','布局 ABF／BT 載板',''],
 ['cn','600183','生益科技','上交所','ccl','CCL','陸系 CCL 龍頭；與台光電同為輝達交換器托盤 CCL 供應商；公司稱 M9 已通過輝達認證、M10 已送樣',''],
-['cn','603186','華正新材','上交所','ccl','CCL','高速 CCL 廠',''],
+['cn','603186','華正新材','上交所','ccl','CCL','高速 CCL 廠；市場整理稱 M7 級已通過板廠認證，未獲公司證實',''],
 ['cn','688519','南亞新材','上交所','ccl','CCL','高速 CCL 廠；市場點名為 M10 方案的陸系參與者，未獲公司證實',''],
 ['cn','300936','中英科技','深交所','ccl','PTFE 高頻覆銅板','陸系 PTFE 高頻板材廠；市場傳供貨輝達，未獲公司證實',''],
 ['cn','600378','昊華科技','上交所','mat','PTFE 樹脂','中國中化旗下，券商列為 PTFE 潛在原料供應商',''],
@@ -332,7 +335,7 @@ const D=[
 ['us','KLAC','KLA','NASDAQ','eq','Orbotech PCB AOI／直描','PCB 與載板檢測、直接成像','https://www.kla.com']
 ];
 const PT=new Set(['tw3354','tw6672','tw8039','tw6269','tw4939','tw2383','tw6213','cn600183','cn300476','cn002916','cn603228','cn300936','cn600378','cn002886','cn301591','jp6367','jp5201','usTTMI','usROG','usCC']);
-const MG=new Set(['tw3354','tw6672','tw8039','tw6269','tw4939','tw2383','tw6274','tw6213','tw1303','tw8358','tw1802','tw1815','tw5475','cn600183','cn688519','cn002080','cn603256','cn301217','cn301511','cn300395','cn601208','cn688300','cn002463','jp3110','jp6752','kr000150','kr336370']);
+const MG=new Set(['tw4722','tw7932','tw4764','cn603186','tw3354','tw6672','tw8039','tw6269','tw4939','tw2383','tw6274','tw6213','tw1303','tw8358','tw1802','tw1815','tw5475','cn600183','cn688519','cn002080','cn603256','cn301217','cn301511','cn300395','cn601208','cn688300','cn002463','jp3110','jp6752','kr000150','kr336370']);
 const DR=new Set(['tw3167','tw8021','tw5498','tw4526','tw8074','jp6278','usMKSI','tw4577','cn301200','cn301377']);
 const K=['m','code','name','ex','c','prod','note','url'];
 const R=D.map(a=>Object.fromEntries(K.map((k,i)=>[k,a[i]])));
