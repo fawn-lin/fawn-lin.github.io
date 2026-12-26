@@ -84,6 +84,14 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <div style="--c:#ffc23d"><h3>M10｜送樣認證中</h3><p><b>用途：</b>Rubin Ultra／Feynman 的正交背板、交換器主板</p><p><b>材料：</b>目前用石英布，日後可能改 Low Dk-2；另有 PTFE 路線（台虹、亞電、台郡投入）及與 PTFE 混壓的方案</p><p><b>進度：</b>台光電目標年底完成認證、2027 年量產；南亞拚 2027 上半年出貨；聯茂、生益科技已送樣。分析師郭明錤估 2027 下半年量產</p></div>
 </div>
 
+<h2 id="ptfe">PTFE（聚四氟乙烯）供應鏈</h2>
+<p class="sub" style="margin-bottom:12px">俗稱鐵氟龍，訊號損耗比 M9 更低，部分做法可以不用玻纖布；缺點是材質軟、難加工、成本高。目前仍在驗證期，按下方「PTFE」可只看相關個股。</p>
+<div class="mg">
+<div style="--c:#35e0a1"><h3>輝達點名的 7 家</h3><p>2026 年 10 月 OCP 高峰會 NVLink PTFE 板的看板名單</p><p><b>材料：</b>台虹、生益科技</p><p><b>板廠：</b>台郡、勝宏科技、深南電路、景旺電子、TTM</p></div>
+<div style="--c:#4ea3ff"><h3>其他開發中的公司</h3><p><b>台灣：</b>亞電（PTFE 混壓方案送驗中）、聯茂（混壓方案驗證中）、台光電（合作評估，但對量產前景保留）</p><p><b>海外：</b>Rogers、AGC、中英科技（既有高頻 PTFE 板材）</p></div>
+<div style="--c:#ffc23d"><h3>上游樹脂與薄膜</h3><p>大金、Chemours、昊華科技、沃特股份、肯特股份；東岳集團（港股 0189）為生益科技的主要 PTFE 原料來源，未列入下表</p><p><b>時程：</b>台虹估混壓板最快 2027 下半年、全 PTFE 要到 2028 年以後</p></div>
+</div>
+
 <h2>各市場檔數</h2>
 <div class="bars" id="bars"></div>
 <h2>個股清單</h2>
@@ -107,6 +115,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <button class="chip" data-g="c" data-v="eq" aria-pressed="false">設備・耗材・化學</button>
 <button class="chip" data-g="c" data-v="drill" aria-pressed="false">⚙ 鑽孔相關</button>
 <button class="chip" data-g="c" data-v="mg" aria-pressed="false">M8–M10 材料</button>
+<button class="chip" data-g="c" data-v="pt" aria-pressed="false">PTFE</button>
 <input id="q" type="search" placeholder="搜尋代號、公司、產品…" aria-label="搜尋">
 <span id="cnt"></span>
 </div>
@@ -150,7 +159,7 @@ const C={ccl:['CCL 銅箔基板','#35e0a1','台光電、台燿、斗山'],mat:['
 const D=[
 // 台灣
 ['tw','2383','台光電','上市','ccl','高速／極低損耗 CCL','全球高速 CCL 龍頭，供應輝達 Switch tray；M9 已小量量產、2027 年放量，M10 目標年底完成認證；新增產能以中國為主，花旗目標價 5,100 元','https://www.emctw.com'],
-['tw','6274','台燿','上櫃','ccl','高速 CCL','法人點名 PCB 四強之一；泰國廠因設備遞延，延到今年第 3 季末才認列營收','https://www.tuc.com.tw'],
+['tw','6274','台燿','上櫃','ccl','高速 CCL','法人點名 PCB 四強之一；管理層預期 AI 伺服器、交換器專案 2027 年導入 M9；泰國廠因設備遞延，延到今年第 3 季末才認列營收','https://www.tuc.com.tw'],
 ['tw','6213','聯茂','上市','ccl','CCL、高速材料','台系 CCL 三雄之一；M9 已通過美系 AI GPU 大廠認證並小量出貨，M10（IT-Q10GSE4）送樣中；2029 年月產能規劃 915 萬張','https://www.iteq.com.tw'],
 ['tw','6672','騰輝電子-KY','上市','ccl','CCL、PP 膠片','歐美通路、車用與航太材料','https://www.ventec-group.com'],
 ['tw','1303','南亞','上市','mat','玻纖布、銅箔、CCL','M7、M8 CCL 已出貨，M9 認證中，M10 拚 2027 上半年出貨；與日東紡合作生產高階玻纖布；集團內優先供料給南電','https://www.npc.com.tw'],
@@ -167,7 +176,7 @@ const D=[
 ['tw','5439','高技','上櫃','pcb','20～30 層高階板','規模小但 AI 伺服器營收比重高，2025 年獲利爆發',''],
 ['tw','3715','定穎投控','上市','pcb','車用板、伺服器板','車用板廠，布局伺服器與泰國產能',''],
 ['tw','8155','博智','上櫃','pcb','高層數板','伺服器、網通與測試板',''],
-['tw','6269','台郡','上市','pcb','軟板','PTFE 高頻高速材料預計 2027 年小量貢獻；第 3 季毛利率回升到 10.8%，但前三季每股仍虧 4.83 元，公司看好 2027 年第 1 季有機會轉盈','https://www.flexium.com.tw'],
+['tw','6269','台郡','上市','pcb','軟板','名列輝達 PTFE 板 7 家合作廠商，PTFE 預計 2027 年小量貢獻；第 3 季毛利率回升到 10.8%，但前三季每股仍虧 4.83 元，公司看好 2027 年第 1 季有機會轉盈','https://www.flexium.com.tw'],
 ['tw','6153','嘉聯益','上市','pcb','軟板','公司視 2026 年為庫存去化後的復甦年',''],
 ['tw','3037','欣興','上市','sub','ABF 載板、HDI','輝達與超微主力載板廠，2026 年資本支出上調到 254 億元','https://www.unimicron.com'],
 ['tw','8046','南電','上市','sub','ABF／BT 載板','台塑集團，高階玻纖布有南亞優先供料；法人預估 EPS 年增兩倍','https://www.nanyapcb.com.tw'],
@@ -194,7 +203,7 @@ const D=[
 ['tw','3354','律勝','上櫃','ccl','PI 膜、FCCL','規模小，2026 前 11 月營收約 1.18 億元、年增 33%；前三季每股虧 0.46 元，未查到 M9／M10 產品進度',''],
 ['tw','4939','亞電','上櫃','ccl','FCCL、PTFE 高頻材料','從軟板材料轉向 AI 伺服器用 PTFE、碳氫材料與封裝抗翹曲膜；前三季 EPS 0.76 元，由虧轉盈',''],
 ['tw','6509','聚和','上櫃','ccl','銅箔基板','櫃買產業價值鏈歸類：銅箔基板',''],
-['tw','8039','台虹','上市','ccl','FCCL、無玻纖布 PTFE 基板','PTFE 材料瞄準 M9 以上等級，客戶驗證中，公司預期 2028 年放量；第 3 季營收年減 13%、EPS 0.77 元',''],
+['tw','8039','台虹','上市','ccl','FCCL、無玻纖布 PTFE 基板','名列輝達 PTFE 板 7 家合作廠商；客戶驗證中，混壓板最快 2027 下半年、全 PTFE 2028 年以後；第 3 季營收年減 13%、EPS 0.77 元',''],
 ['tw','8291','尚茂','上櫃','ccl','PCB 防焊油墨等材料','櫃買產業價值鏈歸類：銅箔基板',''],
 ['tw','1528','恩德','上市','eq','PCB 設備','櫃買產業價值鏈歸類：生產製程及檢測設備',''],
 ['tw','1595','川寶','上櫃','eq','曝光機','櫃買產業價值鏈歸類：生產製程及檢測設備',''],
@@ -268,6 +277,10 @@ const D=[
 ['cn','600183','生益科技','上交所','ccl','CCL','陸系 CCL 龍頭；與台光電同為輝達交換器托盤 CCL 供應商；公司稱 M9 已通過輝達認證、M10 已送樣',''],
 ['cn','603186','華正新材','上交所','ccl','CCL','高速 CCL 廠',''],
 ['cn','688519','南亞新材','上交所','ccl','CCL','高速 CCL 廠；市場點名為 M10 方案的陸系參與者，未獲公司證實',''],
+['cn','300936','中英科技','深交所','ccl','PTFE 高頻覆銅板','陸系 PTFE 高頻板材廠；市場傳供貨輝達，未獲公司證實',''],
+['cn','600378','昊華科技','上交所','mat','PTFE 樹脂','中國中化旗下，券商列為 PTFE 潛在原料供應商',''],
+['cn','002886','沃特股份','深交所','mat','PTFE 薄膜、改性材料','市場點名的 PTFE 薄膜與樹脂供應商',''],
+['cn','301591','肯特股份','深交所','mat','PTFE 薄膜','市場點名的 PTFE 薄膜供應商',''],
 ['cn','300395','菲利華','深交所','mat','石英纖維、石英布（Q 布）','M9 石英布主要供應商，生益科技稱其為 Q 布主力來源；M10 若改用 Low Dk-2 玻纖布，需求會受影響',''],
 ['cn','601208','東材科技','上交所','mat','碳氫樹脂、電子樹脂','市場點名的 M9 級碳氫樹脂供應商',''],
 ['cn','688300','聯瑞新材','上交所','mat','球形矽微粉','高階 CCL 填料；M8／M9 的填料用量約為 M7 的兩倍',''],
@@ -287,6 +300,8 @@ const D=[
 ['jp','5214','日本電氣硝子 NEG','東證 Prime','mat','NE-glass 低介電玻纖','低介電玻纖，用於伺服器主板與通訊板','https://www.neg.co.jp'],
 ['jp','2802','味之素 Ajinomoto','東證 Prime','mat','ABF 絕緣膜','ABF 幾乎獨家供應；第三座廠 2028 年動工、2032 年運轉，高規 ABF 短期偏緊','https://www.ajinomoto.com'],
 ['jp','4182','三菱瓦斯化學 MGC','東證 Prime','mat','BT 樹脂、載板材料','BT 載板材料；傳受蘋果委託監控玻纖布品質','https://www.mgc.co.jp'],
+['jp','6367','大金 Daikin','東證 Prime','mat','氟樹脂（PTFE）','空調大廠，氟化工為其中一塊；券商列為 PTFE 潛在原料供應商','https://www.daikin.com'],
+['jp','5201','AGC','東證 Prime','ccl','PTFE 高頻板材、氟樹脂','玻璃大廠，PTFE 板材為其中一塊業務','https://www.agc.com'],
 ['jp','4004','Resonac','東證 Prime','ccl','CCL、封裝材料','前昭和電工，半導體封裝與基板材料','https://www.resonac.com'],
 ['jp','6752','Panasonic HD','東證 Prime','ccl','MEGTRON 高速 CCL','高速材料品牌，占集團營收比重小','https://holdings.panasonic'],
 ['jp','5706','三井金屬','東證 Prime','mat','極薄銅箔','載板用極薄銅箔與 HVLP 銅箔','https://www.mitsui-kinzoku.com'],
@@ -311,10 +326,12 @@ const D=[
 ['us','SANM','Sanmina','NASDAQ','pcb','高階 PCB、背板、EMS','與 TTM 直接競爭，整合 ZT Systems 擴大 AI 機櫃業務','https://www.sanmina.com'],
 ['us','ROG','Rogers','NYSE','ccl','高頻層壓板材料','射頻與高頻材料','https://www.rogerscorp.com'],
 ['us','Q','Qnity Electronics','NYSE','mat','PCB 與封裝材料','杜邦 2025 年分拆的電子材料公司（代號待查證）',''],
+['us','CC','Chemours','NYSE','mat','PTFE 樹脂（Teflon）','杜邦分拆的氟化工廠，Teflon 品牌擁有者','https://www.chemours.com'],
 ['us','MKSI','MKS','NASDAQ','eq','Atotech 化學、ESI 雷射鑽孔','PCB 與載板電鍍化學、雷射鑽孔設備','https://www.mks.com'],
 ['us','ESI','Element Solutions','NYSE','eq','MacDermid Alpha 化學','PCB 製程化學與焊材','https://www.elementsolutions.com'],
 ['us','KLAC','KLA','NASDAQ','eq','Orbotech PCB AOI／直描','PCB 與載板檢測、直接成像','https://www.kla.com']
 ];
+const PT=new Set(['tw8039','tw6269','tw4939','tw2383','tw6213','cn600183','cn300476','cn002916','cn603228','cn300936','cn600378','cn002886','cn301591','jp6367','jp5201','usTTMI','usROG','usCC']);
 const MG=new Set(['tw8039','tw6269','tw4939','tw2383','tw6274','tw6213','tw1303','tw8358','tw1802','tw1815','tw5475','cn600183','cn688519','cn002080','cn603256','cn301217','cn301511','cn300395','cn601208','cn688300','cn002463','jp3110','jp6752','kr000150','kr336370']);
 const DR=new Set(['tw3167','tw8021','tw5498','tw4526','tw8074','jp6278','usMKSI','tw4577','cn301200','cn301377']);
 const K=['m','code','name','ex','c','prod','note','url'];
@@ -326,7 +343,7 @@ document.getElementById('chain').innerHTML=Object.values(C).map(v=>`<div style="
 let fm='all',fc='all',q='',sk='',sd=1;
 const order={tw:0,cn:1,jp:2,kr:3,us:4},corder={ccl:0,mat:1,pcb:2,sub:3,eq:4};
 function draw(){
- let L=R.filter(r=>(fm==='all'||(fm==='emg'?r.ex==='興櫃':r.m===fm))&&(fc==='all'||(fc==='drill'?DR.has(r.m+r.code):fc==='mg'?MG.has(r.m+r.code):r.c===fc))&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
+ let L=R.filter(r=>(fm==='all'||(fm==='emg'?r.ex==='興櫃':r.m===fm))&&(fc==='all'||(fc==='drill'?DR.has(r.m+r.code):fc==='mg'?MG.has(r.m+r.code):fc==='pt'?PT.has(r.m+r.code):r.c===fc))&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
  if(sk)L.sort((a,b)=>{let x=a[sk],y=b[sk];if(sk==='m'){x=order[x];y=order[y]}if(sk==='c'){x=corder[x];y=corder[y]}return(x>y?1:x<y?-1:0)*sd});
  document.getElementById('tb').innerHTML=L.map(r=>{const [u,t]=chart(r);
   const nm=r.url?`<a href="${r.url}" target="_blank" rel="noopener" title="開啟 ${esc(r.name)} 官網">${esc(r.name)}</a>`:esc(r.name);
