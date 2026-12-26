@@ -37,7 +37,7 @@ h1,h2{line-height:1.08;text-wrap:balance;margin:0 0 14px;font-weight:900}h2{font
 @media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <header class="band hero"><div class="wrap">
-<p class="mute" style="margin:0 0 8px;font-size:14px">台股族群地圖 · 資料截至 2026-12-23</p>
+<p class="mute" style="margin:0 0 8px;font-size:14px">台股族群地圖 · 資料截至 2026-12-26</p>
 <h1>資安股很多，真正吃得到 PQC 的只有 <span id="kA2">10</span> 檔</h1>
 <p class="lede">12/2 美國 NSA 示警、八大科技巨頭聯合呼籲加速遷移後量子密碼後，台股資安族群 12/4 起出現漲停潮。這頁把上市、上櫃、興櫃的相關個股，依「離真訂單有多近」分成七層，含代理國內外 PQC 方案的業者，並另列持有資安子公司的母公司。</p>
 <div class="kpis">
@@ -46,7 +46,7 @@ h1,h2{line-height:1.08;text-wrap:balance;margin:0 0 14px;font-weight:900}h2{font
 <div class="kpi"><b class="n" id="kAll">0</b><span>本頁收錄個股</span></div>
 <div class="kpi"><b class="n">2027</b><span>美國國安系統新採購須符合 CNSA 2.0</span></div>
 </div>
-<nav class="toc" id="toc" aria-label="本頁目錄"><a href="#trust">信任鏈剖面</a><a href="#wave">商機三波</a><a href="#all">總表</a><a href="#agent">代理 PQC</a><a href="#invest">轉投資資安</a><a href="#hw">硬體資安</a><a href="#net">網通資安</a><a href="#edge">邊緣運算</a><a href="#robot">機器人</a><a href="#idauth">身分認證</a><a href="#vert">產業客群</a><a href="#us">美股</a><a href="#asia">日陸韓股</a><a href="#etf">資安 ETF</a></nav>
+<nav class="toc" id="toc" aria-label="本頁目錄"><a href="#trust">信任鏈剖面</a><a href="#wave">商機三波</a><a href="#all">總表</a><a href="#agent">代理 PQC</a><a href="#invest">轉投資資安</a><a href="#hw">硬體資安</a><a href="#net">網通資安</a><a href="#edge">邊緣運算</a><a href="#robot">機器人</a><a href="#three">三大領域</a><a href="#idauth">身分認證</a><a href="#vert">產業客群</a><a href="#us">美股</a><a href="#asia">日陸韓股</a><a href="#etf">資安 ETF</a></nav>
 </div></header>
 <a class="totop" href="#toc" aria-label="回到目錄">↑ 目錄</a>
 
@@ -198,6 +198,13 @@ td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-l
 <p class="mute" style="margin:0;max-width:68ch">機器人連網後會被駭、被冒用，所以要做身分驗證和工控資安認證。歐盟 CRA 2027 年底上路，IEC 62443 正變成機器人與工控設備的出口門檻。目前多數屬合規題材，真正帶 PQC 的只有邊緣運算平台。</p>
 <table class="stack" style="margin-top:16px"><thead><tr><th>角色</th><th>公司</th><th>做了什麼</th><th>PQC 交集</th></tr></thead><tbody id="robtb"></tbody></table>
 <p class="mute" style="font-size:13px;margin-top:12px">2026 資安大會「可信賴機器人」示範：東佑達、博鈞做機器人，東擎提供邊緣 AI 平台，匯智提供 PQC 安全晶片，歐生全提供 PQC 指紋金鑰，竣盟負責 AI 監控。匯智、歐生全、竣盟、博鈞都未上市。</p>
+</div></section>
+
+<section class="band" style="padding-top:0" id="three"><div class="wrap">
+<h2>資安三大領域：雲端安全、身分識別、端點防護</h2>
+<p class="mute" style="margin:0;max-width:68ch">雲端安全保護主機、資料與網站連線；身分識別確認登入的是本人；端點防護守住電腦、伺服器與手機。台股在身分識別最有料，雲端多是代管與轉售，端點則沒有純正標的。</p>
+<table class="stack" style="margin-top:16px"><thead><tr><th>領域</th><th>關聯</th><th>公司</th><th>做什麼</th><th>觀察重點</th></tr></thead><tbody id="threetb"></tbody></table>
+<p class="mute" style="font-size:13px;margin-top:12px">「直接」指該領域就是公司的主要產品或服務；「沾邊」指只是附加服務、代理或上游零件。IDC 估身分與存取管理到 2029 年會成為資安最大類別，占比由 2025 年的 20.2% 升到 23.2%。</p>
 </div></section>
 
 <section class="band" style="padding-top:0" id="idauth"><div class="wrap">
@@ -497,6 +504,27 @@ const ID=[
  ['電子簽章','7737','凱鈿','點點簽整合行動自然人憑證','未見'],
  ['防詐身分辨識','6902','Gogolook','Whoscall 來電與詐騙辨識','未見']
 ];
+const TH=[
+ ['雲端安全','直接','7826','極風雲創','資安雲平台、資安託管，Cato Networks 台灣授權 MSP（SASE）','營收規模小；2026 年獨董請辭、更換會計師，治理面需留意'],
+ ['雲端安全','沾邊','6689','伊雲谷','多雲代管，旗下雲璽科技做雲端資安','資安非主要營收'],
+ ['雲端安全','沾邊','6997','博弘','多雲代管，附帶資安代管（MSSP）','2025 年約 93% 營收是雲端轉售'],
+ ['雲端安全','美股','NET','Cloudflare','網站與網路連線防護、SASE','全網預設混合式 PQC 連線','NYSE','https://www.cloudflare.com'],
+ ['雲端安全','美股','ZS','Zscaler','雲端零信任連線平台','股價波動大，看訂閱營收成長','NASDAQ','https://www.zscaler.com'],
+ ['雲端安全','美股','PANW','Palo Alto Networks','防火牆延伸到雲端與資安營運平台','平台化整合的代表','NASDAQ','https://www.paloaltonetworks.com'],
+ ['身分識別','直接','6865','偉康','自研 OETH 無密碼登入與零信任身分平台','PQC 只有宣示，未見驗證'],
+ ['身分識別','直接','8272','全景軟體','網銀憑證、身分認證元件，持有 PQC 專利','安全認證占 2026 上半年營收 41%'],
+ ['身分識別','沾邊','5212','凌網','政府與銀行的 FIDO 系統建置','約到 2028/5 前不能投新的政府標案'],
+ ['身分識別','沾邊','6462','神盾','指紋辨識晶片，上游零件','本業虧損，近年轉向 IP／Chiplet'],
+ ['身分識別','美股','OKTA','Okta','企業帳號登入與權限管理','身分識別的純正標的','NASDAQ','https://www.okta.com'],
+ ['身分識別','美股','MSFT','微軟','Entra ID 企業身分平台','資安占集團營收比重小','NASDAQ','https://www.microsoft.com'],
+ ['端點防護','沾邊','3704','合勤控','子公司黑貓提供 MDR 端點偵測與應變代管','本業是網通與防火牆'],
+ ['端點防護','沾邊','7885','宏羚','與奧義賽博合作，把 AI 資安導入印表機與事務機','本業是事務機租售，資安占比未揭露'],
+ ['端點防護','沾邊','7547','碩網','AI 閘道串接 CrowdStrike 等資安平台','防護由合作廠提供'],
+ ['端點防護','美股','CRWD','CrowdStrike','雲端端點防護平台','端點防護的代表標的','NASDAQ','https://www.crowdstrike.com'],
+ ['端點防護','美股','S','SentinelOne','AI 端點偵測與自動應變','規模小於 CrowdStrike','NYSE','https://www.sentinelone.com'],
+ ['端點防護','日股','4704','趨勢科技','端點與雲端資安大廠','00875 成分股','TSE',AU['4704']]
+];
+document.getElementById('threetb').innerHTML=TH.map(r=>`<tr><td style="white-space:nowrap;color:var(--warm)">${esc(r[0])}</td><td style="white-space:nowrap;color:var(${r[1]==='直接'?'--hot':'--mute'})">${esc(r[1])}</td><td class="c"><b>${r[6]?`<a class="lk" href="${r[7]}" target="_blank" rel="noopener" title="前往官網">${esc(r[3])}</a>`:nm(r[2],r[3])}</b>${r[6]?tv(r[6],r[2]):cd(r[2])}</td><td>${esc(r[4])}</td><td class="mute">${esc(r[5])}</td></tr>`).join('');
 document.getElementById('idtb').innerHTML=ID.map(r=>`<tr><td style="white-space:nowrap;color:var(--warm)">${esc(r[0])}</td><td class="c"><b>${nm(r[1],r[2])}</b>${cd(r[1])}</td><td>${esc(r[3])}</td><td class="mute">${esc(r[4])}</td></tr>`).join('');
 
 const AS=[
