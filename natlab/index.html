@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>國家研究院概念股</title>
+<meta name="claude:search" content="黑底網頁，整理國家級研究機構相關台股：工研院、中研院、國研院、中科院、國衛院、太空中心、生技中心的衍生公司、技轉、合作與得標廠商，加上國發基金持股，附營收年增，可篩選排序。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffc23d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+section{padding:28px 0}h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px;max-width:80ch}
+button,select,input{font:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:9px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>國家研究院概念股</h1>
+<p class="sub">這不是市場上的固定分類。這頁收錄與七個國家級研究機構有關的台股，加上國發基金的持股，並標出每檔的關係依據。</p>
+<div class="kpis">
+<div class="kpi"><b>88</b><span>台股檔數</span></div>
+<div class="kpi"><b>43／30／15</b><span>上市／上櫃／興櫃</span></div>
+<div class="kpi"><b>10</b><span>檔直接由研究機構衍生</span></div>
+<div class="kpi"><b>30</b><span>檔有國發基金持股</span></div>
+<div class="kpi"><b>24.05 億元</b><span>台智雲 9 月得標的國網中心標案</span></div>
+</div>
+<nav class="tabs"><a href="#rank" title="跳到「各機構檔數」">各機構檔數</a><a href="#list" title="跳到「台股名單」">台股名單</a><a href="#abroad" title="跳到「海外合作夥伴」">海外合作夥伴</a><a href="#notes" title="跳到「重點與備註」">重點與備註</a></nav>
+</div></header>
+<style>
+.bars{display:grid;gap:6px}
+.bars button{display:grid;grid-template-columns:12.5em minmax(0,1fr);gap:12px;align-items:center;background:none;border:0;color:var(--ink);text-align:left;padding:6px 4px;min-height:44px;cursor:pointer;border-radius:8px}
+.bars button:hover{background:#121418}.bars span{font-size:15px}.bars span small{color:var(--mute);margin-left:6px}
+.bars div{display:flex;align-items:center;gap:10px}.bars i{display:block;height:20px;border-radius:3px;background:#3d6b52;flex:none}
+.bars .top i{background:var(--acc)}.bars b{font:700 16px "Space Grotesk",sans-serif;white-space:nowrap}
+@media(max-width:600px){.bars button{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section id="rank"><div class="wrap">
+<h2>工研院相關的公司最多，國發基金次之</h2>
+<p class="hint">一家公司可能同時與兩個機構有關，各計一次。點一個機構，下方名單就只列相關公司。</p>
+<div class="bars" id="bars"></div>
+</div></section>
+<style>
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button,.lead{font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.e-衍生公司{color:#000;background:var(--acc);border-color:var(--acc);font-weight:700}.e-技轉{color:var(--acc);border-color:#2c5a40}
+.e-供應\／得標{color:#c9b8ff;border-color:#43386b}.e-合作開發{color:#8fd3ff;border-color:#2b4c63}.e-國發基金持股,.e-轉投資{color:#c9b8ff;border-color:#43386b}.e-授權已終止,.e-新創協會名單{color:var(--mute);border-style:dashed}
+td.n,th.n{text-align:right;white-space:nowrap}td.n{font-family:"Space Grotesk",sans-serif}.up{color:#ff8a80}.dn{color:#6fdc9a}
+</style>
+<style>
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ctl select,.ctl input{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;font-size:16px}
+.ctl input{flex:1 1 200px}.ctl select{flex:0 1 260px}
+.lead{border-color:var(--warn);color:var(--warn);min-height:44px}.lead[aria-pressed=true]{background:var(--warn);color:#000;font-weight:700}
+.clr{background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;min-height:44px;font-size:14px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.co,td.code{white-space:nowrap}td.co a{text-decoration:none;font-weight:500}td a:hover{text-decoration:underline!important}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.r-持股,.r-龍頭{color:var(--acc);border-color:#2c5a40}.r-同董座{color:#c9b8ff;border-color:#43386b}.r-歸類{color:var(--mute);border-style:dashed}
+.ldb{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--warn);color:#000;font-size:12px;font-weight:700;line-height:1.6}
+td.gn{min-width:8em}td.desc{color:#cfd3d9;min-width:15em}td.ev{min-width:15em;color:#cfd3d9}.ev small,.desc small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+@media(max-width:700px){table{font-size:14px}th,td{padding:8px}.ctl select{flex:1 1 100%}}
+</style>
+<section id="list"><div class="wrap">
+<h2>台股名單</h2>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網。年增為正用紅色、為負用綠色。興櫃收盤為當日均價。</p>
+<div class="ctl"><input id="q" type="search" placeholder="搜尋代號、公司、產品" aria-label="搜尋"><select id="cs" aria-label="選擇機構"></select><button class="lead" id="ld" type="button" aria-pressed="false">只看龍頭</button></div>
+<div class="chips" id="mk"></div><div class="chips" id="ev"></div>
+<p class="hint"><span id="cnt" aria-live="polite"></span> <button class="clr" id="clr" type="button">清除篩選</button></p>
+<div class="tbl"><table><thead><tr><th><button data-k="0" title="依代號排序">代號</button></th><th><button data-k="1" title="依公司排序">公司</button></th><th><button data-k="2" title="依市場排序">市場</button></th><th><button data-k="3" title="依機構排序">機構</button></th><th>產品</th><th><button data-k="4" title="依關係排序">與研究機構的關係</button></th><th class="n"><button data-k="7" title="依11 月年增排序">11 月年增</button></th><th class="n"><button data-k="8" title="依累計年增排序">累計年增</button></th><th class="n"><button data-k="9" title="依12/24 收盤排序">12/24 收盤</button></th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+<section id="abroad"><div class="wrap">
+<h2>海外合作夥伴</h2>
+<p class="hint">與這些機構有具名合作或採購關係的海外上市公司，代號連到 Yahoo Finance。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>公司</th><th>掛牌</th><th>機構</th><th>合作內容</th></tr></thead><tbody id="fb"></tbody></table></div>
+</div></section>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>重點與備註</h2>
+<div class="notes">
+<div class="note"><h3>依據怎麼看</h3><p>「衍生公司」由研究機構的技術或團隊直接成立，關係最明確。「技轉」是取得授權。「合作開發」與「供應／得標」有具名報導，但占營收比重多半沒有公布。</p></div>
+<div class="note"><h3>關係較弱的兩類</h3><p>「新創協會名單」出自台灣工研新創協會 2016 年資料，名單含院友自行創業，不等於技術來自工研院。「授權已終止」是中研院公布、契約已結束的專屬授權，只能當歷史淵源。</p></div>
+<div class="note"><h3>老牌衍生股，題材性低</h3><p>台積電、聯電、世界先進早已獨立營運，股價看的是本業，較少受工研院消息影響。要找新題材，應看近一年的技轉與標案。</p></div>
+<div class="note"><h3>近期值得追蹤</h3><p>福衛八號第二顆衛星預計 2027 年第一季發射。國防部五型無人機系統採購約 321.94 億元，預計 2027 年 1 月 15 日開標。</p></div>
+<div class="note"><h3>國原院暫無列名</h3><p>國家原子能科技研究院正研究小型模組化反應爐（SMR），估最快 2035 年發電。這次沒查到具名的上市櫃技轉對象，所以沒有列入。</p></div>
+<div class="note"><h3>國發基金不是研究機構</h3><p>國家發展基金是政府的投資基金，持股代表官股色彩，不代表技術合作。比率依 11 月董監事名冊與發行股數計算；沒有董事席次且持股低於 10% 的公司不會出現在名冊，所以名單不完整。</p></div>
+<div class="note"><h3>沒列入的軍工股</h3><p>中光電投控、長榮航太的無人機訂單來自國防部，千附精密供應美國愛國者飛彈；這次沒查到它們與中科院的具名合作，所以不列。</p></div>
+<div class="note"><h3>使用提醒</h3><p>本頁為概念整理，非投資建議。生技股與興櫃股營收基期低，年增率容易失真；進出前請查最新公告。</p></div>
+</div></div></section>
+<footer><div class="wrap">整理日期：2026-12-26。股價為 12/24 收盤，營收為 2026 年 11 月。資料來源：證交所與櫃買中心 OpenAPI（含董監事與大股東持股）、<a href="https://expo.itri.org.tw/3DIDA/PageList/7511" title="開啟原文：工研院簡介" target="_blank" rel="noopener">工研院簡介</a>、<a href="https://tinva.org/img/finance/a3f0871f55db6c772114e14234d53b91.pdf" title="開啟原文：台灣工研新創協會" target="_blank" rel="noopener">台灣工研新創協會</a>、<a href="https://iptt.sinica.edu.tw/posts/190544" title="開啟原文：中研院智財技轉處" target="_blank" rel="noopener">中研院智財技轉處</a>、<a href="https://news.gbimonthly.com/tw/article/show.php?num=75673" title="開啟原文：環球生技（生技中心）" target="_blank" rel="noopener">環球生技（生技中心）</a>、<a href="https://money.udn.com/money/story/5710/9901950" title="開啟原文：經濟日報（雙價腸病毒疫苗）" target="_blank" rel="noopener">經濟日報（雙價腸病毒疫苗）</a>、<a href="https://news.cnyes.com/news/id/6597680" title="開啟原文：鉅亨網（台智雲得標）" target="_blank" rel="noopener">鉅亨網（台智雲得標）</a>、<a href="https://techorange.com/2025/10/07/formosa-8-tasa/" title="開啟原文：科技報橘（福衛八號）" target="_blank" rel="noopener">科技報橘（福衛八號）</a>、<a href="https://money.udn.com/money/story/11799/9817526" title="開啟原文：經濟日報（福衛影像經銷）" target="_blank" rel="noopener">經濟日報（福衛影像經銷）</a>、<a href="https://www.wealth.com.tw/articles/ec216eb4-bb55-4863-a3c2-cf6380837ab7" title="開啟原文：財訊（全訊）" target="_blank" rel="noopener">財訊（全訊）</a>、<a href="https://wantrich.chinatimes.com/news/20250921900007-420101" title="開啟原文：旺得富（亞航）" target="_blank" rel="noopener">旺得富（亞航）</a>、<a href="https://wa-people.com/itri20260904/" title="開啟原文：產業人物（惠智先進）" target="_blank" rel="noopener">產業人物（惠智先進）</a>、<a href="https://www.fistek.com/index.php/Visitor/nnews/4472194" title="開啟原文：兆源（CoPoS 與功率元件）" target="_blank" rel="noopener">兆源（CoPoS 與功率元件）</a>、<a href="https://def.ltn.com.tw/article/breakingnews/5348473" title="開啟原文：自由軍武頻道（中科院外商合作）" target="_blank" rel="noopener">自由軍武頻道（中科院外商合作）</a>、<a href="https://tw.stock.yahoo.com/news/%E9%9B%B7%E8%99%8E%E5%90%88%E4%BD%9C%E4%B8%AD%E7%A7%91%E9%99%A2%E6%8E%A8%E5%BE%AE%E5%9E%8B%E6%B8%A6%E8%BC%AA%E5%99%B4%E5%B0%84%E5%BC%95%E6%93%8E-%E5%89%8D%E9%80%B2%E7%BE%8E%E5%9C%8B%E8%BB%8D%E5%B7%A5%E5%B8%82%E5%A0%B4-091701744.html" title="開啟原文：中央社（雷虎與中科院）" target="_blank" rel="noopener">中央社（雷虎與中科院）</a>、<a href="https://www.moneyweekly.com.tw/ArticleData/Info/Article/124594" title="開啟原文：理財周刊（元翎）" target="_blank" rel="noopener">理財周刊（元翎）</a>、<a href="https://money.udn.com/money/story/5612/9701385" title="開啟原文：經濟日報（四足機器人）" target="_blank" rel="noopener">經濟日報（四足機器人）</a>、<a href="https://udn.com/news/story/7240/9819923" title="開啟原文：聯合新聞網（TBC 聯盟）" target="_blank" rel="noopener">聯合新聞網（TBC 聯盟）</a>、<a href="https://money.udn.com/money/story/5612/9734794" title="開啟原文：經濟日報（立碁）" target="_blank" rel="noopener">經濟日報（立碁）</a>、<a href="https://blog.growin.tv/taiwan-defense-stocks/" title="開啟原文：Growin（無人機標案）" target="_blank" rel="noopener">Growin（無人機標案）</a>。部分產品說明為依公司本業簡述。</div></footer>
+<script>
+// 代號,公司,市場,機構,依據,產品,關係,11月年增%,累計年增%,收盤,官網,龍頭
+const D=[["2330", "台積電", "上市", "工研院、國發基金", "衍生公司", "晶圓代工", "1987 年自工研院衍生，最具代表性的一家；國發基金持股約 6.4%，並擔任董事", 63.5, 45.3, 2120.0, "https://www.tsmc.com", 1],
+["2303", "聯電", "上市", "工研院", "衍生公司", "晶圓代工", "工研院第一家衍生的積體電路公司，1985 年成為首家上市半導體廠", 17.5, 16.4, 82.3, "http://WWW.UMC.COM", 0],
+["5347", "世界先進", "上櫃", "工研院、國發基金", "衍生公司", "8 吋晶圓代工", "1994 年由工研院次微米計畫技術移轉衍生，台積電領軍得標成立；國發基金持股約 15.9%，並擔任董事", 41.2, 20.2, 113.0, "http://www.vis.com.tw", 0],
+["2338", "光罩", "上市", "工研院", "衍生公司", "半導體光罩", "工研院列名的新創公司", 5.1, -1.5, 31.9, "http://www.tmcnet.com.tw", 0],
+["3714", "富采", "上市", "工研院", "衍生公司", "LED 磊晶與晶粒", "旗下晶元光電是工研院列名的新創公司", 15.0, 8.9, 69.8, "http://www.ennostar.com", 0],
+["2464", "盟立", "上市", "工研院", "衍生公司", "自動化搬運、機器人", "工研院列名的新創公司", 109.9, 48.9, 188.5, "http://www.mirle.com.tw", 0],
+["6649", "台生材", "上櫃", "工研院", "衍生公司", "止血、骨科等高階醫材", "團隊來自工研院，2019 年上櫃", 77.0, -32.1, 32.5, "http://www.twbm.com.tw", 0],
+["5443", "均豪", "上櫃", "工研院", "新創協會名單", "研磨、檢測設備", "列在工研新創協會一覽表", 83.4, 38.2, 71.2, "https://www.gpmcorp.com.tw/index.php", 0],
+["3363", "上詮", "上櫃", "工研院、國研院", "合作開發", "光纖元件、CPO 光耦合", "列在工研新創協會一覽表；2025 年 9 月參與國研院半導體中心成立矽光子 CPO 平台", 71.0, 5.3, 218.0, "http://www.foci.com.tw", 0],
+["2409", "友達", "上市", "工研院", "新創協會名單", "面板、Micro LED", "列在工研新創協會一覽表", -9.7, -2.7, 21.2, "http://www.auo.com", 0],
+["3037", "欣興", "上市", "工研院", "新創協會名單", "ABF 載板、PCB", "列在工研新創協會一覽表", 71.1, 43.8, 561.0, "http://www.unimicron.com", 1],
+["6147", "頎邦", "上櫃", "工研院", "新創協會名單", "驅動 IC 封測", "列在工研新創協會一覽表", 39.7, 26.5, 132.0, "http://www.chipbond.com.tw", 1],
+["2301", "光寶科", "上市", "工研院", "新創協會名單", "電源、光電元件", "協會名單以「源興併入」的關係列名，連結較遠", 54.5, 29.4, 215.0, "http://www.liteon.com/", 0],
+["3707", "漢磊", "上櫃", "工研院", "新創協會名單", "功率元件晶圓代工、SiC", "列在工研新創協會一覽表（漢磊先進）", 28.9, 26.0, 43.45, "http://www.episil.com", 0],
+["6213", "聯茂", "上市", "工研院", "新創協會名單", "銅箔基板", "列在工研新創協會一覽表", 113.2, 62.8, 407.5, "http://www.iteqcorp.com", 0],
+["3217", "優群", "上櫃", "工研院", "新創協會名單", "連接器", "列在工研新創協會一覽表", -29.3, -11.3, 100.5, "http://argosytw.com", 0],
+["5009", "榮剛", "上櫃", "工研院", "新創協會名單", "特殊合金鋼", "列在工研新創協會一覽表", 33.7, 9.9, 29.25, "http://www.gmtc.com.tw", 0],
+["5236", "凌陽創新", "上市", "工研院", "新創協會名單", "影像控制 IC", "列在工研新創協會一覽表", 0.6, 4.7, 114.5, "http://www.sunplusit.com", 0],
+["6233", "旺玖", "上櫃", "工研院", "新創協會名單", "USB 控制 IC", "列在工研新創協會一覽表", 25.1, 9.3, 21.2, "http://www.prolific.com.tw", 0],
+["5302", "太欣", "上櫃", "工研院", "新創協會名單", "消費性 IC", "列在工研新創協會一覽表", 141.3, 61.9, 7.65, "http://www.stk.com.tw", 0],
+["3576", "聯合再生", "上市", "工研院、中研院、國發基金", "合作開發", "太陽能電池與模組", "前身之一新日光列在工研新創協會名單；並與中研院合作高效疊層電池；國發基金持股約 5.8%，並擔任董事", 59.1, -9.0, 13.8, "http://www.urecorp.com", 0],
+["2486", "一詮", "上市", "工研院", "技轉", "導線架、均熱片", "2026 年 9 月與工研院合組 AI 晶片散熱設計公司「惠智先進」，並簽技術移轉", 65.5, 39.2, 117.5, "http://www.i-chiun.com.tw", 0],
+["6770", "力積電", "上市", "工研院", "合作開發", "記憶體與邏輯晶圓代工", "與工研院合作 MOSAIC 3D AI 晶片（邏輯與記憶體 3D 堆疊）", 103.1, 61.4, 46.65, "http://www.powerchip.com", 0],
+["6271", "同欣電", "上市", "工研院", "合作開發", "陶瓷基板、功率模組", "合作方形玻璃基板封裝、SiC 功率模組，並規劃 2～3 年內備妥固態變壓器", 29.4, 11.8, 202.0, "http://www.theil.com", 0],
+["3595", "山太士", "興櫃", "工研院", "合作開發", "先進封裝膠材", "與工研院電光所合作三年，驗證玻璃基板封裝前段材料", 162.2, 73.7, 437.79, "http://www.amctape.com", 0],
+["3317", "尼克森", "上櫃", "工研院", "合作開發", "MOSFET 功率元件", "工研院 SiC、GaN 封裝技術技轉或串聯的對象之一", -34.1, -6.1, 39.3, "http://www.niko-sem.com", 0],
+["3673", "TPK-KY", "上市", "工研院", "合作開發", "觸控、玻璃加工", "參與工研院面板級封裝金屬化技術的產業鏈", 47.1, 20.5, 54.8, "http://www.tpk.com", 0],
+["6658", "聯策", "上市", "工研院", "合作開發", "PCB、半導體濕製程設備", "參與工研院面板級封裝金屬化技術的產業鏈", 210.0, 41.4, 145.0, "http://www.synpower.com.tw", 0],
+["1504", "東元", "上市", "工研院", "合作開發", "馬達、機電工程", "子公司聯昌與工研院合作的無稀土風扇馬達已量產", 28.1, 11.2, 59.8, "http://www.teco.com.tw", 0],
+["6842", "瑞宇", "興櫃", "工研院、中科院", "供應／得標", "FPGA 系統與 AI 加速模組", "客戶包含工研院與中科院", 90.6, -4.7, 71.89, "https://www.nexora-tech.com.tw/", 0],
+["2359", "所羅門", "上市", "工研院", "合作開發", "AI 3D 視覺、機器人", "2026 年 8 月參與工研院四足機器人國產研發平台", 44.1, 7.9, 122.0, "http://www.solomon.com.tw", 0],
+["2324", "仁寶", "上市", "工研院", "合作開發", "筆電、伺服器代工", "2026 年 8 月參與工研院四足機器人國產研發平台", 21.4, 22.3, 26.0, "http://www.compal.com", 0],
+["2356", "英業達", "上市", "工研院", "合作開發", "伺服器、筆電代工", "2026 年 8 月參與工研院四足機器人國產研發平台", 63.2, 44.8, 40.0, "https://www.inventec.com/", 0],
+["8111", "立碁", "上櫃", "工研院", "合作開發", "LED、光通訊光源", "2026 年 9 月與工研院展示 1.6T 光收發模組，預計年底完成，下一步 3.2T", 2.7, -2.8, 50.4, "http://www.ligitek.com", 0],
+["6443", "元晶", "上市", "工研院、國發基金", "合作開發", "太陽能電池與模組", "2026 年 10 月加入工研院 TBC 光電技術聯盟；國發基金持股約 0.2%，並擔任董事", -31.5, -36.3, 23.2, "http://www.tsecpv.com", 0],
+["6244", "茂迪", "上櫃", "工研院", "合作開發", "太陽能電池與模組", "2026 年 10 月加入工研院 TBC 光電技術聯盟", 20.4, 11.9, 16.55, "http://www.motech.com.tw", 0],
+["3691", "碩禾", "上櫃", "工研院", "合作開發", "太陽能導電漿、電池材料", "2026 年 10 月加入工研院 TBC 光電技術聯盟", 24.8, 93.1, 118.0, "http://www.gigasolar.com.tw", 0],
+["4553", "盛復", "興櫃", "工研院", "轉投資", "汽機車與工業零組件", "工研院旗下創新工業技術移轉公司擔任董事，持股約 1.2%", -33.5, 7.5, 12.27, "http://www.alfot.com", 0],
+["6434", "達輝光電", "興櫃", "國發基金", "國發基金持股", "光學膜、光電材料", "國發基金持股約 20.3%，並擔任董事", 6.5, 5.1, 9.32, "http://www.tacbright.com", 0],
+["2208", "台船", "上市", "國發基金", "國發基金持股", "造船、離岸風電", "國發基金持股約 16.7%，並擔任董事", 51.3, -9.8, 16.5, "http://www.csbcnet.com.tw", 0],
+["4162", "智擎", "上櫃", "國發基金", "國發基金持股", "胰臟癌新藥", "國發基金持股約 15.7%，並擔任董事", 277.5, 31.8, 58.1, "https://www.pharmaengine.com", 0],
+["4147", "中裕", "上櫃", "國發基金", "國發基金持股", "愛滋病抗體新藥", "國發基金持股約 14.6%，並擔任董事", 25.8, 11.5, 73.0, "https://www.taimedbiologics.com", 0],
+["4157", "太景*-KY", "上櫃", "國發基金", "國發基金持股", "抗感染新藥", "國發基金持股約 14.5%，並擔任董事", -21.5, 12.8, 8.11, "http://www.taigenbiotech.com", 0],
+["6891", "樂迦再生", "興櫃", "國發基金", "國發基金持股", "細胞治療代工", "國發基金持股約 13.9%，並擔任董事", -66.6, 10.8, 28.02, "http://www.locus-cell.com", 0],
+["1789", "神隆", "上市", "國發基金", "國發基金持股", "原料藥", "國發基金持股約 13.9%，並擔任董事", 8.3, -9.5, 18.0, "https://www.scinopharm.com/tw", 0],
+["2609", "陽明", "上市", "國發基金", "國發基金持股", "貨櫃航運", "國發基金持股約 13.2%，並擔任董事", 66.5, 26.9, 60.4, "http://www.yangming.com", 0],
+["1799", "易威", "上櫃", "國發基金", "國發基金持股", "學名藥、新藥", "國發基金持股約 11.2%，列為持股逾 10% 大股東", 9.9, 72.9, 28.2, "http://www.easywellbio.com", 0],
+["2610", "華航", "上市", "國發基金", "國發基金持股", "航空客貨運", "國發基金持股約 8.5%，並擔任董事", 27.7, 20.9, 20.95, "http://www.china-airlines.com", 0],
+["4414", "如興", "上市", "國發基金", "國發基金持股", "牛仔服飾代工", "國發基金持股約 7.7%，並擔任董事", -12.4, 10.8, 5.77, "http://www.roohsing.com.tw", 0],
+["2886", "兆豐金", "上市", "國發基金", "國發基金持股", "金控", "國發基金持股約 6.2%，並擔任董事", -13.9, 11.8, 42.7, "http://www.megaholdings.com.tw", 0],
+["4106", "雃博", "上市", "國發基金", "國發基金持股", "氣墊床、呼吸治療醫材", "國發基金持股約 5.9%，並擔任董事", 2.4, 6.9, 25.9, "https://tw.wellell.com/zh-tw", 0],
+["2834", "臺企銀", "上市", "國發基金", "國發基金持股", "銀行", "國發基金持股約 5.9%，並擔任董事", 16.4, 6.8, 15.6, "http://www.tbb.com.tw", 0],
+["3004", "豐達科", "上市", "國發基金", "國發基金持股", "航太扣件", "國發基金持股約 5.9%，並擔任董事", 45.3, 43.5, 110.5, "http://www.nafco.com.tw", 0],
+["2801", "彰銀", "上市", "國發基金", "國發基金持股", "銀行", "國發基金持股約 5.4%，並擔任董事", 14.4, 13.8, 22.95, "http://www.bankchb.com", 0],
+["6533", "晶心科", "上市", "國發基金", "國發基金持股", "RISC-V 處理器 IP", "國發基金持股約 5.2%，並擔任董事", 60.5, 32.6, 242.0, "http://www.andestech.com", 0],
+["6461", "益得", "上櫃", "國發基金", "國發基金持股", "呼吸道吸入劑", "國發基金持股約 4.1%，並擔任董事", 434.9, -50.0, 26.0, "http://www.intechbiopharm.com", 0],
+["3224", "三顧", "上櫃", "國發基金", "國發基金持股", "細胞治療、電子通路", "國發基金持股約 4.0%，並擔任董事", 130.4, 30.9, 31.95, "http://www.metatech.com.tw", 0],
+["3163", "波若威", "上櫃", "國發基金", "國發基金持股", "光纖被動元件、CPO", "國發基金持股約 3.8%，並擔任董事", 45.8, 21.1, 337.5, "http://www.browave.com", 0],
+["4563", "百德", "上櫃", "國發基金", "國發基金持股", "工具機", "國發基金持股約 3.0%，並擔任董事", 54.4, 1.2, 51.3, "http://www.quaser.com", 0],
+["2633", "台灣高鐵", "上市", "國發基金", "國發基金持股", "高速鐵路", "國發基金持股約 2.1%，並擔任董事", 6.4, 3.6, 25.0, "http://www.thsrc.com.tw", 0],
+["6586", "醣基", "興櫃", "中研院", "技轉", "醣分子新藥、醣晶片", "2013 年中研院以 17 項醣分子專利技術入股，當時取得五成股權", 3.2, 29.5, 70.35, "http://www.chopharma.com", 0],
+["4743", "合一", "上櫃", "中研院", "技轉", "過敏、傷口新藥", "抗體新藥 FB825 源自中研院張子文團隊，先由泉盛取得全球專屬授權，後由合一接手開發", 216.8, 35.9, 46.9, "http://www.onenessbio.com", 0],
+["4174", "浩鼎", "上櫃", "中研院", "授權已終止", "癌症疫苗、ADC 新藥", "Globo H 疫苗與寡醣合成技術來自中研院；專屬授權契約已列入終止清單", 7.8, -25.4, 160.0, "http://www.obipharma.com", 0],
+["6712", "長聖", "上櫃", "中研院", "授權已終止", "細胞治療", "曾獲臍帶間質幹細胞治療中風的專屬授權，已列入終止清單", 0.9, 13.2, 149.5, "http://www.ever-supreme.com.tw", 0],
+["3176", "基亞", "上櫃", "中研院", "授權已終止", "新藥、疫苗投資", "曾獲藥物不良反應風險評估方法的專屬授權，已列入終止清單", 63.9, 2.6, 31.3, "http://www.medigen.com.tw", 0],
+["7595", "世基生醫", "興櫃", "中研院", "授權已終止", "藥物基因檢測", "曾獲藥物不良反應遺傳標記的專屬授權，已列入終止清單", 32.4, -22.8, 15.22, "http://www.pharmigene.com.tw", 0],
+["6549", "景凱", "興櫃", "中研院", "授權已終止", "肝病新藥", "曾獲雙重抑制劑的專屬授權，已列入終止清單", null, null, 5.63, "http://taiwanj.com", 0],
+["5222", "全訊", "上市", "中科院", "供應／得標", "微波功率放大器", "天弓、天劍、雄風飛彈的功率放大器供應商；2022 年報導中科院占營收約 80%", -55.8, -21.3, 76.2, "http://www.transcominc.com.tw/Chinese/index.php", 0],
+["2630", "亞航", "上市", "中科院", "技轉", "軍機維修、無人機", "取得中科院中型無人機複材機體製造授權", -38.2, -27.0, 30.95, "http://www.airasia.com.tw", 0],
+["7719", "碳基", "興櫃", "中科院", "合作開發", "無人機", "與亞航合作製造「銳鳶二型」；單月年增受極低基期影響", 9360.0, 319.3, 38.65, "http://www.uaver.com", 0],
+["6753", "龍德造船", "上市", "中科院、國發基金", "合作開發", "艦艇、無人艇", "參與中科院無人艇載台與慧龍水下載具；國發基金持股約 6.9%，並擔任董事", -41.6, 5.9, 127.0, "http://www.lungteh.com", 0],
+["8033", "雷虎", "上市", "中科院", "合作開發", "無人機、無人艇", "2026 年 8 月簽合作備忘錄，開發微型渦輪噴射引擎，預計用在巡飛無人機", -0.8, 13.7, 134.0, "http://www.thundertiger.com", 0],
+["4564", "元翎", "上市", "中科院", "供應／得標", "高壓鋼瓶、氣體推動系統", "2023 年報導：與中科院合作潛艦專案，並供應無人機拋射用氣體推動系統", -34.9, -25.9, 9.58, "https://www.twmosa.com/tw", 0],
+["2634", "漢翔", "上市", "太空中心", "合作開發", "軍機、航太零件", "與莘茂共同開發福衛八號光學碳纖複材", 35.1, 9.8, 56.1, "http://www.aidc.com.tw", 1],
+["3227", "原相", "上櫃", "太空中心", "技轉", "影像感測 IC", "福衛八號線型聚焦面組合；首家獲太空中心太空規技術授權的台廠", 6.2, 6.1, 204.0, "http://www.pixart.com", 0],
+["6517", "保勝光學", "上櫃", "太空中心", "合作開發", "光學鏡片", "福衛八號修正透鏡", -43.2, -6.5, 46.05, "http://www.baso.com.tw", 0],
+["7879", "益材科技", "興櫃", "太空中心", "供應／得標", "高壓氣瓶、複材", "探空火箭「島脈」結構體供應商之一", 23.9, -9.7, 39.45, "https://www.amsys.com.tw", 0],
+["6980", "鐳洋科技", "興櫃", "太空中心", "合作開發", "衛星通訊元件、立方衛星", "與太空中心合作，產品涵蓋終端、地面站到 8U 立方衛星", 72.8, 74.4, 105.03, "https://www.rapidtek.net/tw", 0],
+["6486", "互動", "上櫃", "太空中心", "合作開發", "數位學習、系統整合", "2026 年 7 月簽約成為福衛影像國際經銷商，當月完成首筆訂單", -28.3, 71.5, 82.3, "http://www.idtech.com.tw", 0],
+["6446", "藥華藥", "上市", "生技中心、中研院、國發基金", "技轉", "血液疾病新藥", "2021 年取得生技中心 CD73 抗體專屬授權；中研院的地中海型貧血等授權則已終止；國發基金持股約 6.3%，並擔任董事", 102.0, 87.5, 1440.0, "http://www.PharmaEssentia.com", 1],
+["6589", "台康生技", "上市", "生技中心、國發基金", "衍生公司", "生物藥代工、相似藥", "2013 年承接生技中心整座先導工廠與 40 人團隊成立；國發基金持股約 5.0%，並擔任董事", -1.0, 79.3, 49.15, "http://www.eirgenix.com", 1],
+["6939", "啟弘生技", "興櫃", "生技中心", "衍生公司", "生物安全檢測、病毒載體", "2016 年自生技中心衍生", 53.2, 11.4, 17.68, "https://www.tfbsbio.com/", 0],
+["4186", "尖端醫", "興櫃", "生技中心、國衛院", "衍生公司", "檢驗試劑、細胞治療", "生技中心衍生；2020 年另獲國衛院新冠快篩技轉", 20.5, -4.5, 5.67, "http://www.biotest.com.tw", 0],
+["4142", "國光生", "上市", "國衛院、國發基金", "技轉", "流感、腸病毒疫苗", "腸病毒 71 型疫苗源自國衛院；2026 年 11 月再與國衛院衍生公司台宇生醫開發雙價疫苗；國發基金持股約 11.3%，並擔任董事", -42.0, 14.0, 15.6, "http://www.adimmune.com.tw", 0],
+["6564", "安特羅", "興櫃", "國衛院", "技轉", "腸病毒疫苗", "國光生子公司，取得國衛院非專屬授權，2023 年 1 月拿到藥證", 80.6, 35.0, 14.48, "http://www.enimmune.com.tw", 0],
+["6547", "高端疫苗", "上櫃", "國衛院", "技轉", "腸病毒、流感疫苗", "取得國衛院腸病毒 71 型疫苗非專屬授權", 191.4, 60.0, 40.55, "http://www.medigenvac.com", 0],
+["7735", "台智雲", "興櫃", "國研院", "供應／得標", "AI 超級電腦、算力租賃", "2026 年 9 月得標國網中心 AI 主機採購案，約 24.05 億元", -65.6, 39.8, 144.5, "https://www.twcloud.ai", 0],
+["2357", "華碩", "上市", "國研院", "供應／得標", "電腦、AI 伺服器", "台智雲母公司，間接受惠國網中心標案", 43.6, 41.4, 785.0, "https://www.asus.com", 0]];
+// 機構,檔數,累計年增中位數
+const M=[["工研院", 38, 14.1], ["國發基金", 30, 12.3], ["中研院", 9, 7.9], ["中科院", 7, -4.7], ["太空中心", 6, 8.0], ["生技中心", 4, 45.4], ["國衛院", 4, 24.5], ["國研院", 3, 39.8]];
+const F=[["KTOS", "Kratos", "Nasdaq", "中科院", "「勁蜂四型」合作夥伴，2026 年 10 月在九鵬基地完成首飛"], ["AVAV", "AeroVironment", "Nasdaq", "中科院", "無人機技術移轉與後勤維保合作"], ["NOC", "諾斯洛普格魯曼 Northrop Grumman", "NYSE", "中科院", "2025 年簽備忘錄，合作整合戰鬥指揮系統"], ["DRS", "Leonardo DRS", "Nasdaq", "中科院", "M60A3 戰車射控與觀瞄系統"], ["AVIO.MI", "Avio", "米蘭", "太空中心", "承攬福衛八號 C、D 與福衛九號 A、B 四顆衛星發射"], ["NVDA", "輝達 NVIDIA", "Nasdaq", "國研院", "國網中心「晶創 26」採 H200 與 GB200 NVL72"], ["SNPS", "新思科技 Synopsys", "Nasdaq", "國研院、工研院", "提供矽光子 CPO 平台的 EDA 工具；2026 年 6 月再與工研院簽約合作 AI 晶片設計、矽光子與量子"], ["6754.T", "安立知 Anritsu", "東證", "國研院", "參與矽光子 CPO 平台的光學量測"], ["7012.T", "川崎重工", "東證", "工研院", "2025 年 8 月簽全面合作協議，涵蓋機器人、無人機與綠色永續"], ["INTC", "英特爾 Intel", "Nasdaq", "工研院", "協辦 2026 先進液冷技術論壇"]];
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const MK=["上市","上櫃","興櫃"],EV=["衍生公司","技轉","合作開發","供應／得標","國發基金持股","轉投資","新創協會名單","授權已終止"],CT=M.map(m=>m[0]);
+let mk="全部",ev="全部",ct="",ld=false,sk=-1,dir=1;
+const mx=Math.max(...M.map(m=>m[1]));
+const pc=v=>v==null?`<td class="n">無資料</td>`:`<td class="n ${v>0?"up":v<0?"dn":""}">${v>0?"+":""}${v.toLocaleString("en-US",{minimumFractionDigits:1})}%</td>`;
+$("bars").innerHTML=M.map((m,i)=>`<button type="button" class="${i<1?"top":""}" data-c="${m[0]}" title="只看與${m[0]}有關的公司"><span>${m[0]}</span><div><i style="width:${m[1]/mx*78}%"></i><b>${m[1]} 檔</b></div></button>`).join("");
+$("cs").innerHTML='<option value="">全部機構</option>'+CT.map(c=>`<option>${esc(c)}</option>`).join("");
+$("fb").innerHTML=F.map(f=>`<tr><td class="code"><a href="https://finance.yahoo.com/quote/${f[0]}" title="前往 Yahoo Finance 看 ${esc(f[1])} 股價" target="_blank" rel="noopener">${f[0]}</a></td><td class="co">${esc(f[1])}</td><td>${f[2]}</td><td class="desc">${esc(f[3])}</td><td class="ev">${esc(f[4])}</td></tr>`).join("");
+const chips=(id,a,cur,set)=>{$(id).innerHTML=["全部",...a].map(x=>`<button type="button" aria-pressed="${x===cur}">${x}</button>`).join("");$(id).onclick=e=>{const b=e.target.closest("button");if(b){set(b.textContent);draw()}}};
+function draw(){
+ chips("mk",MK,mk,x=>mk=x);chips("ev",EV,ev,x=>ev=x);$("cs").value=ct;$("ld").setAttribute("aria-pressed",ld);
+ const q=$("q").value.trim().toLowerCase();
+ let r=D.filter(d=>(mk==="全部"||d[2]===mk)&&(ev==="全部"||d[4]===ev)&&(!ct||d[3].split("、").includes(ct))&&(!ld||d[11])&&(!q||[0,1,3,5,6].some(i=>d[i].toLowerCase().includes(q))));
+ if(sk>=0){const v=d=>sk===2?MK.indexOf(d[2]):sk===3?CT.indexOf(d[3].split("、")[0]):sk===4?EV.indexOf(d[4]):d[sk];r=[...r].sort((a,b)=>{const x=v(a),y=v(b);if(x==null||y==null)return(x==null)-(y==null);return(typeof x==="string"?x.localeCompare(y,"zh-Hant"):x-y)*dir})}
+ $("cnt").textContent=`${ct?ct+"：":""}顯示 ${r.length} 檔`;
+ $("tb").innerHTML=r.map(d=>`<tr><td class="code"><a href="https://www.wantgoo.com/stock/${d[0]}/technical-chart" title="前往玩股網看 ${esc(d[1])} 技術分析" target="_blank" rel="noopener">${d[0]}</a>${d[11]?'<span class="ldb">龍頭</span>':""}</td><td class="co"><a href="${esc(d[10])}" title="前往 ${esc(d[1])} 官網" target="_blank" rel="noopener">${esc(d[1])}</a></td><td><span class="tag m-${d[2]}">${d[2]}</span></td><td class="gn">${esc(d[3])}</td><td class="desc">${esc(d[5])}</td><td class="ev"><span class="tag e-${d[4]}">${d[4]}</span> ${esc(d[6])}</td>${pc(d[7])}${pc(d[8])}<td class="n">${d[9].toLocaleString("en-US")}</td></tr>`).join("")||'<tr><td colspan="9">沒有符合的股票，換個條件或清除篩選。</td></tr>';
+}
+$("bars").onclick=e=>{const b=e.target.closest("button");if(b){ct=b.dataset.c;draw();$("list").scrollIntoView()}};
+$("cs").onchange=e=>{ct=e.target.value;draw()};$("q").oninput=draw;$("ld").onclick=()=>{ld=!ld;draw()};
+$("clr").onclick=()=>{mk=ev="全部";ct="";ld=false;sk=-1;$("q").value="";draw()};
+document.querySelectorAll("th button").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;dir=sk===k?-dir:k>=7?-1:1;sk=k;draw()});
+draw();
+}
+</script>
+</body>
+</html>
