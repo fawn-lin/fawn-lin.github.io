@@ -223,7 +223,6 @@ const tw=[
 ["8109", "博大", "上櫃", "軍工・軍規電子", "電源供應器與轉換器，法人列為軍工概念股", "https://www.pduke.com", 0, "電源供應器、轉換器、電信器材"],
 ["6173", "信昌電", "上櫃", "軍工・軍規電子", "晶片電容、電阻，法人列為軍工概念股", "https://www.pdc.com.tw", 0, "晶片電容、晶片電阻、介電瓷粉"],
 ["3701", "大眾控", "上市", "軍工・軍規電子", "投資控股，旗下有工業電腦與電子事業，法人列為軍工概念股", "https://www.ficg.com.tw", 0, "一般投資業"],
-["2314", "台揚", "上市", "軍工・通訊雷達", "衛星與地面微波通訊系統，軍用通訊題材", "https://www.mtigroup.com/zh-tw", 0, "衛星通訊系統、地面微波通訊系統"],
 ["4971", "IET-KY", "上櫃", "軍工・通訊雷達", "砷化鎵、磷化銦與銻化鎵紅外線磊晶片，用於雷達與紅外線感測", "https://www.intelliepi.com.tw", 0, "GaAs pHEMT、InP HBT、GaSb 紅外線磊晶片"],
 ["3138", "耀登", "上市", "軍工・通訊雷達", "天線與射頻測試，展出無人載具衛星通訊解決方案、規劃低軌衛星測試場域", "https://www.auden.com.tw", 0, "射頻天線、電磁相容評估、量測儀器代理"],
 ["5009", "榮剛", "上櫃", "軍工・材料與裝備", "特殊鋼與鍛件，軍工與航太材料題材", "https://www.gmtc.com.tw", 0, "特殊鋼、碳鋼、特殊鍛件與模具"],
@@ -322,7 +321,7 @@ document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("�
 }
 </script>
 <script>
-{const LD=[["2634", "漢翔"], ["8033", "雷虎"], ["3718", "中光電"], ["2208", "台船"], ["6753", "龍德"], ["7402", "邑錡"], ["2314", "台揚"], ["8222", "寶一"], ["3005", "神基"], ["AVAV", "AeroVironment"], ["KTOS", "Kratos"], ["LMT", "Lockheed"], ["RTX", "RTX"], ["NOC", "Northrop"], ["GD", "General Dynamics"], ["LHX", "L3Harris"]];
+{const LD=[["2634", "漢翔"], ["8033", "雷虎"], ["3718", "中光電"], ["2208", "台船"], ["6753", "龍德"], ["7402", "邑錡"], ["8222", "寶一"], ["3005", "神基"], ["AVAV", "AeroVironment"], ["KTOS", "Kratos"], ["LMT", "Lockheed"], ["RTX", "RTX"], ["NOC", "Northrop"], ["GD", "General Dynamics"], ["LHX", "L3Harris"]];
 const st=document.createElement('style');st.textContent='.ldb{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:11.5px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}#ldbtn{background:#111;border:1px solid #ffc23d;color:#ffc23d;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}#ldbtn[aria-pressed=true]{background:#ffc23d;color:#000}html.onlylead table.ldt tbody tr:not(.ldr){display:none}';document.head.appendChild(st);
 const own=e=>e.textContent.trim();
 function mark(){for(const tr of document.querySelectorAll('tbody tr')){if(tr.dataset.ldk)continue;tr.dataset.ldk=1;const tx=tr.textContent;
