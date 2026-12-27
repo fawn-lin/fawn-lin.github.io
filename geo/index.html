@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地緣政治概念股</title>
+<meta name="claude:search" content="黑底網頁，依中東、美中、台海、俄烏四條地緣政治主線整理概念股：能源塑化、航運、軍工無人機、黃金、稀土、半導體、資安、重電、肥料、航空與戰後重建，標出局勢升溫或降溫時的受惠方向。含台股、美股、日韓、陸股與 ETF，可篩選排序。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>地緣政治概念股</h1>
+<p class="sub">同一則戰事消息，會讓一群股票漲、另一群跌。這頁把個股分到中東、美中、台海、俄烏四條主線，並標出它在局勢「升溫」還是「降溫」時受惠。</p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs"><a href="#now">四條主線</a><a href="#tw">台股</a><a href="#us">美股</a><a href="#jk">日韓</a><a href="#cn">陸股</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
+</div></header>
+<style>
+section{padding:28px 0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips.theme button{font-weight:700;padding:9px 18px}.chips.theme button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.chips button:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;font-weight:700;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.code a:hover,td.co a:hover{text-decoration:underline}
+td.co a{text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
+.hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
+td.desc{color:#cfd3d9;min-width:16em}
+.biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+@media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
+.fl{display:flex;gap:6px 10px;align-items:baseline;margin-bottom:8px}.fl>span{color:var(--mute);font-size:14px;flex:none;width:3em}.fl .chips{margin:0}
+td.co,td.cat{white-space:nowrap}td.n,th.n{text-align:right;white-space:nowrap}td.n{font-family:"Space Grotesk",sans-serif}.up{color:#ff8a80}.dn{color:#6fdc9a}
+.d-升溫受惠{color:#ffb08a;border-color:#6b3d25}.d-降溫受惠{color:#8fe0c0;border-color:#275444}.d-兩面影響{color:#cfd3d9;border-color:#4a4f57}.d-升溫承壓{color:#c9b8ff;border-color:#43386b}
+.ev{display:inline-block;margin:0 4px 3px 0}.gs{color:var(--mute);font-size:13px;white-space:nowrap}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:12px}
+.four article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.four h3{margin:0 0 6px;font-size:19px}.four p{margin:0 0 10px;color:#cfd3d9;font-size:15px}.four dl{margin:0;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}.four dt{color:var(--mute)}.four dd{margin:0}
+.dates{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}.dates li{display:grid;grid-template-columns:8.5em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.dates b{color:var(--acc);font-family:"Space Grotesk","Noto Sans TC",sans-serif}
+@media(max-width:700px){.fl{display:block}.fl>span{display:block;margin:6px 0 4px;width:auto}}
+</style>
+<section id="now"><div class="wrap">
+<h2>四條主線現在走到哪</h2>
+<p class="hint">狀態整理到 12/27。</p>
+<div class="four">
+<article><h3>中東：荷莫茲海峽</h3><p>船隻通行量比戰前少約八成，12/26 伊朗又稱有油輪觸雷起火。但布蘭特油價 12/24 收 90.52 美元，已從 120 美元以上的高點回落，因為市場預期 2027 年供過於求。</p><dl><dt>升溫看</dt><dd>台塑化、新興、東鹼</dd><dt>降溫看</dt><dd>長榮航、華航、輪胎</dd></dl></article>
+<article><h3>美中：晶片換稀土</h3><p>美國國會通過出口管制法案，川普 12/24 說會簽。路透報導北京考慮擴大稀土限制，尚未定案。同時，貿易休戰剛延長到 2027/7/10。</p><dl><dt>升溫看</dt><dd>聯電、聯友金屬、弘塑</dd><dt>升溫承壓</dt><dd>京鼎、帆宣</dd></dl></article>
+<article><h3>台海：預算與標案</h3><p>無人載具條例 8 月三讀，原則 6 年 2,400 億元。國防部 12/14 公告 322 億元無人機採購案。116 年度國防預算 1 兆 1,225 億元，還在立法院審。</p><dl><dt>升溫看</dt><dd>漢翔、雷虎、中光電投控、龍德造船</dd></dl></article>
+<article><h3>俄烏：短暫停火</h3><p>雙方同意耶誕、新年、東正教聖誕三段停火。耶誕段結束後俄軍隨即再攻基輔，離全面停戰仍遠。</p><dl><dt>升溫看</dt><dd>歐美軍工、韓國軍工</dd><dt>降溫看</dt><dd>台泥、華新</dd></dl></article>
+</div>
+<ul class="dates">
+<li><b>12/31～1/2</b><span>俄烏新年停火（莫斯科時間），接著是東正教聖誕停火。守不守得住，影響重建股。</span></li>
+<li><b>1/3</b><span>美國新國會就任，民主黨掌兩院，表明要推動結束對伊朗的衝突。影響油價、航空、塑化。</span></li>
+<li><b>1/15</b><span>322 億元無人機案預計開標，分組決標，全機不得使用中國製零組件。</span></li>
+<li><b>2/17 前後</b><span>現有遠端算力能否取得美國授權的期限，影響 AI 伺服器供應鏈。</span></li>
+<li><b>7/10</b><span>美中貿易休戰到期，影響稀土與關稅。</span></li>
+</ul>
+</div></section>
+<section id="tw"><div class="wrap">
+<h2>台股</h2>
+<p class="hint">「升溫受惠」指衝突加劇時偏多，「降溫受惠」指局勢緩和時偏多，「兩面影響」是好壞都有，「升溫承壓」是承擔風險的一方。說明欄開頭的「推估」代表依本業推論，沒有查到報導直接點名這家公司。 <a href="#etf">相關 ETF ↓</a></p>
+<div id="twF"></div>
+<div class="tbl" tabindex="0" role="region" aria-label="台股列表"><table><thead><tr><th><button data-k="0">代號</button></th><th><button data-k="1">公司</button></th><th><button data-k="2">市場</button></th><th><button data-k="3">類別</button></th><th>事件</th><th><button data-k="12">方向</button></th><th class="n"><button data-k="7">11 月年增</button></th><th class="n"><button data-k="8">Q3 EPS</button></th><th class="n"><button data-k="9">12/24 收盤</button></th><th class="n"><button data-k="10">距季線</button></th><th>為什麼相關</th></tr></thead><tbody id="twBody"></tbody></table></div>
+</div></section>
+<section id="us"><div class="wrap">
+<h2>美股</h2>
+<p class="hint">業務說明依一般公司資料整理，標有日期的數字取自近期報導。 <a href="#etf">相關 ETF ↓</a></p>
+<div id="usF"></div>
+<div class="tbl" tabindex="0" role="region" aria-label="美股列表"><table><thead><tr><th><button data-k="0">代號</button></th><th><button data-k="1">公司</button></th><th><button data-k="2">市場</button></th><th><button data-k="3">類別</button></th><th>事件</th><th><button data-k="12">方向</button></th><th>為什麼相關</th></tr></thead><tbody id="usBody"></tbody></table></div>
+</div></section>
+<section id="jk"><div class="wrap">
+<h2>日韓</h2>
+<p class="hint">日本東證與韓國 KOSPI。軍工看台海與出口，能源與航運看荷莫茲海峽。 <a href="#etf">相關 ETF ↓</a></p>
+<div id="jkF"></div>
+<div class="tbl" tabindex="0" role="region" aria-label="日韓列表"><table><thead><tr><th><button data-k="0">代號</button></th><th><button data-k="1">公司</button></th><th><button data-k="2">市場</button></th><th><button data-k="3">類別</button></th><th>事件</th><th><button data-k="12">方向</button></th><th>為什麼相關</th></tr></thead><tbody id="jkBody"></tbody></table></div>
+</div></section>
+<section id="cn"><div class="wrap">
+<h2>陸股</h2>
+<p class="hint">稀土與半導體自主是美中主線的另一面。台灣投資人能否買賣，依券商複委託規定。 <a href="#etf">相關 ETF ↓</a></p>
+<div id="cnF"></div>
+<div class="tbl" tabindex="0" role="region" aria-label="陸股列表"><table><thead><tr><th><button data-k="0">代號</button></th><th><button data-k="1">公司</button></th><th><button data-k="2">市場</button></th><th><button data-k="3">類別</button></th><th>事件</th><th><button data-k="12">方向</button></th><th>為什麼相關</th></tr></thead><tbody id="cnBody"></tbody></table></div>
+</div></section>
+
+<section id="etf"><div class="wrap">
+<h2>相關 ETF</h2>
+<p class="hint">原油、黃金、白銀、黃豆這幾檔台灣掛牌的都是期貨型，有轉倉成本，適合短期避險，不適合長抱。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>方向</th><th>特色</th></tr></thead><tbody id="etfBody"></tbody></table></div>
+</div></section>
+<style>.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>背景與備註</h2>
+<div class="notes">
+<div class="note"><h3>被點名，不等於賺到錢</h3><p>3 月開戰時，媒體把加油站與運輸股列為油價受惠股。結果第三季山隆每股虧 1.71 元、北基只賺 0.03 元。台塑化則賺 2.76 元，因為它真正賺的是煉油利差。</p></div>
+<div class="note"><h3>黃金沒有想像中避險</h3><p>金價去年 12/22 約 4,427 美元，今年 12/22 前後約 3,595 美元，一年反而跌了近兩成。美元走強、美國十年期公債殖利率升到 5% 左右，壓過了避險買盤。</p></div>
+<div class="note"><h3>油價漲跌要看供給，不只看新聞</h3><p>12/11 油輪遇襲消息不斷，布蘭特卻單日大跌 6%，因為美國眾院通過限制對伊朗軍事行動的決議。美國能源資訊署預估 2027 年第二季油價會低於 90 美元。</p></div>
+<div class="note"><h3>出口管制法案的時間表</h3><p>簽署當天起，部分先進晶片就要申請許可；60 天內公布雲端算力規定，150 天內發布設備管制規則。所以對京鼎、帆宣這類設備代工廠的影響，要到明年才會反映在營收。</p></div>
+<div class="note"><h3>軍工看標案，不看口號</h3><p>無人載具的 2,400 億元是分 6 年編列、每年約 400 億元，不是一次到位。雷虎、碳基 11 月營收都只有約 1 億元或更少，股價反映的是未來訂單。</p></div>
+<div class="note"><h3>重建股炒的是預期</h3><p>台泥收購烏克蘭水泥廠是台股裡最具體的連結。中鋼、寶成等是專家聯想，沒有查到實際訂單。停火破局時，這類股票的題材也會跟著消退。</p></div>
+<div class="note"><h3>台海情勢本身</h3><p>共軍 11 月在台灣周邊集結約 100 艘海軍與海警船；國防部 12/1 表示未發現年底演習的特殊徵候。真的升溫時，軍工股可能漲，但大盤與台積電通常會先跌。</p></div>
+<div class="note"><h3>資料與判讀</h3><p>台股的營收年增是 2026 年 11 月，EPS 是第三季單季，收盤與距季線是 12/24，都取自公開資訊；「—」是手上資料沒有這個數字。方向、類別與龍頭標記是整理時的判斷。資安、通訊、重電多為推估。本頁為資訊整理，不是投資建議。</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">整理日期：2026-12-28。資料來源：中央社、路透（經 MoneyDJ、Investing.com、Yahoo 轉述）、聯合報、經濟日報、工商時報、中國時報、自由時報、今周刊、理財周刊、鉅亨網、壹蘋新聞網、鏡週刊、東森新聞、公視、TVBS、FTNN、growin、CMoney、EBC、Trading Economics、美國能源資訊署、straits.live，以及證交所與櫃買中心公開資料。</div></footer>
+
+<script>
+const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
+const Y=t=>`https://finance.yahoo.com/quote/${t}`;
+const CN=c=>`https://www.cnyes.com/twstock/${c}`;
+const YP=t=>`https://finance.yahoo.com/quote/${t}/profile`;
+const us=[
+["LMT", "Lockheed Martin", "NYSE", "軍工・國防科技", "F-35、愛國者三型與海馬士", "https://www.lockheedmartin.com", 1, null, null, null, null, "中東,台海,俄烏", "升溫受惠", ""],
+["RTX", "RTX", "NYSE", "軍工・國防科技", "愛國者系統、攔截彈與發動機", "https://www.rtx.com", 1, null, null, null, null, "中東,台海,俄烏", "升溫受惠", ""],
+["NOC", "Northrop Grumman", "NYSE", "軍工・國防科技", "B-21 轟炸機、飛彈推進與無人機", "https://www.northropgrumman.com", 0, null, null, null, null, "台海,俄烏", "升溫受惠", ""],
+["GD", "General Dynamics", "NYSE", "軍工・國防科技", "戰車、砲彈與核潛艦", "https://www.gd.com", 0, null, null, null, null, "俄烏", "升溫受惠", ""],
+["LHX", "L3Harris", "NYSE", "軍工・國防科技", "軍用通訊、感測與火箭發動機", "https://www.l3harris.com", 0, null, null, null, null, "中東,俄烏", "升溫受惠", ""],
+["HII", "Huntington Ingalls", "NYSE", "軍工・國防科技", "美國最大軍艦造船廠", "https://hii.com", 0, null, null, null, null, "台海", "升溫受惠", ""],
+["AVAV", "AeroVironment", "NASDAQ", "軍工・國防科技", "小型無人機與彈簧刀遊蕩彈藥", "https://www.avinc.com", 1, null, null, null, null, "台海,俄烏", "升溫受惠", ""],
+["KTOS", "Kratos Defense", "NASDAQ", "軍工・國防科技", "無人戰機、靶機與推進系統", "https://www.kratosdefense.com", 0, null, null, null, null, "台海", "升溫受惠", ""],
+["PLTR", "Palantir", "NASDAQ", "軍工・國防科技", "國防 AI 與資料平台，商用業務也大", "https://www.palantir.com", 0, null, null, null, null, "中東,台海,俄烏", "升溫受惠", ""],
+["XOM", "Exxon Mobil", "NYSE", "能源", "產量多在波斯灣以外，油價上漲受惠，開戰時被點名", "https://corporate.exxonmobil.com", 1, null, null, null, null, "中東", "升溫受惠", ""],
+["CVX", "Chevron", "NYSE", "能源", "與 Exxon 同被點名；也有中東與地中海資產，不是完全沒有風險", "https://www.chevron.com", 1, null, null, null, null, "中東", "升溫受惠", ""],
+["OXY", "Occidental", "NYSE", "能源", "美國頁岩油比重高，對油價敏感", "https://www.oxy.com", 0, null, null, null, null, "中東", "升溫受惠", ""],
+["COP", "ConocoPhillips", "NYSE", "能源", "大型探勘生產商", "https://www.conocophillips.com", 0, null, null, null, null, "中東", "升溫受惠", ""],
+["VLO", "Valero", "NYSE", "能源", "獨立煉油廠，看煉油利差，不是單看油價", "https://www.valero.com", 0, null, null, null, null, "中東", "升溫受惠", ""],
+["LNG", "Cheniere Energy", "NYSE", "能源", "美國最大 LNG 出口商，卡達供應受阻時的替代來源", "https://www.cheniere.com", 1, null, null, null, null, "中東", "升溫受惠", ""],
+["FRO", "Frontline", "NYSE", "油輪", "VLCC、蘇伊士型大船東", "https://www.frontlineplc.cy", 1, null, null, null, null, "中東", "升溫受惠", ""],
+["DHT", "DHT Holdings", "NYSE", "油輪", "純 VLCC 船隊，對原油運價最敏感", "https://www.dhtankers.com", 0, null, null, null, null, "中東", "升溫受惠", ""],
+["INSW", "International Seaways", "NYSE", "油輪", "原油與成品油輪", "https://www.intlseas.com", 0, null, null, null, null, "中東", "升溫受惠", ""],
+["NEM", "Newmont", "NYSE", "黃金", "全球最大金礦商；金價近月走弱，避險題材未必反映在股價", "https://www.newmont.com", 1, null, null, null, null, "中東", "升溫受惠", ""],
+["AEM", "Agnico Eagle", "NYSE", "黃金", "礦區以加拿大為主，政治風險較低", "https://www.agnicoeagle.com", 0, null, null, null, null, "中東", "升溫受惠", ""],
+["MP", "MP Materials", "NYSE", "稀土・關鍵礦物", "美國唯一運轉中的稀土礦，國防部給 10 年保底價；12/24 收漲 3.69%", "https://mpmaterials.com", 1, null, null, null, null, "美中", "升溫受惠", ""],
+["USAR", "USA Rare Earth", "NASDAQ", "稀土・關鍵礦物", "磁鐵廠已出貨；12/24 收漲 4.73%，波動很大", "https://www.usare.com", 0, null, null, null, null, "美中", "升溫受惠", ""],
+["CRML", "Critical Metals", "NASDAQ", "稀土・關鍵礦物", "格陵蘭稀土開發案，還沒有產量", "https://www.criticalmetalscorp.com", 0, null, null, null, null, "美中", "升溫受惠", ""],
+["UUUU", "Energy Fuels", "NYSE American", "稀土・關鍵礦物", "鈾礦兼做稀土分離", "https://www.energyfuels.com", 0, null, null, null, null, "美中,俄烏", "升溫受惠", ""],
+["UAMY", "United States Antimony", "NYSE American", "稀土・關鍵礦物", "銻，中國同樣管制的戰略金屬", "https://www.usantimony.com", 0, null, null, null, null, "美中", "升溫受惠", ""],
+["NVDA", "NVIDIA", "NASDAQ", "半導體・晶片戰", "對中國銷售高階 AI 晶片將受法律限制", "https://www.nvidia.com", 1, null, null, null, null, "美中", "升溫承壓", ""],
+["AMD", "AMD", "NASDAQ", "半導體・晶片戰", "與輝達同受 AI 晶片出口限制", "https://www.amd.com", 0, null, null, null, null, "美中", "升溫承壓", ""],
+["AMAT", "Applied Materials", "NASDAQ", "半導體・晶片戰", "設備與售後維修限制擴大；四大設備商中國營收占比約 23～35%", "https://www.appliedmaterials.com", 1, null, null, null, null, "美中", "升溫承壓", ""],
+["LRCX", "Lam Research", "NASDAQ", "半導體・晶片戰", "同上，記憶體設備比重高", "https://www.lamresearch.com", 0, null, null, null, null, "美中", "升溫承壓", ""],
+["KLAC", "KLA", "NASDAQ", "半導體・晶片戰", "同上，量測檢測設備", "https://www.kla.com", 0, null, null, null, null, "美中", "升溫承壓", ""],
+["MU", "Micron", "NASDAQ", "半導體・晶片戰", "中國對手取得設備變難是利多；中港只占營收約 11%，但北京可能報復", "https://www.micron.com", 1, null, null, null, null, "美中", "兩面影響", ""],
+["INTC", "Intel", "NASDAQ", "半導體・晶片戰", "美國本土製造題材；同樣有中國市場曝險", "https://www.intel.com", 0, null, null, null, null, "美中,台海", "兩面影響", ""],
+["CRWD", "CrowdStrike", "NASDAQ", "資安", "端點資安龍頭", "https://www.crowdstrike.com", 1, null, null, null, null, "台海,俄烏", "升溫受惠", ""],
+["PANW", "Palo Alto Networks", "NASDAQ", "資安", "網路與雲端資安平台", "https://www.paloaltonetworks.com", 0, null, null, null, null, "台海,俄烏", "升溫受惠", ""],
+["CF", "CF Industries", "NYSE", "糧食・肥料", "北美最大氮肥廠，用美國天然氣生產，尿素漲價時利差擴大", "https://www.cfindustries.com", 1, null, null, null, null, "中東", "升溫受惠", ""],
+["NTR", "Nutrien", "NYSE", "糧食・肥料", "全球最大鉀肥商", "https://www.nutrien.com", 0, null, null, null, null, "中東,俄烏", "升溫受惠", ""],
+["MOS", "Mosaic", "NYSE", "糧食・肥料", "磷肥與鉀肥；製程要用硫磺，硫磺缺貨會墊高成本", "https://mosaicco.com", 0, null, null, null, null, "中東", "兩面影響", ""],
+["BG", "Bunge", "NYSE", "糧食・肥料", "穀物加工與貿易，路線重組時有價差機會", "https://www.bunge.com", 0, null, null, null, null, "中東,俄烏", "升溫受惠", ""],
+["DAL", "Delta Air Lines", "NYSE", "航空", "油價回落直接降低燃油成本", "https://www.delta.com", 1, null, null, null, null, "中東", "降溫受惠", ""],
+["UAL", "United Airlines", "NASDAQ", "航空", "國際航線多，繞飛與油價影響大", "https://www.united.com", 0, null, null, null, null, "中東", "降溫受惠", ""]
+];
+const tw=[
+["6505", "台塑化", "上市", "能源・塑化", "油價上漲時有低價庫存與煉油利差。11 月第二套常壓蒸餾定檢、營收月減 7.4%；中東與俄羅斯煉廠受損，煉油利差仍在高檔。油價急跌會反過來變成庫存損失", "http://www.FPCC.COM.TW", 1, 53.39, 2.76, 76.6, -16.62, "中東", "升溫受惠", "點名"],
+["1301", "台塑", "上市", "能源・塑化", "塑化報價跟著油價走，但原料成本也漲、客戶會觀望；油價大跌的 11 月營收月減 3.9%。另被點名烏克蘭重建的建材題材", "http://www.fpc.com.tw", 0, 11.84, 0.9, 59.0, -11.43, "中東,俄烏", "兩面影響", "點名"],
+["1326", "台化", "上市", "能源・塑化", "芳香烴與 PTA。11 月油價大跌約兩成，公司直言庫存跌價損失難免", "http://www.fcfc.com.tw", 0, 61.23, 0.92, 60.1, -11.02, "中東", "兩面影響", "點名"],
+["1434", "福懋", "上市", "能源・塑化", "本業是尼龍與聚酯布，因兼營加油站被列入油價受惠名單", "https://www.ftc.com.tw", 0, 0.99, 0.14, 15.2, -12.26, "中東", "兩面影響", "點名"],
+["9937", "全國", "上市", "能源・塑化", "加油站通路。戰爭期間國內油價由中油吸收、常常凍漲，國際油價漲不等於毛利增加", "http://www.npcgas.com.tw", 0, 12.37, 0.62, 52.6, -2.63, "中東", "兩面影響", "點名"],
+["8927", "北基", "上櫃", "能源・塑化", "加油站通路。3 月被點名受惠，實際上第三季 EPS 只剩 0.03 元", "http://www.nspco.com.tw", 0, -39.47, 0.03, 11.45, -22.86, "中東", "兩面影響", "點名"],
+["2616", "山隆", "上市", "能源・塑化", "油罐車運輸與加油站。3 月被點名受惠，第三季卻每股虧 1.71 元", "http://www.slc.com.tw", 0, 25.64, -1.71, 10.35, -13.34, "中東", "兩面影響", "點名"],
+["2605", "新興", "上市", "航運・繞道", "台股少數有 VLCC 超大型油輪的公司，海峽受阻、油輪運價上漲時最直接；另有海岬型散裝船。海峽恢復通行則運價可能快速回落", "http://www.snc.com.tw/", 1, 78.01, 1.18, 32.6, -1.25, "中東", "升溫受惠", "點名"],
+["2603", "長榮", "上市", "航運・繞道", "遠洋貨櫃。繞道拉長航程、吃掉運力，推升運價；但燃油也變貴。紅海若恢復通行，運力會釋出", "http://www.evergreen-marine.com", 1, 83.56, 21.53, 256.0, 0.75, "中東", "兩面影響", "點名"],
+["2609", "陽明", "上市", "航運・繞道", "遠洋貨櫃，邏輯與長榮相同；油價跌屬次要受惠", "http://www.yangming.com/", 0, 66.51, 5.32, 60.4, 1.74, "中東", "兩面影響", "推估"],
+["2615", "萬海", "上市", "航運・繞道", "亞洲近洋線為主，受繞道的影響比歐洲線小，看的是區域塞港", "http://tw.wanhai.com/", 0, 113.09, 7.77, 103.0, -4.96, "中東", "兩面影響", "點名"],
+["2637", "慧洋-KY", "上市", "航運・繞道", "中小型散裝，載糧食等小宗乾散貨；3 月因穀物報價上漲被點名", "http://www.wisdomlines.com.tw", 0, 30.15, 4.67, 88.2, -6.66, "中東", "升溫受惠", "點名"],
+["2617", "台航", "上市", "航運・繞道", "散裝船隊，同樣是因穀物運輸需求被點名", "http://www.taiwanline.com.tw", 0, 31.63, 1.17, 29.05, -1.72, "中東", "升溫受惠", "點名"],
+["5608", "四維航", "上市", "航運・繞道", "中小型散裝，同樣是因穀物運輸需求被點名", "http://www.swnav.com.tw", 0, null, null, null, null, "中東", "升溫受惠", "點名"],
+["2634", "漢翔", "上市", "軍工・無人機", "軍機、發動機零件與無人機系統整合，第三季 Yahoo 股市瀏覽熱度第一。322 億元無人機案 2027/1/15 開標", "http://www.aidc.com.tw", 1, 35.15, 0.67, 56.1, 1.4, "台海", "升溫受惠", "點名"],
+["8033", "雷虎", "上市", "軍工・無人機", "攻擊型無人機與水面載具，FPV 自殺無人機通過美國 Blue UAS 認證。題材熱度遠高於目前營收（11 月約 1 億元）", "http://www.thundertiger.com", 1, -0.8, null, 134.0, null, "台海", "升溫受惠", "點名"],
+["3718", "中光電投控", "上櫃", "軍工・無人機", "旗下中光電智能機器人取得國防部微型、監偵型無人機標案；投影與顯示仍是主要本業", "http://www.coreintelligence.com.tw", 1, null, null, 45.45, -8.49, "台海", "升溫受惠", "點名"],
+["2645", "長榮航太", "上市", "軍工・無人機", "承接國防部艦載無人機標案；本業是民航機維修與發動機零件，2027 年維修產能已被訂滿", "https://www.egat.com.tw/", 0, 0.94, 2.56, 173.0, 5.59, "台海", "升溫受惠", "點名"],
+["7719", "碳基", "興櫃", "軍工・無人機", "無人飛行載具與複材零組件；11 月營收只有 0.05 億元，年增數字因基期極低而失真", "http://www.uaver.com", 0, null, null, null, null, "台海", "升溫受惠", "點名"],
+["2630", "亞航", "上市", "軍工・無人機", "軍機維修占大宗，取得中科院中型無人機複材機體製造授權", "http://www.airasia.com.tw", 0, -38.24, 0.0, 30.95, -13.23, "台海", "升溫受惠", "點名"],
+["2208", "台船", "上市", "軍工・無人機", "國艦國造與軍用無人艇；去年底共軍圍台演習時逆勢上漲。獲利起伏大", "http://www.csbcnet.com.tw", 1, 51.3, null, 16.5, null, "台海", "升溫受惠", "點名"],
+["6753", "龍德造船", "上市", "軍工・無人機", "海軍艦艇、無人艇與水下載具；小型自殺無人艇已納入國防採購項目", "http://www.lungteh.com", 1, -41.57, 2.58, 127.0, 10.09, "台海", "升溫受惠", "點名"],
+["5222", "全訊", "上市", "軍工・無人機", "天弓、天劍、雄風飛彈的微波功率放大器；11 月營收年減過半，認列很集中", "http://www.transcominc.com.tw/Chinese/index.php", 0, -55.8, 0.25, 76.2, -10.04, "台海", "升溫受惠", "點名"],
+["6829", "千附精密", "上櫃", "軍工・無人機", "航太零組件，另有半導體設備零組件", "https://www.cfprec.com.tw/", 0, 38.03, 1.58, 169.0, -4.7, "台海", "升溫受惠", "點名"],
+["8222", "寶一", "上市", "軍工・無人機", "航空發動機零件製造與修理，軍機零件供應鏈", "http://www.aerowin.com", 0, 69.15, 0.42, 31.65, -0.39, "台海", "升溫受惠", "點名"],
+["4541", "晟田", "上櫃", "軍工・無人機", "航太發動機與起落架零組件", "http://www.maicl.com", 0, 85.7, 1.11, 52.4, 0.2, "台海", "升溫受惠", "點名"],
+["4572", "駐龍", "上市", "軍工・無人機", "機身、引擎與起落架結構件，中東開戰時被投顧點名", "http://www.drewloong.com.tw", 0, 18.61, 2.92, 112.0, -6.03, "台海", "升溫受惠", "點名"],
+["1810", "和成", "上市", "軍工・無人機", "衛浴本業，另做碳纖維無人機機殼與抗彈陶瓷", "http://www.hcg.com.tw", 0, -2.8, -0.03, 17.8, -12.44, "台海", "升溫受惠", "點名"],
+["3005", "神基", "上市", "軍工・無人機", "軍規強固型筆電與平板", "https://www.getacgroup.com", 0, 14.99, 2.05, 122.5, 9.81, "台海", "升溫受惠", "推估"],
+["3416", "融程電", "上市", "軍工・無人機", "無人機地面控制站與強固型電腦", "http://www.winmate.com.tw", 0, 15.09, 2.43, 147.5, -3.74, "台海", "升溫受惠", "推估"],
+["3704", "合勤控", "上市", "軍工・無人機", "無人機資料鏈電台、反無人機系統；營收主力仍是寬頻設備", "http://www.zyxelgroup.com", 0, 78.47, 1.16, 54.7, 39.06, "台海", "升溫受惠", "推估"],
+["1785", "光洋科", "上櫃", "黃金・貴金屬", "貴金屬回收與靶材。12/8 盤中隨避險情緒漲約 6%，但獲利更看半導體與硬碟靶材需求", "http://www.solartech.com.tw/tw/index.html", 1, 28.51, 2.68, 79.2, -9.2, "中東", "升溫受惠", "點名"],
+["8390", "金益鼎", "上櫃", "黃金・貴金屬", "電子廢棄物回收金、銅；2026 年把稀土與永磁回收列為主軸，仍在開發", "http://www.jyd.com.tw", 0, 13.06, 2.66, 66.4, -14.44, "中東,美中", "升溫受惠", "點名"],
+["9955", "佳龍", "上市", "黃金・貴金屬", "貴金屬回收精煉，規模小、股價隨金價波動大", "http://www.sdti.com.tw", 0, null, null, null, null, "中東", "升溫受惠", "點名"],
+["6923", "中台", "上市", "稀土・關鍵礦物", "從廢螢光粉回收釔、鑭等稀土，也回收含永磁的廢品；稀土占比沒有揭露", "https://www.chinalab.com.tw/index.html", 0, 47.2, 1.17, 62.9, -5.59, "美中", "升溫受惠", "點名"],
+["4739", "康普", "上市", "稀土・關鍵礦物", "旗下天弘化被列為稀土國家隊潛在成員，但現在已不做稀土；主力是硫酸鈷與氧化觸媒", "http://www.coremaxcorp.com", 0, 48.26, 1.3, 62.0, -14.3, "美中", "升溫受惠", "點名"],
+["7610", "聯友金屬-創", "上市", "稀土・關鍵礦物", "用廢料回收做鎢製品，不靠原生鎢礦；鎢不是稀土，但同屬中國掌握的戰略金屬。短期受鎢價回落影響", "http://www.lianyoucorp.com", 1, 229.73, 25.48, 774.0, -31.66, "美中", "升溫受惠", "點名"],
+["6990", "華鉬", "興櫃", "稀土・關鍵礦物", "鉬等金屬回收，媒體列為稀土國家隊潛在成員；鉬不是稀土", "https://www.plummonix.com/zh-tw", 0, 154.1, null, 61.82, -41.59, "美中", "升溫受惠", "點名"],
+["4590", "富田-創", "上市", "稀土・關鍵礦物", "與中鋼開發無稀土馬達，預計 2027 年推出，還沒貢獻營收", "https://www.fukuta-motor.com.tw/", 0, 80.78, 1.04, 78.6, 6.68, "美中", "升溫受惠", "點名"],
+["1504", "東元", "上市", "稀土・關鍵礦物", "已量產不用磁鐵的同步磁阻馬達，斷供時是替代方案；同時也是重電股", "http://www.teco.com.tw", 1, 28.07, 0.75, 59.8, -5.45, "美中", "升溫受惠", "推估"],
+["2049", "上銀", "上市", "稀土・關鍵礦物", "傳動元件與馬達系統，部分產品用到永磁馬達，斷供時是成本與交期風險", "http://www.hiwin.tw", 0, 32.99, 3.48, 394.5, 26.5, "美中", "升溫承壓", "推估"],
+["4576", "大銀微系統", "上市", "稀土・關鍵礦物", "線性馬達會用到釹鐵硼磁鐵，屬承擔風險的一方", "http://www.hiwinmikro.tw", 0, 84.02, 2.14, 290.5, 34.18, "美中", "升溫承壓", "推估"],
+["2330", "台積電", "上市", "半導體・晶片戰", "管制有利維持技術領先，第三季中國客戶只占營收 5%；但 11 月的美國新規已讓部分中國客戶 16 奈米以下訂單暫停，台海風險也會先反映在它身上", "https://www.tsmc.com", 1, 63.52, 29.42, 2120.0, -7.09, "美中,台海", "兩面影響", "點名"],
+["2303", "聯電", "上市", "半導體・晶片戰", "台經院點名：中國晶圓廠設備維護若受限，歐美日客戶可能把成熟製程訂單轉來台灣", "http://www.UMC.COM", 1, 17.49, 1.32, 82.3, -23.77, "美中", "升溫受惠", "點名"],
+["6770", "力積電", "上市", "半導體・晶片戰", "同樣被台經院點名承接成熟製程轉單；但 12/24 隨記憶體族群跌逾 4%", "http://www.powerchip.com", 0, 103.1, 1.34, 46.65, -20.08, "美中", "升溫受惠", "點名"],
+["5347", "世界", "上櫃", "半導體・晶片戰", "8 吋成熟製程，轉單邏輯與聯電相同，報導沒有直接點名", "http://www.vis.com.tw", 0, 41.19, 1.68, 113.0, -19.06, "美中", "升溫受惠", "推估"],
+["2408", "南亞科", "上市", "半導體・晶片戰", "中國記憶體廠擴產若放慢，長期有助供需；但 12/24 族群先跌，仍跌逾 4%", "https://www.nanya.com", 0, 365.43, 25.9, 270.0, -29.64, "美中", "兩面影響", "點名"],
+["2344", "華邦電", "上市", "半導體・晶片戰", "與南亞科相同：長期少一個擴產對手，短期跟著半導體賣壓走", "http://www.WINBOND.COM", 0, 253.67, 7.67, 98.1, -26.03, "美中", "兩面影響", "點名"],
+["3131", "弘塑", "上櫃", "半導體・晶片戰", "先進封裝濕製程設備，擴產重心在中國以外，法人看好", "https://www.gptc.com.tw/", 1, 48.26, 13.38, 1100.0, -37.23, "美中", "升溫受惠", "點名"],
+["7734", "印能科技", "上櫃", "半導體・晶片戰", "先進封裝除泡與翹曲設備，同被法人看好", "http://www.ableprint.com.tw", 0, 257.81, 18.74, 1525.0, -21.33, "美中", "升溫受惠", "點名"],
+["7795", "長廣", "上市", "半導體・晶片戰", "ABF 載板真空壓膜設備，同被法人看好", "https://www.eternal-epm.com", 0, 153.77, 2.18, 208.0, -42.19, "美中", "升溫受惠", "點名"],
+["2317", "鴻海", "上市", "半導體・晶片戰", "美系雲端客戶為主，法人認為影響有限；但伺服器流向審查變嚴，合規成本會增加", "https://www.honhai.com/zh-tw", 0, 49.33, 5.51, 225.0, -3.01, "美中", "兩面影響", "點名"],
+["6669", "緯穎", "上市", "半導體・晶片戰", "客戶是美系大型雲端業者，法人看法與鴻海相同", "https://www.wiwynn.com", 0, 77.08, -62.34, 1675.0, -3.08, "美中", "兩面影響", "點名"],
+["3413", "京鼎", "上市", "半導體・晶片戰", "替國際設備大廠代工模組，客戶對中國出貨受限時訂單可能減少", "http://www.foxsemicon.com.tw/", 0, 44.52, 6.5, 241.0, -5.7, "美中", "升溫承壓", "點名"],
+["6196", "帆宣", "上市", "半導體・晶片戰", "設備代工業務有同樣壓力；廠務工程則與台廠擴產連動", "https://www.micb2b.com", 0, 43.15, 5.26, 294.5, -34.08, "美中", "升溫承壓", "點名"],
+["7765", "中華資安", "上市", "資安・通訊韌性", "中華電信旗下資安服務，政府與關鍵基礎設施客戶多", "https://www.chtsecurity.com/", 1, 29.99, 2.59, 688.0, 118.2, "台海", "升溫受惠", "推估"],
+["6690", "安碁資訊", "上櫃", "資安・通訊韌性", "宏碁旗下資安監控服務，公部門比重高", "http://www.acercsi.com/", 0, 25.79, 3.04, 376.0, 65.87, "台海", "升溫受惠", "推估"],
+["6214", "精誠", "上市", "資安・通訊韌性", "系統整合與資安代理", "http://www.systex.com", 0, 35.91, 1.23, 235.5, 24.47, "台海", "升溫受惠", "推估"],
+["2412", "中華電", "上市", "資安・通訊韌性", "經營海纜與衛星備援。海纜受損是維修成本，韌性建設則是標案機會", "https://www.cht.com.tw", 0, 8.81, 1.57, 170.0, 6.16, "台海", "兩面影響", "推估"],
+["6285", "啟碁", "上市", "資安・通訊韌性", "低軌衛星終端設備；營收看的是商用需求，不是戰事", "http://www.wnc.com.tw", 0, 98.15, 4.35, 278.5, 26.32, "台海", "升溫受惠", "推估"],
+["3491", "昇達科", "上櫃", "資安・通訊韌性", "衛星與微波通訊元件，低軌衛星占比高", "http://www.umt-tw.com", 0, 21.82, 3.71, 1550.0, 7.09, "台海", "升溫受惠", "推估"],
+["7786", "東方風能", "上市", "資安・通訊韌性", "離岸海事工程與海纜鋪設船隊；政府打算自建海纜修復船，目前沒有查到相關訂單", "https://www.dfo.com.tw/", 0, 10.06, 3.28, 104.0, -2.71, "台海", "升溫受惠", "推估"],
+["1519", "華城", "上市", "能源自主・重電", "能源自主提高電網投資，媒體開戰時點名；實際主力訂單是美國資料中心變壓器。俄烏停戰時，重電另有重建題材", "http://www.fortune.com.tw", 1, 33.36, 3.96, 611.0, 8.82, "中東", "升溫受惠", "點名"],
+["1503", "士電", "上市", "能源自主・重電", "變壓器與開關設備，在手訂單逾 600 億元", "http://www.seec.com.tw", 0, 22.56, 1.7, 172.0, -1.9, "中東", "升溫受惠", "點名"],
+["1513", "中興電", "上市", "能源自主・重電", "GIS 開關設備，台電強韌電網主要供應商", "http://www.CHEM.COM.TW", 0, 8.36, 2.61, 139.5, -6.0, "中東", "升溫受惠", "推估"],
+["1514", "亞力", "上市", "能源自主・重電", "變壓器與配電設備，客戶以半導體廠最多", "http://www.allis.com.tw", 0, 2.45, 0.79, 75.3, -12.32, "中東", "升溫受惠", "推估"],
+["1722", "台肥", "上市", "糧食・肥料", "全球約三分之一的尿素經荷莫茲海峽運輸，帶動肥料題材；但原料同樣變貴，第三季 EPS 只有 0.03 元", "http://www.taifer.com.tw", 1, 0.35, 0.03, 36.05, -7.35, "中東", "兩面影響", "點名"],
+["1708", "東鹼", "上市", "糧食・肥料", "硫酸鉀約 98～99% 外銷，中東也是鉀肥產地；3 月曾七天波段漲 33%", "http://www.sesoda.com.tw", 1, 14.44, 1.6, 45.5, -5.11, "中東", "升溫受惠", "點名"],
+["1712", "興農", "上市", "糧食・肥料", "農藥與肥料通路，媒體列入肥料概念股", "http://www.sinon.com.tw", 0, 0.23, 0.53, 39.8, -0.05, "中東", "升溫受惠", "點名"],
+["6508", "惠光", "上櫃", "糧食・肥料", "農藥與肥料；媒體列入，但第三季 EPS 只有 0.03 元", "http://www.huikwang.com/index.php?c=index", 0, 153.7, 0.03, 25.25, -4.23, "中東", "升溫受惠", "點名"],
+["1210", "大成", "上市", "糧食・肥料", "飼料與肉品，進口黃豆、玉米漲價是成本，能否轉嫁看售價", "http://www.dachan.com", 0, 12.09, 1.09, 52.4, 1.95, "中東", "升溫承壓", "推估"],
+["1215", "卜蜂", "上市", "糧食・肥料", "肉品與飼料，同樣是穀物漲價的成本端", "http://www.cptwn.com.tw", 0, 7.31, 2.23, 108.0, 3.57, "中東", "升溫承壓", "推估"],
+["1232", "大統益", "上市", "糧食・肥料", "黃豆油與飼料原料，黃豆價格與匯率影響大", "https://www.ttet.com.tw", 0, 41.97, 3.32, 174.0, 7.22, "中東", "升溫承壓", "推估"],
+["2618", "長榮航", "上市", "航空・輪胎", "油價一跌，燃油成本直接下降；分析師 12/12 點名。海峽再緊張就反過來承壓", "http://www.evaair.com", 1, 26.6, 1.26, 45.6, 2.46, "中東", "降溫受惠", "點名"],
+["2610", "華航", "上市", "航空・輪胎", "同上，貨運比重高。截至 12/24 投信連買 9 天", "http://www.china-airlines.com", 1, 27.74, 0.72, 20.95, -1.48, "中東", "降溫受惠", "點名"],
+["2646", "星宇航空", "上市", "航空・輪胎", "同上，規模較小，對油價與匯率更敏感", "https://www.starlux-airlines.com/", 0, 71.12, -0.1, 17.15, -10.66, "中東", "降溫受惠", "點名"],
+["6757", "台灣虎航", "上市", "航空・輪胎", "低成本航空，燃油占成本比重高", "https://www.tigerairtw.com", 0, 22.76, 1.42, 52.9, -1.23, "中東", "降溫受惠", "點名"],
+["2105", "正新", "上市", "航空・輪胎", "分析師點名輪胎族群：合成橡膠與碳黑成本隨油價下降；沒有指名個股", "http://www.CST.COM.TW", 0, 10.82, 0.36, 29.95, 0.5, "中東", "降溫受惠", "推估"],
+["2106", "建大", "上市", "航空・輪胎", "輪胎族群，邏輯同正新", "http://www.kendatire.com", 0, 7.58, -0.08, 13.4, -11.09, "中東", "降溫受惠", "推估"],
+["2101", "南港", "上市", "航空・輪胎", "輪胎族群，另有營建收入，EPS 會受認列時點影響", "https://www.nankang-tyre.com/", 0, 206.19, 1.74, 25.2, -9.11, "中東", "降溫受惠", "推估"],
+["1101", "台泥", "上市", "戰後重建", "9 月宣布以不超過 7.5 億歐元收購烏克蘭水泥建材公司，是台股關聯最具體的重建股；和談每次有進展股價就先動", "https://www.tccgroupholdings.com/tw/", 1, 6.35, 0.25, 24.25, -5.78, "俄烏", "降溫受惠", "點名"],
+["1605", "華新", "上市", "戰後重建", "深耕歐洲的不鏽鋼與特殊材料，工商時報列為重建受惠股", "https://www.walsin.com", 1, 21.34, 1.78, 29.0, -12.3, "俄烏", "降溫受惠", "點名"],
+["2002", "中鋼", "上市", "戰後重建", "鋼鐵屬重建需求；專家點名，沒有查到烏克蘭訂單", "http://www.csc.com.tw", 0, 26.39, 0.08, 17.35, -5.27, "俄烏", "降溫受惠", "點名"],
+["2013", "中鋼構", "上市", "戰後重建", "鋼構被列為重建受惠產業，未指名個股；本業是國內廠房與橋梁鋼構", "http://www.cssc.com.tw", 0, -1.57, 0.86, 38.95, -3.2, "俄烏", "降溫受惠", "推估"],
+["9904", "寶成", "上市", "戰後重建", "製鞋。專家的理由是戰後民生需求，關聯偏弱", "http://www.pouchen.com", 0, 0.11, 1.29, 24.05, -4.53, "俄烏", "降溫受惠", "點名"]
+];
+const jk=[
+["7011", "三菱重工", "東證", "軍工", "日本最大國防承包商，飛彈、艦艇與戰機", "https://www.mhi.com", 1, null, null, null, null, "台海", "升溫受惠", ""],
+["7012", "川崎重工", "東證", "軍工", "潛艦、運輸機與直升機", "https://www.khi.co.jp", 0, null, null, null, null, "台海", "升溫受惠", ""],
+["7013", "IHI", "東證", "軍工", "軍用發動機與火箭推進", "https://www.ihi.co.jp", 0, null, null, null, null, "台海", "升溫受惠", ""],
+["012450", "韓華航太", "KOSPI", "軍工", "K9 自走砲與飛彈，歐洲與中東訂單多", "https://www.hanwhaaerospace.com", 1, null, null, null, null, "俄烏,中東", "升溫受惠", ""],
+["064350", "現代 Rotem", "KOSPI", "軍工", "K2 戰車出口波蘭，另有鐵路車輛", "https://www.hyundai-rotem.co.kr", 0, null, null, null, null, "俄烏", "升溫受惠", ""],
+["079550", "LIG Nex1", "KOSPI", "軍工", "天弓-II 防空飛彈出口中東", "https://www.lignex1.com", 0, null, null, null, null, "中東", "升溫受惠", ""],
+["1605", "INPEX", "東證", "能源", "日本最大油氣開發商；油價受惠，但阿布達比有資產", "https://www.inpex.com", 1, null, null, null, null, "中東", "兩面影響", ""],
+["5020", "ENEOS", "東證", "能源", "日本最大煉油廠，原油高度依賴中東", "https://www.hd.eneos.co.jp", 0, null, null, null, null, "中東", "兩面影響", ""],
+["010950", "S-Oil", "KOSPI", "能源", "煉油廠，沙烏地阿美是大股東，看利差也看料源", "https://www.s-oil.com", 0, null, null, null, null, "中東", "兩面影響", ""],
+["9101", "日本郵船", "東證", "航運", "三大海運都假設海峽受阻會持續到 2027/3，並上修獲利", "https://www.nyk.com", 1, null, null, null, null, "中東", "升溫受惠", ""],
+["9104", "商船三井", "東證", "航運", "油輪與 LNG 船比重高", "https://www.mol.co.jp", 1, null, null, null, null, "中東", "升溫受惠", ""],
+["6330", "東洋工程", "東證", "稀土", "南鳥島海底稀土泥採泥設備；離商業化還早", "https://www.toyo-eng.com", 1, null, null, null, null, "美中", "升溫受惠", ""],
+["4063", "信越化學", "東證", "稀土", "從精製做到磁石；本業看矽晶圓與 PVC", "https://www.shinetsu.co.jp", 0, null, null, null, null, "美中", "升溫受惠", ""],
+["010130", "高麗鋅業", "KOSPI", "稀土", "鋅、銻、銦等戰略金屬冶煉；12/23 漲 9.18%", "https://www.koreazinc.co.kr", 0, null, null, null, null, "美中", "升溫受惠", ""],
+["8035", "東京威力科創", "東證", "半導體設備", "美國要求盟友同步限制設備輸中，直接受影響", "https://www.tel.co.jp", 1, null, null, null, null, "美中", "升溫承壓", ""]
+];
+const cn=[
+["600111", "北方稀土", "滬市", "稀土・永磁", "輕稀土龍頭；12/25 盤中漲 7.7%", "https://www.reht.com", 1, null, null, null, null, "美中", "升溫受惠", ""],
+["000831", "中國稀土", "深市", "稀土・永磁", "中重稀土龍頭；12/25 盤中一度漲 10%", "", 1, null, null, null, null, "美中", "升溫受惠", ""],
+["300748", "金力永磁", "深市", "稀土・永磁", "高性能釹鐵硼；漲價題材，但磁鐵若禁止出口會少掉海外訂單", "https://www.jlmag.com.cn", 1, null, null, null, null, "美中", "兩面影響", ""],
+["601857", "中國石油", "滬市", "能源・油運", "上游油氣產量大，油價上漲受惠", "https://www.petrochina.com.cn", 1, null, null, null, null, "中東", "升溫受惠", ""],
+["600938", "中國海油", "滬市", "能源・油運", "幾乎純上游，對油價最敏感", "https://www.cnoocltd.com", 1, null, null, null, null, "中東", "升溫受惠", ""],
+["601872", "招商輪船", "滬市", "能源・油運", "VLCC 船隊，第三季獲利年增 327%", "https://www.cmenergyshipping.com", 1, null, null, null, null, "中東", "升溫受惠", ""],
+["600026", "中遠海能", "滬市", "能源・油運", "油輪與 LNG 船，第三季獲利年增 235%", "https://energy.coscoshipping.com", 0, null, null, null, null, "中東", "升溫受惠", ""],
+["688981", "中芯國際", "滬市", "半導體自主", "國產替代題材；但設備與維修服務受限會影響良率與擴產", "https://www.smics.com", 1, null, null, null, null, "美中", "兩面影響", ""],
+["002371", "北方華創", "深市", "半導體自主", "國產半導體設備龍頭，外國設備受限時的替代者", "https://www.naura.com", 1, null, null, null, null, "美中", "升溫受惠", ""],
+["688012", "中微公司", "滬市", "半導體自主", "國產蝕刻設備", "https://www.amec-inc.com", 0, null, null, null, null, "美中", "升溫受惠", ""],
+["600760", "中航沈飛", "滬市", "軍工", "殲-15、殲-16、殲-35 戰機", "", 0, null, null, null, null, "台海", "升溫受惠", ""]
+];
+const etf=[["00965", "元大航太防衛科技", "台股上市", "升溫受惠", "台灣掛牌的軍工主題 ETF，成分以美歐軍工大廠為主，也有漢翔等台廠"],
+ ["00642U", "期元大S&P石油", "台股上市", "升溫受惠", "原油期貨，最直接反映油價；近一年約漲一倍，但有轉倉成本，不適合長抱"],
+ ["00635U", "期元大S&P黃金", "台股上市", "升溫受惠", "黃金期貨。戰事不斷，近一年卻約跌 24%：避險工具不保證會漲"],
+ ["00738U", "期元大道瓊白銀", "台股上市", "升溫受惠", "白銀期貨，波動比黃金大；近一年約跌 44%"],
+ ["009821", "野村稀土關鍵資源", "台股上市", "升溫受惠", "全球稀土與關鍵資源公司，持股在海外"],
+ ["00960", "野村全球航運龍頭", "台股上市", "兩面影響", "全球貨櫃、散裝與油輪"],
+ ["00693U", "期街口S&P黃豆", "台股上市", "升溫受惠", "黃豆期貨，反映糧食價格"],
+ ["SHLD", "Global X Defense Tech", "美股", "升溫受惠", "全球國防科技股，規模較大"],
+ ["ITA", "iShares U.S. Aerospace & Defense", "美股", "升溫受惠", "美國航太國防大型股"],
+ ["XLE", "Energy Select Sector SPDR", "美股", "升溫受惠", "美國大型能源股，Exxon 與 Chevron 權重最高"],
+ ["USO", "United States Oil Fund", "美股", "升溫受惠", "西德州原油期貨"],
+ ["BWET", "Breakwave Tanker Shipping", "美股", "升溫受惠", "油輪運價期貨，波動很大"],
+ ["GLDM", "SPDR Gold Mini", "美股", "升溫受惠", "持有實體黃金，費用率較低"],
+ ["GDX", "VanEck Gold Miners", "美股", "升溫受惠", "金礦股，漲跌幅通常比金價大"],
+ ["REMX", "VanEck Rare Earth and Strategic Metals", "美股", "升溫受惠", "稀土與戰略金屬，最大持股是鋰礦商"],
+ ["URA", "Global X Uranium", "美股", "升溫受惠", "鈾礦與核燃料，能源自主題材"],
+ ["CIBR", "First Trust NASDAQ Cybersecurity", "美股", "升溫受惠", "全球資安股"],
+ ["JETS", "U.S. Global Jets", "美股", "降溫受惠", "航空公司為主，油價回落時受惠"]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const SUF={"東證":".T","KOSPI":".KS","滬市":".SS","深市":".SZ"};
+const EV=["中東","美中","台海","俄烏"],DR=["升溫受惠","降溫受惠","兩面影響","升溫承壓"],MK=["上市","上櫃","興櫃"];
+const num=(v,p,c)=>v===null?'<td class="n">—</td>':`<td class="n ${c?(v>=0?"up":"dn"):""}">${c&&p&&v>0?"+":""}${v.toLocaleString("en-US",{minimumFractionDigits:p?1:0,maximumFractionDigits:p?1:2})}${p?"%":""}</td>`;
+function setup(data,id,isTw){
+  const box=document.getElementById(id+"F"),body=document.getElementById(id+"Body"),sel={};let sk=null,dir=1;
+  const layers=[...new Set(data.map(d=>d[3]))];
+  const G=[["事件",11,EV],["方向",12,DR],["類別",3,layers]];if(isTw)G.push(["市場",2,MK]);
+  const ok=(d,skip)=>G.every(([n,k])=>n===skip||!sel[n]||String(d[k]).split(",").includes(sel[n]));
+  const draw=()=>{
+    box.innerHTML=G.map(([n,k,o])=>`<div class="fl"><span>${n}</span><div class="chips" role="group" aria-label="${n}">`+["",...o].map(v=>{const c=data.filter(d=>ok(d,n)&&(!v||String(d[k]).split(",").includes(v))).length;return v&&!c&&sel[n]!==v?"":`<button data-n="${n}" data-v="${v}" aria-pressed="${(sel[n]||"")===v}">${v||"全部"} <small>${c}</small></button>`}).join("")+"</div></div>").join("");
+    let rows=data.filter(d=>ok(d));
+    if(sk!==null){const o=d=>sk===3?layers.indexOf(d[3]):sk===12?DR.indexOf(d[12]):sk===2&&isTw?MK.indexOf(d[2]):d[sk];rows.sort((a,b)=>{const x=o(a),y=o(b);if(x===null||y===null)return (x===null)-(y===null);return (x>y?1:x<y?-1:0)*dir})}
+    body.innerHTML=rows.map(d=>{const sym=d[0]+(SUF[d[2]]||""),site=d[5]||(isTw?CN(d[0]):YP(sym));
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${isTw?"玩股網技術分析":"股價走勢"}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${d[5]?"開啟官網":"公司資料"}" target="_blank" rel="noopener">${esc(d[1])}</a></td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td class="cat">${esc(d[3])}</td><td>${d[11].split(",").map(e=>`<span class="tag ev">${e}</span>`).join("")}</td><td><span class="tag d-${d[12]}">${d[12]}</span></td>${isTw?num(d[7],1,1)+num(d[8],0,0)+num(d[9],0,0)+num(d[10],1,1):""}<td class="desc">${d[13]==="推估"?'<span class="gs">推估｜</span>':""}${esc(d[4])}</td></tr>`}).join("");
+  };
+  box.addEventListener("click",e=>{const b=e.target.closest("button[data-n]");if(!b)return;const{n,v}=b.dataset;sel[n]=v;draw();box.querySelector(`[data-n="${n}"][data-v="${v}"]`)?.focus()});
+  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k=+b.dataset.k;dir=sk===k?-dir:k>6&&k<11?-1:1;sk=k;draw()}));
+  draw();
+}
+setup(tw,"tw",true);setup(us,"us");setup(jk,"jk");setup(cn,"cn");
+// ETF 名稱 → 發行投信官網（依名稱開頭判斷）
+const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
+const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
+const etfName=(n,html)=>etfSite(n)?`<a class="" href="${etfSite(n)}" target="_blank" rel="noopener noreferrer" title="連結至投信官網">${html}</a>`:html;
+// 海外 ETF → 發行商／基金公司官網（陸股以代號、其他以名稱判斷）
+const FCODE={"USO":"https://www.uscfinvestments.com/","562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc.com/","158036":"https://www.chinaamc.com/","159530":"https://www.efunds.com.cn/","563530":"https://www.efunds.com.cn/","159770":"https://www.thfund.com.cn/","159278":"https://phfund.com.cn/","158057":"https://phfund.com.cn/","159516":"https://www.gtfund.com/","515880":"https://www.gtfund.com/","159583":"https://www.fullgoal.com.cn/","563230":"https://www.fullgoal.com.cn/","515260":"https://www.fsfund.com/","159206":"https://www.maxwealthfund.com/","159218":"https://www.cmfchina.com/","512630":"https://m.gffunds.com.cn/","515790":"https://www.huatai-pb.com/","512480":"https://www.cpicfunds.com/"};
+const FRULE=[["^SonicShares","https://www.sonicshares.com/"],["^Breakwave","https://amplifyetfs.com/"],["^U.S. Global","https://www.usglobaletfs.com/"],["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
+const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
+const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
+document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${e[2]==="台股上市"?`https://www.wantgoo.com/stock/etf/${e[0]}/technical-chart`:Y(e[0])}" target="_blank" rel="noopener">${esc(e[0])}</a></td><td>${e[2]==="台股上市"?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td><span class="tag d-${e[3]}">${e[3]}</span></td><td class="desc">${esc(e[4])}</td></tr>`).join("");
+const dc=m=>tw.filter(d=>d[12]===m).length;
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[dc("升溫受惠"),"台股・升溫受惠"],[dc("降溫受惠"),"台股・降溫受惠"],[us.length+jk.length+cn.length,"海外檔數"],[etf.length,"相關 ETF"],["$90.52","布蘭特原油（12/24）"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+</script>
+<script>
+{const LD=[...tw,...us,...jk,...cn].filter(d=>d[6]).map(d=>[d[0],d[1]]);
+const st=document.createElement('style');st.textContent='.ldb{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:11.5px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}#ldbtn{background:#111;border:1px solid #ffc23d;color:#ffc23d;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}#ldbtn[aria-pressed=true]{background:#ffc23d;color:#000}html.onlylead table.ldt tbody tr:not(.ldr){display:none}';document.head.appendChild(st);
+const own=e=>e.textContent.trim();
+function mark(){for(const tr of document.querySelectorAll('tbody tr')){if(tr.dataset.ldk)continue;tr.dataset.ldk=1;const tx=tr.textContent;
+ const els=[...tr.querySelectorAll('td,a,span,b')];
+ const hit=LD.find(([c,n])=>tx.includes(n)&&els.some(e=>own(e)===c||own(e)===c+'.T'));if(!hit)continue;
+ tr.classList.add('ldr');tr.closest('table')?.classList.add('ldt');
+ let t=null;for(const e of tr.querySelectorAll('a,b,td,span')){if(own(e).includes(hit[1])&&![...e.children].some(k=>own(k).includes(hit[1]))&&own(e).length<40){t=e;break}}
+ const b=document.createElement('span');b.className='ldb';b.textContent='龍頭';b.title='產業龍頭／指標股';
+ const ce=els.filter(e=>own(e)===hit[0]||own(e)===hit[0]+'.T').pop();if(ce){t=ce;const w=ce.closest('td');if(w&&own(w).length<14)w.style.whiteSpace='nowrap'}if(!t)continue;if(t.tagName==='TD')t.append(b);else t.after(b);}
+ const q=document.getElementById('q')||document.querySelector('table.ldt');if(q&&!document.getElementById('ldbtn')){const x=document.createElement('button');x.id='ldbtn';x.type='button';x.setAttribute('aria-pressed','false');x.textContent='只看龍頭';x.title='只顯示產業龍頭／指標股';x.onclick=()=>{const on=document.documentElement.classList.toggle('onlylead');x.setAttribute('aria-pressed',on)};if(q.tagName==='TABLE'){const w=document.createElement('div');w.style.margin='0 0 10px';w.append(x);(q.closest('.scroll,.tw,div')||q).before(w)}else q.after(x)}}
+let p=0;new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(()=>{p=0;mark()})}}).observe(document.body,{childList:true,subtree:true});mark();}
+</script>
+<script id="etf-links">
+/* ETF 共用連結：名稱→發行公司基金專頁；代號→台股玩股網、海外 TradingView 線圖 */
+{const X={"NASDAQ":"ACWI AIQ BND BNDX BOTZ BUG CIBR DRNZ DTCR DVY EMB ETHA EUFN GPIQ GRID IBB IBIT ICLN IEF IGF IXUS JEPQ KBWB KOID MBB MCHI NVDL ORBX PHO PPI QQQ QQQI QQQM QTUM QYLD SETM SHY SKYY SMH SOXQ SOXX SQQQ TLT TQQQ TSLL UFO VCIT VCSH VGLT VXUS WARP","AMEX":"AGG AMLP ASHR AVUV BDRY BIL BOAT BWET CHAT COPX CPER DBC DGRO DIA DIVO DXJ EEM EFA EWG EWJ EWS EWT EWU EWY EWZ FDN FNGS FTEC FXI GDX GDXJ GLD GLDM HACK HDV HYG IAI IAK IAU IDGT IEMG IGPT IHI IJH IJR ITOT IVE IVV IVW IWD IWF IWM IXG IYR JAAA JEDI JEPI JETS JNK JPST KBE KIE KRE KWEB LAZR LIT LQD LUMA MGK MUB NASA NLR OIH PPA PPLT PSI PSK PSQ QLD REMX ROBO ROKT RSP SCHB SCHD SCHG SCHX SDY SH SHLD SLV SOXL SOXS SPHQ SPXU SPY SPYD SPYG SPYM SSO TAN THD TIP TMF TMV TNA UNG UPRO URA URNM USFR USO UUP VB VEA VFH VGK VGT VHT VIG VNQ VO VOO VT VTI VTV VUG VWO VYM XAR XBI XHB XLB XLC XLE XLF XLI XLK XLP XLRE XLU XLV XLY XME XOP XPH XRT XSD XTL XYLD","CBOE":"ARKG ARKK ARKQ ARKW ARKX BZZ COWZ DI DIPR DRAM FBTC FIVG FOTO GOVT HUMN IEFA IGV INDA ITA ITB IYT LYTE MAGS MARS MOAT MTUM NOBL PAVE QTUP QUAL SPYI TEMC USMV UVXY VIXY VNM WQTM","NYSE":"SGOV"},M={"cathaysite.com.tw":["https://www.cathaysite.com.tw/fund-details/E$",{"00400A":"EA","00636":"66","00655L":"82","00656R":"83","00657":"84","00663L":"87","00664R":"88","00668":"93","00669R":"94","00687B":"A8","00687C":"DY","00688L":"A9","00689R":"AA","00701":"AD","00702":"AE","00725B":"AJ","00726B":"AK","00727B":"AL","00735":"AW","00736":"AU","00737":"AV","00761B":"BE","00770":"BH","00781B":"BJ","00782B":"BK","00780B":"BI","00799B":"BQ","00830":"BO","00852L":"C2","00865B":"CB","00875":"CC","00878":"CN","00881":"CR","00893":"CW","00898":"D6","00909":"DD","00916":"DF","00922":"DO","00933B":"DT","009817":"E9","00990B":"EB"}],"ctbcinvestments.com":["https://www.ctbcinvestments.com/Etf/$/Info",{"00406A":"00682450","00752":"73680588","00753L":"73680567","00772B":"74707446","00773B":"74707494","00795B":"75959067","00848B":"76318219","00849B":"76317990","00862B":"76348749","00863B":"76348733","00864B":"76348728","00882":"88134187","00884B":"88134166","00891":"88182265","00894":"88195183","00896":"88231049","00902":"88261134","00912":"88319403","00917":"88326299","00928":"88398743","00934":"93150242","00941":"93176279","00948B":"93218545","00954":"00512651","00955":"00512646","00956":"00512630","00963":"00527303","00964":"00527296","009800":"00568922","009801":"00568937","009819":"00669317","00981D":"00606159","009828":"00719359","009830":"00724888","00983A":"00586267","00995A":"00653201"}],"capitalfund.com.tw":["https://www.capitalfund.com.tw/etf/product/detail/$/basic",{"00415A":"504","00643":"069","00678":"093","00685L":"094","00686R":"095","00714":"102","00722B":"103","00723B":"104","00724B":"105","00754B":"171","00755B":"172","00756B":"173","00764B":"175","00792B":"189","00859B":"192","00860B":"193","00919":"195","00923":"365","00927":"366","00937B":"378","00946":"388","00953B":"389","009823":"501","009824":"503","00982A":"399","00985B":"390","00992A":"500","00997A":"502"}],"fhtrust.com.tw":["https://www.fhtrust.com.tw/ETF/etf_detail/ETF$",{"006207":"01","00650L":"03","00651R":"04","00710B":"05","00711B":"06","00712":"07","00731":"08","00758B":"10","00759B":"11","00760B":"12","00768B":"14","00789B":"16","00791B":"18","00877":"19","00924":"20","00929":"21","00949":"22","00409A":"26","00418A":"27","00986D":"25","00991A":"23","00998A":"24","00983T":"28"}],"ezmoney.com.tw":["https://www.ezmoney.com.tw/ETF/Fund/Info?fundCode=$YTW",{"00981A":"49","00403A":"63","00939":"46","00988A":"61","00411A":"64","00987D":"65","00757":"36","00853B":"37","00931B":"44","00966B":"47","009811":"50"}],"sitc.sinopac.com":["https://sitc.sinopac.com/newweb/sitcFund/page.do?stock_id=$&tab_on=1",{"006204":"37","00858":"77","00886":"81","00887":"82","00888":"83","00901":"87","00907":"88","00930":"B5","00410A":"E5","00836B":"72","00856B":"75","00857B":"76","00958B":"D8"}],"megafunds.com.tw":["https://www.megafunds.com.tw/MEGA/etf/etf_product.aspx?id=$",{"00690":"5","00911":"16","00913":"17","00921":"18","00932":"19","00943":"20","00957B":"21","00982T":"22","00996A":"23","009832":"24"}],"allianzgi.com":["https://etf.allianzgi.com.tw/etf-info/E000$?tab=1",{"00984A":"1","00993A":"2","00402A":"3","00412A":"4","00426A":"5"}],"uobam.com.tw":["https://www.uobam.com.tw/fund/etf/$",{"00959B":"00515073","00983B":"00580860","00984B":"00580854","009829":"00719554","009815":"00648622","00918":"88329556"}],"ftft.com.tw":["https://www.ftft.com.tw/etf/product/details?id=$",{"00899":"130","00905":"131","00961":"162","00982B":"173","009831":"191"}],"jkoam.com":["https://www.jkoam.com/etf/etf-info/$?tab=1",{"00992B":"62","00715L":"39","00763U":"51","00693U":"34"}],"blackrock.com":["https://www.blackrock.com/tw/$",{"009834":"ishares/009834-world-gold-etf","009835":"ishares/009835-world-mining-etf","009826":"ishares/global-allcap-equity-etf","00991B":"ishares/global-usd-a-bond-etf","00985D":"products/349339/","009813":"products/345655/"}],"yuantafunds.com":["https://www.yuantaetfs.com/product/detail/#/Basic_information",0],"fubon.com":["https://websys.fsit.com.tw/FubonETF/Fund/Profile.aspx?stkId=#",0],"tsit.com.tw":["https://www.tsit.com.tw/ETF/Home/ETFSeriesDetail/#",0],"nomurafunds.com.tw":["https://www.nomurafunds.com.tw/ETFWEB/product-description?fundNo=#",0],"ssga.com":["https://www.ssga.com/us/en/intermediary/etfs/$-@",{"BIL":"state-street-spdr-bloomberg-1-3-month-t-bill-etf","DIA":"state-street-spdr-dow-jones-industrial-average-etf-trust","GLD":"spdr-gold-shares","GLDM":"spdr-gold-minishares","JNK":"state-street-spdr-bloomberg-high-yield-bond-etf","KBE":"state-street-spdr-sp-bank-etf","KIE":"state-street-spdr-sp-insurance-etf","KRE":"state-street-spdr-sp-regional-banking-etf","SDY":"state-street-spdr-sp-dividend-etf","SPY":"state-street-spdr-sp-500-etf-trust","SPYD":"state-street-spdr-portfolio-sp-500-high-dividend-etf","SPYG":"state-street-spdr-portfolio-sp-500-growth-etf","SPYM":"state-street-spdr-portfolio-sp-500-etf","XAR":"state-street-spdr-sp-aerospace-defense-etf","XBI":"state-street-spdr-sp-biotech-etf","XHB":"state-street-spdr-sp-homebuilders-etf","XME":"state-street-spdr-sp-metals-mining-etf","XOP":"state-street-spdr-sp-oil-gas-exploration-production-etf","XPH":"state-street-spdr-sp-pharmaceuticals-etf","XRT":"state-street-spdr-sp-retail-etf","XSD":"state-street-spdr-sp-semiconductor-etf","XTL":"state-street-spdr-sp-telecom-etf","XLB":"state-street-materials-select-sector-spdr-etf","XLC":"state-street-communication-services-select-sector-spdr-etf","XLE":"state-street-energy-select-sector-spdr-etf","XLF":"state-street-financial-select-sector-spdr-etf","XLI":"state-street-industrial-select-sector-spdr-etf","XLK":"state-street-technology-select-sector-spdr-etf","XLP":"state-street-consumer-staples-select-sector-spdr-etf","XLRE":"state-street-real-estate-select-sector-spdr-etf","XLU":"state-street-utilities-select-sector-spdr-etf","XLV":"state-street-health-care-select-sector-spdr-etf","XLY":"state-street-consumer-discretionary-select-sector-spdr-etf"}],"ishares.com":["https://www.ishares.com/us/products/$/",{"SHY":"239452","TLT":"239454","IEF":"239456","AGG":"239458","MBB":"239465","TIP":"239467","GOVT":"239468","DVY":"239500","IYT":"239501","ITA":"239502","IAI":"239504","ITB":"239512","IAK":"239515","IHI":"239516","IYR":"239520","FXI":"239536","IAU":"239561","HDV":"239563","HYG":"239565","LQD":"239566","EMB":"239572","ACWI":"239600","EWZ":"239612","MCHI":"239619","EFA":"239623","EEM":"239637","EUFN":"239645","EWG":"239650","INDA":"239659","EWJ":"239665","EWS":"239678","EWY":"239681","EWT":"239686","THD":"239688","EWU":"239690","USMV":"239695","IBB":"239699","SOXX":"239705","IWF":"239706","IWD":"239708","IWM":"239710","ITOT":"239724","IVW":"239725","IVV":"239726","IVE":"239728","ICLN":"239738","IXG":"239742","IGF":"239746","IJH":"239763","MUB":"239766","IDGT":"239770","IGV":"239771","IJR":"239774","SLV":"239855","IXUS":"244048","IEFA":"244049","IEMG":"244050","MTUM":"251614","QUAL":"256101","DGRO":"264623","IHAK":"307352","SGOV":"314116","IBIT":"333011","ETHA":"337614"}],"vaneck.com":["https://www.vaneck.com/us/en/investments/$-@/",{"SMH":"semiconductor-etf","GDX":"gold-miners-etf","GDXJ":"junior-gold-miners-etf","MOAT":"morningstar-wide-moat-etf","NLR":"uranium-nuclear-energy-etf","OIH":"oil-services-etf","REMX":"rare-earth-strategic-metals-etf","VNM":"vietnam-etf","WARP":"space-etf"}],"wisdomtree.com":["https://www.wisdomtree.com/investments/etfs/megatrends/$",{"WCBR":"wcbr","WQTM":"wqtm"}],"investor.vanguard.com":["https://investor.vanguard.com/investment-products/etfs/profile/@",0],"invesco.com":["https://www.invesco.com/us/financial-products/etfs/product-detail?audienceType=Investor&ticker=#",0],"globalxetfs.com":["https://www.globalxetfs.com/funds/@/",0],"ftportfolios.com":["https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=#",0],"amplifyetfs.com":["https://amplifyetfs.com/@/",0],"ark-funds.com":["https://www.ark-funds.com/funds/@",0],"roundhillinvestments.com":["https://www.roundhillinvestments.com/etf/@/",0],"defianceetfs.com":["https://www.defianceetfs.com/@/",0],"kraneshares.com":["https://kraneshares.com/etf/@/",0]},W={"SCHD":"https://www.schwabassetmanagement.com/products/schd","SCHX":"https://www.schwabassetmanagement.com/products/schx","SCHG":"https://www.schwabassetmanagement.com/products/schg","SCHB":"https://www.schwabassetmanagement.com/products/schb","TQQQ":"https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq","QLD":"https://www.proshares.com/our-etfs/leveraged-and-inverse/qld","SSO":"https://www.proshares.com/our-etfs/leveraged-and-inverse/sso","UPRO":"https://www.proshares.com/our-etfs/leveraged-and-inverse/upro","SQQQ":"https://www.proshares.com/our-etfs/leveraged-and-inverse/sqqq","SH":"https://www.proshares.com/our-etfs/leveraged-and-inverse/sh","PSQ":"https://www.proshares.com/our-etfs/leveraged-and-inverse/psq","SPXU":"https://www.proshares.com/our-etfs/leveraged-and-inverse/spxu","NOBL":"https://www.proshares.com/our-etfs/strategic/nobl","UVXY":"https://www.proshares.com/our-etfs/strategic/uvxy","VIXY":"https://www.proshares.com/our-etfs/strategic/vixy","SOXL":"https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs","SOXS":"https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs","TMF":"https://www.direxion.com/product/daily-20-year-treasury-bull-bear-3x-etfs","TMV":"https://www.direxion.com/product/daily-20-year-treasury-bull-bear-3x-etfs","TNA":"https://www.direxion.com/product/daily-small-cap-bull-bear-3x-etfs","TSLL":"https://www.direxion.com/product/daily-tsla-bull-and-bear-leveraged-single-stock-etfs","USO":"https://www.uscfinvestments.com/uso","QQQI":"https://neosfunds.com/qqqi/"};
+const EX={};for(const k in X)for(const t of X[k].split(' '))EX[t]=k;
+const CH=/wantgoo\.com|yahoo\.com|tradingview\.com|eastmoney\.com|naver\.com/;
+const inE=a=>{if(a.closest('#eb,#etfb,#etfView,#etf'))return 1;const t=a.closest('table'),s=a.closest('section');return /ETF/.test((s&&s.querySelector('h2')||{}).textContent||'')||/ETF/.test(t&&t.previousElementSibling&&t.previousElementSibling.textContent.slice(0,40)||'')};
+const id=a=>{const h=a.href;let m;
+ if(m=h.match(/wantgoo\.com\/stock\/(?:etf\/)?(00\w+)/i)||h.match(/tw\.stock\.yahoo\.com\/quote\/(00\w+)/i))return{c:m[1].toUpperCase(),tw:1};
+ if(m=h.match(/finance\.yahoo\.com\/quote\/([\w.]+)\/?$/)){const c=m[1],p=c.split('.');
+  if(EX[c])return{c,s:EX[c]+':'+c};
+  if(p[1]==='SS'&&/^5/.test(c))return{c:p[0],s:'SSE:'+p[0]};if(p[1]==='SZ'&&/^1/.test(c))return{c:p[0],s:'SZSE:'+p[0]};
+  const f={T:'TSE',KS:'KRX',L:'LSE',HK:'HKEX'}[p[1]];if(f&&inE(a))return{c:p[0],s:f+':'+(f==='HKEX'?+p[0]:p[0])}}
+ if(m=h.match(/eastmoney\.com\/(sh5|sz1)(\d{5})/))return{c:m[1][2]+m[2],s:(m[1]==='sh5'?'SSE:5':'SZSE:1')+m[2]};
+ if((m=h.match(/eastmoney\.com\/hk\/(\d{5})/))&&inE(a))return{c:m[1],s:'HKEX:'+(+m[1])};
+ if((m=h.match(/naver\.com\/.*code=(\w+)/))&&inE(a))return{c:m[1],s:'KRX:'+m[1]};
+ return null};
+const fund=(c,h)=>{if(c==='00625K')c='006205';else c=c.replace(/^(00\d+)K$/,'$1');for(const k in M)if(h===k||h.endsWith('.'+k)){const[u,m]=M[k];if(m&&!m[c])return'';return u.replace('$',m?m[c]:'').replace('@',c.toLowerCase()).replace('#',c)}return''};
+const tip=(a,t)=>{if(a.dataset.tip!==undefined)a.dataset.tip=t;else a.title=t};
+const run=()=>{for(const a of document.querySelectorAll('a[href]:not([data-ek])')){if(!CH.test(a.href)){continue}
+ a.dataset.ek=1;const e=id(a);if(!e)continue;
+ if(e.tw){if(!/technical-chart/.test(a.href))a.href='https://www.wantgoo.com/stock/etf/'+e.c+'/technical-chart';tip(a,'前往玩股網技術分析')}
+ else{a.href='https://tw.tradingview.com/chart/?symbol='+encodeURIComponent(e.s);tip(a,'前往 TradingView 技術分析線圖')}
+ const w=a.closest('tr,li,h3,article,.card')||a.parentElement,L=[...w.querySelectorAll('a[href]')],i=L.indexOf(a);
+ let n=L[i+1];if(!n||CH.test(n.href))n=L[i-1];
+ if(n&&!CH.test(n.href)&&!n.dataset.ef){let h='';try{h=new URL(n.href).hostname}catch(_){}
+  const u=/yuantaetfs|websys\.fsit|\/Etf\/\d/.test(n.href)?n.href:W[e.c]||fund(e.c,h);n.dataset.ef=1;if(u){n.href=u;tip(n,'前往發行公司基金專頁')}else tip(n,'前往發行公司官網')}
+ else if(W[e.c]){const s=a.nextElementSibling;if(s&&s.matches('span.nm')){const b=document.createElement('a');b.className=s.className;b.href=W[e.c];b.target='_blank';b.rel='noopener';b.title='前往發行公司基金專頁';b.dataset.ef=1;b.textContent=s.textContent;s.replaceWith(b)}}
+}};
+let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;run()})}}).observe(document.body,{childList:true,subtree:true});run()}
+</script>
+</body>
+</html>
