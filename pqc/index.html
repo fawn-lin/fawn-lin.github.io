@@ -217,7 +217,7 @@ td.c{white-space:nowrap}td.c b{font-size:16px}td.c .n{color:var(--mute);margin-l
 
 <section class="band" style="padding-top:0" id="three"><div class="wrap">
 <h2>資安三大領域：雲端安全、身分識別、端點防護</h2>
-<p class="mute" style="margin:0;max-width:68ch">雲端安全保護主機、資料與網站連線；身分識別確認登入的是本人；端點防護守住電腦、伺服器與手機。台股在身分識別最有料，雲端多是代管與轉售，端點以奧義賽博最純正。</p>
+<p class="mute" style="margin:0;max-width:68ch">雲端安全保護主機、資料與網站連線；身分識別確認登入的是本人；端點防護守住電腦、伺服器與手機。台股在身分識別最有料；雲端除了安碁資訊有自己的雲端監控中心，多是代管、代理與轉售；端點以奧義賽博最純正。</p>
 <table class="stack" style="margin-top:16px"><thead><tr><th>領域</th><th>關聯</th><th>公司</th><th>做什麼</th><th>觀察重點</th></tr></thead><tbody id="threetb"></tbody></table>
 <p class="mute" style="font-size:13px;margin-top:12px">「直接」指該領域就是公司的主要產品或服務；「沾邊」指只是附加服務、代理或上游零件。IDC 估身分與存取管理到 2029 年會成為資安最大類別，占比由 2025 年的 20.2% 升到 23.2%。</p>
 </div></section>
@@ -671,8 +671,11 @@ document.getElementById('resttb').innerHTML=REST.map(r=>`<tr><td class="c"><b>${
 document.getElementById('calltb').innerHTML=CALL.map(r=>`<tr><td class="c"><b>${nm(r[0],r[1])}</b>${cd(r[0])}</td><td style="white-space:nowrap"><a class="lk" href="${esc(r[5])}" target="_blank" rel="noopener" title="查看出處">${esc(r[2])}</a>${DECK[r[0]]?`<br><a class="lk mute" style="font-size:13px" href="${pdf(DECK[r[0]][1])}" target="_blank" rel="noopener" title="開啟 ${DECK[r[0]][0]} 公司簡報原檔（PDF）">簡報原檔</a>`:''}</td><td>${esc(r[3])}</td><td class="mute">${esc(r[4])}</td></tr>`).join('');
 const TH=[
  ['雲端安全','直接','7826','極風雲創','資安雲平台、資安託管，Cato Networks 台灣授權 MSP（SASE）','營收規模小；2026 年獨董請辭、更換會計師，治理面需留意'],
- ['雲端安全','沾邊','6689','伊雲谷','多雲代管，旗下雲璽科技做雲端資安','資安非主要營收'],
- ['雲端安全','沾邊','6997','博弘','多雲代管，附帶資安代管（MSSP）','2025 年約 93% 營收是雲端轉售'],
+ ['雲端安全','直接','6690','安碁資訊','雲端監控中心（Cloud SOC）、雲端資安健診，採雲端與地端混合監控','第三季 EPS 3.04 元；雲端占比未公布'],
+ ['雲端安全','沾邊','7765','中華資安','與 Cloudflare 簽資安代管（MSSP）合約，發展雲地整合資安','正與國際雲端業者洽談代管合作；第三季 EPS 2.59 元'],
+ ['雲端安全','沾邊','6689','伊雲谷','多雲代管，通過 AWS 資安代管（MSSP）認證，旗下雲璽科技做雲端資安','資安非主要營收；第三季 EPS 0.07 元'],
+ ['雲端安全','沾邊','6997','博弘','多雲代管，附帶資安代管（MSSP）','第三季約 92% 營收是雲端代理，毛利率 8.9%'],
+ ['雲端安全','沾邊','3029','零壹','代理國際資安品牌，另有公有雲訂閱與身分治理服務','前三季網路與資安占營收 47%（含網路設備）、雲端服務占 23%'],
  ['雲端安全','美股','NET','Cloudflare','網站與網路連線防護、SASE','全網預設混合式 PQC 連線','NYSE','https://www.cloudflare.com'],
  ['雲端安全','美股','ZS','Zscaler','雲端零信任連線平台','股價波動大，看訂閱營收成長','NASDAQ','https://www.zscaler.com'],
  ['雲端安全','美股','PANW','Palo Alto Networks','防火牆延伸到雲端與資安營運平台','平台化整合的代表','NASDAQ','https://www.paloaltonetworks.com'],
