@@ -58,7 +58,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <div class="wrap">
 <header>
 <h1>CPO 光通訊概念股</h1>
-<p class="sub">CPO（共同封裝光學）把光引擎從交換器前面板搬到交換晶片或 GPU 旁邊，省掉長銅線與 DSP，功耗可降三到五成。依產業鏈分六類：光源與磊晶、光引擎與晶片、被動耦光元件、光模組與封測、交換器與系統、設備與測試，另把跨進光通訊的 LED 與光學鏡頭廠、以及 QKD 量子金鑰分發相關公司各自獨立成一類。資料整理日 2026-12-21。</p>
+<p class="sub">CPO（共同封裝光學）把光引擎從交換器前面板搬到交換晶片或 GPU 旁邊，省掉長銅線與 DSP，功耗可降三到五成。依產業鏈分六類：光源與磊晶、光引擎與晶片、被動耦光元件、光模組與封測、交換器與系統、設備與測試，另把跨進光通訊的 LED 與光學鏡頭廠、以及 QKD 量子金鑰分發相關公司各自獨立成一類。資料整理日 2026-12-29。</p>
 <div class="chain" id="chain"></div>
 </header>
 
@@ -158,6 +158,34 @@ const D=[
 ['tw','7917','源傑科技','興櫃','mod','光收發模組、AOC、矽光子','聯鈞持股 54.23%，7 月 29 日登錄興櫃；800G 量產驗證中，開發 1.6T DR8，目標 2027 年投產 ELSFP','https://www.centera-photonics.com/tw'],
 ['tw','4573','高明鐵','興櫃','eq','CPO 主動對準、FAU 鍵合設備','通過全球前十大光通訊品牌廠認證，1.6T 耦光設備已交機；光通訊占營收約 75%','https://www.gmtglobalinc.com'],
 ['tw','7942','東佑達','興櫃','eq','六軸光耦合對位平台、奈米級氣浮運動平台','與日商駿河精機結盟，2026/7 已出貨，並接獲 CPO 設備大廠訂單；因零組件缺貨延遲，預計 2027 Q2 放量。上半年營收 46% 來自半導體封測，CPO 占比仍低，公司目標 2027 年挑戰 10%','https://www.toyorobot.com'],
+['tw','2340','台亞','上市','src','磷化銦 InP 接收與發射晶片','接收端晶片已小量出貨，發射端仍在客戶驗證；公司預計最快 2027 年貢獻營收','https://www.tascsemi.com/'],
+['tw','6488','環球晶','上櫃','src','12 吋 SOI 矽光子晶圓','SOI 是矽光子波導的基板材料；12 吋 SOI 產能滿載，美國密蘇里廠矽光子產品小量生產','http://www.sas-globalwafers.com'],
+['tw','6182','合晶','上櫃','src','SOI 矽晶圓','透過子公司睿晶切入矽光子基板；SOI 占營收約 7～10%，目前以功率元件為主','http://www.waferworks.com'],
+['tw','2303','聯電','上市','eng','12 吋矽光子晶圓代工','2026/7 交付 SILITH 首批量產矽光子晶圓，支援 1.6T；自有 12 吋矽光子平台預計 2027 年推出','https://www.umc.com'],
+['tw','7415','元澄半導體','興櫃','eng','矽光子積體電路 PIC 設計','2026/6/17 登錄興櫃，超微與聯發科投資；營收規模仍小（2026/5 單月 27 萬元），股價波動大','https://best-oeic.com'],
+['tw','6789','采鈺','上市','pas','矽基微透鏡陣列、晶圓級光學','台積電轉投資，微透鏡用於光纖陣列與光耦合；CPO 屬研發重點，本業是影像感測器光學薄膜','http://www.viseratech.com'],
+['tw','3665','貿聯-KY','上市','pas','光纖跳線、光學 shuffle、CPO 交換器托盤','併購新富生（XFS）切入光學組裝，11 月法說稱 XFS 月營收年初以來翻倍；本業是高速銅纜與電源線','http://www.bizlinktech.com'],
+['tw','6205','詮欣','上市','pas','CPO 連接器、Cage 散熱模組','用於 800G 以上交換器，已取得多家美系客戶；公司先前預估 2026 年 CPO 占營收 6～8%','http://www.coxoc.com.tw'],
+['tw','6197','佳必琪','上市','pas','MPO 光纖線、1.6T 迴路模組、FAU','1.6T 迴路模組獲四家美國客戶認證並出貨；目標 2027 年量產 CPO 用 FAU','https://www.jpcco.com'],
+['tw','3689','湧德','上櫃','pas','800G／1.6T 光通訊連接器','1.6T 交換器產品已獲認證與訂單；光通訊約占營收 6～10%，2027 年拚成長八成以上','https://www.ude-corp.com'],
+['tw','8147','正淩','上櫃','pas','高速連接器','CPO 列為研發重點，規劃小量試產，尚未見量產訂單','http://www.nextrongroup.com'],
+['tw','7772','耀穎','上櫃','pas','FAU 低反射光學鍍膜','已開發 CPO 光纖陣列用的低損耗薄膜製程；近九成營收來自手機感測器鍍膜','http://www.moe.com.tw'],
+['tw','8111','立碁','上櫃','mod','1.6T LPO 光收發模組、外部雷射光源','LED 封裝廠轉型，與工研院、荷蘭 PHIX 合作；1.6T 已送驗證，公司估 2027 下半年貢獻營收','http://www.ligitek.com'],
+['tw','6271','同欣電','上市','mod','800G 光收發模組組裝','800G 已量產並打入北美雲端供應鏈，2027 年擴大量產；1.6T 與客戶開發中','https://www.theil.com'],
+['tw','6239','力成','上市','mod','CPO 光引擎封裝','採微凸塊堆疊光、電晶片，已交付工程樣品；目標 2027 年量產','https://www.pti.com.tw/'],
+['tw','3265','台星科','上櫃','mod','矽光子、CPO 封測','矽格集團封測廠，多份產業整理列為 CPO 封測廠；未查到近期出貨進度','https://www.winstek.com.tw'],
+['tw','6456','GIS-KY','上市','mod','高功率雷射封裝測試、Metalens','觸控模組廠轉型，鎖定 300mW 以上 ELSFP 用雷射；2026 Q4 小量出貨，2027 年中後滿產能','https://www.gis-touch.com'],
+['tw','3481','群創','上市','led','玻璃光通道基板、光耦合封裝組件','媒體報導與康寧合作開發，並投資先發電光取得 Micro LED 資源；客戶認證與量產時程待確認','http://www.innolux.com'],
+['tw','6854','錼創科技-KY創','上市','led','Micro LED 短距光互連','與光循合作，鎖定機櫃內短距傳輸；目標兩年內推進到商業可行，營收仍以顯示應用為主','https://www.playnitride.com/'],
+['tw','6176','瑞儀','上市','led','超穎透鏡 Metalens、晶圓級光學','不做 800G／1.6T，CPO 瞄準 6.4T 以上應用，新事業成長看 2028 年後；本業是背光模組','https://www.radiant.com.tw'],
+['tw','6187','萬潤','上櫃','eq','FAU 自動對準、耦光與檢測設備','由先進封裝設備延伸到矽光子耦光，CPO 營收占比未單獨揭露','https://www.allring-tech.com.tw'],
+['tw','7769','鴻勁','上市','eq','光電同測分選設備','與美系客戶共同開發並完成技術驗證，原訂 2026/10 開始出貨','https://www.honprec.com/'],
+['tw','7856','漢測','上櫃','eq','矽光子晶圓級、晶粒級測試設備','與德國 ficonTEC 合作，在新竹組裝測試設備；公司預期 2027 年起貢獻營收','https://www.hermes-testing.com.tw/'],
+['tw','7728','光焱科技','上櫃','eq','矽光子光電檢測設備','以合作方式切入 CPO 測試；本業是光感測器與太陽能電池量測','https://enlitechnology.com/zh-hant/'],
+['tw','3583','辛耘','上市','eq','駿河精機耦光設備代理、濕製程','代理日商耦光對位設備；公司認為 CPO 對自製設備的需求要到 2028～2029 年才明朗','https://www.scientech.com.tw/zh-hant'],
+['tw','3587','閎康','上櫃','eq','矽光子光電量測、失效分析','首套矽光子測試設備 2026/7 啟用，CPO 模組檢測平台目標 2027 Q2 前完成','http://www.ma-tek.com'],
+['tw','3289','宜特','上櫃','eq','光電量測、可靠度驗證','TrendForce 點名的第三方 CPO 驗證實驗室，採合作方式切入','https://www.istgroup.com'],
+['tw','6830','汎銓','上市','eq','矽光子材料分析、光電量測','TrendForce 點名的第三方 CPO 驗證實驗室，提供 PIC 晶圓測試與分析','https://www.msscorps.com'],
 ['tw','5297','廣化','興櫃','eq','Lens Bond、Fiber Mount 光學封裝設備','原做固晶機，與上詮合作切入 CPO 光學封裝前段設備','http://www.sss-tech.com.tw'],
 ['tw','7825','和亞智慧','上櫃','eq','光學主動對位、AOI 檢測','台亞集團子公司，光學影像技術延伸到矽光子光學耦合封裝檢測','https://www.newsmart.com.tw/'],
 ['tw','4537','旭東','興櫃','eq','自動化產線、AOI 檢量測','主力是 AI 伺服器自動化產線與探針卡檢測，未見 CPO 具體產品（題材）','http://www.wisepioneer.com.tw'],
@@ -257,6 +285,7 @@ const D=[
 ['us','AVGO','博通 Broadcom','NASDAQ','eng','Tomahawk CPO 交換晶片、EML','CPO 先驅，102.4T CPO 交換器已出貨；也是 EML 與 CW 雷射大廠','https://www.broadcom.com'],
 ['us','MRVL','Marvell','NASDAQ','eng','光 DSP、PAM4、光學 I/O','收購 Celestial AI 布局光學互連；參與 Open CPX MSA','https://www.marvell.com'],
 ['us','CRDO','Credo','NASDAQ','eng','SerDes、AEC、光 DSP','高速連接晶片，銅與光雙線布局','https://credosemi.com'],
+['us','SMTC','Semtech','NASDAQ','eng','光模組驅動 IC、TIA','供應光收發模組與 LPO 用的雷射驅動與轉阻放大晶片，也做主動銅纜晶片','https://www.semtech.com'],
 ['us','MTSI','MACOM','NASDAQ','eng','光通訊類比晶片、雷射驅動','資料中心光學類比 IC','https://www.macom.com'],
 ['us','TSEM','Tower Semiconductor','NASDAQ','eng','矽光子晶圓代工','光模組廠的矽光子代工主力之一','https://towersemi.com'],
 ['us','GFS','GlobalFoundries','NASDAQ','eng','矽光子平台','單晶整合矽光子製程','https://gf.com'],
