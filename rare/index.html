@@ -153,7 +153,8 @@ const tw=[
 ["4739", "康普", "上市", "稀土・永磁回收", "旗下天弘化被列為稀土國家隊潛在成員，早年設過稀土提煉公司、現已不做；主力是硫酸鈷與氧化觸媒", "http://www.coremaxcorp.com", 0, 48.26, 83.8, 62],
 ["4590", "富田-創", "上市", "無稀土馬達・材料", "馬達廠富田，與中鋼設聯合實驗室開發無稀土馬達，預計 2027 年推出；目前在設計驗證，還沒貢獻營收", "https://www.fukuta-motor.com.tw/", 1, 80.78, 5.42, 71.5],
 ["2002", "中鋼", "上市", "無稀土馬達・材料", "0.1 毫米超薄電磁鋼片供高效馬達用，與富田合作無稀土馬達；也被點名參與釹鐵硼回收。本業是鋼鐵，占比很小", "http://www.csc.com.tw", 1, 26.39, 10, 17.35],
-["1504", "東元", "上市", "無稀土馬達・材料", "已量產不用磁鐵的同步磁阻馬達，用在電子廠水泵；子公司聯昌與工研院合作的無稀土風扇馬達也已量產", "http://www.teco.com.tw", 1, 28.07, 11.22, 59.3],
+["1504", "東元", "上市", "無稀土馬達・材料", "已量產不用磁鐵的同步磁阻馬達，用在電子廠水泵；子公司聯昌（2431）與工研院合作的無稀土風扇馬達也已量產", "http://www.teco.com.tw", 1, 28.07, 11.22, 59.3],
+["2431", "聯昌", "上市", "無稀土馬達・材料", "東元持股約 34% 的電源與驅動控制廠；和工研院、傳恆綠能合作的無稀土 EC 風扇已量產，聯昌負責驅動控制器。規模很小：11 月營收僅約 2,658 萬元，第三季仍虧損", "https://lce.com.tw/", 0, 45.76, -35.19, 9.75],
 ["4589", "碩陽電機", "興櫃", "無稀土馬達・材料", "馬達廠，媒體點名投入無稀土馬達的設備應用方案；月營收不到 1 億元", "https://www.motiontech-mtm.com/", 0, 6.72, 8.27, 33.02],
 ["7610", "聯友金屬-創", "上市", "關鍵金屬回收（非稀土）", "回收硬質合金廢料做鎢酸鈉與鈷，鎢、鈷都不是稀土。11 月營收年增 230%，但月減 47%，主要看鎢價", "http://www.lianyoucorp.com", 1, 229.73, 532.15, 766],
 ["6990", "華鉬", "興櫃", "關鍵金屬回收（非稀土）", "回收鉬等金屬，媒體列為稀土國家隊潛在成員；鉬不是稀土", "https://www.plummonix.com/zh-tw", 0, 154.1, 79.68, 62.08],
@@ -278,7 +279,7 @@ const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))|
 const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
 document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2].startsWith("台股")?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
 const cnt=m=>tw.filter(d=>d[2]===m).length;
-document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美澳加檔數"],[jk.length,"日韓檔數"],[cn.length,"陸股檔數"],[etf.length,"相關 ETF"],["+30.2%","台股前 11 月累計營收年增中位數"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美澳加檔數"],[jk.length,"日韓檔數"],[cn.length,"陸股檔數"],[etf.length,"相關 ETF"],["+29.4%","台股前 11 月累計營收年增中位數"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
 </script>
 <script>
 {const LD=[["8390", "金益鼎"], ["6923", "中台"], ["4590", "富田-創"], ["2002", "中鋼"], ["1504", "東元"], ["7610", "聯友金屬-創"], ["3311", "閎暉"], ["MP", "MP"], ["USAR", "USA"], ["LYC", "Lynas"], ["6330", "東洋工程"], ["4063", "信越化學"], ["2768", "雙日"], ["229640", "LS"], ["047400", "Union"], ["600111", "北方稀土"], ["000831", "中國稀土"], ["600392", "盛和資源"], ["300748", "金力永磁"]];
