@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>生技醫療概念股</title>
-<meta name="claude:search" content="黑底網頁，整理台股（上市、上櫃、興櫃）與美股的生技醫療概念股及相關 ETF：新藥、細胞治療、CDMO、學名藥、醫材、眼科、醫美、長照、減脂、外泌體、再生醫療、通路、保健、AI 醫療，並標示有無藥證、附減重藥一覽表；美股大型藥廠、減重藥、基因療法、醫材、生命科學。可篩選排序，代號連到技術分析頁。">
+<meta name="claude:search" content="黑底網頁，整理台股（上市、上櫃、興櫃）與美股的生技醫療概念股及相關 ETF：新藥、細胞治療、CDMO、學名藥、醫材、眼科、醫美、長照、減脂、外泌體、再生醫療、通路、保健、AI 醫療，並標示有無藥證與客戶群、附減重藥一覽表；美股大型藥廠、減重藥、基因療法、醫材、生命科學。可篩選排序，代號連到技術分析頁。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +32,7 @@ nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
 </style>
 <header><div class="wrap">
 <h1>生技醫療概念股</h1>
-<p class="sub">2026 年《再生醫療雙法》與長照 3.0 上路、藥華藥 ET 新適應症在美日過關、保瑞與台康等 CDMO 接單升溫；美股則由禮來領軍的減重藥與手術機器人、醫材撐盤。這頁把台股（上市／上櫃／興櫃）與美股依產業鏈分類，含外泌體、再生醫療、AI 醫療、醫美、長照與減脂題材，並標示有無藥證，附相關 ETF。</p>
+<p class="sub">2026 年《再生醫療雙法》與長照 3.0 上路、藥華藥 ET 新適應症在美日過關、保瑞與台康等 CDMO 接單升溫；美股則由禮來領軍的減重藥與手術機器人、醫材撐盤。這頁把台股（上市／上櫃／興櫃）與美股依產業鏈分類，含外泌體、再生醫療、AI 醫療、醫美、長照與減脂題材，並標示有無藥證與客戶群，附相關 ETF。</p>
 <div class="kpis" id="kpis"></div>
 <nav class="tabs"><a href="#tw">台股</a><a href="#us">美股</a><a href="#fat">減脂／減重藥</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
 </div></header>
@@ -59,23 +59,23 @@ td.co a{text-decoration:none;font-weight:500}
 .m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
 .tag.th{margin:2px 0 0 2px}.tag.fat{color:#ffb36b;border-color:#6b431c}.tag.exo{color:#8ff0e6;border-color:#22605a}.tag.regen{color:#d9a8ff;border-color:#553070}.tag.ai{color:#8fb8ff;border-color:#2b4478}.l-N{color:#000;background:var(--acc);border-color:var(--acc);font-weight:700}.l-G{color:var(--acc);border-color:#2f5a43}.l-R{color:var(--warn);border-color:#6b5520}.l-X{color:#ff9b8f;border-color:#5e2f2a}.l-na,.na{color:var(--mute)}td.lic{min-width:10em}td.lic small{display:block;color:var(--mute);font-size:13px;margin-top:3px}td.fc{min-width:8em}.chips .lab{align-self:center;color:var(--mute);font-size:14px;margin-left:8px}
 .hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
-td.desc{color:#cfd3d9;min-width:16em}td.cust{color:#cfd3d9;min-width:13em}td.cust .tag{margin-right:6px}.c-公司{color:var(--acc);border-color:#2f5a43}.c-媒體{color:var(--warn);border-color:#6b5520}.c-類型{color:var(--mute)}
+td.desc{color:#cfd3d9;min-width:16em}td.cust{color:#cfd3d9;min-width:18em}td.cust a{text-decoration:none}td.cust a .tag{text-decoration:underline}.c-1{color:var(--acc);border-color:#2f5a43}.c-2{color:var(--warn);border-color:#6b5520}.c-3{color:var(--mute)}
 .biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
 @media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
 </style>
 
 <section id="tw"><div class="wrap">
 <h2>台股</h2>
-<p class="hint">代號連到玩股網技術分析，公司名連到官網或公司資料。市場別與名單取自證交所 ISIN「生技醫療業」分類（康那香、三顧、宏碁、廣達、華碩除外）；興櫃股的業務描述取自櫃買中心產業價值鏈資訊平台。「藥證」依食藥署未註銷藥品許可證（2026/12/18 版）比對公司名，海外藥證依新聞與公告；標「食藥署查無」的，海外沒有逐一查。醫材證不算在內。「客戶／合作」的標籤：公司＝公司公告或主管說明，媒體＝報導或研究整理、公司未必證實，類型＝只依業務寫客戶類別，沒有具名（整理到 2026-12-30）。<span class="hot">★</span> = 族群指標股。點欄位標題可排序。<a href="#etf">相關 ETF ↓</a></p>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網或公司資料。市場別與名單取自證交所 ISIN「生技醫療業」分類（康那香、三顧、宏碁、廣達、華碩除外）；興櫃股的業務描述取自櫃買中心產業價值鏈資訊平台。「藥證」依食藥署未註銷藥品許可證（2026/12/18 版）比對公司名，海外藥證依新聞與公告；標「食藥署查無」的，海外沒有逐一查。醫材證不算在內。「客戶群」標籤可點開出處，說明見<a href="#notes">備註</a>。<span class="hot">★</span> = 族群指標股。點欄位標題可排序。<a href="#etf">相關 ETF ↓</a></p>
 <div class="chips" id="twMk"></div><div class="chips" id="twChips"></div><div class="chips" id="twChipsX"></div>
-<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th><button data-k="lic">藥證</button></th><th><button data-k="cust">客戶／合作</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th><button data-k="lic">藥證</button></th><th><button data-k="cust">客戶群</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
 </div></section>
 
 <section id="us"><div class="wrap">
 <h2>美股</h2>
-<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。「藥證」指美國 FDA 核准的藥品，醫材、保險、儀器公司標「—」。<a href="#etf">相關 ETF ↓</a></p>
+<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。「藥證」指美國 FDA 核准的藥品，醫材、保險、儀器公司標「—」。「客戶群」多取自最近一份年報（10-K／20-F）。<a href="#etf">相關 ETF ↓</a></p>
 <div class="chips" id="usChips"></div><div class="chips" id="usChipsX"></div>
-<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th><button data-k="lic">藥證</button></th><th><button data-k="cust">客戶／合作</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th><button data-k="lic">藥證</button></th><th><button data-k="cust">客戶群</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
 </div></section>
 
 <section id="fat"><div class="wrap">
@@ -109,12 +109,12 @@ footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid
 <div class="note"><h3>醫美</h3><p>以玻尿酸、膠原蛋白植入劑與肉毒桿菌素為主。科妍的含利多卡因玻尿酸 2026/10 取得中國三類醫材證，亞果「瑞晶珂」5 月取得台灣三級醫材證，鼎晉長效肉毒醫美三期已收案。</p></div>
 <div class="note"><h3>減脂</h3><p>台股真正做減脂新藥的只有康霈（三期，無藥證）。友華的康纖芙是目前台股裡有台灣體重控制藥證的品牌藥；美時、奧孟亞、台耀走 GLP-1 學名藥，減重產品都還沒取證。其他學名藥廠的 orlistat 是老藥，營收占比低。</p></div>
 <div class="note"><h3>長照</h3><p>長照十年計畫 3.0 在 2026 年上路，擴大失智失能給付並新增智慧輔具租賃補助。直接受惠的是長照服務（青松健康）、氣墊床與輪椅（雃博、暄達），以及醫療耗材與照護用品。</p></div>
-<div class="note"><h3>名單範圍</h3><p>證交所生技醫療業約 280 家；興櫃生技股中，主要業務明確的大多已列入。描述中有數字的取自報導，其餘是本業簡述。</p></div>
+<div class="note"><h3>客戶群怎麼看</h3><p>「公司」取自法說會、公告、年報或主管受訪，「媒體」是報導、公司未證實，「類型」只依業務整理、沒有查到具名客戶。授權夥伴也算在內。「尚無資料」多是還沒有產品的新藥公司，也可能是有保密協議，不代表沒有客戶。台股法說會內容取自富果的 AI 整理備忘錄，公司名與數字請以公司簡報為準。合作意向書與洽談中都還不是訂單。</p></div><div class="note"><h3>名單範圍</h3><p>證交所生技醫療業約 280 家；興櫃生技股中，主要業務明確的大多已列入。描述中有數字的取自報導，其餘是本業簡述。</p></div>
 <div class="note"><h3>使用提醒</h3><p>本頁為概念整理，非投資建議。生技股受臨床、藥證、藥價政策影響大，進出前請查最新公告。</p></div>
 </div>
 </div></section>
 
-<footer><div class="wrap">整理日期：2026-12-28（藥證比對為 12/18 版）。資料來源：食藥署藥品許可證開放資料、公開資訊觀測站、SEC、證交所 ISIN 查詢（上市／上櫃／興櫃生技醫療業）、櫃買中心產業價值鏈資訊平台、經濟日報、工商時報、旺得富、優分析、口袋學堂、EBC、TechNews、CMoney、Axios、Zacks、股感等公開報導。</div></footer>
+<footer><div class="wrap">整理日期：2026-12-30（藥證比對為 12/18 版）。資料來源：食藥署藥品許可證開放資料、公開資訊觀測站、SEC、富果法說會備忘錄、證交所 ISIN 查詢（上市／上櫃／興櫃生技醫療業）、櫃買中心產業價值鏈資訊平台、經濟日報、工商時報、旺得富、優分析、口袋學堂、EBC、TechNews、CMoney、Axios、Zacks、股感等公開報導。</div></footer>
 
 <script>
 const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
@@ -414,47 +414,254 @@ const drugs=[
 ["Berobenatide", "PFE", "輝瑞", "長效 GLP-1 針", "三期", "X", "X", ""],
 ["Elecoglipron", "AZN", "AstraZeneca", "GLP-1 口服", "三期", "X", "X", ""]
 ];
-const BC={"6472": ["公司", "GSK（續簽五年、2.5 億美元製造合約）；另與全球前 20 大藥廠簽 10+2 年協議，未具名"],
-"6589": ["公司", "Sandoz（EG12014、EG1206A 授權銷售夥伴）"],
-"1789": ["公司", "百特 Baxter（抗癌針劑，2017 年簽約）、Melinta；美國多發性硬化症製劑夥伴未具名"],
-"4119": ["媒體", "愛爾康 Alcon（青光眼原料藥）；美國免疫新藥客戶未具名"],
-"6934": ["公司", "聯合治療、贊邦 Zambon、CSL Behring、Aerogen；媒體另點名基因泰克"],
-"4726": ["媒體", "日本夥伴 JCR、Alfresa（也是股東）；日、韓量產客戶未具名"],
-"6491": ["媒體", "日本 SEED（較早期報導）；最大客戶占 2024Q1 營收 25.4%，未具名"],
-"1565": ["媒體", "日本 SEED、博士倫、Hubble（2021 年整理）"],
-"4163": ["媒體", "嬌生 J&J（微創手術器械）；牙科與 Zimmer Biomet 合作"],
-"1795": ["公司", "富士製藥（日本血癌藥夥伴，2023 年）"],
-"4162": ["公司", "Ipsen、Servier（Onivyde 授權夥伴）"],
-"7924": ["媒體", "日本臟器製藥（TLC599 授權）"],
-"3176": ["媒體", "Oncolys（OBP-301 合作夥伴）"],
-"LLY": ["媒體", "藥品批發商 McKesson、Cencora、Cardinal Health"]};
-const BT={"4746": "國際學名藥廠與新藥公司，未具名", "1762": "國際藥廠，美國占 2026 上半年營收 54%，未具名", "8436": "保健品與直銷品牌商，含 14 家年營收逾 10 億美元客戶，未具名", "6569": "美國大型醫療設備商（代工）與歐洲醫院通路，未具名", "4745": "中國與台灣的醫院", "6861": "歐美日韓 X 光設備商", "4771": "中國、日本隱形眼鏡品牌商", "6782": "日本、美國、中國隱形眼鏡品牌商", "4736": "血糖機品牌商（代工約七成）與自有品牌通路", "1733": "血糖機品牌商與通路", "4737": "血糖機品牌商與通路", "4197": "血糖機品牌商與通路", "4107": "洗腎中心、醫院與醫材商", "6543": "洗腎中心與醫院", "4126": "海外醫材商與醫院", "6662": "藥廠、CRO 與研究機構", "2353": "電腦通路與企業（本業）", "2382": "雲端與品牌電腦大廠（本業）", "2357": "電腦通路與消費者（本業）", "5312": "一般消費者", "3218": "眼科患者", "7881": "眼科醫院與診所", "4123": "投資控股，看旗下藥廠", "4120": "醫院、診所與藥局", "6469": "一般消費者", "4175": "一般消費者", "6929": "一般消費者", "4139": "中醫患者", "4104": "洗腎患者、醫美與長照客戶", "1788": "洗腎中心", "4164": "醫院", "8403": "醫院", "4732": "藥局與診所", "6621": "醫院、診所與藥局", "9919": "一般消費者與不織布買主", "6931": "長照服務使用者", "6518": "醫院與長照機構", "4735": "品牌商與家用通路", "1784": "臍帶血儲存家庭、醫美與保養品牌", "4178": "臍帶血儲存家庭與移植醫院", "3224": "電子廠（本業為零組件代理）", "6891": "細胞治療公司", "4170": "細胞治療公司", "6939": "生技與製藥公司", "7902": "細胞與基因治療公司", "7607": "細胞實驗室與醫院", "7808": "保養品牌與醫美通路", "6879": "一般消費者與醫療院所", "6649": "骨科醫院", "6733": "骨科醫院", "1786": "醫美診所與海外經銷商", "1783": "醫院、醫美診所與經銷商", "6666": "美容院與經銷商", "4190": "美容沙龍客戶", "1731": "美髮沙龍與消費者", "6523": "一般消費者", "6703": "一般消費者", "8279": "保健品牌商", "1707": "一般消費者與代工品牌商", "7561": "保健品牌商", "7850": "寵物主人與動物醫院", "4172": "藥廠", "6817": "醫院、藥局與委託代工藥廠", "4142": "政府疫苗採購與醫療院所", "6547": "政府疫苗採購與醫療院所", "6564": "政府疫苗採購與醫療院所", "7888": "政府戰備採購（開發中）", "6892": "醫院與醫美通路（開發中）", "4127": "一般消費者與藥局", "UNH": "企業、個人與政府醫療計畫", "ELV": "企業、個人與政府醫療計畫", "CVS": "消費者、企業與保險客戶", "MCK": "藥局、醫院與診所", "HCA": "患者（由保險與政府付費）", "TEM": "醫院與藥廠", "RXRX": "合作藥廠", "VEEV": "藥廠與生技公司", "HIMS": "一般消費者", "GEHC": "醫院與影像中心", "HTFL": "醫院", "DOCS": "藥廠與醫院", "SDGR": "藥廠與生技公司", "DXCM": "糖尿病患者，經藥局與經銷商", "PODD": "糖尿病患者，經藥局與經銷商", "BEAM": "尚無產品上市", "NTLA": "尚無產品上市", "CAPR": "尚無產品上市"};
-const BL={"新藥開發": "授權藥廠；產品上市前多無銷售客戶", "細胞治療・再生": "醫院與患者、合作藥廠", "CDMO・原料藥": "國際藥廠與生技公司", "學名藥・疫苗": "醫院、診所與藥局", "醫療器材": "醫院、經銷商與品牌商", "眼科・隱形眼鏡": "品牌商與通路", "醫美・美容": "醫美診所與美容通路", "長照・銀髮": "醫院、長照機構與居家照護通路", "醫療通路・服務": "醫院、診所與患者", "保健食品": "品牌商、通路與消費者", "AI・數位・檢測": "醫院、檢驗所與研究機構", "大型製藥": "藥品批發商、醫院與政府", "生技新藥": "藥品批發商與專科藥局", "減重新藥": "尚無產品上市", "基因・細胞・mRNA": "醫院、治療中心與政府採購", "生命科學・CRO": "藥廠、生技公司與研究機構", "保險・通路": "企業與個人", "AI・數位醫療": "醫院與藥廠"};
-const bc=d=>BC[d[0]]||["類型",BT[d[0]]||BL[d[3]]||""];
 const LN={N:"有・新藥",G:"有・學名藥等",R:"審查中",X:"無藥證","-":"不適用"},LO="NGRX-";
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const TWL=["新藥開發", "細胞治療・再生", "CDMO・原料藥", "學名藥・疫苗", "醫療器材", "眼科・隱形眼鏡", "醫美・美容", "長照・銀髮", "醫療通路・服務", "保健食品", "AI・數位・檢測"];
 const USL=["大型製藥","生技新藥","減重新藥","基因・細胞・mRNA","醫療器材","生命科學・CRO","保險・通路","AI・數位醫療"];
 const MK={"上市":1,"上櫃":2,"興櫃":3};
 const lic=c=>{const [s,n]=LIC[c];return s==="-"&&!n?`<span class="na" title="非藥品公司，不適用">—</span>`:`<span class="tag l-${s==="-"?"na":s}">${LN[s]}</span>${n?`<small>${esc(n)}</small>`:""}`};
+// 客戶群：代號 → [來源 1公司 2媒體 3依業務整理, 客群代碼, 內容, 出處]；沒列的＝尚無資料
+const CUST={
+"6446":[1,"PD","海外夥伴 Pint（拉丁美洲）、Forus（加拿大）；美、日、韓、中由子公司自行銷售","https://blog.fugle.tw/post/earnings-call-6446-2026-01-16"],
+"4169":[1,"H","代理與自有藥品賣給全台醫學中心、醫院與診所；自有產品約占三成","https://blog.fugle.tw/post/earnings-call-4169-2026-03-09"],
+"6550":[1,"P","美國、中東、馬來西亞、印度客戶（GLP-1 供貨約，部分已簽、部分洽談中，未具名）","https://blog.fugle.tw/post/earnings-call-6550-2025-12-11"],
+"4147":[1,"P","CDMO 2025 年做完一個客戶專案，2026 年預計兩個（未具名）；愛滋新藥 Trogarzo 台灣由友華代理","https://blog.fugle.tw/post/earnings-call-4147-2026-01-07"],
+"6535":[1,"P","中國合作夥伴上海醫藥；印度 Lupin 與日本公司有意授權，尚未簽約","https://blog.fugle.tw/post/earnings-call-6535-2026-05-15"],
+"4174":[1,"P","諾華（Novartis）：2026/11 簽下 ADC 平台授權，簽約金 3,000 萬美元","https://blog.fugle.tw/post/earnings-call-4174-2026-12-16"],
+"4162":[1,"P","授權夥伴 Servier、Ipsen（安能得海外市場）；台灣供應醫院，有健保給付","https://blog.fugle.tw/post/earnings-call-4162-2026-05-07","https://blog.fugle.tw/post/earnings-call-4162-2025-07-31"],
+"6576":[1,"P","授權夥伴 Accord（歐洲）、Intas（美國）、金賽藥業（中國）","https://blog.fugle.tw/post/earnings-call-6576-2025-03-21"],
+"4157":[1,"PH","授權夥伴健康元（中國）、南韓 Boryung、南韓 GPCR 與印度藥廠；太捷信賣給台灣醫院","https://blog.fugle.tw/post/earnings-call-4157-2026-12-16"],
+"4168":[1,"P","三菱瓦斯化學（骨鬆生物相似藥日本授權）；CDMO 以新創公司為主","https://blog.fugle.tw/post/earnings-call-4168-2026-09-17"],
+"6875":[1,"P","美國 Liquidia（L606 授權，由國邑供應臨床用藥）","https://blog.fugle.tw/post/earnings-call-6875-2026-03-17"],
+"4743":[1,"DH","Medline（歐盟 27 國、英國、瑞士獨家經銷）；瑞士、澳洲代理商已下單","https://blog.fugle.tw/post/earnings-call-4743-2026-04-29"],
+"4128":[1,"DB","各區域原料代理商與保健食品品牌客戶（未具名）","https://blog.fugle.tw/post/earnings-call-4128-2026-12-21"],
+"6794":[1,"PH","日本 NCB 集團、菲律賓 EGGShop；另有特管辦法合作醫院與化妝品原料客戶","https://blog.fugle.tw/post/earnings-call-6794-2025-09-23"],
+"4178":[1,"CP","臍帶血存戶（預收儲存費約 11.4 億元）；細胞原料與代工客戶艾萬霖生技","https://blog.fugle.tw/post/earnings-call-4178-2026-12-23"],
+"6712":[1,"HP","全台多家醫學中心（特管辦法細胞製備，主要營收來源）","https://blog.fugle.tw/post/earnings-call-6712-2026-08-11"],
+"1784":[1,"HBC","300 多家院所，合作對象含羅麗芬、翰醫堂、大添生醫；另有臍帶血存戶","https://blog.fugle.tw/post/earnings-call-1784-2025-12-19"],
+"6733":[1,"H","超過 75 家醫院、130 位骨科醫師使用愛膝康","https://blog.fugle.tw/post/earnings-call-6733-2025-08-25"],
+"6649":[1,"B","美國醫材客戶（取栓耗材、導絲，未具名）","https://blog.fugle.tw/post/earnings-call-6649-2025-11-18"],
+"3224":[1,"TP","電子：伺服器代工廠、光寶、台達（代理 Samtec 連接器）；生技：正揚生醫代工，已開始出貨","https://blog.fugle.tw/post/earnings-call-3224-2026-10-15"],
+"6472":[1,"P","GSK（續簽五年）、Incyte（Rockville 廠）等國際藥廠；Rockville 未來 12 個月在手訂單約 6,000 萬美元","https://blog.fugle.tw/post/earnings-call-6472-2026-08-14","https://blog.fugle.tw/post/earnings-call-6472-2026-03-19"],
+"6589":[1,"P","Sandoz（乳癌生物相似藥授權）、圓祥生技（雙特異抗體代工）、日本藥廠","https://blog.fugle.tw/post/earnings-call-6589-2026-12-21"],
+"1789":[1,"P","國際新藥廠與學名藥廠；常熟廠自承過度依賴單一代工客戶（未具名）","https://blog.fugle.tw/post/earnings-call-1789-2026-08-17"],
+"4746":[1,"PD","歐、美、日、澳、台的 ADC 代工客戶（未具名）；印度靠代理商 Trichem 賣原料藥","https://blog.fugle.tw/post/earnings-call-4746-2026-08-14","https://blog.fugle.tw/post/earnings-call-4746-2026-05-22"],
+"4119":[1,"P","諾華／愛爾康（青光眼原料藥，約供應其需求四分之一）、賽諾菲、J&J（補鐵劑合作）","https://blog.fugle.tw/post/earnings-call-4119-2025-02-13"],
+"6934":[1,"PD","聯合治療（United Therapeutics，肺病吸入藥霧化器）、CSL Behring、贊邦（Zambon）；Aerogen 負責全球醫院通路","https://blog.fugle.tw/post/earnings-call-6934-2026-04-14"],
+"6541":[1,"P","Cipla（白血球生長因子 Nypozi 美國銷售夥伴）","https://blog.fugle.tw/post/earnings-call-6541-2025-12-18"],
+"1762":[1,"P","國際藥廠，美國占營收 54%；一家歐洲客戶的代工藥已在當地上市（未具名）","https://blog.fugle.tw/post/earnings-call-1762-2026-09-16","https://blog.fugle.tw/post/earnings-call-1762-2025-03-27"],
+"4726":[1,"P","日本 JCR Pharmaceuticals（既是客戶，也持股近 20%）；已供應兩個上市生物藥","https://blog.fugle.tw/post/earnings-call-4726-2026-06-09"],
+"6620":[1,"P","Cycle Pharmaceuticals（美國）、友華（台灣、東南亞）、杭州漢達（中國）","https://blog.fugle.tw/post/earnings-call-6620-2026-12-22"],
+"1795":[1,"DP","美國約占營收 57%，合併 Alvogen 後直接出貨給終端客戶；肺纖維化學名藥 Nintedanib 賣到 30 個市場","https://blog.fugle.tw/post/earnings-call-1795-2026-05-15"],
+"1720":[1,"PH","日本藥廠代工（3 項持續出貨，未具名）；台灣醫院、診所與藥局","https://blog.fugle.tw/post/earnings-call-1720-2026-11-12"],
+"3705":[1,"P","歐、美、日藥廠代工，年營業額超過 10 億元；新增一家奧地利公司法規服務約","https://blog.fugle.tw/post/earnings-call-3705-2026-09-21"],
+"1752":[1,"PH","日本藥廠代工（兩家已簽約，未具名）；台灣醫院與診所","https://blog.fugle.tw/post/earnings-call-1752-2026-12-03"],
+"1760":[1,"PD","LG Chem（韓國）、DKSH（泰國）、威高（中國）合作推廣拿百磷","https://blog.fugle.tw/post/earnings-call-1760-2026-06-25"],
+"1734":[1,"PH","日本藥廠（3 家共同開發客戶，未具名）；台灣醫院與診所","https://blog.fugle.tw/post/earnings-call-1734-2025-12-26"],
+"3716":[1,"PH","莫德納、AZ 疫苗合作（代為銷售／生產）；動物用藥賣給 200 多家獸醫院","https://blog.fugle.tw/post/earnings-call-3716-2026-11-26","https://blog.fugle.tw/post/earnings-call-3716-2025-12-24"],
+"4142":[1,"P","賽諾菲（Sanofi，流感疫苗充填代工，兩條產線）；亞洲生物相似藥客戶（未具名）","https://blog.fugle.tw/post/earnings-call-4142-2026-12-18"],
+"4114":[1,"PH","台灣醫院與診所；子公司益得與全球前十大學名藥廠合作（未具名）","https://blog.fugle.tw/post/earnings-call-4114-2026-03-12"],
+"4120":[1,"HP","台灣醫院與診所；子公司友霖美國由 InvaGen 代理","https://blog.fugle.tw/post/earnings-call-4120-2026-09-23"],
+"4166":[1,"PH","漢達（HND-039 代工）；美國由 Cipla 集團代理；台灣 32 家精神專科醫院用長效針","https://blog.fugle.tw/post/earnings-call-4166-2026-12-18","https://blog.fugle.tw/post/earnings-call-4166-2026-04-28"],
+"6547":[1,"D","越南最大疫苗接種機構 VNVC（透過瑞士經銷商）；東南亞夥伴 Subsipharm","https://blog.fugle.tw/post/earnings-call-6547-2026-08-25","https://blog.fugle.tw/post/earnings-call-6547-2025-12-24"],
+"4123":[1,"P","轉投資為主：加科思授權 AstraZeneca，永昕接生物藥代工","https://blog.fugle.tw/post/earnings-call-4123-2026-08-17"],
+"4127":[1,"RC","電視購物（東森、momo、viva）與屈臣氏、康是美、連鎖藥局；自有靖天電視購物台","https://blog.fugle.tw/post/earnings-call-4127-2025-12-02"],
+"1733":[1,"BR","血糖機代工客戶與經銷商；美國子公司新增大型電商與零售商（未具名），美洲占 48%","https://blog.fugle.tw/post/earnings-call-1733-2025-12-24"],
+"4737":[1,"DHB","各國經銷商、醫療院所與連鎖通路；約 24% 是把試片材料賣給客戶在當地組裝","https://blog.fugle.tw/post/earnings-call-4737-2025-12-18"],
+"4736":[1,"BD","海外品牌客戶（未具名）；2026 年因移工爭議流失逾 9 億元訂單","https://blog.fugle.tw/post/earnings-call-4736-2026-11-23"],
+"6796":[1,"B","Boston Scientific（拋棄式膀胱鏡獨家授權）、日本 Asahi Intecc（寵物用支氣管鏡）","https://blog.fugle.tw/post/earnings-call-6796-2025-07-09"],
+"6861":[1,"B","X 光設備廠（平板探測器代工、設計）；AI 伺服器液冷板檢測客戶進入付費委測（未具名）","https://blog.fugle.tw/post/earnings-call-6861-2026-09-10"],
+"4129":[1,"DH","50 多國代理商，加上美、歐等地直營子公司，終端是醫院骨科","https://blog.fugle.tw/post/earnings-call-4129-2026-05-20"],
+"4107":[1,"BD","美國體內導管客戶（未具名）；菲律賓經銷商與台灣醫院","https://blog.fugle.tw/post/earnings-call-4107-2026-05-18"],
+"6499":[1,"B","全球大型醫材公司與新創，40% 案子已商業化（未具名）","https://blog.fugle.tw/post/earnings-call-6499-2025-03-17"],
+"4116":[1,"HD","台灣、中國、泰國、印尼醫院；透析、血袋與輸液耗材占營收 59%","https://blog.fugle.tw/post/earnings-call-4116-2026-12-07"],
+"4163":[1,"BT","美洲占營收逾 85%，含手術機器人大廠（未具名）；微波開關賣給一家美國上市儀器公司","https://blog.fugle.tw/post/earnings-call-4163-2026-05-14"],
+"6491":[1,"B","第一大客戶是日本代工客戶，占 22.7%；第二大占 13.6%（未具名）","https://blog.fugle.tw/post/earnings-call-6491-2025-08-21"],
+"4771":[1,"B","日本與中國隱形眼鏡品牌（未具名）；美國占 1%","https://blog.fugle.tw/post/earnings-call-4771-2026-08-12"],
+"6782":[1,"B","日本等地隱形眼鏡品牌代工（未具名），彩片訂單供不應求","https://blog.fugle.tw/post/earnings-call-6782-2026-08-21"],
+"1565":[1,"BR","日本品牌代工，占營收超過一半（未具名）；台灣另有自有品牌","https://blog.fugle.tw/post/earnings-call-1565-2025-11-18"],
+"3218":[1,"HC","台灣「大學眼科」體系診所（管理顧問服務）；大學眼鏡門市消費者；中國合作醫院","https://blog.fugle.tw/post/earnings-call-3218-2026-03-26"],
+"1783":[1,"BH","美國骨科大廠 Globus Medical（代工兩項產品）；玻尿酸關節針賣給台灣健保醫院","https://blog.fugle.tw/post/earnings-call-1783-2026-03-30"],
+"1786":[1,"HP","台灣醫院與診所（內銷 59%）；巴西當地前三大藥廠（未具名，等當地許可）","https://blog.fugle.tw/post/earnings-call-1786-2025-12-16"],
+"6666":[1,"RC","中國美容院通路占 77%（2025 年前三季），另有加盟店與電商","https://blog.fugle.tw/post/earnings-call-6666-2025-12-23"],
+"4190":[1,"CR","自家門市與加盟店消費者（全球 518 家）；台灣占 61%、中國 36%","https://blog.fugle.tw/post/earnings-call-4190-2026-11-23"],
+"1731":[1,"RC","屈臣氏（獨家品牌 iBubble）、Costco、連鎖藥局；實體約占八成","https://blog.fugle.tw/post/earnings-call-1731-2026-05-26"],
+"4728":[1,"H","醫美診所，合作醫師超過 1,000 位","https://blog.fugle.tw/post/earnings-call-4728-2026-12-15"],
+"6523":[1,"RC","屈臣氏、康是美、寶雅等實體通路占 59%；中國與逸仙電商合作","https://blog.fugle.tw/post/earnings-call-6523-2026-12-21","https://blog.fugle.tw/post/earnings-call-6523-2026-09-15"],
+"6703":[1,"RC","台、日藥妝通路、中國好市多供應鏈與 Amazon 消費者","https://blog.fugle.tw/post/earnings-call-6703-2026-12-04","https://blog.fugle.tw/post/earnings-call-6703-2025-12-08"],
+"4106":[1,"HD","澳洲醫院（一年出貨 500 床）、德國採購聯盟；重新爭取氣墊床代工客戶","https://blog.fugle.tw/post/earnings-call-4106-2025-11-28"],
+"6931":[1,"C","長照住民與家屬，住宿型 859 人（2026/9），以自費為主；另有政府長照給付","https://blog.fugle.tw/post/earnings-call-6931-2026-11-27"],
+"9919":[1,"BR","衛生棉與棉條代工客戶，棉條全數外銷歐美、南非（未具名）；自有品牌康乃馨賣給消費者","https://blog.fugle.tw/post/earnings-call-9919-2026-10-06","https://blog.fugle.tw/post/earnings-call-9919-2026-07-23"],
+"4735":[1,"B","歐姆龍（OMRON）、Helen of Troy 等品牌；美、歐、日各占約三分之一","https://blog.fugle.tw/post/earnings-call-4735-2026-12-15"],
+"4126":[1,"BD","代工占 59%、自有品牌 41%；日本、德國等歐洲醫材品牌（未具名）","https://blog.fugle.tw/post/earnings-call-4126-2026-08-17"],
+"4164":[1,"HC","質子治療客戶：北醫附醫、彰化基督教醫院、三軍總醫院、馬偕醫院；富康活力藥局近 60 家","https://blog.fugle.tw/post/earnings-call-4164-2026-04-16"],
+"4104":[1,"HP","台、菲、馬、港的洗腎中心與醫院；子公司久裕替藥廠做銷售與物流","https://blog.fugle.tw/post/earnings-call-4104-2026-11-30"],
+"6469":[1,"C","藥局門市消費者與健保處方箋（2025 年底 428 家）","https://blog.fugle.tw/post/earnings-call-6469-2026-03-26"],
+"4175":[1,"C","醫療用品門市與線上的居家照護消費者","https://blog.fugle.tw/post/earnings-call-4175-2026-04-30"],
+"6929":[1,"C","藥局門市消費者與健保處方箋（168 家）","https://blog.fugle.tw/post/earnings-call-6929-2026-11-26"],
+"1788":[1,"H","台灣醫院與洗腎診所（台灣占 95%）；印尼醫院","https://blog.fugle.tw/post/earnings-call-1788-2025-11-25"],
+"5312":[1,"C","眼鏡門市消費者（直營 389 家，含聯盟 464 家）","https://blog.fugle.tw/post/earnings-call-5312-2026-12-01"],
+"4745":[1,"H","台中榮總（放療設備 10 年 6.7 億元分成約）；中國醫院檢驗科，續約率 90%","https://blog.fugle.tw/post/earnings-call-4745-2025-12-05","https://blog.fugle.tw/post/earnings-call-4745-2026-11-27"],
+"8403":[1,"CT","健檢企業客戶：凱基、中國信託、聯發科、Amazon、國泰世華；藥局聯盟近 1,000 家","https://blog.fugle.tw/post/earnings-call-8403-2026-11-25","https://blog.fugle.tw/post/earnings-call-8403-2025-11-19"],
+"1707":[1,"BC","盒馬（上海廠最大代工客戶）、台灣最大代工客戶「P 客戶」；葡眾直銷會員","https://blog.fugle.tw/post/earnings-call-1707-2026-12-17"],
+"8279":[1,"B","保健食品品牌（代工、共同開發，未具名）","https://blog.fugle.tw/post/earnings-call-8279-2025-12-26"],
+"8436":[1,"B","跨國保健與美妝品牌，出貨 68 國；近年打進日本品牌客戶（未具名）","https://blog.fugle.tw/post/earnings-call-8436-2026-06-29"],
+"7803":[1,"H","德國圖賓根大學醫院、法蘭克福大學醫院，日本國立癌症研究中心東病院","https://blog.fugle.tw/post/earnings-call-7803-2026-04-24"],
+"6662":[1,"PT","國內藥廠與委託試驗機構，凡做動物試驗的幾乎都是客戶","https://blog.fugle.tw/post/earnings-call-6662-2026-12-24"],
+"6841":[1,"H","診所與醫院（骨齡判讀 AI 雲端訂閱）","https://blog.fugle.tw/post/earnings-call-6841-2025-07-24"],
+"8409":[1,"H","台大醫院、高醫等；全球逾 3,500 家醫院，中、日、台、泰為主","https://blog.fugle.tw/post/earnings-call-8409-2025-11-20"],
+"6569":[1,"B","全球醫療設備與手術機器人廠的代工（未具名）；含一家美國內視鏡 AI 客戶","https://blog.fugle.tw/post/earnings-call-6569-2025-09-24"],
+"6637":[1,"H","台灣醫院與健檢中心（賣設備、租設備分潤）；GE 是原廠，不是客戶","https://blog.fugle.tw/post/earnings-call-6637-2025-11-26"],
+"4160":[1,"HT","產檢醫療院所；AI 研發軟體賣給半導體、化工與製藥公司","https://blog.fugle.tw/post/earnings-call-4160-2025-04-07"],
+"6615":[1,"H","全台醫療院所送檢，不含台大、榮總","https://blog.fugle.tw/post/earnings-call-6615-2026-06-17"],
+"4188":[1,"HD","台灣醫院；美國史丹佛、杜拜 GluCare 示範點；透過 CARPL、deepc 等平台銷售","https://blog.fugle.tw/post/earnings-call-4188-2026-10-21"],
+"7837":[1,"PH","保瑞、美時、永信等藥廠；食品與醫學檢驗單位各約占三成","https://blog.fugle.tw/post/earnings-call-7837-2025-08-19"],
+"6891":[1,"P","日本 CellFiber（臨床細胞產品代工，合約估千萬元以上）；另有日本臍帶血公司專案","https://www.ctee.com.tw/news/20250619701650-430503"],
+"6939":[1,"P","日本 ONODERA GT Pharma、TOKIWA Bio，台灣高端，新加坡愛瑪詩；另有澳洲 Adara Bio、韓國 artiCure","https://finance.technews.tw/2026/10/14/vaccine-delivery-process/"],
+"6564":[1,"DH","越南國營 VABIOTECH（送件夥伴，尚待領證）；台灣醫療院所","https://wantrich.chinatimes.com/news/20260114900450-420101"],
+"6677":[1,"PH","健喬（買下 5 張藥證）、韓國 YS Life Science 與丸仁製藥（授權）；台灣醫院","https://wantrich.chinatimes.com/news/20260917900248-420101"],
+"6815":[1,"DH","法國菲洛嘉（Fillmed，妮芙蕾海外總代理）；台灣醫美診所","https://ec.ltn.com.tw/article/breakingnews/5326428"],
+"1271":[1,"RB","Costco、Amazon（威德 Weider 品牌主力通路）；紅麴與益生菌原料客戶","https://udn.com/news/story/7254/9552099"],
+"6797":[1,"BH","三家歐美生技公司代工（2022 年公布，未具名）；檢驗單位，銷售 80 多國","https://ec.ltn.com.tw/article/breakingnews/4070056"],
+"7762":[1,"H","設有正子攝影的醫院（阿茲海默症與癌症診斷用藥）","https://technews.tw/2026/12/01/f-18/"],
+"6857":[1,"HD","全球逾 600 家醫療院所；泰國夥伴 New Eye","https://ec.ltn.com.tw/article/breakingnews/5662072"],
+"7729":[1,"P","日本 REPROCELL（日本獨家銷售；仲恩負責生產，待藥證）","https://wantrich.chinatimes.com/news/20260624900687-420101"],
+"7808":[2,"BH","近 400 家醫美、中醫、獸醫業者合作外泌體代工"],
+"6748":[2,"DH","台灣總代理星醫美學集團；醫美診所與醫院"],
+"7776":[2,"P","印度、南韓藥廠（口服 semaglutide 學名藥授權，未具名）"],
+"7924":[2,"P","日本臟器製藥（TLC599 授權）"],
+"6817":[1,"PH","澳洲 MVA（基亞集團內技術移轉）；台灣眼科院所","https://blog.fugle.tw/post/earnings-call-3176-2026-12-22"],
+"2353":[3,"","本業是電腦消費者與企業；醫療客戶見宏碁智醫"],
+"2382":[3,"","本業是雲端業者與筆電品牌；醫療端與雲象合作"],
+"2357":[3,"","本業是電腦消費者與企業；醫療端見醫揚"],
+"7427":[3,"H","醫院（乳癌藥，有健保給付）"],
+"4172":[3,"P","藥廠（委託研發、授權）"],
+"6814":[3,"H","細胞治療合作醫院；儀器租賃院所"],
+"6704":[3,"HB","細胞治療合作醫院；外泌體代工業者"],
+"7607":[3,"HT","研究單位與細胞製備場"],
+"4170":[3,"HP","醫院與生技公司（委託製造、試驗）"],
+"6892":[3,"P","細胞與外泌體開發公司（代工規劃中）"],
+"7902":[3,"P","細胞治療開發公司（病毒載體）"],
+"7773":[3,"H","醫院與檢驗單位"],
+"6879":[3,"CH","自費檢測民眾、醫美診所；保健食品消費者"],
+"6659":[3,"HR","中醫診所、中藥房與藥局"],
+"7860":[3,"HR","中西醫診所與藥局"],
+"3184":[3,"HCD","居家霧化器消費者、醫院呼吸照護病房；各國經銷商"],
+"4115":[3,"HD","醫院與醫材經銷商"],
+"4197":[3,"DB","血糖機經銷商與品牌客戶"],
+"6493":[3,"HD","牙科診所與醫材經銷商"],
+"6543":[3,"HD","洗腎中心、醫院與醫材經銷商"],
+"6660":[3,"HD","醫院與醫材經銷商"],
+"6734":[3,"CDH","居家檢測消費者、院所與經銷商"],
+"6758":[3,"H","醫院骨科、神經外科（內銷為主）"],
+"6808":[3,"H","醫院（高階醫材）"],
+"6847":[3,"HD","醫院與血液機構"],
+"6999":[3,"H","醫院外科、婦產科"],
+"7686":[3,"BT","醫材與化學材料客戶"],
+"6623":[3,"H","醫院與傷口照護院所"],
+"7881":[3,"H","眼科診所與醫院"],
+"7790":[3,"HC","醫美診所與消費者"],
+"6973":[3,"HC","醫美診所與保養品消費者"],
+"6539":[3,"CR","保養品、保健食品消費者與通路"],
+"7726":[3,"HD","醫院、長照機構與海外經銷商"],
+"7724":[3,"H","長照機構與診所"],
+"6518":[3,"H","長照機構與醫院"],
+"4139":[3,"C","中醫診所病患（自費與當地保險）"],
+"4732":[3,"RH","藥局、診所與醫院"],
+"6621":[3,"H","醫院、診所與檢驗單位"],
+"7561":[3,"BH","保健食品品牌；功能醫學診所"],
+"7850":[3,"HR","動物醫院與寵物通路"],
+"7977":[3,"H","醫院（感染檢測送檢）"],
+"4117":[3,"HD","醫院檢驗科與各國經銷商"],
+"4186":[3,"HT","檢驗單位（藥物濫用、殘留檢驗）"],
+"6572":[3,"H","醫院與檢驗單位"],
+"6665":[3,"CH","自費健檢民眾與院所"],
+"6744":[3,"H","婦產科、生殖中心與新生兒篩檢院所"],
+"6810":[3,"H","醫院與檢驗單位"],
+"6848":[3,"H","檢驗與研究單位"],
+"6850":[3,"HT","研究機構、檢驗單位"],
+"7422":[3,"TD","研究機構與試劑經銷商"],
+"7548":[3,"TH","研究機構、檢測試劑廠"],
+"7595":[3,"H","醫院（用藥前基因檢測）與診所"],
+"7725":[3,"H","檢驗與研究單位"],
+"7851":[3,"HC","慢性病患者與醫療機構"],
+"LLY":[1,"D","McKesson、Cencora、Cardinal Health 三大批發商，各占營收 16～24%","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=LLY&type=10-K"],
+"JNJ":[1,"DH","三家批發商占總營收 21.8%、15.5%、11.1%；醫材賣給醫院","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=JNJ&type=10-K"],
+"MRK":[1,"D","McKesson、Cencora、Cardinal Health（占應收帳款 22%、21%、13%）","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MRK&type=10-K"],
+"ABBV":[1,"DH","三家美國批發商幾乎包辦美國藥品營收，最大一家不超過 43%；醫美診所","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ABBV&type=10-K"],
+"PFE":[1,"DG","McKesson 25%、Cencora 16%、Cardinal Health 13%（占營收）","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000078003&type=10-K"],
+"AZN":[1,"D","兩家批發商各占產品銷售一成以上（未具名）","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AZN&type=20-F"],
+"BMY":[1,"D","McKesson 36%、Cencora 29%、Cardinal Health 22%（占美國總營收）","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=BMY&type=10-K"],
+"AMGN":[1,"D","McKesson 34%、Cencora 27%、Cardinal Health 16%（占總營收）","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AMGN&type=10-K"],
+"GILD":[1,"D","McKesson、Cencora、Cardinal Health 合計約占美國產品銷售九成","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=GILD&type=10-K"],
+"VRTX":[1,"D","少數專科藥局、專科經銷商與美國大型批發商","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=VRTX&type=10-K"],
+"REGN":[1,"D","兩家經銷商合計占產品總營收 77%","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=REGN&type=10-K"],
+"ALNY":[1,"D","最大經銷商占總營收 45%（未具名）","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ALNY&type=10-K"],
+"INSM":[1,"D","前三大客戶占產品總營收 74%（31%、26%、17%，未具名）","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=INSM&type=10-K"],
+"ARGX":[1,"D","專科經銷商與專科藥局","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ARGX&type=20-F"],
+"MRNA":[1,"DG","FFF Enterprises 15%、加拿大政府 13%、Cardinal Health 11%（占營收）","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MRNA&type=10-K"],
+"NTLA":[1,"P","還沒有產品銷售，營收來自合作開發夥伴","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NTLA&type=10-K"],
+"CRSP":[1,"P","Vertex（Casgevy 共同開發與銷售夥伴）","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CRSP&type=10-K"],
+"VCEL":[1,"DH","最大單一客戶占營收 13%（未具名）；終端是骨科與燒燙傷中心","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=VCEL&type=10-K"],
+"ISRG":[1,"HD","醫院為主；美國以外經銷商占營收不到一成","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ISRG&type=10-K"],
+"ABT":[1,"HCD","醫院、檢驗單位、藥局與消費者；沒有單一重大客戶","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ABT&type=10-K"],
+"MDT":[1,"H","醫院與採購聯盟；沒有任何客戶超過營收一成","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MDT&type=10-K"],
+"BSX":[1,"H","醫院與採購聯盟；沒有任何客戶超過營收一成","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=BSX&type=10-K"],
+"EW":[1,"H","醫院心臟中心；沒有任何客戶超過營收一成","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=EW&type=10-K"],
+"DXCM":[1,"D","授權經銷商 Cencora、McKesson、Cardinal Health、Edgepark，再到藥局與病患","https://www.dexcom.com/en-us/dexcom-distributors"],
+"PODD":[1,"D","三家經銷商占營收 27%、26%、25%（未具名）","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=PODD&type=10-K"],
+"A":[1,"PT","藥廠、檢驗、化工與學研單位；沒有任何客戶超過營收一成","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=A&type=10-K"],
+"ILMN":[1,"TH","研究機構與臨床檢驗單位；沒有任何客戶超過營收一成","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ILMN&type=10-K"],
+"IQV":[1,"P","藥廠與生技公司；沒有任何客戶超過營收一成","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=IQV&type=10-K"],
+"ELV":[1,"TG","企業團保約占會員 53.5%，其餘為個人與政府醫療計畫","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ELV&type=10-K"],
+"CVS":[1,"CT","藥局消費者、保險會員、藥品福利客戶；零售藥局沒有任何付費方超過營收一成","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CVS&type=10-K"],
+"MCK":[1,"R","CVS Health 約占營收 24%，是最大客戶","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MCK&type=10-K"],
+"RXRX":[1,"P","Roche／Genentech、Sanofi，兩個客戶占了幾乎全部營收","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=RXRX&type=10-K"],
+"VEEV":[1,"P","藥廠與生技公司；前十大客戶占營收 28%","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=VEEV&type=10-K"],
+"HIMS":[1,"C","線上自費會員；沒有任何客戶超過營收一成","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=HIMS&type=10-K"],
+"GEHC":[1,"H","醫院與影像中心；沒有任何客戶超過營收一成","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001932393&type=10-K"],
+"HTFL":[1,"H","做心臟斷層的醫院與影像中心","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001464521&type=10-K"],
+"DOCS":[1,"PH","藥廠與醫療體系（投放廣告、招募）","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=DOCS&type=10-K"],
+"SDGR":[1,"P","藥廠與材料公司；最大客戶占營收 17%（未具名）","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SDGR&type=10-K"],
+"TEM":[1,"PH","AstraZeneca、GSK（資料合作）；送檢醫院與腫瘤科醫師","https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001717115&type=10-K"],
+"NVO":[3,"D","各國藥品批發商、藥局與保險給付方"],
+"BIIB":[3,"D","批發商與專科經銷商；部分藥品由羅氏銷售、分潤"],
+"BNTX":[3,"PG","輝瑞（新冠疫苗夥伴）與各國政府"],
+"SRPT":[3,"DH","專科藥局、經銷商與罕病治療中心"],
+"MESO":[3,"H","兒童移植中心等醫院"],
+"SYK":[3,"H","醫院與手術中心"],
+"TMO":[3,"PT","藥廠、學研、檢驗與工業實驗室"],
+"DHR":[3,"PH","生物藥廠、檢驗單位與學研機構"],
+"UNH":[3,"CTG","企業團保、個人與政府醫療計畫"],
+"HCA":[3,"CG","病患，由商業保險與政府醫療計畫付費"],
+"3176":[2,"P","Oncolys（OBP-301 溶瘤病毒合作夥伴）"]
+};
+// 另有媒體點名
+const CX={"1789":"百特（Baxter，2017 年簽約）、Melinta","6934":"基因泰克","4726":"日本 Alfresa（也是股東）","6491":"日本 SEED（較早期報導）","1565":"日本 SEED、博士倫、Hubble（2021 年整理）","4163":"嬌生（微創手術器械）、Zimmer Biomet（牙科）","1795":"富士製藥（日本血癌藥，2023 年）"};
+// 只有未具名客戶或客群描述的
+const NN=new Set("4169 6550 4128 6712 6733 6649 1762 1720 3705 1752 1734 4114 4736 1733 4737 6861 4129 4107 6499 4116 6782 4771 1786 4728 4190 6666 6931 9919 6469 4175 6929 1788 5312 4104 8279 8436 6662 6841 6569 6637 6615 7762 6797 7776 4126 7808 3218 4160 JNJ ABBV AZN VRTX REGN ALNY INSM ARGX NTLA VCEL ISRG ABT MDT BSX EW PODD A ILMN IQV ELV CVS VEEV HIMS GEHC HTFL DOCS SDGR".split(" "));
+const named=c=>!!CX[c]||(!!CUST[c]&&CUST[c][0]<3&&!NN.has(c));
+const CL=["","公司","媒體","類型"],CT=["","法說會、公告、年報或主管受訪","媒體報導，公司未證實","依業務整理的客戶類型，沒有查到具名客戶"];
+const CG={P:"藥廠生技",H:"醫院診所",D:"經銷批發",R:"藥局零售通路",B:"品牌代工",C:"一般消費者",G:"政府"};
+const cust=c=>{const x=CUST[c];if(!x)return'<span class="na">尚無資料</span>';const b=`<span class="tag c-${x[0]}" title="${CT[x[0]]}">${CL[x[0]]}</span>`;return (x[3]?`<a href="${esc(x[3])}" title="看出處" target="_blank" rel="noopener">${b}</a>`:b)+(x[4]?` <a href="${esc(x[4])}" title="看另一個出處" target="_blank" rel="noopener"><span class="tag c-1">出處 2</span></a>`:"")+" "+esc(x[2])+(CX[c]?`<div><span class="tag c-2" title="${CT[2]}">媒體</span> ${esc(CX[c])}</div>`:"")};
 function setup(data,layers,bodyId,chipId,isTw){
-  let f="全部",mk="全部",lc="",nm=false,th=null,sk=null,dir=1;
+  let f="全部",mk="全部",lc="",cg="",nm=false,th=null,sk=null,dir=1;
   const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
   chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
   const draw=()=>{
-    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(!lc||LIC[d[0]][0]===lc)&&(!th||th.s.has(d[0]))&&(!nm||BC[d[0]]));
-    if(sk!==null){const ord=(d,k)=>k===9?["公司","媒體","類型"].indexOf(bc(d)[0]):k===4?LO.indexOf(LIC[d[0]][0]):k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
+    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(!lc||LIC[d[0]][0]===lc)&&(!th||th.s.has(d[0]))&&(!cg||(CUST[d[0]]||[0,""])[1].includes(cg))&&(!nm||named(d[0])));
+    if(sk!==null){const ord=(d,k)=>k===9?(named(d[0])?0:(CUST[d[0]]||[4])[0]):k===4?LO.indexOf(LIC[d[0]][0]):k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
     body.innerHTML=rows.map(d=>{
       const site=d[5]||(isTw?CN(d[0]):YP(d[0]));
       const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
       const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
-      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(d[0]))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}${TH.filter(x=>x.s.has(d[0])).map(x=>` <span class="tag th ${x.k}" title="${x.n}概念">${x.n}</span>`).join("")}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="lic">${lic(d[0])}</td><td class="cust"><span class="tag c-${bc(d)[0]}">${bc(d)[0]}</span>${esc(bc(d)[1])}</td><td class="desc">${esc(d[4])}</td></tr>`}).join("")||`<tr><td colspan="7">沒有符合條件的股票，換個篩選試試。</td></tr>`;
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(d[0]))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}${TH.filter(x=>x.s.has(d[0])).map(x=>` <span class="tag th ${x.k}" title="${x.n}概念">${x.n}</span>`).join("")}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="lic">${lic(d[0])}</td><td class="cust">${cust(d[0])}</td><td class="desc">${esc(d[4])}</td></tr>`}).join("")||`<tr><td colspan="7">沒有符合條件的股票，換個篩選試試。</td></tr>`;
   };
   if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
     mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
   const xc=document.getElementById(chipId+"X");
-  xc.innerHTML=`<span class="lab">題材</span>`+TH.map(x=>`<button data-t="${x.k}" aria-pressed="false">${x.n} <small>${data.filter(d=>x.s.has(d[0])).length}</small></button>`).join("")+`<span class="lab">藥證</span>`+[["","全部"],...["N","G","R","X"].map(k=>[k,LN[k]])].filter(([k])=>!k||data.some(d=>LIC[d[0]][0]===k)).map(([k,n])=>`<button data-l="${k}" aria-pressed="${!k}">${n}${k?` <small>${data.filter(d=>LIC[d[0]][0]===k).length}</small>`:""}</button>`).join("")+`<span class="lab">客戶</span><button data-c="1" aria-pressed="false">有具名客戶 <small>${data.filter(d=>BC[d[0]]).length}</small></button>`;
-  xc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.c){nm=!nm;b.setAttribute("aria-pressed",nm)}else if(b.dataset.t){th=th&&th.k===b.dataset.t?null:TH.find(x=>x.k===b.dataset.t);for(const x of xc.querySelectorAll("[data-t]"))x.setAttribute("aria-pressed",!!th&&x.dataset.t===th.k)}else{lc=b.dataset.l;for(const x of xc.querySelectorAll("[data-l]"))x.setAttribute("aria-pressed",x===b)}draw()});
+  xc.innerHTML=`<span class="lab">題材</span>`+TH.map(x=>`<button data-t="${x.k}" aria-pressed="false">${x.n} <small>${data.filter(d=>x.s.has(d[0])).length}</small></button>`).join("")+`<span class="lab">藥證</span>`+[["","全部"],...["N","G","R","X"].map(k=>[k,LN[k]])].filter(([k])=>!k||data.some(d=>LIC[d[0]][0]===k)).map(([k,n])=>`<button data-l="${k}" aria-pressed="${!k}">${n}${k?` <small>${data.filter(d=>LIC[d[0]][0]===k).length}</small>`:""}</button>`).join("")+`<span class="lab">客戶群</span>`+[["","全部"],...Object.entries(CG)].map(([k,n])=>[k,n,k?data.filter(d=>(CUST[d[0]]||[0,""])[1].includes(k)).length:0]).filter(([k,,c])=>!k||c).map(([k,n,c])=>`<button data-c="${k}" aria-pressed="${!k}">${n}${k?` <small>${c}</small>`:""}</button>`).join("")+`<button data-n="1" aria-pressed="false">有具名客戶 <small>${data.filter(d=>named(d[0])).length}</small></button>`;
+  xc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.n){nm=!nm;b.setAttribute("aria-pressed",nm)}else if("c" in b.dataset){cg=b.dataset.c;for(const x of xc.querySelectorAll("[data-c]"))x.setAttribute("aria-pressed",x===b)}else if(b.dataset.t){th=th&&th.k===b.dataset.t?null:TH.find(x=>x.k===b.dataset.t);for(const x of xc.querySelectorAll("[data-t]"))x.setAttribute("aria-pressed",!!th&&x.dataset.t===th.k)}else{lc=b.dataset.l;for(const x of xc.querySelectorAll("[data-l]"))x.setAttribute("aria-pressed",x===b)}draw()});
   chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
   body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3,lic:4,cust:9}[b.dataset.k];dir=sk===k?-dir:1;sk=k;draw()}));
   draw();
