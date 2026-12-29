@@ -57,7 +57,7 @@ td.co a{text-decoration:none;font-weight:500}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
 .m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
 .m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
-.hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
+.hot{color:var(--warn)}.tag.na1{color:#b8f5d0;border-color:#2f6b4a}.tag.na2{color:#9aa1ab}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
 td.desc{color:#cfd3d9;min-width:16em}
 .biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
 @media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
@@ -65,8 +65,8 @@ td.desc{color:#cfd3d9;min-width:16em}
 
 <section id="tw"><div class="wrap">
 <h2>台股</h2>
-<p class="hint">代號連到玩股網技術分析，公司名連到官網或公司資料。市場別用證交所 ISIN 查詢核對過。<span class="hot">★</span> = 族群指標股。點欄位標題可排序。<a href="#etf">相關 ETF ↓</a></p>
-<div class="chips" id="twMk"></div><div class="chips" id="twChips"></div>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網或公司資料。市場別用證交所 ISIN 查詢核對過。<span class="hot">★</span> = 族群指標股。<b>北美外銷</b> = 占比或訂單明確；<b>北美起步</b> = 規模未揭露、金額小或間接供貨。點欄位標題可排序。<a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="twMk"></div><div class="chips"><button id="naBtn" type="button" aria-pressed="false">只看北美外銷</button></div><div class="chips" id="twChips"></div>
 <div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
 </div></section>
 
@@ -258,6 +258,7 @@ const tw=[
 ["8931","大汽電","上櫃","核能・電廠工程","汽電共生，供應蒸汽與電力",""],
 ["1535","中宇","上市","核能・電廠工程","環保與機電工程（中鋼集團）","https://www.ecotek.com.tw"],
 ["4550","長佳","上櫃","機電・廠務工程","商辦與廠房機電統包，另營運運動中心",""],
+["3025","星通","上市","智慧電網・網通","電網、機場與軌道等關鍵設施的通訊設備，過去五年電力與政府合計占營收七成以上；接獲台電大型標案；2026 年前三季 EPS 1.49 元","https://www.looptelecom.com"],
 ["2412","中華電","上市","智慧電網・網通","電信龍頭，另有機房與海纜；間接相關，未查到具體電網訂單","https://www.cht.com.tw"],
 ["5388","中磊","上市","智慧電網・網通","寬頻網通設備，曾被列為電表模組概念股","http://www.sercomm.com"],
 ["4906","正文","上市","智慧電網・網通","無線寬頻設備，曾被列為電表晶片概念股","http://www.gemteks.com"],
@@ -337,22 +338,40 @@ const TWL=["重電設備","電線電纜","電力零組件","智慧電網・電�
 const JKL=["重電設備","電線電纜","儲能・電池","核能","工程"];
 const SUF={"東證":".T","KOSPI":".KS","KOSDAQ":".KQ"};
 const USL=["電網・發電設備","電網工程・通路","資料中心電力","儲能系統","電力業者・開發商","電池・材料","核能","工程・建設"];
+// 北美外銷：有公開資料佐證的才列；lv 1=占比或訂單明確，2=剛起步、規模未揭露或間接
+const NA={
+"1519":[1,"外銷占營收六成以上，以美國為主；北美在手訂單逾 200 億元"],
+"1503":[1,"2026 年外銷占比目標 25%；預估 2027 年北美營收成長 30%"],
+"1504":[1,"子公司 TECO-Westinghouse 在德州設廠生產"],
+"2371":[1,"2026/1 證實取得北美電力公司變壓器訂單，含 345kV"],
+"2308":[1,"美洲約占營收三成（2025 年資料），德州設廠"],
+"3617":[1,"美國占營收七成以上（2024 年資料）"],
+"6409":[1,"2026 年前三季美洲占營收 23.5%"],
+"7792":[1,"在手訂單約 30% 來自美國"],
+"1513":[2,"與變壓器廠合作取得約 1,900 萬美元美國訂單，占整體訂單不大"],
+"5381":[2,"2026 年開始出貨，金額與占比未揭露"],
+"3025":[2,"美國機場航管通訊設備長約與急單，美洲占比未揭露"],
+"8996":[2,"供應美商 Bloom Energy 燃料電池熱反應盒"],
+"6282":[2,"供應美商 Bloom Energy 燃料電池電源模組"],
+"1514":[2,"隨半導體客戶赴美設廠出貨配電設備"]
+};
 const MK={"上市":1,"上櫃":2,"興櫃":3};
 function setup(data,layers,bodyId,chipId,isTw){
-  let f="全部",mk="全部",sk=null,dir=1;
+  let f="全部",mk="全部",sk=null,dir=1,na=false;
   const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
   chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
   const draw=()=>{
-    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk));
+    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(!na||NA[d[0]]));
     if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
     body.innerHTML=rows.map(d=>{
       const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
       const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
       const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
-      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}</td></tr>`}).join("");
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}${isTw&&NA[d[0]]?` <span class="tag na${NA[d[0]][0]}">${NA[d[0]][0]===1?'北美外銷':'北美起步'}</span>`:''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}${isTw&&NA[d[0]]?`<span class="biz">北美：${esc(NA[d[0]][1])}</span>`:""}</td></tr>`}).join("");
   };
   if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
     mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  if(isTw){const nb=document.getElementById("naBtn");nb.innerHTML=`只看北美外銷 <small>${data.filter(d=>NA[d[0]]).length}</small>`;nb.addEventListener("click",()=>{na=!na;nb.setAttribute("aria-pressed",na);draw()});}
   chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
   body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3}[b.dataset.k];dir=sk===k?-dir:1;sk=k;draw()}));
   draw();
