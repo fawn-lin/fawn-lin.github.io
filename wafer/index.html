@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>矽晶圓概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台股、美歐、日韓與陸股的矽晶圓概念股：矽晶圓製造、母公司、磊晶、再生晶圓、設備載具通路、化合物晶圓與矽晶圓用戶，附相關 ETF。台股列出 11 月營收年增與 12/29 收盤價，各檔附客戶，可依台積電、聯電、美光等客戶篩選，並標出哪些不是矽晶圓、哪些是成本端。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>矽晶圓概念股</h1>
+<p class="sub">環球晶、台勝科、合晶、中美晶、嘉晶 12/29 都以漲停收盤。環球晶說 2027 年各尺寸產能幾乎賣完，新價多從 1 月生效。但第三季獲利還沒跟上，漲價成果要看 2027 年第一季的毛利率。資料日期 2026/12/29。</p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs"><a href="#tw">台股</a><a href="#us">美歐</a><a href="#jk">日韓</a><a href="#cn">陸股</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
+</div></header>
+<style>
+section{padding:28px 0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips.theme button{font-weight:700;padding:9px 18px}.chips.theme button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.chips button:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;font-weight:700;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.code a:hover,td.co a:hover{text-decoration:underline}
+td.co a{text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
+.hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
+td.co,#twBody td:nth-child(4){white-space:nowrap}#jk td.co,#cn td.co,#us td.co{white-space:normal}td.n,th.n{text-align:right;white-space:nowrap}td.n{font-family:"Space Grotesk",sans-serif}.up{color:#ff8a80}.dn{color:#6fdc9a}
+td.desc{color:#cfd3d9;min-width:16em}
+.biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}.biz b{color:var(--acc);font-weight:500}
+@media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
+</style>
+
+<section id="tw"><div class="wrap">
+<h2>台股</h2>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網。營收年增是 2026 年 11 月，累計是 1～11 月，「—」是沒查到；收盤價是 12/29，興櫃為當日均價。「矽晶圓用戶」是買方，漲價對它們是成本。<span class="hot">★</span> = 族群指標股。<b>客戶</b> = 查到具名客戶，多來自媒體或公司說明，不代表目前訂單大小；<b>客戶類型</b> = 只依業務整理；客戶按鈕只篩有具名的。點欄位標題可排序。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="twMk"></div><div class="chips" id="cuChips" role="group" aria-label="依客戶篩選"></div><div class="chips" id="twChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="yoy">11 月年增</button></th><th class="n"><button data-k="cum">累計年增</button></th><th class="n"><button data-k="px">12/29 收盤</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
+</div></section>
+
+<section id="us"><div class="wrap">
+<h2>美股・歐股</h2>
+<p class="hint">代號連到股價走勢，公司名連到官網。美股沒有大型純矽晶圓廠，主要看德國 Siltronic 與法國 Soitec。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="usChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
+</div></section>
+
+<section id="jk"><div class="wrap">
+<h2>日韓</h2>
+<p class="hint">代號連到股價走勢。全球前兩大矽晶圓廠都在日本；韓國的 SK Siltron 沒有上市，只能透過買方斗山間接參與。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="jkChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
+</div></section>
+
+<section id="cn"><div class="wrap">
+<h2>陸股</h2>
+<p class="hint">代號連到股價走勢，公司名連到官網或公司資料。陸股稱「矽片」，要分清楚半導體用還是太陽能用。多數廠出貨成長快，但還在虧損。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="cnChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="cnBody"></tbody></table></div>
+</div></section>
+
+<section id="etf"><div class="wrap">
+<h2>相關 ETF</h2>
+<p class="hint">沒有查到專門投資矽晶圓的 ETF，下面是持有矽晶圓廠的半導體 ETF，含量都不高。持股比重會變動，以發行公司公告為準。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>特色</th></tr></thead><tbody id="etfBody"></tbody></table></div>
+</div></section>
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>背景與備註</h2>
+<div class="notes">
+<div class="note"><h3>為什麼現在漲</h3><p>環球晶 12/21 證實 2027 年全尺寸漲價、產能幾乎售罄，部分客戶預付約半年貨款。高盛也預估 2027 年各尺寸報價上揚。SEMI 統計第三季全球矽晶圓出貨 37.56 億平方英吋，年增 13.4%。</p></div>
+<div class="note"><h3>關鍵時點：2027 年第一季</h3><p>環球晶多數新價 1 月生效，台勝科 12 吋也從第一季調漲，財報約 5 月才看得到。信越的長約最早 2027 年底到期，所以各家反映的時間差很多。</p></div>
+<div class="note"><h3>獲利還沒跟上</h3><p>台勝科第三季毛利率 10.2%，比去年同期低約 5 個百分點；環球晶 EPS 也年減。Siltronic 仍虧損，SUMCO 全年預估營業虧損。原因都是新廠折舊，加上舊長約還沒換價。</p></div>
+<div class="note"><h3>股價已經大起大落</h3><p>合晶 9/30 收 133 元，12/29 是 60.8 元；台勝科 7 月中曾到 424 元，現在 202 元。兩檔漲停後仍比當時低一半以上，波動遠大於營收變化。</p></div>
+<div class="note"><h3>法人看法分歧</h3><p>環球晶目標價從 637 元到 1,400 元都有。高盛預估 2027 年 EPS 約 33 元，但評等是中立。美光可轉債的 900 元是轉換價下限，不是目標價。</p></div>
+<div class="note"><h3>再生晶圓是另一套邏輯</h3><p>昇陽半導體、中砂、辛耘賺的是先進製程的測試片用量，看台積電擴產，不直接受惠新片漲價。昇陽與日本 RS Technologies 都自稱全球第一，計算方式不同。</p></div>
+<div class="note"><h3>大股東動向</h3><p>SUMCO 8 月把台勝科持股從 43.2% 降到 38%，並說會持續檢討持股關係。中美晶對環球晶的持股，也因 GDR 發行從 46.64% 降到 42.23%。</p></div>
+<div class="note"><h3>查過但沒列入</h3><p>崇越電（3388）賣的是矽利光；德微（3675）做二極體；光洋科（1785）是靶材，只是同日上漲。華立（3010）查不到矽晶圓業務的明確說明。達能（3686）早年做太陽能矽晶圓，現在缺行情資料。國碩（2406）是碩禾母公司，關聯又隔一層。</p></div>
+<div class="note"><h3>資料怎麼來的</h3><p>台股行情與營收取自證交所、櫃買中心公開資料與公司公告。日韓、美歐、陸股的代號，以及沒附數字的業務說明，是依一般公司資料整理，沒有逐檔核對，下單前請再確認。</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">資料日期：2026-12-29。資料來源：環球晶、台勝科、合晶、崇越法說與股東會報導，中央社、經濟日報、工商時報、中時、自由財經、鉅亨網、MoneyDJ、優分析、Goodinfo、SEMI、日經、韓國經濟、Investing.com、西安奕材投資人紀錄、證券之星，以及證交所與櫃買中心公開資料。以上為資訊整理，非投資建議。</div></footer>
+
+<script>
+const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
+const Y=t=>`https://finance.yahoo.com/quote/${t}`;
+const CN=c=>`https://www.cnyes.com/twstock/${c}`;
+const YP=t=>`https://finance.yahoo.com/quote/${t}/profile`;
+const us=[
+["WAF", "世創 Siltronic", "德國", "矽晶圓製造", "全球主要矽晶圓廠。第三季營收 3.55 億歐元、年增 18%，並上調全年展望，但仍虧損，公司說價格還沒跟上出貨回升", "https://www.siltronic.com", 1],
+["SOI", "Soitec", "巴黎", "矽晶圓製造", "SOI 晶圓龍頭，用在手機射頻、車用與矽光子", "https://www.soitec.com", 1],
+["WCH", "瓦克化學 Wacker", "德國", "多晶矽原料", "半導體級多晶矽主要供應商，也是 Siltronic 的大股東", "https://www.wacker.com", 1],
+["GLW", "康寧 Corning", "NYSE", "多晶矽原料", "持有多晶矽廠 Hemlock 多數股權；本業是光纖與玻璃，占比小", "https://www.corning.com"],
+["TPE", "PVA TePla", "德國", "設備與載具", "長晶爐與晶圓檢測設備，客戶含矽晶圓與 SiC 廠", "https://www.pvatepla.com"],
+["ENTG", "英特格 Entegris", "NASDAQ", "設備與載具", "FOUP、FOSB 晶圓載具與製程材料大廠", "https://www.entegris.com"],
+["WOLF", "Wolfspeed", "NYSE", "化合物晶圓（非矽）", "SiC 晶圓與元件，2025 年完成破產重整", "https://www.wolfspeed.com"],
+["COHR", "Coherent", "NYSE", "化合物晶圓（非矽）", "SiC、InP 基板，獲利主力是光通訊", "https://www.coherent.com"],
+["AXTI", "AXT", "NASDAQ", "化合物晶圓（非矽）", "InP、GaAs 基板，看光通訊需求", "https://www.axt.com"],
+["IQE", "IQE", "倫敦", "化合物晶圓（非矽）", "化合物半導體磊晶代工", "https://www.iqep.com"],
+["MU", "美光 Micron", "NASDAQ", "矽晶圓用戶", "記憶體大廠。7 月與環球晶宣布策略合作，規劃 10 年供應關係，並將認購上限 5 億美元可轉債", "https://www.micron.com"]
+];
+const tw=[
+["6488", "環球晶", "上櫃", "矽晶圓製造", "全球第三大、台灣最大，6～12 吋都做，另有 SOI、SiC。董事長 12/21 說 2027 年各尺寸產能幾乎賣完、全面漲價，多數新價 1 月起生效；與美光談 10 年長約，美光將認購上限 5 億美元可轉債，轉換價不低於 900 元。第三季 EPS 3.13 元，低於去年同期 4.12 元", "http://www.sas-globalwafers.com", 1, 6.87, -2.21, 578],
+["3532", "台勝科", "上市", "矽晶圓製造", "台塑與日本 SUMCO 合資，8 吋、12 吋產能都滿。12 吋 2027 年第一季起全面漲價；8 吋沒有長約、全走現貨，漲幅可望更大，已啟動配額。第三季毛利率 10.2%，低於去年同期 15.4%，新廠折舊 2027 上半年才到高峰", "http://www.fstech.com.tw", 1, 31.96, 22.21, 202],
+["6182", "合晶", "上櫃", "矽晶圓製造", "重摻矽晶圓為主，第三季占營收 67%，用在車用、工控與資料中心電源；上半年已漲價約 10%。另做方形晶圓、SOI、GaN，12 吋擴產中。第三季 EPS 0.12 元，獲利還很薄", "http://www.waferworks.com", 1, 29.27, 14.3, 60.8],
+["5483", "中美晶", "上櫃", "母公司・轉投資", "環球晶母公司。環球晶 9 月發行 GDR 後，持股由 46.64% 降到 42.23%；前三季獲利約八成來自環球晶，另有太陽能、綠電與轉投資", "http://www.saswafer.com", 1, 13.11, 6.06, 163],
+["1301", "台塑", "上市", "母公司・轉投資", "台勝科第二大股東，2023 年報持股約 29%；本業是塑化，矽晶圓對獲利影響有限", "http://www.fpc.com.tw", 0, 11.84, 1.86, 59.8],
+["3691", "碩禾", "上櫃", "母公司・轉投資", "本業是太陽能導電漿；轉投資華旭先進做再生晶圓（2023 年報導持股約 34%）", "http://www.gigasolar.com.tw", 0, 24.76, 93.07, 128],
+["4934", "太極", "上市", "母公司・轉投資", "碳化矽廠盛新的最大股東，10 月報導持股 32.89%；本業是太陽能，月營收不到 2,000 萬元", "http://www.tainergy.com", 0, 58.22, 134.05, 11.1],
+["6125", "廣運", "上櫃", "母公司・轉投資", "太極母公司，另直接持有盛新 10.66%；本業是自動化設備", "http://www.kenmec.com", 0, 0.94, 18.59, 37.3],
+["4772", "台特化", "上櫃", "母公司・轉投資", "中美晶持股約 29% 的特殊氣體廠，做先進製程用的矽乙烷；它是集團成員，本身不做矽晶圓", "https://www.tscs.com.tw", 0, 20.66, 106.17, 173],
+["3016", "嘉晶", "上市", "磊晶", "矽磊晶為主，8 吋產能滿載，另有 SiC、GaN 磊晶與矽光子用鍺矽。第三季毛利率 25.8%，去年同期只有 7.8%，是這波獲利改善最明顯的台廠之一", "http://www.epi.episil.com", 1, 35.6, 37.93, 78.4],
+["3707", "漢磊", "上櫃", "磊晶", "嘉晶母公司，本身是功率元件與 SiC、GaN 晶圓代工。第三季營業利益轉正，前三季每股仍虧 0.72 元；漲價受惠要透過嘉晶", "https://www.episil.com", 0, 28.88, 26.03, 46.5],
+["8028", "昇陽半導體", "上市", "再生晶圓", "再生晶圓產能自稱全球第一，2026 年底月產能目標 110～120 萬片；中港新廠 2027 年底投產。12/29 董事會核准 2027 年資本支出 20.95 億元", "http://www.psi.com.tw", 1, 32.43, 30.35, 136],
+["1560", "中砂", "上市", "再生晶圓", "12 吋再生晶圓月產能 40 萬片，2027 年規劃 43 萬片；成長更快的是鑽石碟，年底月產能拉到 8 萬顆。兩項都跟著 2 奈米擴產走", "http://www.kinik.com.tw", 1, 30.68, 26.21, 595],
+["3583", "辛耘", "上市", "再生晶圓", "再生晶圓月產能約 21 萬片，規劃擴到 25 萬片，2027 年可能再加 5 萬片；另有濕製程設備與代理，獲利也看設備出貨", "http://www.scientech.com.tw/zh-hant", 0, 13.16, 9.53, 356],
+["6682", "華旭先進", "興櫃", "再生晶圓", "碩禾集團，原名華旭矽材，做晶圓再生與化合物半導體晶圓。一般名單很少列；上半年 EPS -0.43 元，興櫃成交量小", "http://www.huahsu.com/", 0, 47.12, 39.59, 19.35],
+["5443", "均豪", "上櫃", "設備・載具・通路", "供應再生晶圓的研磨、拋光、AOI 檢測設備，與昇陽半導體共同開發；8 月時再生晶圓約占下半年半導體未出貨訂單 20%", "https://www.gpmcorp.com.tw/index.php", 0, 83.37, 38.18, 74],
+["3680", "家登", "上櫃", "設備・載具・通路", "晶圓載具廠，FOUP 之外也做矽晶圓出貨用的 FOSB；主力仍是 EUV 光罩盒與 FOUP", "http://www.gudeng.com", 0, 35.8, 34.42, 416],
+["5434", "崇越", "上市", "設備・載具・通路", "代理日本信越矽晶圓與光阻，另有石英、廠務工程。12/22 法說表示矽晶圓已漲價；通路商賺價差，半導體類毛利率約 12%", "http://www.topco-global.com", 1, 50.12, 30.65, 417.5],
+["6930", "盛新", "興櫃", "化合物晶圓（非矽）", "碳化矽晶錠與基板，4～8 吋，10/15 登錄興櫃；仍在虧損，單月營收只有數百萬元", "http://www.taisicmaterials.com", 0, 27.77, null, 25.95],
+["1326", "台化", "上市", "化合物晶圓（非矽）", "自行開發 6 吋、8 吋碳化矽晶圓，2027 年才送客戶驗證，還沒貢獻營收；本業是石化與電力", "http://www.fcfc.com.tw", 0, 61.23, 25.86, 63.3],
+["2455", "全新", "上市", "化合物晶圓（非矽）", "砷化鎵、磷化銦磊晶，題材是光通訊與射頻，不受矽晶圓漲價影響", "http://www.vpec.com.tw", 0, 64.04, 37.4, 284],
+["4971", "IET-KY", "上櫃", "化合物晶圓（非矽）", "砷化鎵、磷化銦、銻化鎵磊晶，同樣看光通訊", "http://www.intelliepi.com.tw", 0, 14.21, 18.86, 276.5],
+["3081", "聯亞", "上櫃", "化合物晶圓（非矽）", "磷化銦磊晶與雷射，看 AI 光通訊，常被誤當成矽晶圓磊晶股", "https://www.lmoc.com.tw/", 0, 202.43, 148.14, 1390],
+["2330", "台積電", "上市", "矽晶圓用戶（成本端）", "晶圓代工龍頭，矽晶圓是主要原料；毛利高，漲價影響有限", "https://www.tsmc.com", 0, 63.52, 45.29, 2140],
+["2303", "聯電", "上市", "矽晶圓用戶（成本端）", "成熟製程代工，毛利率較低，矽晶圓漲價的壓力比台積電大", "http://WWW.UMC.COM", 0, 17.49, 16.44, 84.8],
+["5347", "世界", "上櫃", "矽晶圓用戶（成本端）", "8 吋代工為主；台勝科預期 8 吋漲幅比 12 吋更大，要看能不能轉嫁", "http://www.vis.com.tw", 0, 41.19, 20.22, 120.5],
+["6770", "力積電", "上市", "矽晶圓用戶（成本端）", "成熟製程與記憶體代工，原料成本上升，但記憶體報價走勢影響更大", "http://www.powerchip.com", 0, 103.1, 61.42, 47.9],
+["2408", "南亞科", "上市", "矽晶圓用戶（成本端）", "DRAM 廠，矽晶圓是原料；目前記憶體漲價遠大於晶圓成本上升", "https://www.nanya.com", 0, 365.43, 558.04, 287.5],
+["2344", "華邦電", "上市", "矽晶圓用戶（成本端）", "DRAM 與 Flash 廠，情況與南亞科類似", "http://WWW.WINBOND.COM", 0, 253.67, 201.75, 101.5],
+["2342", "茂矽", "上市", "矽晶圓用戶（成本端）", "6 吋功率元件代工，規模小、毛利率約 17%，對 6 吋晶圓漲價比較敏感", "http://www.mosel.com.tw", 0, 34.51, null, 30.2]
+];
+const jk=[
+["4063", "信越化學 Shin-Etsu", "東證", "日本・矽晶圓", "全球最大矽晶圓廠。10 月起對契約外與無長約的客戶部分漲價；既有長約最早 2027 年底才到期，全面反映比台廠慢。PVC 也占很大比重", "https://www.shinetsu.co.jp", 1],
+["3436", "勝高 SUMCO", "東證", "日本・矽晶圓", "全球第二大。第三季營收 1,175 億日圓、年增 18.6%，營業利益約 20 億日圓轉正，但全年仍預估營業虧損 33 億日圓。8 月把台勝科持股降到 38%", "https://www.sumcosi.com", 1],
+["3445", "RS Technologies", "東證", "日本・再生晶圓", "再生晶圓大廠，自稱 12 吋市占約 31%、全球第一，也在中國做新片。前三季營收 650 億日圓、年增 11%，營業利益年增 13.9%", "https://www.rs-tec.jp", 1],
+["4043", "德山 Tokuyama", "東證", "日本・原料與設備", "半導體級多晶矽主要供應商", "https://www.tokuyama.co.jp", 1],
+["6890", "Ferrotec", "東證", "日本・原料與設備", "石英、矽零件與長晶用坩堝，另有中國矽晶圓轉投資", "https://www.ferrotec.co.jp"],
+["5310", "東洋炭素 Toyo Tanso", "東證", "日本・原料與設備", "長晶爐用的高純度石墨", "https://www.toyotanso.co.jp"],
+["5384", "Fujimi", "東證", "日本・原料與設備", "矽晶圓與晶片用研磨材料", "https://www.fujimiinc.co.jp"],
+["6125", "岡本工作機械 Okamoto", "東證", "日本・原料與設備", "晶圓研磨、拋光設備", "https://www.okamoto.co.jp"],
+["7970", "信越聚合物 Shin-Etsu Polymer", "東證", "日本・原料與設備", "晶圓出貨盒 FOSB、FOUP", "https://www.shinpoly.co.jp"],
+["4238", "Miraial", "東證", "日本・原料與設備", "晶圓出貨盒與載具", "https://www.miraial.co.jp"],
+["000150", "斗山 Doosan", "KOSPI", "韓國", "以約 2.3 兆韓元買下 SK Siltron 70.6% 股權，預計 2027/1/31 交割；SK Siltron 不會另外上市", "https://www.doosan.com", 1],
+["034730", "SK Inc.", "KOSPI", "韓國", "SK Siltron 賣方，交割後退出矽晶圓；若獲利達標還可拿追加款", "https://www.sk-inc.com"],
+["010060", "OCI Holdings", "KOSPI", "韓國", "多晶矽，太陽能用為主，也有半導體級", "https://www.oci-holdings.co.kr"],
+["074600", "Wonik QnC", "KOSDAQ", "韓國", "石英製品", "https://www.wonikqnc.com"],
+["166090", "Hana Materials", "KOSDAQ", "韓國", "蝕刻機用矽電極、矽環，不是矽晶圓", "https://www.hanamts.com"]
+];
+const cn=[
+["688126", "滬矽產業", "滬市", "半導體矽片", "中國 12 吋矽片龍頭，12 吋出貨成長很快。前三季營收 36.37 億元人民幣、年增 37.7%，淨損 7.28 億元，毛利率仍是負的", "", 1],
+["688783", "西安奕材", "滬市", "半導體矽片", "專做 12 吋，7 月單月產銷突破 100 萬片。主要客戶漲價已談定，公司說效果主要在 2027 年反映", "", 1],
+["605358", "立昂微", "滬市", "半導體矽片", "重摻矽片與功率元件。上半年營收 20.94 億元人民幣、年增 25.7%，淨利 0.84 億元轉盈", "https://www.li-on.com", 1],
+["688432", "有研矽", "滬市", "半導體矽片", "8 吋矽片、蝕刻設備用矽材料；大股東包含日本 RS Technologies", ""],
+["688584", "上海合晶", "滬市", "半導體矽片", "台灣合晶（6182）的子公司，重摻與磊晶矽片，主攻功率與類比晶片", ""],
+["002129", "TCL 中環", "深市", "半導體矽片", "太陽能矽片為主，前三季虧 45.6 億元人民幣；旗下半導體矽片廠中環領先第三季獲利 0.8 億元", ""],
+["003026", "中晶科技", "深市", "半導體矽片", "小尺寸矽片與矽棒，用在分離式元件", ""],
+["000925", "眾合科技", "深市", "半導體矽片", "軌道交通為主，旗下海納半導體做矽片", ""],
+["688233", "神工股份", "滬市", "材料與設備", "蝕刻機用大直徑矽材料與矽零件，也做少量矽片", ""],
+["688234", "天岳先進", "滬市", "材料與設備", "SiC 基板，不是矽片", "https://www.sicc.cc"],
+["300316", "晶盛機電", "深市", "材料與設備", "長晶爐與切磨拋設備，半導體與太陽能都做", "https://www.jsjd.cc"],
+["688478", "晶升股份", "滬市", "材料與設備", "半導體單晶矽與 SiC 長晶爐", ""],
+["688120", "華海清科", "滬市", "材料與設備", "CMP 設備龍頭，也承接晶圓再生", "https://www.hwatsing.com"],
+["601012", "隆基綠能", "滬市", "太陽能矽片", "太陽能用矽片與模組，景氣和半導體矽片完全不同，常被混在一起", "https://www.longi.com"]
+];
+const etf=[
+["00929", "復華台灣科技優息", "台股上市", "12/29 起重新納入環球晶，同時剔除崇越，權重分 8 個交易日調整", "https://www.wantgoo.com/stock/etf/00929/technical-chart"],
+["00927", "群益半導體收益", "台股上市", "查到台股中矽晶圓含量較高的 ETF，環球晶約 3%，另一份持股資料也列有中美晶、台勝科", "https://www.wantgoo.com/stock/etf/00927/technical-chart"],
+["00891", "中信關鍵半導體", "台股上市", "環球晶約 1.5%，主要還是台積電等大型半導體股", "https://www.wantgoo.com/stock/etf/00891/technical-chart"],
+["200A", "NEXT FUNDS 日經半導體股", "日股", "信越化學 5.87%、SUMCO 1.12%（12/1）；鎧俠占比最大，不是矽晶圓 ETF", "https://finance.yahoo.com/quote/200A.T"],
+["2644", "Global X Japan Semiconductor ETF", "日股", "SUMCO 3.14%（11/19），以設備股為主", "https://finance.yahoo.com/quote/2644.T"],
+["159516", "半導體設備ETF國泰", "陸股", "追蹤中證半導體材料設備指數，前十大含滬矽產業，也有立昂微；以設備股為主", "https://finance.yahoo.com/quote/159516.SZ"],
+["562590", "半導體設備ETF華夏", "陸股", "同一指數，含滬矽產業、立昂微、神工股份、天岳先進、晶升股份", "https://finance.yahoo.com/quote/562590.SS"]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const TWL=["矽晶圓製造", "母公司・轉投資", "磊晶", "再生晶圓", "設備・載具・通路", "化合物晶圓（非矽）", "矽晶圓用戶（成本端）"];
+const JKL=["日本・矽晶圓", "日本・再生晶圓", "日本・原料與設備", "韓國"];
+const CNL=["半導體矽片", "材料與設備", "太陽能矽片"];
+const SUF={"東證":".T","KOSPI":".KS","KOSDAQ":".KQ","滬市":".SS","深市":".SZ","德國":".DE","巴黎":".PA","倫敦":".L"};
+const USL=["矽晶圓製造", "多晶矽原料", "設備與載具", "化合物晶圓（非矽）", "矽晶圓用戶"];
+// 客戶群：1=查到具名客戶或公開占比，2=僅依業務整理的客戶類型，3=矽晶圓買方（列供應商）
+const CU={
+"6488":[1, "台積電、聯電、三星、英特爾、美光、恩智浦、英飛凌、意法半導體、德州儀器、格羅方德；與美光規劃 10 年供應關係"],
+"3532":[1, "台積電、聯電、世界先進，記憶體有美光、南亞科、華邦電、旺宏；12 吋以記憶體客戶為主"],
+"6182":[1, "台積電、聯電、英飛凌、安森美（總經理說明）；報導另列世界先進、力積電、意法半導體。車用約占營收一半（2024 年）"],
+"5483":[2, "矽晶圓客戶都在子公司環球晶；太陽能端是電站業主與綠電用戶"],
+"1301":[2, "塑化下游加工廠；矽晶圓客戶看台勝科"],
+"3691":[2, "太陽能電池廠、美國模組客戶；晶圓客戶看華旭先進"],
+"4934":[2, "太陽能模組與系統商；碳化矽客戶看盛新"],
+"6125":[2, "機場、鐵路與工廠自動化業主"],
+"4772":[1, "台積電（市場說法，矽乙烷用於先進製程）；公司未具名"],
+"3016":[1, "世界先進（GaN 磊晶）、英飛凌、安森美（2021～2024 年報導）；另有日系 IDM 大廠，未具名"],
+"3707":[1, "英飛凌、Microchip、安森美（2021～2022 年報導的委外代工客戶）；公司 10 月說尚未接到 AI 訂單"],
+"8028":[1, "台積電、聯電、美光；薄化業務是 IDM 與封測廠"],
+"1560":[1, "台積電（最大單一客戶，2023 年報導占 25% 以上）、美光、聯電；另有美系 IDM 客戶"],
+"3583":[1, "台積電（最大客戶）；設備端另有日月光、群創、友達"],
+"6682":[2, "台灣、日本、中國晶圓廠（2023 年說明，當時多在認證），沒有查到具名客戶"],
+"5443":[1, "昇陽半導體（均豪也是它的股東）、日月光，另有台系晶圓廠"],
+"3680":[1, "台積電、日月光；日韓 FOUP 客戶仍在驗證"],
+"5434":[1, "台積電、美光（為服務美光赴美設據點）；另有記憶體與封測廠"],
+"6930":[2, "亞洲射頻大廠、美系衛星通訊客戶，公司都沒有具名"],
+"1326":[2, "碳化矽還沒有客戶，2027 年才送樣驗證"],
+"2455":[2, "手機 PA 代工廠、雷射與光偵測器廠"],
+"4971":[2, "光偵測器與射頻元件廠"],
+"3081":[1, "Coherent（法人說法，採購磷化銦磊晶片）；另有美系雲端大廠訂單"],
+"2330":[3, "環球晶、台勝科、信越、SUMCO"],
+"2303":[3, "環球晶、台勝科、合晶"],
+"5347":[3, "台勝科、合晶、嘉晶（磊晶）"],
+"6770":[3, "合晶、台勝科"],
+"2408":[3, "台勝科"],
+"2344":[3, "台勝科"],
+"2342":[3, "沒有查到公開資料"],
+"WAF":[1, "三星、英飛凌、台積電、英特爾、美光、SK 海力士（公司簡報）"],
+"SOI":[1, "意法半導體、格羅方德、三星；矽光子用 SOI 供應台積電、Tower"],
+"WCH":[1, "Siltronic 等矽晶圓廠"],
+"GLW":[2, "Hemlock 供應各大矽晶圓廠"],
+"TPE":[2, "矽晶圓與碳化矽長晶廠"],
+"ENTG":[2, "晶圓廠與矽晶圓廠"],
+"WOLF":[2, "車用與工業功率元件廠"],
+"COHR":[1, "輝達（投資並簽多年採購，屬光通訊）"],
+"AXTI":[2, "雷射、光偵測器磊晶廠"],
+"IQE":[2, "射頻與光電元件廠"],
+"MU":[3, "環球晶、台勝科、Siltronic"],
+"4063":[1, "台積電（2026 年獲供應商獎）"],
+"3436":[1, "台積電、英特爾；2025 年最大銷售對象是商社住友商事，占 27%"],
+"3445":[1, "台積電、索尼（較早年報曾占營收 27.9% 與 12.2%，近年比重未查到）"],
+"4043":[2, "各大矽晶圓廠"],
+"6890":[2, "半導體設備廠、晶圓廠"],
+"5310":[2, "長晶廠"],
+"5384":[2, "矽晶圓廠、晶圓廠"],
+"6125.T":[2, "矽晶圓廠、封裝廠"],
+"7970":[2, "矽晶圓廠、晶圓廠"],
+"4238":[2, "矽晶圓廠、晶圓廠"],
+"000150":[1, "SK Siltron 約一半營收來自三星與 SK 海力士"],
+"034730":[1, "SK Siltron 約一半營收來自三星與 SK 海力士"],
+"010060":[2, "太陽能與半導體矽材料廠"],
+"074600":[2, "晶圓廠與設備廠"],
+"166090":[2, "蝕刻設備廠、記憶體廠"],
+"688126":[1, "中芯國際、長江存儲、長鑫存儲、台積電（媒體整理）"],
+"688783":[1, "長江存儲、台積電、美光（媒體與券商整理）"],
+"605358":[2, "功率元件與類比晶片廠"],
+"688432":[1, "長鑫存儲（媒體說法）；另間接供應台積電"],
+"688584":[1, "華虹宏力、芯聯集成、華潤微、台積電、力積電、威世、達爾、德州儀器、意法半導體、安森美（招股書）"],
+"002129":[2, "太陽能電池廠；中環領先供應晶圓廠"],
+"003026":[2, "分離式元件廠"],
+"000925":[2, "分離式元件廠、軌道交通業主"],
+"688233":[2, "蝕刻設備零件廠"],
+"688234":[2, "碳化矽功率與射頻元件廠"],
+"300316":[2, "太陽能與半導體矽片廠"],
+"688478":[2, "矽片廠、碳化矽廠"],
+"688120":[2, "中國晶圓廠"],
+"601012":[2, "太陽能電池與電站業主"]
+};
+const CL={1:"客戶",2:"客戶類型",3:"矽晶圓供應商"};
+// 客戶篩選：比對第一欄為 1 的客戶說明；左為按鈕名稱，右為關鍵字
+const CK={"台積電":["台積電"],"聯電":["聯電"],"世界先進":["世界先進"],"力積電":["力積電"],"美光":["美光"],"南亞科・華邦電":["南亞科","華邦電"],"英飛凌・安森美":["英飛凌","安森美"],"日月光":["日月光"]};
+const hasCu=(c,g)=>CU[c]&&CU[c][0]===1&&CK[g].some(k=>CU[c][1].includes(k));
+const MK={"上市":1,"上櫃":2,"興櫃":3};
+const pc=v=>v==null?`<td class="n">—</td>`:`<td class="n ${v>=0?"up":"dn"}">${v>0?"+":""}${v.toLocaleString("en-US",{minimumFractionDigits:1})}%</td>`;
+function setup(data,layers,bodyId,chipId,isTw){
+  let f="全部",mk="全部",sk=null,dir=1,cg="全部客戶";
+  const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
+  chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
+  const cu=d=>{const c=CU[d[0]+(d[2]==="東證"&&CU[d[0]+".T"]?".T":"")];return c?`<span class="biz"><b>${CL[c[0]]}</b>：${esc(c[1])}</span>`:""};
+  const draw=()=>{
+    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(cg==="全部客戶"||hasCu(d[0],cg)));
+    if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk)??-1e9*dir,y=ord(b,sk)??-1e9*dir;return (x>y?1:x<y?-1:0)*dir})}
+    body.innerHTML=rows.map(d=>{
+      const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
+      const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
+      const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td>${isTw?pc(d[7])+pc(d[8])+`<td class="n">${d[9].toLocaleString("en-US")}</td>`:""}<td class="desc">${esc(d[4])}${cu(d)}</td></tr>`}).join("");
+  };
+  if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
+    mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  if(isTw){const cc=document.getElementById("cuChips"),gs=["全部客戶",...Object.keys(CK)];cc.innerHTML=gs.map(g=>`<button type="button" aria-pressed="${g===cg}">${g==="全部客戶"?g:"客戶："+g} <small>${g==="全部客戶"?data.length:data.filter(d=>hasCu(d[0],g)).length}</small></button>`).join("");
+    cc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cg=gs[[...cc.children].indexOf(b)];for(const x of cc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
+  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3,yoy:7,cum:8,px:9}[b.dataset.k];dir=sk===k?-dir:k>6?-1:1;sk=k;draw()}));
+  draw();
+}
+setup(tw,TWL,"twBody","twChips",true);
+setup(us,USL,"usBody","usChips",false);
+setup(jk,JKL,"jkBody","jkChips",false);
+setup(cn,CNL,"cnBody","cnChips",false);
+// ETF 名稱 → 發行投信官網（依名稱開頭判斷）
+const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
+const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
+const etfName=(n,html)=>etfSite(n)?`<a class="" href="${etfSite(n)}" target="_blank" rel="noopener noreferrer" title="連結至投信官網">${html}</a>`:html;
+// 海外 ETF → 發行商／基金公司官網（陸股以代號、其他以名稱判斷）
+const FCODE={"516150":"https://www.jsfund.cn/","516780":"https://www.huatai-pb.com/","159713":"https://www.fullgoal.com.cn/","159715":"https://www.efunds.com.cn/","SETM":"https://sprottetfs.com/","562590":"https://www.chinaamc.com/","200A":"https://nextfunds.jp/","159558":"https://www.efunds.com.cn/","562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc.com/","158036":"https://www.chinaamc.com/","159530":"https://www.efunds.com.cn/","563530":"https://www.efunds.com.cn/","159770":"https://www.thfund.com.cn/","159278":"https://phfund.com.cn/","158057":"https://phfund.com.cn/","159516":"https://www.gtfund.com/","515880":"https://www.gtfund.com/","159583":"https://www.fullgoal.com.cn/","563230":"https://www.fullgoal.com.cn/","515260":"https://www.fsfund.com/","159206":"https://www.maxwealthfund.com/","159218":"https://www.cmfchina.com/","512630":"https://m.gffunds.com.cn/","515790":"https://www.huatai-pb.com/","512480":"https://www.cpicfunds.com/"};
+const FRULE=[["Japan Semiconductor","https://globalxetfs.co.jp/"],["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
+const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
+const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
+document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2].startsWith("台股")?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
+const cnt=m=>tw.filter(d=>d[2]===m).length;
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美歐檔數"],[jk.length,"日韓檔數"],[cn.length,"陸股檔數"],[etf.length,"相關 ETF"],["+26.0%","矽晶圓・磊晶・再生晶圓前 11 月營收年增中位數"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+</script>
+<script>
+{const LD=[["6488", "環球晶"], ["3532", "台勝科"], ["6182", "合晶"], ["5483", "中美晶"], ["3016", "嘉晶"], ["8028", "昇陽半導體"], ["1560", "中砂"], ["5434", "崇越"], ["WAF", "世創"], ["SOI", "Soitec"], ["WCH", "瓦克化學"], ["4063", "信越化學"], ["3436", "勝高"], ["3445", "RS"], ["4043", "德山"], ["000150", "斗山"], ["688126", "滬矽產業"], ["688783", "西安奕材"], ["605358", "立昂微"]];
+const st=document.createElement('style');st.textContent='.ldb{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:11.5px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}#ldbtn{background:#111;border:1px solid #ffc23d;color:#ffc23d;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}#ldbtn[aria-pressed=true]{background:#ffc23d;color:#000}html.onlylead table.ldt tbody tr:not(.ldr){display:none}';document.head.appendChild(st);
+const own=e=>e.textContent.trim();
+function mark(){for(const tr of document.querySelectorAll('tbody tr')){if(tr.dataset.ldk)continue;tr.dataset.ldk=1;const tx=tr.textContent;
+ const els=[...tr.querySelectorAll('td,a,span,b')];
+ const hit=LD.find(([c,n])=>tx.includes(n)&&els.some(e=>own(e)===c||own(e)===c+'.T'));if(!hit)continue;
+ tr.classList.add('ldr');tr.closest('table')?.classList.add('ldt');
+ let t=null;for(const e of tr.querySelectorAll('a,b,td,span')){if(own(e).includes(hit[1])&&![...e.children].some(k=>own(k).includes(hit[1]))&&own(e).length<40){t=e;break}}
+ const b=document.createElement('span');b.className='ldb';b.textContent='龍頭';b.title='產業龍頭／指標股';
+ const ce=els.filter(e=>own(e)===hit[0]||own(e)===hit[0]+'.T').pop();if(ce){t=ce;const w=ce.closest('td');if(w&&own(w).length<14)w.style.whiteSpace='nowrap'}if(!t)continue;if(t.tagName==='TD')t.append(b);else t.after(b);}
+ const q=document.getElementById('q')||document.querySelector('table.ldt');if(q&&!document.getElementById('ldbtn')){const x=document.createElement('button');x.id='ldbtn';x.type='button';x.setAttribute('aria-pressed','false');x.textContent='只看龍頭';x.title='只顯示產業龍頭／指標股';x.onclick=()=>{const on=document.documentElement.classList.toggle('onlylead');x.setAttribute('aria-pressed',on)};if(q.tagName==='TABLE'){const w=document.createElement('div');w.style.margin='0 0 10px';w.append(x);(q.closest('.scroll,.tw,div')||q).before(w)}else q.after(x)}}
+let p=0;new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(()=>{p=0;mark()})}}).observe(document.body,{childList:true,subtree:true});mark();}
+</script>
+<script id="etf-links">
+/* ETF 共用連結：名稱→發行公司基金專頁；代號→台股玩股網、海外 TradingView 線圖 */
+{const X={"NASDAQ":"ACWI AIQ BND BNDX BOTZ BUG CIBR DRNZ DTCR DVY EMB ETHA EUFN GPIQ GRID IBB IBIT ICLN IEF IGF IXUS JEPQ KBWB KOID MBB MCHI NVDL ORBX PHO PPI QQQ QQQI QQQM QTUM QYLD SETM SHY SKYY SMH SOXQ SOXX SQQQ TLT TQQQ TSLL UFO VCIT VCSH VGLT VXUS WARP","AMEX":"AGG AMLP ASHR AVUV BDRY BIL BOAT BWET CHAT COPX CPER DBC DGRO DIA DIVO DXJ EEM EFA EWG EWJ EWS EWT EWU EWY EWZ FDN FNGS FTEC FXI GDX GDXJ GLD GLDM HACK HDV HYG IAI IAK IAU IDGT IEMG IGPT IHI IJH IJR ITOT IVE IVV IVW IWD IWF IWM IXG IYR JAAA JEDI JEPI JETS JNK JPST KBE KIE KRE KWEB LAZR LIT LQD LUMA MGK MUB NASA NLR OIH PPA PPLT PSI PSK PSQ QLD REMX ROBO ROKT RSP SCHB SCHD SCHG SCHX SDY SH SHLD SLV SOXL SOXS SPHQ SPXU SPY SPYD SPYG SPYM SSO TAN THD TIP TMF TMV TNA UNG UPRO URA URNM USFR USO UUP VB VEA VFH VGK VGT VHT VIG VNQ VO VOO VT VTI VTV VUG VWO VYM XAR XBI XHB XLB XLC XLE XLF XLI XLK XLP XLRE XLU XLV XLY XME XOP XPH XRT XSD XTL XYLD","CBOE":"ARKG ARKK ARKQ ARKW ARKX BZZ COWZ DI DIPR DRAM FBTC FIVG FOTO GOVT HUMN IEFA IGV INDA ITA ITB IYT LYTE MAGS MARS MOAT MTUM NOBL PAVE QTUP QUAL SPYI TEMC USMV UVXY VIXY VNM WQTM","NYSE":"SGOV"},M={"cathaysite.com.tw":["https://www.cathaysite.com.tw/fund-details/E$",{"00400A":"EA","00636":"66","00655L":"82","00656R":"83","00657":"84","00663L":"87","00664R":"88","00668":"93","00669R":"94","00687B":"A8","00687C":"DY","00688L":"A9","00689R":"AA","00701":"AD","00702":"AE","00725B":"AJ","00726B":"AK","00727B":"AL","00735":"AW","00736":"AU","00737":"AV","00761B":"BE","00770":"BH","00781B":"BJ","00782B":"BK","00780B":"BI","00799B":"BQ","00830":"BO","00852L":"C2","00865B":"CB","00875":"CC","00878":"CN","00881":"CR","00893":"CW","00898":"D6","00909":"DD","00916":"DF","00922":"DO","00933B":"DT","009817":"E9","00990B":"EB"}],"ctbcinvestments.com":["https://www.ctbcinvestments.com/Etf/$/Info",{"00406A":"00682450","00752":"73680588","00753L":"73680567","00772B":"74707446","00773B":"74707494","00795B":"75959067","00848B":"76318219","00849B":"76317990","00862B":"76348749","00863B":"76348733","00864B":"76348728","00882":"88134187","00884B":"88134166","00891":"88182265","00894":"88195183","00896":"88231049","00902":"88261134","00912":"88319403","00917":"88326299","00928":"88398743","00934":"93150242","00941":"93176279","00948B":"93218545","00954":"00512651","00955":"00512646","00956":"00512630","00963":"00527303","00964":"00527296","009800":"00568922","009801":"00568937","009819":"00669317","00981D":"00606159","009828":"00719359","009830":"00724888","00983A":"00586267","00995A":"00653201"}],"capitalfund.com.tw":["https://www.capitalfund.com.tw/etf/product/detail/$/basic",{"00415A":"504","00643":"069","00678":"093","00685L":"094","00686R":"095","00714":"102","00722B":"103","00723B":"104","00724B":"105","00754B":"171","00755B":"172","00756B":"173","00764B":"175","00792B":"189","00859B":"192","00860B":"193","00919":"195","00923":"365","00927":"366","00937B":"378","00946":"388","00953B":"389","009823":"501","009824":"503","00982A":"399","00985B":"390","00992A":"500","00997A":"502"}],"fhtrust.com.tw":["https://www.fhtrust.com.tw/ETF/etf_detail/ETF$",{"006207":"01","00650L":"03","00651R":"04","00710B":"05","00711B":"06","00712":"07","00731":"08","00758B":"10","00759B":"11","00760B":"12","00768B":"14","00789B":"16","00791B":"18","00877":"19","00924":"20","00929":"21","00949":"22","00409A":"26","00418A":"27","00986D":"25","00991A":"23","00998A":"24","00983T":"28"}],"ezmoney.com.tw":["https://www.ezmoney.com.tw/ETF/Fund/Info?fundCode=$YTW",{"00981A":"49","00403A":"63","00939":"46","00988A":"61","00411A":"64","00987D":"65","00757":"36","00853B":"37","00931B":"44","00966B":"47","009811":"50"}],"sitc.sinopac.com":["https://sitc.sinopac.com/newweb/sitcFund/page.do?stock_id=$&tab_on=1",{"006204":"37","00858":"77","00886":"81","00887":"82","00888":"83","00901":"87","00907":"88","00930":"B5","00410A":"E5","00836B":"72","00856B":"75","00857B":"76","00958B":"D8"}],"megafunds.com.tw":["https://www.megafunds.com.tw/MEGA/etf/etf_product.aspx?id=$",{"00690":"5","00911":"16","00913":"17","00921":"18","00932":"19","00943":"20","00957B":"21","00982T":"22","00996A":"23","009832":"24"}],"allianzgi.com":["https://etf.allianzgi.com.tw/etf-info/E000$?tab=1",{"00984A":"1","00993A":"2","00402A":"3","00412A":"4","00426A":"5"}],"uobam.com.tw":["https://www.uobam.com.tw/fund/etf/$",{"00959B":"00515073","00983B":"00580860","00984B":"00580854","009829":"00719554","009815":"00648622","00918":"88329556"}],"ftft.com.tw":["https://www.ftft.com.tw/etf/product/details?id=$",{"00899":"130","00905":"131","00961":"162","00982B":"173","009831":"191"}],"jkoam.com":["https://www.jkoam.com/etf/etf-info/$?tab=1",{"00992B":"62","00715L":"39","00763U":"51","00693U":"34"}],"blackrock.com":["https://www.blackrock.com/tw/$",{"009834":"ishares/009834-world-gold-etf","009835":"ishares/009835-world-mining-etf","009826":"ishares/global-allcap-equity-etf","00991B":"ishares/global-usd-a-bond-etf","00985D":"products/349339/","009813":"products/345655/"}],"yuantafunds.com":["https://www.yuantaetfs.com/product/detail/#/Basic_information",0],"fubon.com":["https://websys.fsit.com.tw/FubonETF/Fund/Profile.aspx?stkId=#",0],"tsit.com.tw":["https://www.tsit.com.tw/ETF/Home/ETFSeriesDetail/#",0],"nomurafunds.com.tw":["https://www.nomurafunds.com.tw/ETFWEB/product-description?fundNo=#",0],"ssga.com":["https://www.ssga.com/us/en/intermediary/etfs/$-@",{"BIL":"state-street-spdr-bloomberg-1-3-month-t-bill-etf","DIA":"state-street-spdr-dow-jones-industrial-average-etf-trust","GLD":"spdr-gold-shares","GLDM":"spdr-gold-minishares","JNK":"state-street-spdr-bloomberg-high-yield-bond-etf","KBE":"state-street-spdr-sp-bank-etf","KIE":"state-street-spdr-sp-insurance-etf","KRE":"state-street-spdr-sp-regional-banking-etf","SDY":"state-street-spdr-sp-dividend-etf","SPY":"state-street-spdr-sp-500-etf-trust","SPYD":"state-street-spdr-portfolio-sp-500-high-dividend-etf","SPYG":"state-street-spdr-portfolio-sp-500-growth-etf","SPYM":"state-street-spdr-portfolio-sp-500-etf","XAR":"state-street-spdr-sp-aerospace-defense-etf","XBI":"state-street-spdr-sp-biotech-etf","XHB":"state-street-spdr-sp-homebuilders-etf","XME":"state-street-spdr-sp-metals-mining-etf","XOP":"state-street-spdr-sp-oil-gas-exploration-production-etf","XPH":"state-street-spdr-sp-pharmaceuticals-etf","XRT":"state-street-spdr-sp-retail-etf","XSD":"state-street-spdr-sp-semiconductor-etf","XTL":"state-street-spdr-sp-telecom-etf","XLB":"state-street-materials-select-sector-spdr-etf","XLC":"state-street-communication-services-select-sector-spdr-etf","XLE":"state-street-energy-select-sector-spdr-etf","XLF":"state-street-financial-select-sector-spdr-etf","XLI":"state-street-industrial-select-sector-spdr-etf","XLK":"state-street-technology-select-sector-spdr-etf","XLP":"state-street-consumer-staples-select-sector-spdr-etf","XLRE":"state-street-real-estate-select-sector-spdr-etf","XLU":"state-street-utilities-select-sector-spdr-etf","XLV":"state-street-health-care-select-sector-spdr-etf","XLY":"state-street-consumer-discretionary-select-sector-spdr-etf"}],"ishares.com":["https://www.ishares.com/us/products/$/",{"SHY":"239452","TLT":"239454","IEF":"239456","AGG":"239458","MBB":"239465","TIP":"239467","GOVT":"239468","DVY":"239500","IYT":"239501","ITA":"239502","IAI":"239504","ITB":"239512","IAK":"239515","IHI":"239516","IYR":"239520","FXI":"239536","IAU":"239561","HDV":"239563","HYG":"239565","LQD":"239566","EMB":"239572","ACWI":"239600","EWZ":"239612","MCHI":"239619","EFA":"239623","EEM":"239637","EUFN":"239645","EWG":"239650","INDA":"239659","EWJ":"239665","EWS":"239678","EWY":"239681","EWT":"239686","THD":"239688","EWU":"239690","USMV":"239695","IBB":"239699","SOXX":"239705","IWF":"239706","IWD":"239708","IWM":"239710","ITOT":"239724","IVW":"239725","IVV":"239726","IVE":"239728","ICLN":"239738","IXG":"239742","IGF":"239746","IJH":"239763","MUB":"239766","IDGT":"239770","IGV":"239771","IJR":"239774","SLV":"239855","IXUS":"244048","IEFA":"244049","IEMG":"244050","MTUM":"251614","QUAL":"256101","DGRO":"264623","IHAK":"307352","SGOV":"314116","IBIT":"333011","ETHA":"337614"}],"vaneck.com":["https://www.vaneck.com/us/en/investments/$-@/",{"SMH":"semiconductor-etf","GDX":"gold-miners-etf","GDXJ":"junior-gold-miners-etf","MOAT":"morningstar-wide-moat-etf","NLR":"uranium-nuclear-energy-etf","OIH":"oil-services-etf","REMX":"rare-earth-strategic-metals-etf","VNM":"vietnam-etf","WARP":"space-etf"}],"wisdomtree.com":["https://www.wisdomtree.com/investments/etfs/megatrends/$",{"WCBR":"wcbr","WQTM":"wqtm"}],"investor.vanguard.com":["https://investor.vanguard.com/investment-products/etfs/profile/@",0],"invesco.com":["https://www.invesco.com/us/financial-products/etfs/product-detail?audienceType=Investor&ticker=#",0],"globalxetfs.com":["https://www.globalxetfs.com/funds/@/",0],"ftportfolios.com":["https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=#",0],"amplifyetfs.com":["https://amplifyetfs.com/@/",0],"ark-funds.com":["https://www.ark-funds.com/funds/@",0],"roundhillinvestments.com":["https://www.roundhillinvestments.com/etf/@/",0],"defianceetfs.com":["https://www.defianceetfs.com/@/",0],"kraneshares.com":["https://kraneshares.com/etf/@/",0]},W={"SCHD":"https://www.schwabassetmanagement.com/products/schd","SCHX":"https://www.schwabassetmanagement.com/products/schx","SCHG":"https://www.schwabassetmanagement.com/products/schg","SCHB":"https://www.schwabassetmanagement.com/products/schb","TQQQ":"https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq","QLD":"https://www.proshares.com/our-etfs/leveraged-and-inverse/qld","SSO":"https://www.proshares.com/our-etfs/leveraged-and-inverse/sso","UPRO":"https://www.proshares.com/our-etfs/leveraged-and-inverse/upro","SQQQ":"https://www.proshares.com/our-etfs/leveraged-and-inverse/sqqq","SH":"https://www.proshares.com/our-etfs/leveraged-and-inverse/sh","PSQ":"https://www.proshares.com/our-etfs/leveraged-and-inverse/psq","SPXU":"https://www.proshares.com/our-etfs/leveraged-and-inverse/spxu","NOBL":"https://www.proshares.com/our-etfs/strategic/nobl","UVXY":"https://www.proshares.com/our-etfs/strategic/uvxy","VIXY":"https://www.proshares.com/our-etfs/strategic/vixy","SOXL":"https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs","SOXS":"https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs","TMF":"https://www.direxion.com/product/daily-20-year-treasury-bull-bear-3x-etfs","TMV":"https://www.direxion.com/product/daily-20-year-treasury-bull-bear-3x-etfs","TNA":"https://www.direxion.com/product/daily-small-cap-bull-bear-3x-etfs","TSLL":"https://www.direxion.com/product/daily-tsla-bull-and-bear-leveraged-single-stock-etfs","USO":"https://www.uscfinvestments.com/uso","QQQI":"https://neosfunds.com/qqqi/"};
+const EX={};for(const k in X)for(const t of X[k].split(' '))EX[t]=k;
+const CH=/wantgoo\.com|yahoo\.com|tradingview\.com|eastmoney\.com|naver\.com/;
+const inE=a=>{if(a.closest('#eb,#etfb,#etfView,#etf'))return 1;const t=a.closest('table'),s=a.closest('section');return /ETF/.test((s&&s.querySelector('h2')||{}).textContent||'')||/ETF/.test(t&&t.previousElementSibling&&t.previousElementSibling.textContent.slice(0,40)||'')};
+const id=a=>{const h=a.href;let m;
+ if(m=h.match(/wantgoo\.com\/stock\/(?:etf\/)?(00\w+)/i)||h.match(/tw\.stock\.yahoo\.com\/quote\/(00\w+)/i))return{c:m[1].toUpperCase(),tw:1};
+ if(m=h.match(/finance\.yahoo\.com\/quote\/([\w.]+)\/?$/)){const c=m[1],p=c.split('.');
+  if(EX[c])return{c,s:EX[c]+':'+c};
+  if(p[1]==='SS'&&/^5/.test(c))return{c:p[0],s:'SSE:'+p[0]};if(p[1]==='SZ'&&/^1/.test(c))return{c:p[0],s:'SZSE:'+p[0]};
+  const f={T:'TSE',KS:'KRX',L:'LSE',HK:'HKEX'}[p[1]];if(f&&inE(a))return{c:p[0],s:f+':'+(f==='HKEX'?+p[0]:p[0])}}
+ if(m=h.match(/eastmoney\.com\/(sh5|sz1)(\d{5})/))return{c:m[1][2]+m[2],s:(m[1]==='sh5'?'SSE:5':'SZSE:1')+m[2]};
+ if((m=h.match(/eastmoney\.com\/hk\/(\d{5})/))&&inE(a))return{c:m[1],s:'HKEX:'+(+m[1])};
+ if((m=h.match(/naver\.com\/.*code=(\w+)/))&&inE(a))return{c:m[1],s:'KRX:'+m[1]};
+ return null};
+const fund=(c,h)=>{if(c==='00625K')c='006205';else c=c.replace(/^(00\d+)K$/,'$1');for(const k in M)if(h===k||h.endsWith('.'+k)){const[u,m]=M[k];if(m&&!m[c])return'';return u.replace('$',m?m[c]:'').replace('@',c.toLowerCase()).replace('#',c)}return''};
+const tip=(a,t)=>{if(a.dataset.tip!==undefined)a.dataset.tip=t;else a.title=t};
+const run=()=>{for(const a of document.querySelectorAll('a[href]:not([data-ek])')){if(!CH.test(a.href)){continue}
+ a.dataset.ek=1;const e=id(a);if(!e)continue;
+ if(e.tw){if(!/technical-chart/.test(a.href))a.href='https://www.wantgoo.com/stock/etf/'+e.c+'/technical-chart';tip(a,'前往玩股網技術分析')}
+ else{a.href='https://tw.tradingview.com/chart/?symbol='+encodeURIComponent(e.s);tip(a,'前往 TradingView 技術分析線圖')}
+ const w=a.closest('tr,li,h3,article,.card')||a.parentElement,L=[...w.querySelectorAll('a[href]')],i=L.indexOf(a);
+ let n=L[i+1];if(!n||CH.test(n.href))n=L[i-1];
+ if(n&&!CH.test(n.href)&&!n.dataset.ef){let h='';try{h=new URL(n.href).hostname}catch(_){}
+  const u=/yuantaetfs|websys\.fsit|\/Etf\/\d/.test(n.href)?n.href:W[e.c]||fund(e.c,h);n.dataset.ef=1;if(u){n.href=u;tip(n,'前往發行公司基金專頁')}else tip(n,'前往發行公司官網')}
+ else if(W[e.c]){const s=a.nextElementSibling;if(s&&s.matches('span.nm')){const b=document.createElement('a');b.className=s.className;b.href=W[e.c];b.target='_blank';b.rel='noopener';b.title='前往發行公司基金專頁';b.dataset.ef=1;b.textContent=s.textContent;s.replaceWith(b)}}
+}};
+let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;run()})}}).observe(document.body,{childList:true,subtree:true});run()}
+</script>
+</body>
+</html>
