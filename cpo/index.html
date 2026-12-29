@@ -95,6 +95,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <button class="chip" data-g="c" data-v="led" aria-pressed="false">LED・光學跨界</button>
 <button class="chip" data-g="c" data-v="qkd" aria-pressed="false">QKD 量子通訊</button>
 <button class="chip" data-g="c" data-v="ocs" aria-pressed="false">OCS 光路交換</button>
+<button class="chip" data-g="c" data-v="nt" aria-pressed="false">矽光子國家隊</button>
 <input id="q" type="search" placeholder="搜尋代號、公司、產品…" aria-label="搜尋">
 <span id="cnt"></span>
 </div>
@@ -264,6 +265,10 @@ const D=[
 ['tw','6263','普萊德','上櫃','sys','光纖交換器、網路轉換器、自有品牌光收發模組','工業網通設備廠，光收發模組為配套產品，非資料中心 CPO','https://www.planet.com.tw'],
 ['tw','6285','啟碁','上市','sys','OCS 全光交換器、800G 光收發器、1.6T NPO 交換器','2026/10 在 OCP 峰會展出，公司稱 2027 年陸續送樣、2028 年貢獻營收；本業是低軌衛星與車用網通','https://www.wnc.com.tw'],
 ['tw','6425','易發','上櫃','eq','光纖陣列／透鏡主動耦合、貼片與 3D 量測設備','2026/11 法說簡報列出 800G／1.6T 光模組與 CPO 用機種，未揭露訂單；前三季整個半導體類營收只占約 5%，本業是機架組件與生醫、電池自動化','https://www.efctw.com/'],
+['tw','6921','嘉雨思-創','上市','eng','光通訊用高速類比晶片、PCIe Re-driver','嘉澤集團旗下，創新板；開發 LPO、NPO、CPO 用晶片，尚未見量產，本業是 USB／PCIe 訊號中繼晶片','https://www.leraintech.com'],
+['tw','1717','長興','上市','mod','矽光子封裝膠材、先進封裝液態封裝材料','矽光子應用仍在開發，最新法說簡報未提；本業是合成樹脂與乾膜光阻','https://www.eternal-group.com/Home'],
+['tw','5347','世界先進','上櫃','eng','特殊製程晶圓代工','SEMI 矽光子聯盟技術小組成員；公司未公布矽光子產品或營收，最新法說簡報未提','https://www.vis.com.tw'],
+['tw','2383','台光電','上市','mod','高速銅箔基板','全球高階銅箔基板大廠；公司未公布矽光子專用產品，最新法說簡報未提','http://www.emctw.com'],
 ['tw','5297','廣化','興櫃','eq','Lens Bond、Fiber Mount 光學封裝設備','原做固晶機，與上詮合作切入 CPO 光學封裝前段設備','http://www.sss-tech.com.tw'],
 ['tw','7825','和亞智慧','上櫃','eq','光學主動對位、AOI 檢測','台亞集團子公司，光學影像技術延伸到矽光子光學耦合封裝檢測','https://www.newsmart.com.tw/'],
 ['tw','4537','旭東','興櫃','eq','自動化產線、AOI 檢量測','主力是 AI 伺服器自動化產線與探針卡檢測，未見 CPO 具體產品（題材）','http://www.wisepioneer.com.tw'],
@@ -366,6 +371,7 @@ const D=[
 ['cn','000063','中興通訊','深主板','sys','光引擎、交換器','光電共封裝技術研發','https://www.zte.com.cn'],
 ['cn','300757','羅博特科','創業板','eq','ficonTEC 光電耦合設備','旗下 ficonTEC 為 CPO 耦合與測試設備大廠','https://www.robo-technik.com'],
 ['cn','688808','聯訊儀器','科創板','eq','光模組、CPO 測試設備','光電性能測試設備，5 月股價突破 1,361 元','https://www.semight.com'],
+['us','AMD','超微 AMD','NASDAQ','sys','AI 加速器、共同封裝光學研發','2025 年收購矽光子新創 Enosemi；與台灣矽光子供應鏈合作，尚未推出 CPO 量產品','https://www.amd.com'],
 ['us','CLS','Celestica','NYSE','sys','CPO 乙太網路交換器設計製造','2026/4 取得一家超大型雲端客戶的 CPO 交換器案，2027 年量產；市場傳聞的 OCS 組裝未見公司揭露','https://www.celestica.com'],
 ['us','NVDA','輝達 NVIDIA','NASDAQ','sys','Quantum-X／Spectrum-X Photonics','CPO 交換器採台積電 COUPE 與外部光源；投資 Lumentum、Coherent 各 20 億美元','https://www.nvidia.com'],
 ['us','AVGO','博通 Broadcom','NASDAQ','eng','Tomahawk CPO 交換晶片、EML','CPO 先驅，102.4T CPO 交換器已出貨；也是 EML 與 CW 雷射大廠','https://www.broadcom.com'],
@@ -390,6 +396,9 @@ const D=[
 ];
 const K=['m','code','name','ex','c','prod','note','url'];
 const R=D.map(a=>Object.fromEntries(K.map((k,i)=>[k,a[i]])));
+// 2026/12/28 經濟部矽光子 20 家名單（茂德未掛牌，不列）
+const NT='2454 2303 2317 3711 5347 6223 3363 3163 3105 6830 1717 2383 6789 4573 7873 7928 7415 6921 AMD'.split(' ');
+R.forEach(r=>{if((r.m==='tw'||r.m==='us')&&NT.includes(r.code)){r.nt=1;r.note+='｜列入 12/28 經濟部矽光子國家隊'}});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const E=[
 ['tw','00877','復華中國5G','台灣','陸股 5G 通訊','台灣掛牌陸股 ETF 中光通訊權重最高，中際旭創約 11%'],
@@ -427,7 +436,7 @@ document.getElementById('chain').innerHTML=Object.values(C).map(v=>`<div style="
 let fm='all',fc='all',q='',sk='',sd=1;
 const order={tw:0,jp:1,kr:2,us:3,cn:4},corder={src:0,eng:1,pas:2,mod:3,sys:4,eq:5,led:6,qkd:7};
 function draw(){
- let L=R.filter(r=>(fm==='all'||r.m===fm)&&(fc==='all'||r.c===fc||fc==='ocs'&&/OCS/.test(r.prod+r.note))&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
+ let L=R.filter(r=>(fm==='all'||r.m===fm)&&(fc==='all'||r.c===fc||fc==='ocs'&&/OCS/.test(r.prod+r.note)||fc==='nt'&&r.nt)&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
  if(sk)L.sort((a,b)=>{let x=a[sk],y=b[sk];if(sk==='m'){x=order[x];y=order[y]}if(sk==='c'){x=corder[x];y=corder[y]}return(x>y?1:x<y?-1:0)*sd});
  document.getElementById('tb').innerHTML=L.map(r=>{const [u,t]=chart(r);
   const nm=r.url?`<a href="${r.url}" target="_blank" rel="noopener" title="開啟 ${esc(r.name)} 官網">${esc(r.name)}</a>`:esc(r.name);
