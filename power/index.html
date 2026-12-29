@@ -66,7 +66,7 @@ td.desc{color:#cfd3d9;min-width:16em}
 <section id="tw"><div class="wrap">
 <h2>台股</h2>
 <p class="hint">代號連到玩股網技術分析，公司名連到官網或公司資料。市場別用證交所 ISIN 查詢核對過。<span class="hot">★</span> = 族群指標股。<b>客戶</b> = 查到具名客戶或公開占比；<b>客戶類型</b> = 只依業務整理，沒查到具名客戶。<b>北美外銷</b> = 有明確占比、訂單，或公司說明為主要、成長市場；沒標記 = 沒查到，不代表沒有。<b>北美起步</b> = 規模未揭露、金額小、間接供貨，或已設點但尚未出貨。點欄位標題可排序。<a href="#etf">相關 ETF ↓</a></p>
-<div class="chips" id="twMk"></div><div class="chips"><button id="naBtn" type="button" aria-pressed="false">只看北美外銷</button></div><div class="chips" id="twChips"></div>
+<div class="chips" id="twMk"></div><div class="chips"><button id="naBtn" type="button" aria-pressed="false">只看北美外銷</button></div><div class="chips" id="cuChips" role="group" aria-label="依客戶篩選"></div><div class="chips" id="twChips"></div>
 <div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
 </div></section>
 
@@ -509,13 +509,20 @@ const CU={
 "7911":[1,"群聯電子等企業用電戶"],
 "7890":[1,"日本基地台業者"]
 };
+// 客戶篩選：只收有查到具名客戶或公開說明的公司（CU 第一欄為 1）
+const CG={
+"台電":"1519 1503 1513 1514 2371 7869 1529 1605 1609 1608 1618 1612 1615 1616 1603 1623 4588 2072 7786 5381 6111 3025".split(" "),
+"台積電":"2404 6196 7703 2360 7792".split(" "),
+"雲端・資料中心":"1519 1503 1514 7869 1623 6282 2308 2301 3617 6781 3211 6121 4931 5309 6691 3665 6290 7792 3605".split(" "),
+"Bloom Energy":"8996 6282 3605".split(" ")
+};
 const MK={"上市":1,"上櫃":2,"興櫃":3};
 function setup(data,layers,bodyId,chipId,isTw){
-  let f="全部",mk="全部",sk=null,dir=1,na=false;
+  let f="全部",mk="全部",sk=null,dir=1,na=false,cg="全部客戶";
   const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
   chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
   const draw=()=>{
-    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(!na||NA[d[0]]));
+    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(!na||NA[d[0]])&&(cg==="全部客戶"||CG[cg].includes(d[0])));
     if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
     body.innerHTML=rows.map(d=>{
       const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
@@ -525,6 +532,8 @@ function setup(data,layers,bodyId,chipId,isTw){
   };
   if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
     mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  if(isTw){const cc=document.getElementById("cuChips");cc.innerHTML=["全部客戶",...Object.keys(CG)].map(g=>`<button type="button" aria-pressed="${g===cg}">${g==="全部客戶"?g:"客戶："+g} <small>${g==="全部客戶"?data.length:data.filter(d=>CG[g].includes(d[0])).length}</small></button>`).join("");
+    cc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cg=["全部客戶",...Object.keys(CG)][[...cc.children].indexOf(b)];for(const x of cc.children)x.setAttribute("aria-pressed",x===b);draw()});}
   if(isTw){const nb=document.getElementById("naBtn");nb.innerHTML=`只看北美外銷 <small>${data.filter(d=>NA[d[0]]).length}</small>`;nb.addEventListener("click",()=>{na=!na;nb.setAttribute("aria-pressed",na);draw()});}
   chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
   body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3}[b.dataset.k];dir=sk===k?-dir:1;sk=k;draw()}));
