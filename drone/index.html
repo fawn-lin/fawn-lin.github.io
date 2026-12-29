@@ -61,21 +61,23 @@ td.co a{text-decoration:none;font-weight:500}
 .m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
 .hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
 td.desc{color:#cfd3d9;min-width:16em}
+td.cu{color:#cfd3d9;min-width:15em}.src{display:inline-block;font-size:12px;line-height:1.6;padding:0 7px;margin-inline-end:6px;border-radius:5px;border:1px solid var(--line);color:var(--mute)}.src.co1{color:var(--acc);border-color:#2f5a42}.src.no{color:var(--warn);border-color:#5e4a2a}.na{color:var(--mute)}
+.cf{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;margin-bottom:12px;max-width:100%}
 .biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
 @media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
 </style>
 <section id="tw"><div class="wrap">
 <h2>台股</h2>
 <p class="hint">代號連到玩股網技術分析，公司名連到官網（游標停留會顯示提示）。灰字「本業」與市場別取自櫃買中心產業價值鏈資訊平台。<span class="hot">★</span> = 無人機國家隊（TEDIBOA）主席或協同主席。標「軍工」小標籤的是無人機股同時屬於軍工族群。點欄位標題可排序。</p>
-<div class="chips theme" id="twChipsT"></div><div class="chips" id="twChips"></div>
-<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">層級</button></th><th>無人機相關業務</th></tr></thead><tbody id="twBody"></tbody></table></div>
+<div class="chips theme" id="twChipsT"></div><div class="chips" id="twChips"></div><select class="cf" id="twChipsC" aria-label="客戶群篩選"></select>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">層級</button></th><th>無人機／軍工相關業務</th><th>客戶群</th></tr></thead><tbody id="twBody"></tbody></table></div>
 </div></section>
 
 <section id="us"><div class="wrap">
 <h2>美股</h2>
 <p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。</p>
-<div class="chips theme" id="usChipsT"></div><div class="chips" id="usChips"></div>
-<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">層級</button></th><th>無人機相關業務</th></tr></thead><tbody id="usBody"></tbody></table></div>
+<div class="chips theme" id="usChipsT"></div><div class="chips" id="usChips"></div><select class="cf" id="usChipsC" aria-label="客戶群篩選"></select>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">層級</button></th><th>無人機／軍工相關業務</th><th>客戶群</th></tr></thead><tbody id="usBody"></tbody></table></div>
 </div></section>
 
 <section id="etf"><div class="wrap">
@@ -97,6 +99,7 @@ footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid
 <div class="note"><h3>台灣政策</h3><p>2026/8/27 三讀「強化國防自主暨無人載具產業發展條例」：6 年 2,400 億元、每年約 400 億，涵蓋無人機、無人艇、水下與地面載具，優先採購國造並排除中港澳廠商。另有國防部約 4.9 萬架軍用商規無人機標案（2026–27 交貨）。</p></div>
 <div class="note"><h3>美國政策</h3><p>Pentagon 推 Drone Dominance 計畫，2027 財年預算申請中無人與反無人系統約 750 億美元；2026/8 起對進口無人機及零組件課關稅，台灣適用 15% 級距但需符合非紅來源條件。</p></div>
 <div class="note"><h3>代號異動</h3><p>中光電（5371）已於 2026/9/3 轉為「中光電投控（3718）」上櫃；經緯航太已終止興櫃交易、神耀科技未上市，兩家國家隊成員因此未列入。</p></div>
+<div class="note"><h3>客戶群怎麼看</h3><p>整理自 2026/12/30 前的公開資料。「公司」來自法說會、公告、年報或主管受訪；「媒體」是報導或法人說法；「專案」是由公開軍購專案推知的買方，未逐一核對年報；「尚無」是有進度但還沒有客戶或訂單。「尚無資料」只代表這次沒查到，不代表沒有客戶。送樣、合作框架與投標都不是訂單。</p></div>
 <div class="note"><h3>關聯程度怎麼看</h3><p>描述寫明訂單、出貨或產品的，是有報導佐證；寫「依本業推估」的，是本業可用於無人機但未查到具體訂單；寫「未查到具體無人機業務」的，只是被市場列入族群。每列灰字「本業」取自櫃買中心產業價值鏈資訊平台，可對照判斷。</p></div>
 <div class="note"><h3>美股 EOS</h3><p>你清單中的 EOS 在美股是 Eaton Vance 的封閉式基金，與無人機無關，所以沒列。若要的是澳洲反無人機公司 Electro Optic Systems，它在澳洲掛牌（ASX: EOS）。</p></div>
 <div class="note"><h3>使用提醒</h3><p>多數台股零組件廠的無人機營收占比仍低，屬題材股，股價波動大；標案實際入帳多預估在 2027 年後。本頁為概念整理，非投資建議。</p></div>
@@ -105,6 +108,7 @@ footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid
 
 <footer><div class="wrap">整理日期：2026-12-16。資料來源：數位時代、天下、經濟日報、工商時報、鉅亨網、三立新聞、證交所 ISIN 查詢、櫃買中心產業價值鏈資訊平台（市場別、官網、主要業務）、WTOP、Barchart、StockAnalysis 等公開報導。市場別以證交所資料為準。</div></footer>
 
+<script src="cust.js"></script>
 <script>
 {
 const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
@@ -285,19 +289,25 @@ const DUAL=new Set("2634,8033,3718,2645,2630,2208,2644,6753,5222,4541,4572,3004,
 const isMil=d=>d[3].startsWith("軍工")||d[3]==="國防大廠"||DUAL.has(d[0]);const isDrone=d=>!d[3].startsWith("軍工");
 const USL=["整機與系統","反無人機／軟體","零組件","國防大廠","軍工・艦艇與核動力","軍工・國防IT與軟體","軍工・零組件與電子"];
 const MK={"上市":1,"上櫃":2,"興櫃":3};
+const CG={"國防部／國軍":/(^|[^美國])國防部|國軍|陸軍司令部|國內國防單位|^陸軍|^海軍|國內軍用/,"中科院":/中科院/,"美國軍方／政府":/美國(國防部|陸軍|海軍|空軍|政府|軍方|陸戰隊|跨部會)|美軍/,"北約／歐洲":/北約|歐洲|英國|法國陸軍/,"烏克蘭":/烏克蘭/,"波音／空巴":/波音|空巴/,"發動機大廠":/GE|普惠|賽峰|勞斯萊斯/,"漢翔":/漢翔/,"低軌衛星":/SpaceX|Starlink|衛星/,"半導體廠":/半導體|台積電/,"日本":/日本/};
+const cu=d=>CUST[d[0]]||["",""];
+const inCg=(d,k)=>cu(d)[0]!=="尚無"&&CG[k].test(cu(d)[1])&&(k!=="國防部／國軍"||!isNaN(d[0]));
 function setup(data,layers,bodyId,chipId,isTw){
+  let cg="";const cf=document.getElementById(chipId+"C");
+  cf.innerHTML='<option value="">全部客戶群</option>'+Object.keys(CG).map(k=>[k,data.filter(d=>inCg(d,k)).length]).filter(x=>x[1]).map(([k,n])=>`<option value="${k}">${k}（${n}）</option>`).join("");
+  cf.addEventListener("change",()=>{cg=cf.value;draw()});
   let f="全部",th="全部",sk=null,dir=1;
   const thc=document.getElementById(chipId+"T");
   const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
   chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
   const draw=()=>{
-    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(th==="全部"||(th==="無人機"?isDrone(d):isMil(d))));
+    let rows=data.filter(d=>(!cg||inCg(d,cg))&&(f==="全部"||d[3]===f)&&(th==="全部"||(th==="無人機"?isDrone(d):isMil(d))));
     if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
     body.innerHTML=rows.map(d=>{
       const site=d[5]||(isTw?CN(d[0]):YP(d[0]));
       const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
       const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
-      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(d[0]))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="無人機國家隊主席／協同主席">★</span>':''}${!d[3].startsWith('軍工')&&isMil(d)&&d[3]!=='國防大廠'?' <span class="tag mil" title="同時屬於軍工概念股">軍工</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}${d[7]?`<small class="biz">本業：${esc(d[7])}</small>`:''}</td></tr>`}).join("");
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(d[0]))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="無人機國家隊主席／協同主席">★</span>':''}${!d[3].startsWith('軍工')&&isMil(d)&&d[3]!=='國防大廠'?' <span class="tag mil" title="同時屬於軍工概念股">軍工</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}${d[7]?`<small class="biz">本業：${esc(d[7])}</small>`:''}</td><td class="cu">${cu(d)[1]?`<span class="src ${{"公司":"co1","尚無":"no"}[cu(d)[0]]||""}">${esc(cu(d)[0])}</span>${esc(cu(d)[1])}`:'<span class="na">尚無資料</span>'}</td></tr>`}).join("");
   };
   thc.innerHTML=["全部","無人機","軍工"].map(t=>`<button aria-pressed="${t==="全部"}">${t} <small>${t==="全部"?data.length:data.filter(t==="無人機"?isDrone:isMil).length}</small></button>`).join("");
   thc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;th=b.firstChild.textContent.trim();for(const x of thc.children)x.setAttribute("aria-pressed",x===b);draw()});
