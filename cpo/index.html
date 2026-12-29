@@ -94,6 +94,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <button class="chip" data-g="c" data-v="eq" aria-pressed="false">設備・測試</button>
 <button class="chip" data-g="c" data-v="led" aria-pressed="false">LED・光學跨界</button>
 <button class="chip" data-g="c" data-v="qkd" aria-pressed="false">QKD 量子通訊</button>
+<button class="chip" data-g="c" data-v="ocs" aria-pressed="false">OCS 光路交換</button>
 <input id="q" type="search" placeholder="搜尋代號、公司、產品…" aria-label="搜尋">
 <span id="cnt"></span>
 </div>
@@ -143,10 +144,10 @@ const D=[
 ['tw','4977','眾達-KY','上市','mod','光收發模組、CPO 光引擎','與博通合作開發 CPO：第三代 102.4T 在樣品驗證、第四代 204.8T 仍在研發，公司 12/28 法說稱業界大規模量產可能在 2028 年以後；現階段主力是 64G／128G 光模組｜12/21 隨 QKD 題材漲停，未見 QKD 具體產品','http://www.pcltech.com'],
 ['tw','4979','華星光','上櫃','mod','光元件、TO-Can、800G 模組','800G 為成長動能、1.6T 開始出貨；與 Marvell 關係緊密｜雷射光源可望受惠 QKD 商用化','http://www.luxnetcorp.com.tw'],
 ['tw','3450','聯鈞','上市','mod','雷射 COS／COSA 封測','COSA 產能逐年倍增，外部雷射光源模組進入工程試產｜12/21 隨 QKD 題材漲停，未見 QKD 具體產品','http://www.elaser.com.tw'],
-['tw','6451','訊芯-KY','上市','mod','光模組封裝','鴻海集團，已揭露 12.8T NPO 研發規劃','http://www.shunsintech.com/'],
+['tw','6451','訊芯-KY','上市','mod','光模組封裝','鴻海集團，已揭露 12.8T NPO 規劃；OCS 負責整機組裝測試，預計 2027 年出樣品','http://www.shunsintech.com/'],
 ['tw','4908','前鼎','上櫃','mod','光收發模組','中小型模組廠，常被歸為 CPO 題材｜12/21 隨 QKD 題材大漲，未見 QKD 具體產品','http://www.apacoe.com.tw'],
 ['tw','3711','日月光投控','上市','mod','先進封裝、光電封測','CPO 光電整合封裝與測試','https://www.aseglobal.com'],
-['tw','2345','智邦','上市','sys','800G／1.6T 交換器','白牌交換器龍頭，旗下 Edgecore 展示 1.6T 交換器與光學方案','https://www.accton.com'],
+['tw','2345','智邦','上市','sys','800G／1.6T 交換器','白牌交換器龍頭；透過韓國 InLC 布局 OCS 與波長交換器，OCS 訂單與營收未揭露','https://www.accton.com'],
 ['tw','3380','明泰','上市','sys','400G～1.6T 交換器','800G 量產準備，1.6T 水冷交換器預計年底前量產','https://www.alphanetworks.com'],
 ['tw','2317','鴻海','上市','sys','AI 伺服器、CPO 布局','法人點名已布局 CPO；旗下訊芯負責光模組封裝','https://www.honhai.com'],
 ['tw','6223','旺矽','上櫃','eq','光電探針卡、CPO 測試','台積電點名 CPO 的晶圓測試是關鍵環節，旺矽受惠','https://www.mpi.com.tw'],
@@ -204,7 +205,7 @@ const D=[
 ['tw','4768','晶呈科技','上櫃','pas','CPO 光纖束導基座、玻璃基板','一體成形玻璃 FAU 基座已具量產條件，仍待客戶放量；本業是半導體特殊氣體','http://www.ingenteccorp.com'],
 ['tw','2486','一詮','上市','mod','CPO 散熱片','CPO 散熱片送樣並小量出貨；主力是 AI 晶片均熱片，屬周邊零件','http://www.i-chiun.com.tw'],
 ['tw','4749','新應材','上櫃','mod','CPO 封裝膠與光阻材料','多支耐雷射高熱的材料在客戶端測試，尚未見量產；本業是先進製程特用材料','http://www.aemc.com.tw'],
-['tw','3701','大眾控','上市','mod','光收發模組代工（子公司廣上科技）','光通訊占營收四成以上，800G 進入量產，公司稱訂單看到 2027 年底；2026/8 仍虧損，股價波動大','http://www.ficg.com.tw/'],
+['tw','3701','大眾控','上市','mod','光收發模組代工（子公司廣上科技）','光通訊占營收四成以上，800G 進入量產並朝 OCS 模組發展，公司稱訂單看到 2027 年底；2026/8 仍虧損，股價波動大','http://www.ficg.com.tw/'],
 ['tw','3264','欣銓','上櫃','mod','矽光子晶圓測試','透過子公司全智與持股 25% 的瑞峰提供矽光子測試、封裝；全智湖口新廠 2026 Q3 起量產','http://www.ardentec.com'],
 ['tw','7873','瑞峰','興櫃','mod','矽光子晶圓級封裝、RDL、凸塊','欣銓持股 25%，光模組代工大廠 Fabrinet 也入股；已建 12 吋矽光子封裝產線','http://www.rayteksemi.com/'],
 ['tw','6261','久元','上櫃','mod','CPO 模組與光纖陣列對準模組測試','法說會稱 CPO 測試已與客戶合作；美系大廠長約為業界傳聞，未獲公司證實','http://www.ytec.com.tw'],
@@ -261,6 +262,7 @@ const D=[
 ['tw','8045','達運光電','上市','sys','光工作站、光纖放大器、光纖到府設備','有線電視與電信寬頻的光傳輸設備廠，非資料中心 CPO','https://www.twoway.com.tw'],
 ['tw','3473','智通聯網','興櫃','sys','光纖多工機、局端傳輸設備','電信用光傳輸設備，非資料中心 CPO','https://www.fiberlogic.com'],
 ['tw','6263','普萊德','上櫃','sys','光纖交換器、網路轉換器、自有品牌光收發模組','工業網通設備廠，光收發模組為配套產品，非資料中心 CPO','https://www.planet.com.tw'],
+['tw','6285','啟碁','上市','sys','OCS 全光交換器、800G 光收發器、1.6T NPO 交換器','2026/10 在 OCP 峰會展出，公司稱 2027 年陸續送樣、2028 年貢獻營收；本業是低軌衛星與車用網通','https://www.wnc.com.tw'],
 ['tw','5297','廣化','興櫃','eq','Lens Bond、Fiber Mount 光學封裝設備','原做固晶機，與上詮合作切入 CPO 光學封裝前段設備','http://www.sss-tech.com.tw'],
 ['tw','7825','和亞智慧','上櫃','eq','光學主動對位、AOI 檢測','台亞集團子公司，光學影像技術延伸到矽光子光學耦合封裝檢測','https://www.newsmart.com.tw/'],
 ['tw','4537','旭東','興櫃','eq','自動化產線、AOI 檢量測','主力是 AI 伺服器自動化產線與探針卡檢測，未見 CPO 具體產品（題材）','http://www.wisepioneer.com.tw'],
@@ -299,6 +301,7 @@ const D=[
 ['cn','688027','國盾量子','科創板','qkd','QKD 設備、量子網路','中國量子通信設備龍頭，中國電信旗下中電信量子集團控股；12 月公告表示 QKD 要擴大應用，還需更大範圍的量子保密通信網路建設','https://www.quantum-info.com'],
 ['cn','000555','神州信息','深主板','qkd','量子保密通信','大陸量子保密通信骨幹網建設與運維廠商之一','https://www.dcits.com'],
 // 日本
+['jp','6632','JVC 建伍 JVCケンウッド','東證','pas','光通訊用 LCOS 液晶元件','已銷售光通訊用 LCOS 元件；OCS 相關光開關仍是試作品，量產時間未公布','https://www.jvckenwood.com/jp/'],
 ['jp','6503','三菱電機','東證','src','200G EML、PIN-PD','高速光元件量產與送樣','https://www.mitsubishielectric.com'],
 ['jp','5802','住友電工','東證','src','InP 基板、雷射、光纖陣列','開發 CPO 用光纖陣列與外部光源，並供應聯亞 InP 基板','https://sumitomoelectric.com'],
 ['jp','5016','JX 金屬','東證','src','InP 基板','光元件用 InP 基板擴產','https://www.jx-nmm.com'],
@@ -330,9 +333,15 @@ const D=[
 ['kr','025320','Sinopex','KOSDAQ','eng','持股 Ayar Labs','間接參與光學 I/O 晶片新創（題材性質）',''],
 // 美國
 // 陸股
+['cn','688205','德科立','科創板','sys','矽基 OCS 光交換機、光模組','OCS 64×64 機型在客戶驗證，2026/11 仍稱沒有批量訂單','https://www.taclink.com'],
+['cn','300456','賽微電子','創業板','eng','OCS 用 MEMS 微鏡代工','北京產線小批量試產；已出售瑞典 Silex 控制權，只剩 9.9% 直接持股，本業虧損','https://www.smeiic.com'],
+['cn','688469','芯聯集成','科創板','eng','OCS 光交換晶片代工','小批量交付，未揭露 OCS 收入；本業是功率與 MEMS 代工','https://www.unt-c.com'],
+['cn','688167','炬光科技','科創板','pas','OCS、CPO 用微透鏡陣列、V 型槽','大尺寸微透鏡陣列用於 OCS 與 NPO／CPO；本業是雷射元件','https://www.focuslight.com'],
+['cn','300548','長芯博創','創業板','pas','MPO、光纖陣列、MEMS 光開關','MEMS 光開關已完成客戶驗證、進入推廣，是否用於 OCS 未說明；主力是光模組與有源光纜','https://www.everprox.com'],
+['cn','688400','凌雲光','科創板','sys','代理 Polatis OCS 光交換設備','OCS 以代理為主，非自製；本業是機器視覺','https://www.lusterinc.com'],
 ['cn','300308','中際旭創','創業板','mod','800G／1.6T 光模組','全球光模組龍頭，輝達主要供應商；股價與市值一度超越貴州茅台','https://www.innolight.com'],
-['cn','300502','新易盛','創業板','mod','光模組、LPO、NPO、XPO','全球第二大高速光模組廠；3 月發表 6.4T NPO、12.8T XPO，但 CPO 相關收入目前很少','https://www.eoptolink.com'],
-['cn','002281','光迅科技','深主板','mod','光晶片、光元件、光模組','央企背景，晶片到模組垂直整合','https://www.accelink.com'],
+['cn','300502','新易盛','創業板','mod','光模組、LPO、NPO、XPO','全球第二大高速光模組廠；3 月發表 6.4T NPO、12.8T XPO，但 CPO 相關收入目前很少；另發表 NX200／300 OCS 整機','https://www.eoptolink.com'],
+['cn','002281','光迅科技','深主板','mod','光晶片、光元件、光模組','央企背景，晶片到模組垂直整合；已展出 320×320 OCS 整機，半年報仍寫「布局」','https://www.accelink.com'],
 ['cn','000988','華工科技','深主板','mod','光模組、矽光子','旗下華工正源為大陸光模組主力供應商之一','https://www.hgtech.com.cn'],
 ['cn','603083','劍橋科技','滬主板','mod','光模組、LPO／CPO','2026 年第 1 季淨利年增 276%','https://www.cigtech.com'],
 ['cn','002384','東山精密','深主板','mod','光晶片、光模組','收購索爾思光電，光晶片與模組一體化','https://www.dsbj.com'],
@@ -342,10 +351,10 @@ const D=[
 ['cn','688313','仕佳光子','科創板','src','CW 光源、AWG 晶片、MT 插芯','大功率 CW 光源與 AWG 量產',''],
 ['cn','688048','長光華芯','科創板','src','雷射晶片、EML','100G EML 量產','https://www.everbrightphotonics.com'],
 ['cn','300394','天孚通信','創業板','eng','光引擎、FAU、ELS','輝達光引擎核心供應商；第 2 季起 CPO 配套 FAU 正式出貨','https://www.tfcsz.com'],
-['cn','300620','光庫科技','創業板','pas','AWG、薄膜鈮酸鋰、插芯','收購插芯廠延伸到精密連接',''],
+['cn','300620','光庫科技','創業板','pas','AWG、薄膜鈮酸鋰、插芯','供應 OCS 用光纖陣列，武漢子公司做 OCS 代工；另收購插芯廠',''],
 ['cn','300570','太辰光','創業板','pas','MPO 高密度連接器','CPO 板間互連的光纖連接','https://www.tarluz.com'],
 ['cn','920045','蘅東光','北交所','pas','光被動元件、光引擎、FAU','北交所光被動元件與光引擎廠',''],
-['cn','688195','騰景科技','科創板','pas','精密光學元件','光引擎用光學元件','https://www.optowide.com'],
+['cn','688195','騰景科技','科創板','pas','精密光學元件','OCS 準直器陣列供應商，曾公告約 1,280 萬美元訂單；也做光引擎光學元件','https://www.optowide.com'],
 ['cn','688127','藍特光學','科創板','pas','微透鏡陣列','矽光子 CPO 耦光元件',''],
 ['cn','601869','長飛光纖','滬主板','pas','光纖、保偏光纖','全球光纖龍頭，保偏光纖用於 CPO 外部光源','https://www.yofc.com'],
 ['cn','6869','長飛光纖 H 股','港股','pas','光纖、保偏光纖','與 A 股 601869 同一家公司，港股掛牌','https://www.yofc.com'],
@@ -356,20 +365,21 @@ const D=[
 ['cn','000063','中興通訊','深主板','sys','光引擎、交換器','光電共封裝技術研發','https://www.zte.com.cn'],
 ['cn','300757','羅博特科','創業板','eq','ficonTEC 光電耦合設備','旗下 ficonTEC 為 CPO 耦合與測試設備大廠','https://www.robo-technik.com'],
 ['cn','688808','聯訊儀器','科創板','eq','光模組、CPO 測試設備','光電性能測試設備，5 月股價突破 1,361 元','https://www.semight.com'],
+['us','CLS','Celestica','NYSE','sys','CPO 乙太網路交換器設計製造','2026/4 取得一家超大型雲端客戶的 CPO 交換器案，2027 年量產；市場傳聞的 OCS 組裝未見公司揭露','https://www.celestica.com'],
 ['us','NVDA','輝達 NVIDIA','NASDAQ','sys','Quantum-X／Spectrum-X Photonics','CPO 交換器採台積電 COUPE 與外部光源；投資 Lumentum、Coherent 各 20 億美元','https://www.nvidia.com'],
 ['us','AVGO','博通 Broadcom','NASDAQ','eng','Tomahawk CPO 交換晶片、EML','CPO 先驅，102.4T CPO 交換器已出貨；也是 EML 與 CW 雷射大廠','https://www.broadcom.com'],
-['us','MRVL','Marvell','NASDAQ','eng','光 DSP、PAM4、光學 I/O','收購 Celestial AI 布局光學互連；參與 Open CPX MSA','https://www.marvell.com'],
+['us','MRVL','Marvell','NASDAQ','eng','光 DSP、PAM4、光學 I/O','收購 Celestial AI 布局光學互連；2026/11 宣布換股收購 Lumentum（含 OCS 業務），尚待完成','https://www.marvell.com'],
 ['us','CRDO','Credo','NASDAQ','eng','SerDes、AEC、光 DSP','高速連接晶片，銅與光雙線布局','https://credosemi.com'],
 ['us','SMTC','Semtech','NASDAQ','eng','光模組驅動 IC、TIA','供應光收發模組與 LPO 用的雷射驅動與轉阻放大晶片，也做主動銅纜晶片','https://www.semtech.com'],
 ['us','HIMX','奇景光電 Himax','NASDAQ','pas','晶圓級光學 WLO 微透鏡','上詮的策略夥伴兼股東，合作 CPO 光纖陣列；公司預計 2027 年起貢獻營收，本業是顯示驅動 IC','https://www.himax.com.tw'],
 ['us','MTSI','MACOM','NASDAQ','eng','光通訊類比晶片、雷射驅動','資料中心光學類比 IC','https://www.macom.com'],
 ['us','TSEM','Tower Semiconductor','NASDAQ','eng','矽光子晶圓代工','光模組廠的矽光子代工主力之一','https://towersemi.com'],
 ['us','GFS','GlobalFoundries','NASDAQ','eng','矽光子平台','單晶整合矽光子製程','https://gf.com'],
-['us','LITE','Lumentum','NASDAQ','src','EML、CW 雷射、模組','輝達多年採購承諾；雷射產能已賣到 2027 財年','https://www.lumentum.com'],
-['us','COHR','Coherent','NYSE','src','雷射、1.6T 模組、CPO','同時參與 1.6T 可插拔與 CPO；與輝達合作 CPO','https://www.coherent.com'],
+['us','LITE','Lumentum','NASDAQ','src','EML、CW 雷射、OCS 光路交換器','2026 年 7～9 月 OCS 營收逾 1.08 億美元；11 月宣布由 Marvell 換股收購，尚待完成；雷射產能已賣到 2027 財年','https://www.lumentum.com'],
+['us','COHR','Coherent','NYSE','src','雷射、1.6T 模組、CPO','液晶式 OCS 320×320 已出貨並擴產；同時參與 1.6T 可插拔與 CPO，與輝達合作','https://www.coherent.com'],
 ['us','AXTI','AXT','NASDAQ','src','InP、GaAs 基板','InP 基板供應（中國廠出口管制為風險）','https://www.axt.com'],
 ['us','AAOI','Applied Optoelectronics','NASDAQ','mod','光收發模組、雷射','美系模組廠，擴產美國產能','https://www.ao-inc.com'],
-['us','FN','Fabrinet','NYSE','mod','光模組代工組裝','輝達與多家光通訊大廠的代工夥伴','https://www.fabrinet.com'],
+['us','FN','Fabrinet','NYSE','mod','光模組代工組裝','輝達與多家光通訊大廠的代工夥伴；正建置 OCS 產能，客戶與營收未揭露','https://www.fabrinet.com'],
 ['us','GLW','康寧 Corning','NYSE','pas','光纖、光纜、連接方案','資料中心光纖需求大增','https://www.corning.com'],
 ['us','APH','Amphenol','NYSE','pas','高速連接器、光纖連接','銅與光互連都有','https://www.amphenol.com'],
 ['us','ANET','Arista','NYSE','sys','資料中心交換器','主導 XPO 高密度可插拔 MSA','https://www.arista.com'],
@@ -416,7 +426,7 @@ document.getElementById('chain').innerHTML=Object.values(C).map(v=>`<div style="
 let fm='all',fc='all',q='',sk='',sd=1;
 const order={tw:0,jp:1,kr:2,us:3,cn:4},corder={src:0,eng:1,pas:2,mod:3,sys:4,eq:5,led:6,qkd:7};
 function draw(){
- let L=R.filter(r=>(fm==='all'||r.m===fm)&&(fc==='all'||r.c===fc)&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
+ let L=R.filter(r=>(fm==='all'||r.m===fm)&&(fc==='all'||r.c===fc||fc==='ocs'&&/OCS/.test(r.prod+r.note))&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
  if(sk)L.sort((a,b)=>{let x=a[sk],y=b[sk];if(sk==='m'){x=order[x];y=order[y]}if(sk==='c'){x=corder[x];y=corder[y]}return(x>y?1:x<y?-1:0)*sd});
  document.getElementById('tb').innerHTML=L.map(r=>{const [u,t]=chart(r);
   const nm=r.url?`<a href="${r.url}" target="_blank" rel="noopener" title="開啟 ${esc(r.name)} 官網">${esc(r.name)}</a>`:esc(r.name);
