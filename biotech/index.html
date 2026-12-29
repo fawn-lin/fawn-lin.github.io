@@ -422,11 +422,12 @@ const MK={"上市":1,"上櫃":2,"興櫃":3};
 const lic=c=>{const [s,n]=LIC[c];return s==="-"&&!n?`<span class="na" title="非藥品公司，不適用">—</span>`:`<span class="tag l-${s==="-"?"na":s}">${LN[s]}</span>${n?`<small>${esc(n)}</small>`:""}`};
 // 客戶群：代號 → [來源 1公司 2媒體 3依業務整理, 客群代碼, 內容, 出處]；沒列的＝尚無資料
 const CUST={
-"6932":[2,"P","正大天晴（中國，3D 列印製藥合作）、保瑞（中壢廠導入其製程技術）"],
-"6610":[2,"P","俄羅斯 R-Pharm（只到授權意向書）；其他授權洽談中，未具名"],
-"6467":[2,"P","一項新藥已授權美國夥伴（未具名）；抗血栓藥 TAH3311 尚未授權"],
+"6492":[1,"P","尚無授權夥伴；賽諾菲／再生元、BeOne 供藥做 CX-5461 合併試驗，AI 新創 CellType 只簽備忘錄","https://wantrich.chinatimes.com/news/20251223900534-420101","https://wantrich.chinatimes.com/news/20260303900799-420101"],
+"6932":[1,"P","正大天晴（中國，3D 列印製藥合作協議）、保瑞（中壢廠導入其製程技術）","https://wantrich.chinatimes.com/news/20251201900284-420101","https://uanalyze.com.tw/articles/4518837436"],
+"6610":[1,"P","俄羅斯 R-Pharm（AC-203 俄羅斯專屬授權，2025 年只簽到條件書）；其他藥廠洽談中，未具名","https://tw.stock.yahoo.com/news/%E5%AE%89%E6%88%90%E7%94%9F%E6%8A%80ebs%E6%96%B0%E8%97%A5%E4%BA%8C-%E4%B8%89%E6%9C%9F%E8%87%A8%E5%BA%8A17%E5%9C%8B%E5%90%8C%E6%AD%A5%E6%94%B6%E6%A1%88-q4%E6%9C%9F%E4%B8%AD%E5%88%86%E6%9E%90-%E5%85%A8%E5%8A%9B%E6%8B%9A%E6%8E%88%E6%AC%8A-005508006.html","https://news.cnyes.com/news/id/6620516"],
+"6467":[1,"P","比利時藥廠（過動症口服液美國權利，未具名）；2 家美國藥廠委託開發（未具名）；抗血栓口溶膜 BEQIA 授權洽談中","https://tw.stock.yahoo.com/news/%E6%B3%B0%E5%90%88%E7%94%9F%E6%8A%8010%E6%9C%88%E4%B8%8B%E6%97%AC%E6%8E%9B%E7%89%8C%E4%B8%8A%E5%B8%82-%E6%8A%97%E8%A1%80%E6%A0%93%E5%8F%A3%E6%BA%B6%E8%86%9C%E6%8B%9A%E6%AD%90%E7%BE%8E%E5%8F%96%E8%AD%89-110917168.html"],
 "6446":[1,"PD","海外夥伴 Pint（拉丁美洲）、Forus（加拿大）；美、日、韓、中由子公司自行銷售","https://blog.fugle.tw/post/earnings-call-6446-2026-01-16"],
-"4169":[1,"H","代理與自有藥品賣給全台醫學中心、醫院與診所；自有產品約占三成","https://blog.fugle.tw/post/earnings-call-4169-2026-03-09"],
+"4169":[1,"H","代理與自有藥品賣給全台醫學中心、醫院與診所；自有產品約占三成；新藥 U101 目前只授權給自家美國子公司","https://blog.fugle.tw/post/earnings-call-4169-2026-03-09","https://www.mirrormedia.mg/story/20260831-145cnt-103541"],
 "6550":[1,"P","美國、中東、馬來西亞、印度客戶（GLP-1 供貨約，部分已簽、部分洽談中，未具名）","https://blog.fugle.tw/post/earnings-call-6550-2025-12-11"],
 "4147":[1,"P","CDMO 2025 年做完一個客戶專案，2026 年預計兩個（未具名）；愛滋新藥 Trogarzo 台灣由友華代理","https://blog.fugle.tw/post/earnings-call-4147-2026-01-07"],
 "6535":[1,"P","中國合作夥伴上海醫藥；印度 Lupin 與日本公司有意授權，尚未簽約","https://blog.fugle.tw/post/earnings-call-6535-2026-05-15"],
@@ -639,14 +640,14 @@ const CUST={
 "HCA":[3,"CG","病患，由商業保險與政府醫療計畫付費"],
 "3176":[2,"P","Oncolys（OBP-301 溶瘤病毒合作夥伴）"]
 };
-// 另有媒體點名
-const CX={"1789":"百特（Baxter，2017 年簽約）、Melinta","6934":"基因泰克","4726":"日本 Alfresa（也是股東）","6491":"日本 SEED（較早期報導）","1565":"日本 SEED、博士倫、Hubble（2021 年整理）","4163":"嬌生（微創手術器械）、Zimmer Biomet（牙科）","1795":"富士製藥（日本血癌藥，2023 年）","4147":"Theratechnologies（Trogarzo 北美銷售）、五洲藥物（港澳）","4743":"華潤雙鶴（速必一中國 20 年獨家銷售）、LEO Pharma（FB825 授權，2020 年）","4128":"華潤雙鶴（速必一中國銷售，由子公司中天上海簽約）","4157":"浙江醫藥（太捷信中國）、越南 Fideschem 與 Newsun","4168":"日本化藥（GNX201-ADC 共同開發，2026 年）","1760":"Akebia（美國）、JT／鳥居藥品（日本）、Averoa（歐洲）","6550":"Tabuk（中東）、Er-Kim（中東歐），2025 年簽 ADI-PEG 20 通路約；該藥美國申請後來已撤回"};
+// 另外補充：字串＝媒體點名；陣列＝[來源, 內容, 出處…]
+const CX={"1789":"百特（Baxter，2017 年簽約）、Melinta","6934":"基因泰克","4726":"日本 Alfresa（也是股東）","6491":"日本 SEED（較早期報導）","1565":"日本 SEED、博士倫、Hubble（2021 年整理）","4163":"嬌生（微創手術器械）、Zimmer Biomet（牙科）","1795":"富士製藥（日本血癌藥，2023 年）","4147":[1,"Theratechnologies（Trogarzo 美國銷售）、五洲藥物（港澳獨家）、AcedrA（中東、北非獨家）","https://ec.ltn.com.tw/article/breakingnews/4635025","https://www.ctee.com.tw/news/20240807701009-430504"],"4743":[1,"華潤雙鶴（速必一中國獨家銷售 20 年）、LEO Pharma（FB825 全球授權，2020 年簽約，目前狀態未查到）","https://www.moneyweekly.com.tw/_Article?AID=148514","https://finance.technews.tw/2020/04/15/leo-pharma-enters-license-agreement-with-oneness-biotech-and-microbio-shanghai-for-fb825/"],"4128":[1,"華潤雙鶴（速必一中國獨家銷售，由子公司中天上海與合一共同簽約）","https://www.moneyweekly.com.tw/_Article?AID=148514"],"4157":[1,"浙江醫藥（太捷信中國權利）、越南 Fideschem 與 Newsun、俄羅斯 R-Pharm","https://geneonline.news/太景-4157-代重要子公司太景生物科技股份有限公司-2/","https://wantrich.chinatimes.com/news/20251001900687-420101","https://www.ctee.com.tw/news/20220828700352-439803"],"4168":[1,"日本化藥（GNX201-ADC 共同開發，2026/3 簽約）","https://wantrich.chinatimes.com/news/20260323900429-420101"],"1760":[1,"Akebia（美國，權利金只付到 2027/1/26）、JT／鳥居藥品（日本）、Averoa（歐洲）","https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=3920c4ed-0111-40ca-a81b-d96a5debdcb4","https://ctee.com.tw/news/stocks/603319.html","https://news.cnyes.com/news/id/6024646"],"6550":[1,"Tabuk（海灣國家）、Er-Kim（中東歐、北非等），2025/4 簽 ADI-PEG 20 通路約；該藥 2026/5 已決議撤回美國申請","https://news.cnyes.com/news/id/5942342","https://geneonline.news/北極星藥業-6550-本公司擬主動撤回向美國fda提出pegargiminaseadi/"]};
 // 只有未具名客戶或客群描述的
-const NN=new Set("6467 4169 6550 4128 6712 6733 6649 1762 1720 3705 1752 1734 4114 4736 1733 4737 6861 4129 4107 6499 4116 6782 4771 1786 4728 4190 6666 6931 9919 6469 4175 6929 1788 5312 4104 8279 8436 6662 6841 6569 6637 6615 7762 6797 7776 4126 7808 3218 4160 JNJ ABBV AZN VRTX REGN ALNY INSM ARGX NTLA VCEL ISRG ABT MDT BSX EW PODD A ILMN IQV ELV CVS VEEV HIMS GEHC HTFL DOCS SDGR".split(" "));
+const NN=new Set("6492 6467 4169 6550 4128 6712 6733 6649 1762 1720 3705 1752 1734 4114 4736 1733 4737 6861 4129 4107 6499 4116 6782 4771 1786 4728 4190 6666 6931 9919 6469 4175 6929 1788 5312 4104 8279 8436 6662 6841 6569 6637 6615 7762 6797 7776 4126 7808 3218 4160 JNJ ABBV AZN VRTX REGN ALNY INSM ARGX NTLA VCEL ISRG ABT MDT BSX EW PODD A ILMN IQV ELV CVS VEEV HIMS GEHC HTFL DOCS SDGR".split(" "));
 const named=c=>!!CX[c]||(!!CUST[c]&&CUST[c][0]<3&&!NN.has(c));
 const CL=["","公司","媒體","類型"],CT=["","法說會、公告、年報或主管受訪","媒體報導，公司未證實","依業務整理的客戶類型，沒有查到具名客戶"];
 const CG={P:"藥廠生技",H:"醫院診所",D:"經銷批發",R:"藥局零售通路",B:"品牌代工",C:"一般消費者",G:"政府"};
-const cust=c=>{const x=CUST[c];if(!x)return'<span class="na">尚無資料</span>';const b=`<span class="tag c-${x[0]}" title="${CT[x[0]]}">${CL[x[0]]}</span>`;return (x[3]?`<a href="${esc(x[3])}" title="看出處" target="_blank" rel="noopener">${b}</a>`:b)+(x[4]?` <a href="${esc(x[4])}" title="看另一個出處" target="_blank" rel="noopener"><span class="tag c-1">出處 2</span></a>`:"")+" "+esc(x[2])+(CX[c]?`<div><span class="tag c-2" title="${CT[2]}">媒體</span> ${esc(CX[c])}</div>`:"")};
+const cust=c=>{const x=CUST[c];if(!x)return'<span class="na">尚無資料</span>';const b=`<span class="tag c-${x[0]}" title="${CT[x[0]]}">${CL[x[0]]}</span>`;return (x[3]?`<a href="${esc(x[3])}" title="看出處" target="_blank" rel="noopener">${b}</a>`:b)+(x[4]?` <a href="${esc(x[4])}" title="看另一個出處" target="_blank" rel="noopener"><span class="tag c-1">出處 2</span></a>`:"")+" "+esc(x[2])+(CX[c]?(([k,t,...u])=>`<div>${u.length?u.map((h,i)=>`<a href="${esc(h)}" title="看出處" target="_blank" rel="noopener"><span class="tag c-${k}">${i?"出處 "+(i+1):CL[k]}</span></a>`).join(" "):`<span class="tag c-${k}" title="${CT[k]}">${CL[k]}</span>`} ${esc(t)}</div>`)(Array.isArray(CX[c])?CX[c]:[2,CX[c]]):"")};
 function setup(data,layers,bodyId,chipId,isTw){
   let f="全部",mk="全部",lc="",cg="",nm=false,th=null,sk=null,dir=1;
   const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
