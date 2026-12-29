@@ -46,6 +46,9 @@ tr:hover td{background:#0b0b0b}
 .nm small{display:block;color:var(--dim);font-size:12px}
 .note{color:#cfcfcf;font-size:14px}
 .ex{color:var(--dim);white-space:nowrap}
+.cu{font-size:14px;min-width:15em}.cu i{font-style:normal;font-size:11.5px;color:var(--dim);border:1px solid #444;border-radius:4px;padding:0 5px;margin-inline-start:6px;white-space:nowrap}
+#cs{background:#111;border:1px solid #333;color:var(--ink);border-radius:8px;padding:6px 8px;font:inherit;font-size:14px;max-width:100%}
+.buy{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.buy button{text-align:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:#cfcfcf;font:inherit;font-size:14px;cursor:pointer;display:block}.buy button:hover{border-color:var(--acc)}.buy b{display:block;font-size:16px;color:var(--acc)}.buy small{color:var(--dim);font-weight:400}@media(max-width:900px){.buy{grid-template-columns:1fr}}
 .etf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 4px}
 .etf div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;border-left:4px solid var(--c)}
 .etf h3{margin:0 0 4px;font-size:16px}.etf h3 a{color:var(--acc);text-decoration:none}.etf h3 a:hover{text-decoration:underline}
@@ -94,6 +97,10 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <div style="--c:#ffc23d"><h3>上游樹脂與薄膜</h3><p>大金、Chemours、昊華科技、沃特股份、肯特股份；東岳集團（港股 0189）為生益科技的主要 PTFE 原料來源，未列入下表</p><p><b>時程：</b>台虹估混壓板最快 2027 下半年、全 PTFE 要到 2028 年以後</p></div>
 </div>
 
+<h2 id="cust">客戶群：誰供應給誰</h2>
+<p class="sub" style="margin-bottom:12px">從下表的客戶欄自動彙整，點一格就只看該客戶的供應商。整理日 2026-12-30。多數是媒體或法人說法，公司通常不評論單一客戶。</p>
+<div class="buy" id="buy"></div>
+
 <h2>各市場檔數</h2>
 <div class="bars" id="bars"></div>
 <h2>個股清單</h2>
@@ -118,7 +125,8 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <button class="chip" data-g="c" data-v="drill" aria-pressed="false">⚙ 鑽孔相關</button>
 <button class="chip" data-g="c" data-v="mg" aria-pressed="false">M6–M10 材料</button>
 <button class="chip" data-g="c" data-v="pt" aria-pressed="false">PTFE</button>
-<input id="q" type="search" placeholder="搜尋代號、公司、產品…" aria-label="搜尋">
+<select id="cs" aria-label="依客戶篩選"><option value="">全部客戶</option></select>
+<input id="q" type="search" placeholder="搜尋代號、公司、產品、客戶…" aria-label="搜尋">
 <span id="cnt"></span>
 </div>
 <div>
@@ -130,6 +138,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <th data-k="ex" tabindex="0">交易所 ↕</th>
 <th data-k="c" tabindex="0">類別 ↕</th>
 <th data-k="prod" tabindex="0">主要產品 ↕</th>
+<th style="cursor:default">主要客戶</th>
 <th data-k="note">重點</th>
 </tr></thead>
 <tbody id="tb"></tbody>
@@ -152,7 +161,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <p>追蹤創業板算力基礎設施指數，含科翔股份、明陽電路、四會富仕等中小型 PCB 股，其餘為光模組、伺服器與軟體。</p>
 <small>深交所｜中小型股多，波動大</small></div>
 </div>
-<footer>台股名單已對照櫃買中心「產業價值鏈資訊平台」印刷電路板產業鏈（ic.tpex.org.tw），重點欄寫「櫃買產業價值鏈歸類」者為依平台補入、尚未個別查證近況。陸股為 A 股，可用陸股通或複委託交易，代號連到 Yahoo Finance。勝宏科技、大族數控另有港股掛牌。興櫃股票成交量小、價格波動大，且興櫃名單變動快，仍請以櫃買中心公告為準。亞智科技預計 2027 年 6 月登錄興櫃，尚未列入。台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，公司名連到官網（查不到官網者不加連結）。新光電氣（6967）已於 2025 年 6 月被 JIC 收購下市，未列入。資料取自 2026 年新聞與法人報告，不含即時股價，僅供研究參考，不構成投資建議。</footer>
+<footer>主要客戶欄標示來源：「公司」＝公司公告、年報或法說會揭露；「媒體」＝媒體、法人或市場說法；「百科」＝MoneyDJ 財經百科整理，日期不明、可能較舊。空白＝查不到具名客戶，不代表沒有。台股名單已對照櫃買中心「產業價值鏈資訊平台」印刷電路板產業鏈（ic.tpex.org.tw），重點欄寫「櫃買產業價值鏈歸類」者為依平台補入、尚未個別查證近況。陸股為 A 股，可用陸股通或複委託交易，代號連到 Yahoo Finance。勝宏科技、大族數控另有港股掛牌。興櫃股票成交量小、價格波動大，且興櫃名單變動快，仍請以櫃買中心公告為準。亞智科技預計 2027 年 6 月登錄興櫃，尚未列入。台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，公司名連到官網（查不到官網者不加連結）。新光電氣（6967）已於 2025 年 6 月被 JIC 收購下市，未列入。資料取自 2026 年新聞與法人報告，不含即時股價，僅供研究參考，不構成投資建議。</footer>
 </div>
 
 <script>
@@ -336,16 +345,106 @@ const D=[
 const PT=new Set(['tw3354','tw6672','tw8039','tw6269','tw4939','tw2383','tw6213','cn600183','cn300476','cn002916','cn603228','cn300936','cn600378','cn002886','cn301591','jp6367','jp5201','usTTMI','usROG','usCC']);
 const MG=new Set(['tw4722','tw7932','tw4764','cn603186','tw3354','tw6672','tw8039','tw6269','tw4939','tw2383','tw6274','tw6213','tw1303','tw8358','tw1802','tw1815','tw5475','cn600183','cn688519','cn002080','cn603256','cn301217','cn301511','cn300395','cn601208','cn688300','cn002463','jp3110','jp6752','kr000150','kr336370']);
 const DR=new Set(['tw3167','tw8021','tw5498','tw4526','tw8074','jp6278','usMKSI','tw4577','cn301200','cn301377']);
+const CU={
+tw2383:["m", "輝達、AWS、Google、AMD、Meta、微軟、特斯拉；板廠：欣興、健鼎、定穎投控、敬鵬、瀚宇博"],
+tw6274:["m", "AWS（Trainium 3）、Meta、微軟、交換器客戶"],
+tw6213:["m", "AMD、英特爾（通用伺服器平台）、Cisco、美系 AI GPU 客戶（未具名）"],
+tw6672:["m", "輝達（PTFE 認證中）"],
+tw1303:["m", "南電（同集團）"],
+tw1815:["m", "台光電、台燿"],
+tw5340:["m", "日東紡（大股東，代工生產）"],
+tw8358:["m", "台光電、台燿、聯茂、騰輝（CCL 廠）；與英特爾、廣達合作開發材料"],
+tw2368:["m", "AWS（Trainium 3）、Google（TPU）、交換器客戶"],
+tw4958:["m", "蘋果、AWS、輝達（副板）、Google（TPU）"],
+tw3044:["m", "微軟、Google、AWS、Meta、Dell、記憶體廠"],
+tw2313:["m", "SpaceX（衛星板）、蘋果、華為"],
+tw5439:["m", "AWS（占比最高）"],
+tw3715:["m", "輝達、AMD、Google、美系電動車大廠（未具名）"],
+tw6269:["m", "蘋果（年報僅列「甲公司」占 67.48%，市場推論）、Meta、輝達（PTFE 驗證中）"],
+tw6153:["w", "蘋果、三星、小米、華為"],
+tw3037:["m", "輝達、AMD、Google（TPU）、英特爾、博通、聯發科"],
+tw8046:["m", "Google（TPU）、高速交換器客戶（未具名）"],
+tw3189:["m", "輝達（CPU、NVSwitch 載板）、Google（TPU）"],
+tw7795:["w", "台積電、欣興、南電、景碩、三星電機、Ibiden"],
+tw3167:["c", "台積電、美光、日月光、矽品、力成、啟碁、Qnity、日立；板廠：欣興、景碩、南電、臻鼎、華通"],
+tw8021:["m", "欣興、臻鼎、金像電"],
+tw4577:["c", "欣興、景碩、南電、臻鼎、華通、燿華、敬鵬、台郡、金像電、楠梓電、深南電路、興森科技、台積電、日月光"],
+tw2467:["m", "台積電（先進封裝）、PCB 廠"],
+tw6727:["m", "台光電、台燿、聯茂、斗山"],
+tw3563:["w", "台積電、日月光、欣興、敬鵬、健鼎、金像電、三星、LG、Sanmina、深南電路、景旺電子"],
+tw6438:["w", "欣興、南電、景碩、臻鼎、台積電、日月光"],
+tw7932:["m", "台光電（約占營收九成）"],
+tw3010:["w", "鴻海、光寶、正崴、華碩、台達電、技嘉、博世、Denso、Valeo"],
+tw8039:["m", "臻鼎、台郡、輝達（PTFE 驗證中）"],
+tw1595:["w", "鴻海、敬鵬、華通、健鼎、志超、泰鼎、嘉聯益、台郡、旭軟；子公司寶虹：科林研發、應用材料"],
+tw2493:["w", "台積電、聯電、美光、Amkor、力成、台星科、中芯國際"],
+tw3030:["w", "鴻海、廣達、英業達、華碩"],
+tw3455:["w", "日月光、南電、景碩、欣興、鴻海、友達、群創、京東方"],
+tw3535:["w", "群創、友達、京東方、深天馬"],
+tw4542:["w", "志超、健鼎、欣興、競國、華通、宸鴻"],
+tw5536:["w", "台積電、聯電、華邦電、矽品、穩懋"],
+tw6658:["w", "華通、弘鼎"],
+tw6706:["w", "三安光電、晶元光電、華燦光電、兆馳光電"],
+tw6877:["c", "台積電、聯電、日月光、矽品、力成、群創、欣興、南亞、恩智浦、東京威力科創"],
+tw4722:["m", "台光電、台燿、斗山、生益科技"],
+tw2328:["w", "鴻海（母集團）"],
+tw2355:["m", "SpaceX（地面設備板）、博世"],
+tw2367:["m", "SpaceX（地面設備板）"],
+tw3665:["m", "輝達、Credo；早期另有特斯拉、Dell、鴻海、GE"],
+tw4927:["c", "三星、LG、Sony、Panasonic、Canon、AWS（亞馬遜）、HP、Seagate、博世、Continental、Aptiv、鴻海、和碩、廣達"],
+tw5291:["c", "車燈：捷安特、Trek、Specialized、Cannondale、Scott、Cube"],
+tw5381:["w", "台電、士電、南亞、ABB、日立"],
+tw6108:["c", "三星、SK 海力士、鴻騰（FIT）、研華、Hana Micron"],
+tw6191:["m", "Google（TPU）"],
+tw6224:["w", "蘋果、三星、華為、中興、HTC"],
+cn300476:["m", "輝達（推論為最大客戶，占 2025 年營收 29.7%）、AMD、英特爾、特斯拉、微軟、AWS（亞馬遜）、Google、博世、台達電"],
+cn002463:["m", "輝達、北美雲端廠、Cisco、Arista"],
+cn002916:["m", "華為、中興、三星、諾基亞、輝達（PTFE 名單）"],
+cn002938:["m", "蘋果（最大客戶）、Google、微軟、特斯拉、Sony、小米、OPPO、vivo、Dell、HP"],
+cn001389:["w", "Dell、浪潮、鴻海、廣達、英業達、Jabil、Celestica、HP、Honeywell、海康威視"],
+cn603228:["m", "博世、大陸集團、福斯、輝達（PTFE 名單）"],
+cn688183:["w", "華為、中興、諾基亞、三星、IBM、新華三、浪潮、OPPO、vivo、ABB"],
+cn002384:["m", "蘋果、特斯拉"],
+cn002579:["w", "TCL、TP-Link、華陽通用、Sony、日立、LG"],
+cn002436:["w", "華為、中興、曙光、意法半導體、比亞迪、霍尼韋爾、GE 醫療、飛利浦醫療"],
+cn600183:["c", "輝達（公司稱 M9 已通過認證）"],
+cn688519:["w", "健鼎、瀚宇博、奧士康、景旺電子、深南電路、五株科技"],
+cn300936:["w", "滬電股份、安泰諾、協和電子、五株科技；終端：華為、康普"],
+cn301591:["w", "康普、Bray、Emerson、比亞迪"],
+cn300395:["m", "生益科技"],
+cn688300:["w", "生益科技（也是大股東）"],
+cn603256:["w", "Panasonic、台光電、台燿、聯茂、生益科技、斗山、超聲電子"],
+cn301377:["m", "健鼎、華通、瀚宇博、勝宏科技、深南電路、景旺電子、方正科技"],
+jp4062:["m", "英特爾、輝達、AMD"],
+jp6787:["m", "SpaceX（地面設備板）、蘋果（越南廠）"],
+jp3110:["m", "終端：輝達、蘋果；載板廠"],
+jp2802:["m", "Ibiden、欣興、三星電機"],
+jp6752:["m", "Google（TPU）"],
+kr009150:["m", "輝達、Google、AWS、特斯拉（2029～2033 年長約）、博通、三星、高通"],
+kr011070:["m", "英特爾（PC 處理器載板，未獲公司證實）、博通（洽談中）"],
+kr007660:["m", "Google（分析師推論，占上半年營收 40%）、輝達"],
+kr222800:["m", "三星、SK 海力士、美光；輝達 SOCAMM 供應鏈"],
+kr356860:["m", "三星、SK 海力士、美光"],
+kr007810:["m", "博通"],
+kr090460:["m", "三星顯示器（供蘋果 iPhone OLED）、OPPO、vivo、小米"],
+kr000150:["m", "輝達、AWS（亞馬遜）"],
+usTTMI:["c", "Curtiss-Wright、Leonardo DRS、Mercury、Sanmina；輝達（PTFE 名單，媒體）"],
+usSANM:["c", "AMD（機櫃系統優先製造夥伴）"]
+};
+const CL={c:['公司','公司公告、年報或法說會揭露'],m:['媒體','媒體、法人或市場說法，公司多半未證實'],w:['百科','MoneyDJ 財經百科整理，日期不明、可能較舊']};
+const BUY=[['輝達'],['AWS','AWS（亞馬遜）'],['Google'],['微軟'],['Meta'],['AMD'],['英特爾'],['博通'],['蘋果'],['特斯拉'],['SpaceX'],['三星','三星電子'],['SK 海力士'],['美光'],['華為'],['博世'],['台積電'],['欣興'],['臻鼎'],['華通'],['健鼎'],['台光電'],['台燿'],['生益科技']];
+const has=(r,n)=>r.cu.split(/[、；：]/).find(x=>x.startsWith(n)&&(n!=='三星'||!/^三星(電機|顯示器)/.test(x))||(n==='蘋果'&&x.includes('供蘋果')));
 const K=['m','code','name','ex','c','prod','note','url'];
 const R=D.map(a=>Object.fromEntries(K.map((k,i)=>[k,a[i]])));
+R.forEach(r=>{const v=CU[r.m+r.code];r.cu=v?v[1]:'';r.cl=v?v[0]:''});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const chart=r=>{if(r.m==='tw')return['https://www.wantgoo.com/stock/'+r.code+'/technical-chart','玩股網技術線圖'];
  const s=r.m==='cn'?r.code+(r.ex==='上交所'?'.SS':'.SZ'):r.m==='jp'?r.code+'.T':r.m==='kr'?r.code+(r.ex==='KOSDAQ'?'.KQ':'.KS'):r.code;return['https://finance.yahoo.com/quote/'+s,'Yahoo Finance 走勢']};
 document.getElementById('chain').innerHTML=Object.values(C).map(v=>`<div style="--c:${v[1]}"><b>${v[0]}</b><span>${v[2]}</span></div>`).join('');
-let fm='all',fc='all',q='',sk='',sd=1;
+let fb='',fm='all',fc='all',q='',sk='',sd=1;
 const order={tw:0,cn:1,jp:2,kr:3,us:4},corder={ccl:0,mat:1,pcb:2,sub:3,eq:4};
 function draw(){
- let L=R.filter(r=>(fm==='all'||(fm==='emg'?r.ex==='興櫃':r.m===fm))&&(fc==='all'||(fc==='drill'?DR.has(r.m+r.code):fc==='mg'?MG.has(r.m+r.code):fc==='pt'?PT.has(r.m+r.code):r.c===fc))&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
+ let L=R.filter(r=>(!fb||has(r,fb))&&(fm==='all'||(fm==='emg'?r.ex==='興櫃':r.m===fm))&&(fc==='all'||(fc==='drill'?DR.has(r.m+r.code):fc==='mg'?MG.has(r.m+r.code):fc==='pt'?PT.has(r.m+r.code):r.c===fc))&&(!q||[r.code,r.name,r.prod,r.cu,r.note,r.ex].join(' ').toLowerCase().includes(q)));
  if(sk)L.sort((a,b)=>{let x=a[sk],y=b[sk];if(sk==='m'){x=order[x];y=order[y]}if(sk==='c'){x=corder[x];y=corder[y]}return(x>y?1:x<y?-1:0)*sd});
  document.getElementById('tb').innerHTML=L.map(r=>{const [u,t]=chart(r);
   const nm=r.url?`<a href="${r.url}" target="_blank" rel="noopener" title="開啟 ${esc(r.name)} 官網">${esc(r.name)}</a>`:esc(r.name);
@@ -353,12 +452,18 @@ function draw(){
 <td data-l="代號" class="code"><a href="${u}" target="_blank" rel="noopener" title="${t}">${esc(r.code)}</a></td>
 <td data-l="公司" class="nm">${nm}</td><td data-l="交易所" class="ex">${esc(r.ex)}</td>
 <td data-l="類別"><span class="cat" style="--c:${C[r.c][1]}">${C[r.c][0]}</span></td>
-<td data-l="主要產品">${esc(r.prod)}</td><td data-l="重點" class="note">${esc(r.note)}</td></tr>`}).join('');
+<td data-l="主要產品">${esc(r.prod)}</td><td data-l="主要客戶" class="cu">${r.cu?esc(r.cu)+`<i title="${CL[r.cl][1]}">${CL[r.cl][0]}</i>`:''}</td><td data-l="重點" class="note">${esc(r.note)}</td></tr>`}).join('');
  document.getElementById('cnt').textContent=L.length+' / '+R.length+' 檔';
  document.querySelectorAll('th[data-k]').forEach(th=>{const k=th.dataset.k;if(k==='note')return;th.textContent=th.textContent.replace(/ [▲▼↕]$/,'')+' '+(sk===k?(sd>0?'▲':'▼'):'↕')});
 }
 const mx=Math.max(...Object.keys(M).map(k=>R.filter(r=>r.m===k).length));
 document.getElementById('bars').innerHTML=Object.entries(M).map(([k,v])=>{const n=R.filter(r=>r.m===k).length;return `<div><span>${v[0]}</span><i style="width:${n/mx*100}%;background:${v[1]}"></i><span>${n}</span></div>`}).join('');
+const cs=document.getElementById('cs');
+const setB=n=>{fb=n;cs.value=n;draw()};
+document.getElementById('buy').innerHTML=BUY.map(([n])=>{const s=R.filter(r=>has(r,n));cs.add(new Option(n+'（'+s.length+'）',n));
+ return `<button type="button" data-b="${n}"><b>${n} <small>${s.length} 家</small></b>${s.map(r=>esc(r.name)+(/驗證中|認證中|洽談中|名單/.test(has(r,n))?'<small>（未定案）</small>':'')).join('、')}</button>`}).join('');
+document.getElementById('buy').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setB(b.dataset.b);document.getElementById('ctl').parentNode.scrollIntoView()});
+cs.addEventListener('change',()=>setB(cs.value));
 const ctl=document.getElementById('ctl');
 ctl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.g==='m')fm=b.dataset.v;else fc=b.dataset.v;
  ctl.querySelectorAll(`.chip[data-g="${b.dataset.g}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
