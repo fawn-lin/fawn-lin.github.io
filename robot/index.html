@@ -93,20 +93,22 @@ tbody tr:hover{background:#0b1112}
 .lv i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 .biz{color:#c9d1d2}
 .dt{color:var(--mute);font-size:14px}
+.cu{color:#c9d1d2;font-size:14px;min-width:11em}.cu .src{display:inline-block;margin-inline-end:6px;padding:0 6px;border-radius:4px;font-size:12px;line-height:1.6;background:#0f2422;color:var(--acc);border:1px solid #1d4a45}.cu .src.m{background:transparent;color:var(--mute);border-color:var(--line)}.cu .na{color:#7d8789}
 .up{color:var(--hot)}.dn{color:#58c98a}
 .empty{padding:40px;text-align:center;color:var(--mute)}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.seg{min-height:74px}.seg .n{font-size:24px}}
 </style>
 <div class="tools band">
-  <input id="q" type="search" placeholder="搜尋代號、公司、產品（如 減速機、Optimus、靈巧手）" aria-label="搜尋">
+  <input id="q" type="search" placeholder="搜尋代號、公司、產品（如 減速機、Tesla、靈巧手）" aria-label="搜尋">
   <select id="mf" aria-label="市場別"></select>
+  <select id="cf" aria-label="客戶群"></select>
   <span class="meta" id="meta"></span>
   <div class="parts" id="parts" role="group" aria-label="依機器人部位篩選"></div>
 </div>
 <div class="wrap">
   <table class="stack" id="tb">
     <thead><tr>
-      <th data-k="code">代號</th><th data-k="name">公司</th><th data-k="mk">市場</th><th data-k="seg">環節</th><th data-k="lv">關聯度</th><th data-k="biz">機器人相關業務</th><th data-k="dt">2026 動能／備註</th>
+      <th data-k="code">代號</th><th data-k="name">公司</th><th data-k="mk">市場</th><th data-k="seg">環節</th><th data-k="lv">關聯度</th><th data-k="biz">機器人相關業務</th><th data-k="cu">客戶群</th><th data-k="dt">2026 動能／備註</th>
     </tr></thead>
     <tbody id="body"></tbody>
   </table>
@@ -156,6 +158,7 @@ tbody tr:hover{background:#0b1112}
 <section class="notes band">
   <h2>閱讀提醒</h2>
   <ul>
+    <li>「客戶群」整理自 2026/12/30 前的公開資料：標「公司」的來自法說會、公告或主管受訪，標「媒體」的是報導點名、公司沒有證實。「尚無資料」代表還沒查到公開客戶，不代表沒有客戶；多數公司受保密協議限制，不會公布名稱。送樣、驗廠與合作意向書都還不是訂單。</li>
     <li>陸股「2026H1」為上半年歸母淨利年增率；埃斯頓、凌雲光的高成長主要來自股權公允價值變動，扣非後成長幅度小很多。</li>
     <li>宇樹科技發行價 150.8 元，上市首日開盤 1,100 元，之後股價回檔；上緯新材市值押注智元入主，上半年仍虧損 1.67 億元，尚未批量出貨。</li>
     <li>標示「看盤軟體族群」的 115 檔來自看盤軟體的機器人族群名單。業務說明取自櫃買中心產業價值鏈平台的公司登記資料；關聯度依 2026/12/17 搜尋的新聞與法說會報導判斷：已穩定出貨或揭露營收占比的標「核心」，小量出貨、送樣或有具體產品、訂單的標「高度」，只有族群股價連動或查無新聞的標「題材」。上銀、台達電等 15 檔，以及海華、碩網、恒耀、竹陞、毅嘉、廌家、聯剛 7 檔，另於 2026/12/27 依同一標準重查。</li>
@@ -466,8 +469,72 @@ const US=[
 ];
 // 人形機器人部位（跨環節）：代號清單
 const PART={"靈巧手":["6907","6720","4555","4540","2481","1104","688836","002896","603728","002979","003021","002139","003033","605488"],"關節":["2049","4540","1597","7942","1536","4571","4583","2233","8935","2464","2308","1504","4590","4589","4534","4566","8349","2402","6907","6720","688836","688017","002472","002896","000837","002979","688160","002664","300503","601689","002050","002139"],"電子皮膚":["1104","4760","6907","2402","3388","605488","300007"]};
+// 客戶群：代號 → [來源, 內容]；來源「公司」＝法說會、公告或主管受訪，「媒體」＝報導點名、公司未證實
+const CUST={
+"2049":["公司","波士頓動力（滾珠螺桿）、Dexterity（物流機器人）、鴻海（關節模組）、Tesla（公司稱有合作）；另有未具名美系人形機器人大廠、半導體廠"],
+"4576":["公司","鴻海（關節驅動器與無框馬達）、Dexterity，皆與上銀合作；半導體設備廠"],
+"1536":["媒體","2025/12 報導：Tesla 送樣、Apptronik 小批量出貨；最新法說會未點名客戶"],
+"2464":["媒體","Tesla（2026/8 報導稱供應 Optimus 3 減速機與關節模組）；公司只說美系客戶"],
+"1597":["公司","國內半導體大廠（未具名）"],
+"4540":["公司","3 家美系廠商（未具名，合作意向書階段）"],
+"7942":["公司","洽談歐、美、日客戶（未具名）；半導體設備廠"],
+"4571":["公司","工業機器人廠、人形機器人客戶送樣中（皆未具名）"],
+"2233":["公司","北美人形機器人客戶（未具名，經信邦引介）"],
+"3023":["公司","5 家美國人形機器人客戶（未具名）"],
+"4590":["公司","北美機器狗大廠驗廠中（未具名）；應用含半導體廠與中鋼巡檢"],
+"8234":["公司","子公司創博逾 20 家全球客戶（未具名），涵蓋人形機器人與機器狗；報導稱達明也是客戶"],
+"2359":["公司","機器視覺客戶 100 至 200 家（2025/8，未具名）"],
+"4585":["公司","歐姆龍通路占 18%、母集團廣達逾 1 成（2026 上半年）；半導體應用約占營收 3 成"],
+"3019":["公司","日本、美國、歐洲客戶（未具名，送樣與小量出貨）"],
+"2374":["媒體","Agility Robotics（視覺模組合作）"],
+"8349":["公司","美系電動車廠、中國機器人客戶（未具名，原型階段）"],
+"6739":["公司","半導體廠"],
+"2402":["公司","美系與中系客戶（未具名）"],
+"3003":["媒體","Tesla、國際機器人大廠（2025/1）"],
+"2385":["公司","美國機器人新創大廠（未具名），最快 2027 年出貨"],
+"4919":["媒體","Figure AI（供應鏈點名）"],
+"2250":["媒體","豐田（機器人訂單）"],
+"2312":["公司","AI 機器狗客戶（未具名），先攻教育市場"],
+"2328":["媒體","優必選（線束）、全球四大機器手臂廠、鴻海集團"],
+"4534":["公司","宇樹科技"],
+"8069":["公司","Apptronik（Google 投資，機器人臉部電子紙）、小米機器狗"],
+"5244":["公司","波士頓動力（Atlas 與機器狗，試投 2 萬至 3 萬顆）"],
+"6720":["媒體","優必選"],
+"1104":["公司","波士頓當地機器人大廠（未具名，送樣）；胎壓、醫療、工業客戶"],
+"4760":["公司","一家電子皮膚客戶（未具名，已認證）"],
+"8935":["公司","國內外機器人大廠（未具名，送樣）"],
+"6125":["媒體","巨大（智慧倉儲）"],
+"7986":["公司","10 多家醫院"],
+"7915":["公司","衛星業者 AST 約占營收 9 成；機器人客戶未具名"],
+"688836":["公司","高校與科研機構、科技企業、表演與租賃業者（招股書）"],
+"9880":["媒體","德州儀器（產線導入）；汽車製造與物流業"],
+"688017":["媒體","宇樹、優必選、智元"],
+"603728":["媒體","Tesla、智元、Figure"],
+"002979":["媒體","宇樹、優必選"],
+"003021":["媒體","Tesla（市場點名，未見公告）"],
+"002139":["公司","十餘家具身智能企業（未具名）"],
+"003033":["公司","智元、吉利、比亞迪（主管受訪說法，訂單未核實）"],
+"300503":["媒體","優必選、智元"],
+"601689":["媒體","Tesla（執行器）"],
+"002050":["媒體","Tesla（執行器）"],
+"603667":["媒體","Tesla（絲槓）"],
+"603662":["媒體","向 90 家機器人企業送樣；宇樹、智元"],
+"688322":["媒體","機器人客戶逾 1,600 家；宇樹、智元、優必選"],
+"605488":["公司","靈心巧手、中科硅紀"],
+"300007":["公司","多家機器人本體廠（未具名，小批量）"],
+"002600":["媒體","榮耀、智元、天工"],
+"277810":["媒體","三星電子（2026Q3 占營收 44%）"],
+"454910":["媒體","Kwangjin Group（車用零件廠，2027 年前供應逾 100 套）"],
+"058610":["媒體","Rainbow Robotics（減速機）"],
+"108490":["媒體","LG 電子、全球約 70 家客戶"],
+"012330":["公司","波士頓動力（Atlas 致動器）"],
+"AGLT":["公司","GXO、Toyota 加拿大廠、Schaeffler、Amazon"],
+"SYM":["公司","Walmart（最大客戶）"]
+};
+const CG={"Tesla":/Tesla/,"波士頓動力":/波士頓動力/,"Apptronik／Google":/Apptronik/,"Agility Robotics":/Agility/,"Figure":/Figure/,"宇樹":/宇樹/,"優必選":/優必選/,"智元":/智元/,"鴻海":/鴻海/,"半導體廠":/半導體|台積電/,"未具名美系、北美客戶":/未具名美系|(美系|美國|北美)[^；]*未具名/};
+const cu=r=>CUST[r[0]]||["",""];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const st={m:"tw",part:"",seg:"",q:"",mk:"",k:"lv",d:-1};
+const st={m:"tw",cg:"",part:"",seg:"",q:"",mk:"",k:"lv",d:-1};
 try{const s=JSON.parse(localStorage.getItem("robotStocks")||"{}");if(s.m)st.m=s.m}catch(e){}
 const $=id=>document.getElementById(id);
 const siteOf=r=>r[7]||(st.m==="tw"||st.m==="cn"?(SITE[r[0]]?"https://www."+SITE[r[0]]:""):"");
@@ -483,12 +550,16 @@ $("mf").innerHTML='<option value="">全部市場</option>'+mks.map(m=>`<option $
 function parts(){const d=data(),ks=Object.keys(PART).map(k=>[k,d.filter(r=>PART[k].includes(r[0])).length]).filter(x=>x[1]);
 if(!ks.some(x=>x[0]===st.part))st.part="";
 $("parts").innerHTML=ks.length?'<span>機器人部位</span>'+ks.map(([k,n])=>`<button data-p="${k}" aria-pressed="${st.part===k}">${k} <b class="num">${n}</b></button>`).join(""):""}
-function table(){parts();const segs=SEG[st.m];const q=st.q.trim().toLowerCase();
-let rows=data().filter(r=>(!st.part||PART[st.part].includes(r[0]))&&(!st.seg||r[3]===st.seg)&&(!st.mk||r[2]===st.mk)&&(!q||r.join(" ").toLowerCase().includes(q)));
+function custs(){const d=data(),ks=Object.keys(CG).map(k=>[k,d.filter(r=>CG[k].test(cu(r)[1])).length]).filter(x=>x[1]);
+if(!ks.some(x=>x[0]===st.cg))st.cg="";$("cf").hidden=!ks.length;
+$("cf").innerHTML='<option value="">全部客戶群</option>'+ks.map(([k,n])=>`<option value="${esc(k)}" ${st.cg===k?"selected":""}>${esc(k)}（${n}）</option>`).join("")}
+function table(){parts();custs();const segs=SEG[st.m];const q=st.q.trim().toLowerCase();
+let rows=data().filter(r=>(!st.cg||CG[st.cg].test(cu(r)[1]))&&(!st.part||PART[st.part].includes(r[0]))&&(!st.seg||r[3]===st.seg)&&(!st.mk||r[2]===st.mk)&&(!q||(r.join(" ")+" "+cu(r)[1]).toLowerCase().includes(q)));
 const idx={code:0,name:1,mk:2,seg:3,lv:4,biz:5,dt:6}[st.k];
-rows=rows.slice().sort((a,b)=>{let x=a[idx],y=b[idx];if(st.k==="seg"){x=segs.indexOf(x);y=segs.indexOf(y)}
+rows=rows.slice().sort((a,b)=>{let x=a[idx],y=b[idx];if(st.k==="cu"){x=cu(a)[1];y=cu(b)[1];if(!x!==!y)return x?-1:1}if(st.k==="seg"){x=segs.indexOf(x);y=segs.indexOf(y)}
 const c=typeof x==="number"?x-y:String(x).localeCompare(String(y),"zh-Hant");if(c)return c*st.d;return segs.indexOf(a[3])-segs.indexOf(b[3])||(b[4]-a[4])||a[0].localeCompare(b[0])});
-$("body").innerHTML=rows.length?rows.map(r=>`<tr><td class="code num"><a class="tip" href="${link(r)}" target="_blank" rel="noopener" data-tip="${TIP[st.m]}" aria-label="${esc(r[0])} ${TIP[st.m]}">${esc(r[0])}</a></td><td class="nm">${siteOf(r)?`<a class="web tip" href="${esc(siteOf(r))}" target="_blank" rel="noopener" data-tip="連結至官網" aria-label="${esc(r[1])} 連結至官網">${esc(r[1])}</a>`:esc(r[1])}</td><td><span class="mk${r[2]==="興櫃"?" e":""}">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td class="lv"><i style="background:${LV[r[4]][1]}"></i>${LV[r[4]][0]}</td><td class="biz">${esc(r[5])}</td><td class="dt">${colorDt(r[6])}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">沒有符合的股票，換個關鍵字試試</td></tr>';
+$("body").innerHTML=rows.length?rows.map(r=>`<tr><td class="code num"><a class="tip" href="${link(r)}" target="_blank" rel="noopener" data-tip="${TIP[st.m]}" aria-label="${esc(r[0])} ${TIP[st.m]}">${esc(r[0])}</a></td><td class="nm">${siteOf(r)?`<a class="web tip" href="${esc(siteOf(r))}" target="_blank" rel="noopener" data-tip="連結至官網" aria-label="${esc(r[1])} 連結至官網">${esc(r[1])}</a>`:esc(r[1])}</td><td><span class="mk${r[2]==="興櫃"?" e":""}">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td class="lv"><i style="background:${LV[r[4]][1]}"></i>${LV[r[4]][0]}</td><td class="biz">${esc(r[5])}</td><td class="cu">${cu(r)[1]?`<b class="src${cu(r)[0]==="媒體"?" m":""}">${cu(r)[0]}</b>${esc(cu(r)[1])}`:'<span class="na">尚無資料</span>'}</td><td class="dt">${colorDt(r[6])}</td></tr>`).join(""):'<tr><td colspan="8" class="empty">沒有符合的股票，換個關鍵字試試</td></tr>';
+{const L=[...document.querySelectorAll("#tb thead th")].map(t=>t.textContent);for(const tr of $("body").rows)if(tr.cells.length===L.length)[...tr.cells].forEach((c,i)=>c.dataset.l=L[i])}
 $("meta").textContent=`顯示 ${rows.length} / ${data().length} 檔`;
 document.querySelectorAll("thead th").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===st.k?(st.d<0?"descending":"ascending"):"none"))}
 // ETF 名稱 → 發行投信官網（依名稱開頭判斷）
@@ -510,6 +581,7 @@ $("tETF").onclick=()=>{st.m="etf";render()};
 $("rail").onclick=e=>{const b=e.target.closest(".seg");if(!b)return;st.seg=b.dataset.v;rail();table()};
 $("mf").onchange=e=>{st.mk=e.target.value;table()};
 $("parts").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.part=st.part===b.dataset.p?"":b.dataset.p;table()};
+$("cf").onchange=e=>{st.cg=e.target.value;table()};
 $("q").oninput=e=>{st.q=e.target.value;table()};
 document.querySelector("thead").onclick=e=>{const th=e.target.closest("th");if(!th)return;const k=th.dataset.k;if(st.k===k)st.d=-st.d;else{st.k=k;st.d=k==="lv"?-1:1}table()};
 render();
