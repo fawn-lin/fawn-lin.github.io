@@ -75,6 +75,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .tools input,.tools select{font:inherit;font-size:16px;min-height:44px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:0 12px}
 .tools input{flex:1 1 220px}
 .tools .meta{color:var(--mute);font-size:14px}
+.parts{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:14px}.parts:empty{display:none}.parts button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;cursor:pointer}.parts button b{color:var(--acc)}.parts button[aria-pressed=true]{border-color:var(--acc);background:#0b2a26}.parts button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px) 30px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 thead th{position:sticky;top:0;z-index:2;background:#111516;color:var(--mute);font-weight:700;font-size:13px;text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
@@ -100,6 +101,7 @@ tbody tr:hover{background:#0b1112}
   <input id="q" type="search" placeholder="搜尋代號、公司、產品（如 減速機、Optimus、靈巧手）" aria-label="搜尋">
   <select id="mf" aria-label="市場別"></select>
   <span class="meta" id="meta"></span>
+  <div class="parts" id="parts" role="group" aria-label="依機器人部位篩選"></div>
 </div>
 <div class="wrap">
   <table class="stack" id="tb">
@@ -175,7 +177,7 @@ const TW=[
 ["2049","上銀","上市","滑軌螺桿",3,"滾珠螺桿、線性滑軌、諧波減速機、機器人關節與人形機器人","2026/11 法說會：機器人產品占營收 12%（含晶圓機器人）；取得美系人形機器人大廠上萬支小型線性滑軌訂單，2027 年初出貨；11 月營收 29.02 億元，年增 33%"],
 ["7942","東佑達","興櫃","滑軌螺桿",2,"直線傳動模組、電動缸、線性馬達；人形機器人旋轉關節與肌肉致動器","已完成三款關節模組開發與測試，洽談歐、美、日客戶，鎖定非紅供應鏈；公司預期 2027 下半年貢獻營收，目前本業以半導體設備為主","https://www.toyorobot.com"],
 ["1597","直得","上市","滑軌螺桿",2,"微型線性滑軌、線性馬達、機器人關節模組","與國內半導體大廠合作的無塵室人形機器人，公司預計 2026/12 月底出貨；11 月營收 1.53 億元，年增 39.76%"],
-["4540","全球傳動","上市","滑軌螺桿",2,"滾珠螺桿、線性滑軌、驅動元件","2026/12/22 法說會：與 3 家美系廠商簽合作意向書，洽談 2 萬支微型滾珠螺桿試單，2027 上半年推機器人上肢產品；11 月營收 2.85 億元，年增 18.38%"],
+["4540","全球傳動","上市","滑軌螺桿",2,"滾珠螺桿、線性滑軌；行星滾柱螺桿與執行器瞄準靈巧手","2026/12/22 法說會：與 3 家美系廠商簽合作意向書，洽談 2 萬支微型滾珠螺桿試單，2027 上半年推機器人上肢產品；11 月營收 2.85 億元，年增 18.38%"],
 ["8374","羅昇","上市","整合結構",2,"傳動元件代理與自動化系統整合",""],
 ["1536","和大","上市","減速機",3,"車用齒輪；自研行星減速機，並經盟英布局諧波減速機","DIGITIMES：行星減速機 2026 年底每週出貨約 600 套；公司稱持續配合客戶驗證；11 月營收 4.67 億元，年增 9.19%；前三季每股虧損 1.96 元"],
 ["4583","台灣精銳","上市","減速機",3,"精密行星減速機、諧波減速機","行星減速機占 2026 上半年營收約 78%；人形機器人仍在海外代理商接觸階段；11 月營收 3.2 億元，年增 19.53%"],
@@ -287,7 +289,7 @@ const TW=[
 ["4562", "穎漢", "上市", "整合結構", 2, "全自動設備、工具機", "工業機器人系統整合，機器人焊接工作站與彎管產線｜看盤軟體族群", "http://www.ylm.com.tw"],
 ["4563", "百德", "上櫃", "整合結構", 1, "CNC 工具機", "新聞僅為族群股價表現｜看盤軟體族群", "https://www.quaser.com"],
 ["4566", "時碩工業", "上市", "整合結構", 2, "工業、汽車、航太精密金屬零件", "卡位機器人關節件，泰國廠水冷與機器人產品擴產｜看盤軟體族群", "https://www.globaltekww.com"],
-["4590", "富田-創", "上市", "馬達驅動", 2, "工業馬達、電動載具馬達與動力系統", "工業馬達，中國管制機器人出口後被點名具轉單優勢｜看盤軟體族群", "https://www.fukuta-motor.com.tw/"],
+["4590", "富田-創", "上市", "馬達驅動", 2, "工業馬達、電動載具馬達與動力系統", "DIGITIMES 2026/12：一體化關節模組已取得訂單並小量出貨，機器狗先行；中國管制機器人出口後被點名具轉單優勢｜看盤軟體族群", "https://www.fukuta-motor.com.tw/"],
 ["4938", "和碩", "上市", "整機手臂", 2, "電子產品代工", "推 AI 機器狗，與 maxon 策略合作｜看盤軟體族群", "https://www.pegatroncorp.com"],
 ["4974", "亞泰", "上櫃", "視覺感測", 1, "影像感測器（亞光集團）", "與母公司亞光合攻機器人｜看盤軟體族群", "https://www.atii.com.tw"],
 ["5289", "宜鼎", "上櫃", "控制大腦", 2, "工業用儲存裝置與記憶體模組", "子公司安提國際推機器人邊緣 AI 系統與 GMSL2 相機套件｜看盤軟體族群", "https://www.innodisk.com"],
@@ -336,6 +338,10 @@ const TW=[
 ["4589","碩陽電機","興櫃","馬達驅動",2,"電動輪椅與代步車馬達；AGV/AMR 動力模組（伺服馬達、舵輪、行星減速機）","官網與 2026/10 新聞稿：新廠投入割草機器人、人形機器人關節模組與 AMR 協作平台，未揭露機器人營收與客戶；11 月營收 0.59 億元，年增 6.72%","https://www.motiontech-mtm.com"],
 ["6907","雅特力-KY","上櫃","控制大腦",3,"32 位元 MCU；人形機器人關節、靈巧手與掃地機器人控制晶片","關節 MCU 2026Q3 起批量出貨，2027 年目標逾 100 萬顆；2026/10 法說會：廣義機器人占營收 7% 至 8%，以掃地、洗地機等為主；11 月營收 2.59 億元，年增 85.03%","https://www.arterytek.com"],
 ["6720","久昌","上櫃","視覺感測",3,"霍爾磁性感測 IC；人形機器人臉部、關節與靈巧手感測","財訊快報 2026/12/21：優必選仿生人形機器人用 IC 穩定出貨，2026 年估約 80 萬顆、2027 年目標 500 萬顆，未揭露營收占比；11 月營收 0.36 億元，年增 10.47%","https://www.major-power.com.tw"],
+["2481","強茂","上市","馬達驅動",2,"功率半導體；靈巧手馬達驅動整合 IC 方案","2026/5 公司表示鎖定人形機器人靈巧手發展高整合 IC；11 月於慕尼黑 electronica 展示靈巧手驅動方案，未見客戶或出貨；11 月營收 14.06 億元，年增 17.87%","http://www.panjit.com.tw"],
+["1104","環泥","上市","視覺感測",2,"水泥、石膏板；子公司利永環球與 Tekscan 做電子皮膚與觸覺壓力感測器","2026/12 專訪：靈巧手手指觸覺感測器送樣波士頓機器人大廠，預計 2027 年量產；電子事業前三季營收 4.05 億元，多為胎壓、醫療與工業用途；11 月營收 6.07 億元，年減 4.7%","https://www.ucctw.com"],
+["4760","勤凱","上櫃","視覺感測",2,"被動元件導電漿；機器人電子皮膚感測用導電漿料","2026/11 法說會：電子皮膚漿料通過客戶認證，為該客戶唯一供應商，待終端產品量產；11 月營收 3.15 億元，年增 62.15%，創新高","http://www.ampletec.com.tw"],
+["8935","邦泰","上櫃","減速機",2,"工程塑膠複材（和大集團）；行星減速機用 PEEK 複材齒輪","2026/1：PEEK 齒輪比金屬減重 84%，送樣國內外機器人大廠驗證；11 月營收 0.45 億元，年增 18.98%","https://www.pontex.com"],
 ["7870","聯剛","興櫃","整機手臂",1,"智慧製造系統、磁碟陣列備援與遠端監控","官網未見機器人產品，僅櫃買產業價值鏈平台列入機器人節點；台達資本 2025 年初入股 4%；11 月營收 0.31 億元，年增 128.71%"]
 ];
 const CN=[
@@ -454,8 +460,10 @@ const US=[
 ["VPG","Vishay Precision","NYSE","零組件感測",2,"力量與應變感測器","","https://www.vpgsensors.com"],
 ["OUST","Ouster","NASDAQ","零組件感測",1,"光達感測器","","https://ouster.com"]
 ];
+// 人形機器人部位（跨環節）：代號清單
+const PART={"靈巧手":["6907","6720","4555","4540","2481","1104","688836","002896","603728","002979","003021"],"關節":["2049","4540","1597","7942","1536","4571","4583","2233","8935","2464","2308","1504","4590","4589","4534","4566","8349","2402","6907","6720","688836","688017","002472","002896","000837","002979","688160","002664","300503","601689","002050"],"電子皮膚":["1104","4760","6907","2402","3388"]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const st={m:"tw",seg:"",q:"",mk:"",k:"lv",d:-1};
+const st={m:"tw",part:"",seg:"",q:"",mk:"",k:"lv",d:-1};
 try{const s=JSON.parse(localStorage.getItem("robotStocks")||"{}");if(s.m)st.m=s.m}catch(e){}
 const $=id=>document.getElementById(id);
 const siteOf=r=>r[7]||(st.m==="tw"||st.m==="cn"?(SITE[r[0]]?"https://www."+SITE[r[0]]:""):"");
@@ -468,8 +476,11 @@ function rail(){const segs=SEG[st.m],d=data();
 $("rail").innerHTML=[["","全部",d.length]].concat(segs.map(s=>[s,s,d.filter(r=>r[3]===s).length])).map(([v,t,n],i)=>`<button class="seg" data-v="${esc(v)}" aria-pressed="${st.seg===v}"><span class="k">${i?"環節 "+i:"供應鏈"}</span><span class="n num">${n}</span><span class="t">${esc(t)}</span></button>`).join("");
 const mks=[...new Set(d.map(r=>r[2]))];
 $("mf").innerHTML='<option value="">全部市場</option>'+mks.map(m=>`<option ${st.mk===m?"selected":""}>${esc(m)}</option>`).join("")}
-function table(){const segs=SEG[st.m];const q=st.q.trim().toLowerCase();
-let rows=data().filter(r=>(!st.seg||r[3]===st.seg)&&(!st.mk||r[2]===st.mk)&&(!q||r.join(" ").toLowerCase().includes(q)));
+function parts(){const d=data(),ks=Object.keys(PART).map(k=>[k,d.filter(r=>PART[k].includes(r[0])).length]).filter(x=>x[1]);
+if(!ks.some(x=>x[0]===st.part))st.part="";
+$("parts").innerHTML=ks.length?'<span>機器人部位</span>'+ks.map(([k,n])=>`<button data-p="${k}" aria-pressed="${st.part===k}">${k} <b class="num">${n}</b></button>`).join(""):""}
+function table(){parts();const segs=SEG[st.m];const q=st.q.trim().toLowerCase();
+let rows=data().filter(r=>(!st.part||PART[st.part].includes(r[0]))&&(!st.seg||r[3]===st.seg)&&(!st.mk||r[2]===st.mk)&&(!q||r.join(" ").toLowerCase().includes(q)));
 const idx={code:0,name:1,mk:2,seg:3,lv:4,biz:5,dt:6}[st.k];
 rows=rows.slice().sort((a,b)=>{let x=a[idx],y=b[idx];if(st.k==="seg"){x=segs.indexOf(x);y=segs.indexOf(y)}
 const c=typeof x==="number"?x-y:String(x).localeCompare(String(y),"zh-Hant");if(c)return c*st.d;return segs.indexOf(a[3])-segs.indexOf(b[3])||(b[4]-a[4])||a[0].localeCompare(b[0])});
@@ -494,6 +505,7 @@ for(const k of ["jp","kr","us"])$("t"+k.toUpperCase()).onclick=()=>{st.m=k;st.se
 $("tETF").onclick=()=>{st.m="etf";render()};
 $("rail").onclick=e=>{const b=e.target.closest(".seg");if(!b)return;st.seg=b.dataset.v;rail();table()};
 $("mf").onchange=e=>{st.mk=e.target.value;table()};
+$("parts").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.part=st.part===b.dataset.p?"":b.dataset.p;table()};
 $("q").oninput=e=>{st.q=e.target.value;table()};
 document.querySelector("thead").onclick=e=>{const th=e.target.closest("th");if(!th)return;const k=th.dataset.k;if(st.k===k)st.d=-st.d;else{st.k=k;st.d=k==="lv"?-1:1}table()};
 render();
