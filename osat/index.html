@@ -35,7 +35,12 @@ h2{font-size:20px;margin:30px 0 12px}
 #cnt{color:var(--dim);font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 th{position:sticky;top:var(--ctlh,58px);background:#0a0a0a;z-index:4;text-align:left;font-weight:700;color:#cfcfcf;padding:9px 8px;border-bottom:1px solid #333;white-space:nowrap;cursor:pointer;user-select:none}
-th[data-k="note"]{cursor:default}
+th[data-k="note"],th[data-k="cu"]{cursor:default}
+.cu{font-size:14px;min-width:13em}
+.cu .src{display:inline-block;margin-inline-end:6px;padding:0 6px;border-radius:4px;font-size:12px;line-height:1.6;border:1px solid #444;color:#aaa}
+.cu .src.co{border-color:var(--acc);color:var(--acc)}
+.cu.ty{color:var(--dim)}
+#cf{background:#111;border:1px solid #333;color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;max-width:100%}
 #etft th{position:static;cursor:default}
 .scroll{overflow-x:auto}
 td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -93,7 +98,8 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <button class="chip" data-g="c" data-v="teq" aria-pressed="false">測試設備・驗證</button>
 <button class="chip" data-g="c" data-v="mat" aria-pressed="false">載板・材料</button>
 <a class="chip" href="#etf" style="text-decoration:none">相關 ETF ↓</a>
-<input id="q" type="search" placeholder="搜尋代號、公司、產品…" aria-label="搜尋">
+<select id="cf" aria-label="客戶群"></select>
+<input id="q" type="search" placeholder="搜尋代號、公司、產品、客戶…" aria-label="搜尋">
 <span id="cnt"></span>
 </div>
 <div>
@@ -105,6 +111,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <th data-k="ex" tabindex="0">交易所 ↕</th>
 <th data-k="c" tabindex="0">類別 ↕</th>
 <th data-k="prod" tabindex="0">主要產品 ↕</th>
+<th data-k="cu">客戶群</th>
 <th data-k="note">重點</th>
 </tr></thead>
 <tbody id="tb"></tbody>
@@ -116,7 +123,7 @@ footer{color:var(--dim);font-size:13px;padding:24px 0 48px;border-top:1px solid 
 <thead><tr><th>市場</th><th>代號</th><th>名稱</th><th>交易所</th><th>投資方向</th><th>重點</th></tr></thead>
 <tbody id="eb"></tbody>
 </table></div>
-<footer>台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，陸股代號連到東方財富，公司名連到官網（查不到官網者不加連結）。興櫃股票無漲跌幅限制、成交量小，股價波動大。同一家公司可能橫跨封裝、測試與設備，這裡只依主要業務歸一類。FOPLP、CoPoS、玻璃基板多仍在試產或驗證，尚未貢獻明顯營收，請以各公司最新法說與公告為準。資料取自 2026 年新聞、法說會與財報，僅供研究整理，不構成投資建議。</footer>
+<footer>台股代號連到玩股網技術線圖，日韓美股代號連到 Yahoo Finance，陸股代號連到東方財富，公司名連到官網（查不到官網者不加連結）。興櫃股票無漲跌幅限制、成交量小，股價波動大。同一家公司可能橫跨封裝、測試與設備，這裡只依主要業務歸一類。FOPLP、CoPoS、玻璃基板多仍在試產或驗證，尚未貢獻明顯營收，請以各公司最新法說與公告為準。「客戶群」整理到 2026-12-30：標「公司」的來自公告、財報或主管受訪；標「媒體」的是報導或法人點名，公司不一定證實；標「類型」的沒查到具名客戶，只依業務列出客戶類型，也不列入客戶篩選。占比會逐年變動。資料取自 2026 年新聞、法說會與財報，僅供研究整理，不構成投資建議。</footer>
 </div>
 
 <script>
@@ -261,6 +268,141 @@ const D=[
 ['cn','688300','聯瑞新材','上交所','mat','球形矽微粉','封裝填料',''],
 ['cn','002119','康強電子','深交所','mat','導線架、鍵合線','封裝材料',''],
 ];
+// 客戶群：代號 → [來源, 內容]；公司＝公告、財報、年報或主管受訪，媒體＝報導或法人點名，類型＝只依業務整理、沒查到具名客戶
+const CU={"3711": ["媒體", "輝達（部分晶圓測試外包）；其他先進封裝客戶公司未具名"],
+"6239": ["媒體", "AMD（FOPLP）、博通；記憶體端為美光、SK 海力士"],
+"2449": ["公司", "輝達（2026/10 簽約，預付 11 億美元）；媒體另點名博通、聯發科、創意、Google TPU"],
+"6257": ["類型", "AI、網通與車用晶片設計公司"],
+"3264": ["公司", "AI ASIC 客戶（未具名，龍潭廠測試新專案）"],
+"8150": ["媒體", "美光、旺宏、華邦電、南亞科；驅動 IC 端為聯詠、奇景、瑞鼎"],
+"6147": ["媒體", "聯詠、奇景、瑞鼎、矽創、瑞薩，終端打入蘋果"],
+"2441": ["類型", "IC 設計公司"],
+"8110": ["媒體", "華邦電（同集團，持有華東約 9.67%）"],
+"8131": ["媒體", "南亞科（約占營收五成）、威剛、晶豪科"],
+"2369": ["類型", "車用與感測元件廠"],
+"2329": ["類型", "記憶體與模組廠"],
+"6271": ["類型", "車用影像感測器廠"],
+"3265": ["類型", "晶圓廠與 IC 設計公司"],
+"6451": ["類型", "無線通訊與光模組廠"],
+"6261": ["類型", "IC 設計與 LED 廠"],
+"2330": ["媒體", "輝達、博通、聯發科、AMD（2027 年 CoWoS 主要成長客戶）"],
+"3374": ["媒體", "台積電、蘋果（指紋辨識）；影像感測與電源管理 IC 設計公司"],
+"6515": ["媒體", "輝達、AMD；北美客戶占營收 81%"],
+"6223": ["媒體", "多家 AI 國際大廠與雲端業者的 ASIC 專案（未具名）"],
+"6510": ["媒體", "聯發科、高通"],
+"6683": ["媒體", "聯發科（最大客戶，間接切入 Google TPU）、世芯、瑞昱"],
+"6217": ["類型", "測試介面與連接器廠"],
+"7856": ["媒體", "台積電（約占營收 48%）；日月光等封測廠"],
+"7828": ["公司", "Technoprobe（股東兼合作夥伴）；晶圓代工廠、封測廠、探針卡廠（未具名）"],
+"7899": ["公司", "全球最大晶圓代工廠、台灣前三大探針卡廠、歐美日韓探針卡廠（皆未具名）"],
+"3131": ["媒體", "台積電（約占 2025 年營收 31%）、日月光（約 11%）、美光、Amkor、力成；年報只列代號，名稱為外界推估"],
+"3583": ["媒體", "台積電（CoWoS 濕製程清洗）"],
+"6187": ["媒體", "台積電（CoWoS 點膠與 AOI）、日月光"],
+"6640": ["公司", "晶圓代工廠與封測廠（未具名）"],
+"2467": ["媒體", "台積電先進封裝、國內封測大廠（以 G2C+ 聯盟打入）"],
+"5443": ["媒體", "台積電先進封裝、國內封測大廠（以 G2C+ 聯盟打入）"],
+"7734": ["媒體", "台積電（CoPoS 首波供應鏈）"],
+"8027": ["公司", "群創、意法半導體（FOPLP 設備已出貨）；媒體另點名英特爾"],
+"6664": ["公司", "欣興、景碩、臻鼎、華通、日月光（董事長 2018 年點名）；近年新增美系 IDM（未具名）"],
+"8064": ["媒體", "群創（FOPLP 設備）"],
+"3455": ["類型", "載板與封裝廠"],
+"3563": ["類型", "PCB 與載板廠"],
+"3680": ["類型", "晶圓代工與封裝廠"],
+"1560": ["類型", "晶圓代工與記憶體廠"],
+"3413": ["媒體", "應用材料（約占營收八成）"],
+"6196": ["媒體", "應用材料（設備模組）；晶圓代工廠廠務工程"],
+"3485": ["類型", "高階 ABF 載板廠"],
+"7853": ["媒體", "日月光、台積電、盛合晶微、群創、友達"],
+"3644": ["媒體", "日月光、矽品（2019 年報導）"],
+"7769": ["媒體", "輝達、AMD、Google、AWS、高通、博通、聯發科、蘋果；間接客戶為台積電、京元電、日月光、力成"],
+"2360": ["類型", "AI／HPC 與 ASIC 晶片廠、光通訊廠"],
+"3587": ["類型", "晶圓廠與 IC 設計公司"],
+"3289": ["類型", "IC 設計公司與晶圓廠"],
+"6830": ["類型", "晶圓廠與 IC 設計公司"],
+"3037": ["媒體", "輝達（ABF、GB300 HDI）、AMD（傳長約綁到 2028 年）"],
+"8046": ["媒體", "輝達、AMD（報導以「ABF 三雄」統稱，未單獨點名）"],
+"3189": ["媒體", "輝達（Vera CPU 載板約 45%、GPU 載板約 20%，法人估）"],
+"6548": ["類型", "封測廠與功率元件廠"],
+"8070": ["類型", "封測廠"],
+"2351": ["類型", "車用與功率元件廠"],
+"1717": ["類型", "封裝與 PCB 廠"],
+"3010": ["類型", "晶圓廠、封測廠、面板廠"],
+"5434": ["媒體", "台積電（材料與廠務）"],
+"4749": ["類型", "晶圓代工廠"],
+"8028": ["類型", "晶圓代工與功率元件廠"],
+"6857": ["公司", "台積電（占 2025/3 年度營收 12.3%）、三星集團（11.3%）"],
+"6146": ["類型", "封測廠、晶圓代工與記憶體廠"],
+"6315": ["類型", "記憶體廠與封測廠"],
+"6590": ["公司", "台積電（占 2025/3 年度營收 22.7%）"],
+"7729": ["類型", "封測廠與晶圓廠"],
+"7735": ["媒體", "台積電（CoPoS 首波供應鏈）"],
+"8035": ["媒體", "台積電（CoPoS 供應鏈）"],
+"6871": ["類型", "記憶體廠"],
+"6855": ["公司", "美光（日本與台灣子公司合計占 2025/3 年度營收約 29.5%）、索尼半導體（10.4%）"],
+"4062": ["媒體", "輝達（高階 GPU 載板）"],
+"4004": ["類型", "封裝廠、載板與 PCB 廠"],
+"4203": ["類型", "封測廠"],
+"2802": ["類型", "ABF 載板廠"],
+"6966": ["類型", "半導體與車用馬達廠"],
+"6832": ["類型", "半導體與感測元件廠"],
+"4975": ["類型", "載板與 PCB 廠"],
+"7912": ["類型", "載板與封裝廠"],
+"042700": ["媒體", "SK 海力士、美光（HBM TC 接合機）"],
+"067310": ["媒體", "SK 海力士（後段代工長約到 2029 年底）、三星電子"],
+"036540": ["媒體", "三星電子、美光、SK 海力士"],
+"131970": ["媒體", "三星電子（系統 LSI）"],
+"061970": ["類型", "驅動 IC 設計公司"],
+"033640": ["類型", "系統半導體設計公司"],
+"095340": ["類型", "AI 晶片與記憶體廠"],
+"058470": ["類型", "手機與 AI 晶片設計公司"],
+"089030": ["媒體", "SK 海力士、三星電子"],
+"031980": ["類型", "記憶體廠與封測廠"],
+"039030": ["類型", "記憶體廠與封測廠"],
+"009150": ["類型", "伺服器與 AI 晶片廠"],
+"222800": ["類型", "記憶體與模組廠"],
+"353200": ["類型", "記憶體與系統半導體廠"],
+"AMKR": ["公司", "蘋果（占 2025 年營收 29.8%）、高通（11.1%）；前十大客戶占 72%"],
+"ASX": ["媒體", "同台股 3711：輝達（部分晶圓測試外包）"],
+"TSM": ["媒體", "同台股 2330：輝達、博通、聯發科、AMD"],
+"INTC": ["類型", "自家處理器與外部晶圓代工客戶"],
+"KLIC": ["類型", "封測廠與 IDM"],
+"AMAT": ["媒體", "台積電（CoPoS 首波供應鏈）"],
+"KLAC": ["媒體", "台積電（CoPoS 首波供應鏈）"],
+"ONTO": ["類型", "晶圓代工、記憶體與封測廠"],
+"CAMT": ["類型", "記憶體與封測廠"],
+"NVMI": ["類型", "晶圓代工與記憶體廠"],
+"TER": ["公司", "三星（2024 年占 12.5%）；2025 年有三家超過 10% 的客戶，未具名"],
+"COHU": ["類型", "封測廠與 IDM"],
+"AEHR": ["類型", "AI 處理器與碳化矽廠"],
+"FORM": ["公司", "SK 海力士（2025 年各季占 19%～25%）、英特爾、台積電；媒體另稱打入輝達 GPU 第二供應商"],
+"600584": ["類型", "運算、通訊、車用電子晶片公司"],
+"002156": ["公司", "AMD（最大客戶，承接其相關產品八成以上）"],
+"002185": ["類型", "消費、記憶體與車用晶片公司"],
+"688362": ["類型", "IC 設計公司"],
+"688403": ["媒體", "2024 年：聯詠 24%、天鈺 21%、集創北方 8%、新相微 6%、雲英谷 6%"],
+"688352": ["公司", "奕斯偉、格科微、瑞鼎、集創北方、聯詠、雲英谷、矽創；非顯示端有南芯、傑華特、納芯微"],
+"000021": ["類型", "記憶體廠"],
+"600667": ["媒體", "SK 海力士（合資封測廠）"],
+"688216": ["類型", "IC 設計公司"],
+"688820": ["媒體", "華為昇騰（公司未證實）"],
+"603005": ["類型", "影像感測器設計公司"],
+"688372": ["類型", "IC 設計公司"],
+"688135": ["類型", "IC 設計公司"],
+"688200": ["類型", "封測廠與功率元件廠"],
+"300604": ["類型", "封測廠"],
+"002371": ["類型", "晶圓廠與封裝廠"],
+"688120": ["類型", "晶圓廠、記憶體廠與封裝廠"],
+"688037": ["類型", "晶圓廠與封裝廠"],
+"688383": ["類型", "LED 與封裝廠"],
+"300480": ["類型", "封測廠"],
+"002436": ["類型", "IC 設計公司與封測廠"],
+"002916": ["類型", "記憶體廠、IC 設計公司與封測廠"],
+"688535": ["類型", "封測廠"],
+"688300": ["類型", "塑封料與覆銅板廠"],
+"002119": ["類型", "封測廠"]};
+// 客戶篩選：只比對有具名來源的資料
+const CG={'輝達':/輝達/,'AMD':/AMD/,'博通':/博通/,'Google・AWS':/Google|AWS/,'蘋果':/蘋果/,'聯發科・高通':/聯發科|高通/,'台積電':/台積電/,'日月光':/日月光/,'英特爾':/英特爾/,'美光':/美光/,'SK 海力士':/SK 海力士/,'三星':/三星/,'驅動 IC（聯詠等）':/聯詠|瑞鼎|奇景/,'應用材料':/應用材料/,'群創':/群創/};
+const cu=r=>CU[r.code]||['',''];
 const K=['m','code','name','ex','c','prod','note','url'];
 const R=D.map(a=>Object.fromEntries(K.map((k,i)=>[k,a[i]])));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -297,10 +439,10 @@ const chart=r=>{if(r.m==='tw')return['https://www.wantgoo.com/stock/'+r.code+'/t
  if(r.m==='cn')return['https://quote.eastmoney.com/'+(r.ex==='北交所'?'bj':r.code[0]==='6'?'sh':'sz')+r.code+'.html','東方財富走勢'];
  const s=r.m==='jp'?r.code+'.T':r.m==='kr'?r.code+(r.ex==='KOSDAQ'?'.KQ':'.KS'):r.code;return['https://finance.yahoo.com/quote/'+s,'Yahoo Finance 走勢']};
 document.getElementById('chain').innerHTML=Object.values(C).map(v=>`<div style="--c:${v[1]}"><b>${v[0]}</b><span>${v[2]}</span></div>`).join('');
-let fm='all',fc='all',q='',sk='',sd=1;
+let fcu='',fm='all',fc='all',q='',sk='',sd=1;
 const order={tw:0,jp:1,kr:2,cn:3,us:4},corder={osat:0,adv:1,test:2,eq:3,teq:4,mat:5};
 function draw(){
- let L=R.filter(r=>(fm==='all'||r.m===fm)&&(fc==='all'||r.c===fc)&&(!q||[r.code,r.name,r.prod,r.note,r.ex].join(' ').toLowerCase().includes(q)));
+ let L=R.filter(r=>(fm==='all'||r.m===fm)&&(fc==='all'||r.c===fc)&&(!fcu||cu(r)[0]!=='類型'&&CG[fcu].test(cu(r)[1]))&&(!q||[r.code,r.name,r.prod,r.note,r.ex,cu(r)[1]].join(' ').toLowerCase().includes(q)));
  if(sk)L.sort((a,b)=>{let x=a[sk],y=b[sk];if(sk==='m'){x=order[x];y=order[y]}if(sk==='c'){x=corder[x];y=corder[y]}return(x>y?1:x<y?-1:0)*sd});
  document.getElementById('tb').innerHTML=L.map(r=>{const [u,t]=chart(r);
   const nm=r.url?`<a href="${r.url}" target="_blank" rel="noopener" title="開啟 ${esc(r.name)} 官網">${esc(r.name)}</a>`:esc(r.name);
@@ -308,17 +450,20 @@ function draw(){
 <td data-l="代號" class="code"><a href="${u}" target="_blank" rel="noopener" title="${t}">${esc(r.code)}</a></td>
 <td data-l="公司" class="nm">${nm}</td><td data-l="交易所" class="ex">${esc(r.ex)}</td>
 <td data-l="類別"><span class="cat" style="--c:${C[r.c][1]}">${C[r.c][0]}</span></td>
-<td data-l="主要產品">${esc(r.prod)}</td><td data-l="重點" class="note">${esc(r.note)}</td></tr>`}).join('');
+<td data-l="主要產品">${esc(r.prod)}</td><td data-l="客戶群" class="cu${cu(r)[0]==='類型'?' ty':''}">${cu(r)[1]?`<span class="src${cu(r)[0]==='公司'?' co':''}">${cu(r)[0]}</span>${esc(cu(r)[1])}`:'尚無資料'}</td><td data-l="重點" class="note">${esc(r.note)}</td></tr>`}).join('');
  document.getElementById('cnt').textContent=L.length+' / '+R.length+' 檔';
- document.querySelectorAll('th[data-k]').forEach(th=>{const k=th.dataset.k;if(k==='note')return;th.textContent=th.textContent.replace(/ [▲▼↕]$/,'')+' '+(sk===k?(sd>0?'▲':'▼'):'↕')});
+ document.querySelectorAll('th[data-k]').forEach(th=>{const k=th.dataset.k;if(k==='note'||k==='cu')return;th.textContent=th.textContent.replace(/ [▲▼↕]$/,'')+' '+(sk===k?(sd>0?'▲':'▼'):'↕')});
 }
 const mx=Math.max(...Object.keys(M).map(k=>R.filter(r=>r.m===k).length));
 document.getElementById('bars').innerHTML=Object.entries(M).map(([k,v])=>{const n=R.filter(r=>r.m===k).length;return `<div><span>${v[0]}</span><i style="width:${n/mx*100}%;background:${v[1]}"></i><span>${n}</span></div>`}).join('');
 const ctl=document.getElementById('ctl');
 ctl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.g==='m')fm=b.dataset.v;else fc=b.dataset.v;
  ctl.querySelectorAll(`.chip[data-g="${b.dataset.g}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+const cf=document.getElementById('cf');
+cf.innerHTML='<option value="">全部客戶群</option>'+Object.keys(CG).map(k=>[k,R.filter(r=>cu(r)[0]!=='類型'&&CG[k].test(cu(r)[1])).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<option value="${esc(k)}">${esc(k)}（${n}）</option>`).join('');
+cf.addEventListener('change',()=>{fcu=cf.value;draw()});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();draw()});
-const sortBy=th=>{const k=th.dataset.k;if(k==='note')return;sd=sk===k?-sd:1;sk=k;draw()};
+const sortBy=th=>{const k=th.dataset.k;if(k==='note'||k==='cu')return;sd=sk===k?-sd:1;sk=k;draw()};
 document.querySelectorAll('th[data-k]').forEach(th=>{th.addEventListener('click',()=>sortBy(th));th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sortBy(th)}})});
 const setH=()=>document.documentElement.style.setProperty('--ctlh',ctl.offsetHeight+'px');
 new ResizeObserver(setH).observe(ctl);
