@@ -64,6 +64,21 @@ td.desc{color:#cfd3d9;min-width:16em}td.cust{color:#cfd3d9;min-width:18em}td.cus
 @media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
 </style>
 
+<style>
+.sbar{position:sticky;top:0;z-index:20;background:#000;border-bottom:1px solid var(--line);padding:10px 0}
+.sbar .wrap{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+#q{flex:1 1 220px;font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #3a3f47;background:#0e0f11;color:var(--ink)}
+#q::placeholder{color:var(--mute)}
+#q:focus-visible{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+#qclr{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#111;color:var(--ink);cursor:pointer}
+#qmsg{flex:1 1 100%;margin:0;font-size:14px;color:var(--mute)}
+#qmsg a{color:var(--acc)}
+#qclr[hidden],#qmsg[hidden],html.sq .chips,html.sq .hint,html.sq #ldbtn,html.sq #notes,html.sq .nohit{display:none}
+section[id]{scroll-margin-top:72px}
+#q::-webkit-search-cancel-button{display:none}
+@media (max-width:700px){html.sq header .sub,html.sq header .kpis,html.sq header nav{display:none}}
+</style>
+<div class="sbar" id="sbar" role="search"><div class="wrap"><input type="search" id="q" placeholder="搜尋代號、公司、客戶、藥名" aria-label="搜尋代號、公司、客戶或藥名" autocomplete="off" enterkeyhint="search"><button type="button" id="qclr" hidden>清除</button><p id="qmsg" aria-live="polite" hidden></p></div></div>
 <section id="tw"><div class="wrap">
 <h2>台股</h2>
 <p class="hint">代號連到玩股網技術分析，公司名連到官網或公司資料。市場別與名單取自證交所 ISIN「生技醫療業」分類（康那香、三顧、宏碁、廣達、華碩除外）；興櫃股的業務描述取自櫃買中心產業價值鏈資訊平台。「藥證」依食藥署未註銷藥品許可證（2026/12/18 版）比對公司名，海外藥證依新聞與公告；標「食藥署查無」的，海外沒有逐一查。醫材證不算在內。「客戶群」標籤可點開出處，說明見<a href="#notes">備註</a>。<span class="hot">★</span> = 族群指標股。點欄位標題可排序。<a href="#etf">相關 ETF ↓</a></p>
@@ -681,12 +696,19 @@ const named=c=>!!CX[c]||(!!CUST[c]&&CUST[c][0]<3&&!NN.has(c));
 const CL=["","公司","媒體","類型"],CT=["","法說會、公告、年報或主管受訪","媒體報導，公司未證實","依業務整理的客戶類型，沒有查到具名客戶"];
 const CG={P:"藥廠生技",H:"醫院診所",D:"經銷批發",R:"藥局零售通路",B:"品牌代工",C:"一般消費者",G:"政府"};
 const cust=c=>{const x=CUST[c];if(!x)return'<span class="na">尚無資料</span>';const b=`<span class="tag c-${x[0]}" title="${CT[x[0]]}">${CL[x[0]]}</span>`;return (x[3]?`<a href="${esc(x[3])}" title="看出處" target="_blank" rel="noopener">${b}</a>`:b)+(x[4]?` <a href="${esc(x[4])}" title="看另一個出處" target="_blank" rel="noopener"><span class="tag c-1">出處 2</span></a>`:"")+" "+esc(x[2])+(CX[c]?(([k,t,...u])=>`<div>${u.length?u.map((h,i)=>`<a href="${esc(h)}" title="看出處" target="_blank" rel="noopener"><span class="tag c-${k}">${i?"出處 "+(i+1):CL[k]}</span></a>`).join(" "):`<span class="tag c-${k}" title="${CT[k]}">${CL[k]}</span>`} ${esc(t)}</div>`)(Array.isArray(CX[c])?CX[c]:[2,CX[c]]):"")};
+// 搜尋：空白隔開＝都要符合；搜尋時不套用下方篩選
+let QT=[];const DRAWS=[];
+const nz=t=>String(t).normalize("NFKC").toLowerCase().replace(/臺/g,"台");
+const HAY=new Map();
+const hay=d=>{let h=HAY.get(d[0]);if(!h){const c=d[0],x=CUST[c],y=CX[c];h=nz([c,d[1],d[2],d[3],d[4],LN[LIC[c][0]],LIC[c][1],x?x[2]:"",x?[...x[1]].map(k=>CG[k]).join(" "):"",Array.isArray(y)?y[1]:y||"",...TH.filter(t=>t.s.has(c)).map(t=>t.n)].join("\n"));HAY.set(c,h)}return h};
+const hitQ=h=>QT.every(t=>h.includes(t));
+const rankQ=d=>{const q=QT.join(" "),c=nz(d[0]),n=nz(d[1]).replace(/\*/g,"");return c===q||n===q?0:c.startsWith(q)||n.startsWith(q)?1:n.includes(q)?2:3};
 function setup(data,layers,bodyId,chipId,isTw){
   let f="全部",mk="全部",lc="",cg="",nm=false,th=null,sk=null,dir=1;
   const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
   chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
   const draw=()=>{
-    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(!lc||LIC[d[0]][0]===lc)&&(!th||th.s.has(d[0]))&&(!cg||(CUST[d[0]]||[0,""])[1].includes(cg))&&(!nm||named(d[0])));
+    let rows=QT.length?data.filter(d=>hitQ(hay(d))).sort((a,b)=>rankQ(a)-rankQ(b)):data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(!lc||LIC[d[0]][0]===lc)&&(!th||th.s.has(d[0]))&&(!cg||(CUST[d[0]]||[0,""])[1].includes(cg))&&(!nm||named(d[0])));
     if(sk!==null){const ord=(d,k)=>k===9?(named(d[0])?0:(CUST[d[0]]||[4])[0]):k===4?LO.indexOf(LIC[d[0]][0]):k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
     body.innerHTML=rows.map(d=>{
       const site=d[5]||(isTw?CN(d[0]):YP(d[0]));
@@ -701,7 +723,7 @@ function setup(data,layers,bodyId,chipId,isTw){
   xc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.n){nm=!nm;b.setAttribute("aria-pressed",nm)}else if("c" in b.dataset){cg=b.dataset.c;for(const x of xc.querySelectorAll("[data-c]"))x.setAttribute("aria-pressed",x===b)}else if(b.dataset.t){th=th&&th.k===b.dataset.t?null:TH.find(x=>x.k===b.dataset.t);for(const x of xc.querySelectorAll("[data-t]"))x.setAttribute("aria-pressed",!!th&&x.dataset.t===th.k)}else{lc=b.dataset.l;for(const x of xc.querySelectorAll("[data-l]"))x.setAttribute("aria-pressed",x===b)}draw()});
   chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
   body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3,lic:4,cust:9}[b.dataset.k];dir=sk===k?-dir:1;sk=k;draw()}));
-  draw();
+  draw();DRAWS.push(draw);
 }
 setup(tw,TWL,"twBody","twChips",true);
 setup(us,USL,"usBody","usChips",false);
@@ -717,6 +739,17 @@ const FRULE=[["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishare
 const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
 const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
 document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2]==="台股上市"?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
+{const q=document.getElementById("q"),clr=document.getElementById("qclr"),msg=document.getElementById("qmsg"),root=document.documentElement;
+const S=[["tw","台股","twBody"],["us","美股","usBody"],["fat","減重藥","fatBody"],["etf","ETF","etfBody"]];
+const run=()=>{const was=QT.length;QT=nz(q.value).split(/\s+/).filter(Boolean);const on=QT.length>0;
+  if(on&&!was&&root.classList.contains("onlylead"))document.getElementById("ldbtn")?.click();
+  root.classList.toggle("sq",on);clr.hidden=msg.hidden=!on;DRAWS.forEach(d=>d());
+  const n=S.map(([id,,b])=>{const sec=document.getElementById(id);let k;if(id==="tw"||id==="us")k=(id==="tw"?tw:us).filter(d=>!on||hitQ(hay(d))).length;else{k=0;for(const r of document.getElementById(b).rows){const h=!on||hitQ(nz([...r.cells].map(c=>c.textContent).join("\n")));r.hidden=!h;k+=h}}sec.classList.toggle("nohit",on&&!k);return k});
+  if(on){const L=S.map((x,i)=>n[i]?`<a href="#${x[0]}">${x[1]} ${n[i]}</a>`:"").filter(Boolean);msg.innerHTML=L.length?"找到 "+L.join("、"):`找不到「${esc(q.value.trim())}」，試試代號或較短的名稱。`;
+    const bar=document.getElementById("sbar");if(bar.getBoundingClientRect().top<=0&&scrollY>bar.previousElementSibling.offsetHeight+4)scrollTo({top:document.querySelector("header").offsetHeight,behavior:"instant"})}};
+q.addEventListener("input",run);
+q.addEventListener("keydown",e=>{if(e.key==="Escape"&&q.value){e.preventDefault();q.value="";run()}});
+clr.addEventListener("click",()=>{q.value="";run();q.focus()})}
 const cnt=m=>tw.filter(d=>d[2]===m).length;
 document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[etf.length,"相關 ETF"],[tw.filter(d=>LIC[d[0]][0]==="N").length,"台股有新藥藥證"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
 </script>
