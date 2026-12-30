@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IC設計概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台股（上市、上櫃、興櫃）、美股、日韓與陸股的 IC 設計概念股：ASIC 與矽智財、手機 SoC、網通、高速介面、儲存控制、面板驅動、電源管理、MCU、感測 IC。台股附 11 月營收與年增率，可搜尋、篩選、排序、只看龍頭，另有全球前十大 IC 設計營收排名與相關 ETF。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>IC設計概念股</h1>
+<p class="sub">做資料中心 AI 晶片、網通和伺服器管理的公司營收創高，靠筆電吃飯的公司卻在衰退。這頁把台股、美股、日韓與陸股的 IC 設計公司依產品分類，台股附上 11 月營收與年增率。整理日期 2026/12/23。</p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs"><a href="#top10">全球前十大</a><a href="#tw">台股</a><a href="#us">美股</a><a href="#jk">日韓</a><a href="#cn">陸股</a><a href="#etf">相關 ETF</a><a href="#notes">背景與備註</a></nav>
+</div></header>
+<style>
+section{padding:28px 0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips.theme button{font-weight:700;padding:9px 18px}.chips.theme button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.chips button:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;font-weight:700;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.code a:hover,td.co a:hover{text-decoration:underline}
+td.co a{text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
+.hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
+td.desc{color:#cfd3d9;min-width:16em}
+.biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+@media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
+</style>
+
+<style>
+.t10{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.t10 li{display:grid;grid-template-columns:11em minmax(0,1fr) 5em 4em;gap:10px;align-items:center;font-size:15px}
+.t10 i{display:block;height:14px}.t10 i b{display:block;height:100%;background:#59606b;border-radius:2px}
+.t10 .t span{color:var(--acc);font-weight:700}.t10 .t i b{background:var(--acc)}
+.t10 em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.up{color:#ff8f85}.dn{color:#6fdc9a}td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#q{font:inherit;font-size:16px;min-height:42px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(320px,100%);margin:0 8px 12px 0}
+#q:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:700px){.t10 li{grid-template-columns:8.6em minmax(0,1fr) 4em 3.4em;gap:6px;font-size:13px}}
+</style>
+<section id="top10"><div class="wrap">
+<h2>輝達一家占全球前十大的 65%</h2>
+<p class="hint">2026 年第三季無廠 IC 設計營收（億美元）與年增率，TrendForce 12/18 公布；綠底是台廠。十家合計 1,685.7 億美元、年增 81%。</p>
+<ol class="t10"><li><span>1. 輝達 NVIDIA</span><i><b style="width:100.0%"></b></i><em>1,090.8</em><em class="up">+104%</em></li><li><span>2. 博通 Broadcom</span><i><b style="width:22.6%"></b></i><em>246.4</em><em class="up">+136%</em></li><li><span>3. 超微 AMD</span><i><b style="width:12.3%"></b></i><em>133.8</em><em class="up">+45%</em></li><li><span>4. 高通 Qualcomm</span><i><b style="width:8.3%"></b></i><em>90.2</em><em class="dn">−8%</em></li><li class=t><span>5. 聯發科</span><i><b style="width:4.8%"></b></i><em>52.5</em><em class="up">+11%</em></li><li><span>6. 邁威爾 Marvell</span><i><b style="width:2.8%"></b></i><em>30.2</em><em class="up">+47%</em></li><li><span>7. 芯源系統 MPS</span><i><b style="width:1.1%"></b></i><em>12.0</em><em class="up">+63%</em></li><li class=t><span>8. 瑞昱</span><i><b style="width:1.1%"></b></i><em>11.8</em><em class="up">+20%</em></li><li class=t><span>9. 聯詠</span><i><b style="width:0.9%"></b></i><em>9.7</em><em class="up">+18%</em></li><li><span>10. 豪威 OmniVision</span><i><b style="width:0.8%"></b></i><em>8.4</em><em class="">—</em></li></ol>
+</div></section>
+
+<section id="tw"><div class="wrap">
+<h2>台股</h2>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網或公司資料。名單以櫃買中心產業價值鏈的「IC 設計」與「IP 設計／IC 設計代工服務」為主。營收單位億元，來自證交所與櫃買中心公開資料；紅色是年增、綠色是年減。<span class="hot">★</span> = 族群指標股。點欄位標題可排序。</p>
+<input id="q" type="search" placeholder="搜尋台股代號、公司、產品" aria-label="搜尋台股"><div class="chips" id="twMk"></div><div class="chips" id="twChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th><button data-k="rev">11 月營收</button></th><th><button data-k="yoy">年增</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
+</div></section>
+
+<section id="us"><div class="wrap">
+<h2>美股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。季營收取自 TrendForce 12/18 排名。</p>
+<div class="chips" id="usChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
+</div></section>
+
+<section id="jk"><div class="wrap">
+<h2>日韓</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。日本以客製 SoC 為主；韓國除了 LX Semicon，年營收都不到 3,000 億韓元。</p>
+<div class="chips" id="jkChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
+</div></section>
+
+<section id="cn"><div class="wrap">
+<h2>陸股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。美國 11/19 起限制台積電、三星代工中國客戶的先進晶片，據報 16／14 奈米以下部分投片已暫停。</p>
+<div class="chips" id="cnChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="cnBody"></tbody></table></div>
+</div></section>
+
+<section id="etf"><div class="wrap">
+<h2>相關 ETF</h2>
+<p class="hint">台股最貼近的是 00947。前幾大持股是查詢當天的數字，換股後會變。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>特色</th></tr></thead><tbody id="etfBody"></tbody></table></div>
+</div></section>
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>背景與備註</h2>
+<div class="notes">
+<div class="note"><h3>AI ASIC 是最強的一條線</h3><p>聯發科 11 月營收 715.05 億元，首次突破 700 億元；世芯-KY 105.45 億元、年增 5.2 倍；創意年增 118.52%。動能都來自雲端大廠自研 AI 晶片。要留意的是量產業務占比變高，毛利率不一定跟著上來。</p></div>
+<div class="note"><h3>伺服器、網通同步受惠</h3><p>信驊連 13 個月營收創高，新一代 AST2700 放量。瑞昱 11 月營收 137.81 億元創新高，達發也連兩個月走高。</p></div>
+<div class="note"><h3>PC 相關在低谷</h3><p>記憶體太貴，筆電和主機板買氣縮手。11 月營收年減：義隆 54.66%、祥碩 44.42%、譜瑞-KY 38.26%。祥碩看谷底在今年第四季到明年第一季，譜瑞則說 2027 年筆電市場仍可能疲弱。</p></div>
+<div class="note"><h3>漲價是反映成本</h3><p>驅動 IC 4 月起調漲 15～20%，電源管理 IC 下半年跟進。業界傳出今年底到明年初有第二波，幅度 5% 到雙位數；台積電成熟製程也傳明年 1 月起漲 3～10%。漲價不等於需求回來，力智、茂達營收都還在年減。</p></div>
+<div class="note"><h3>美國出口管制</h3><p>12/15 起，晶背供電（台積電 A16 這類製程）的設計軟體輸出要先取得許可，台灣不在豁免名單。國會另外通過 AI 晶片出口管制法案，12/22 晶片股盤前普遍下跌。</p></div>
+<div class="note"><h3>股價已經漲一段</h3><p>瑞昱到 12/22 五個交易日漲 35%，達發兩天漲 20.92%；聯發科同日跌 2.61% 收 3,730 元，中止連漲。世芯-KY 12/11 隨大盤重挫收 3,765 元，12/16 又漲停到 4,495 元，波動很大。</p></div>
+<div class="note"><h3>新掛牌</h3><p>英柏得 12/18 上市、登豐 12/18 上櫃、補丁科 9/16 登錄興櫃。剛掛牌的股票成交量和價格都還不穩定。</p></div>
+<div class="note"><h3>資料怎麼來的</h3><p>名單以櫃買中心產業價值鏈為主，另加矽統、威盛、奕力-KY、意騰-KY、嘉雨思。11 月營收是官方公開資料；單月年增率會受低基期影響。海外代號都用 Yahoo Finance 核對過名稱，但沒附數字的業務說明是依一般公司資料整理，下單前請再確認。</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">整理日期：2026-12-23。資料來源：櫃買中心產業價值鏈資訊平台、證交所與櫃買中心 OpenAPI、TrendForce（媒體轉述）、中央社、經濟日報、工商時報、自由財經、DIGITIMES、MoneyDJ、口袋證券、各公司法說與公告等。以上為資訊整理，非投資建議。</div></footer>
+
+<script>
+const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
+const Y=t=>`https://finance.yahoo.com/quote/${t}`;
+const CN=c=>`https://www.cnyes.com/twstock/${c}`;
+const YP=t=>`https://finance.yahoo.com/quote/${t}/profile`;
+const us=[
+["NVDA", "輝達 NVIDIA", "NASDAQ", "AI・運算", "GPU 與 AI 平台龍頭。第三季營收 1,090.8 億美元、年增 104%，占前十大合計 65%；Vera Rubin 首個出貨季貢獻 200 億美元", "https://www.nvidia.com", 1],
+["AMD", "超微 AMD", "NASDAQ", "AI・運算", "CPU、GPU、FPGA；第三季營收 133.77 億美元，其中資料中心約 85 億美元", "https://www.amd.com", 1],
+["CBRS", "Cerebras", "NASDAQ", "AI・運算", "晶圓級 AI 晶片與推論服務，2026 年上市", "https://www.cerebras.ai"],
+["AVGO", "博通 Broadcom", "NASDAQ", "網通・連接", "客製 AI 晶片（XPU）與網通晶片龍頭。第三季營收逾 246 億美元、年增 136%，AI 半導體約 75% 來自 XPU", "https://www.broadcom.com", 1],
+["MRVL", "邁威爾 Marvell", "NASDAQ", "網通・連接", "客製 ASIC、光通訊 DSP、交換器晶片；第三季營收 30.17 億美元、年增 47%", "https://www.marvell.com", 1],
+["ALAB", "Astera Labs", "NASDAQ", "網通・連接", "AI 伺服器用 PCIe／CXL 連接晶片", "https://www.asteralabs.com"],
+["CRDO", "Credo", "NASDAQ", "網通・連接", "高速乙太網路 SerDes、主動式電纜與光 DSP", "https://credosemi.com"],
+["SMTC", "Semtech", "NASDAQ", "網通・連接", "光通訊類比 IC、LoRa 物聯網", "https://www.semtech.com"],
+["MXL", "MaxLinear", "NASDAQ", "網通・連接", "寬頻、光通訊 DSP 與射頻 IC", "https://www.maxlinear.com"],
+["SLAB", "Silicon Labs", "NASDAQ", "網通・連接", "物聯網無線 SoC；德州儀器 2026 年 2 月宣布收購，截至 12/22 仍有報價", "https://www.silabs.com"],
+["SITM", "SiTime", "NASDAQ", "網通・連接", "MEMS 時脈元件", "https://www.sitime.com"],
+["PI", "Impinj", "NASDAQ", "網通・連接", "RFID 晶片與讀取器", "https://www.impinj.com"],
+["QCOM", "高通 Qualcomm", "NASDAQ", "SoC・感測・顯示", "手機、車用 SoC。第三季半導體營收 90.15 億美元、年減 8%；車用年增 89%，與亞馬遜合作資料中心產品", "https://www.qualcomm.com", 1],
+["SIMO", "慧榮 Silicon Motion", "NASDAQ", "SoC・感測・顯示", "NAND 控制 IC，台灣團隊、美國掛牌 ADR", "https://www.siliconmotion.com"],
+["HIMX", "奇景光電 Himax", "NASDAQ", "SoC・感測・顯示", "面板驅動 IC、晶圓級光學，台灣公司在美掛牌 ADR", "https://www.himax.com.tw"],
+["AMBA", "Ambarella", "NASDAQ", "SoC・感測・顯示", "邊緣 AI 視覺 SoC", "https://www.ambarella.com"],
+["SYNA", "Synaptics", "NASDAQ", "SoC・感測・顯示", "觸控、無線與邊緣 AI 處理器", "https://www.synaptics.com"],
+["CRUS", "Cirrus Logic", "NASDAQ", "SoC・感測・顯示", "智慧手機音訊與電源 IC，蘋果為主要客戶", "https://www.cirrus.com"],
+["LSCC", "Lattice", "NASDAQ", "SoC・感測・顯示", "低功耗 FPGA", "https://www.latticesemi.com"],
+["INDI", "indie Semiconductor", "NASDAQ", "SoC・感測・顯示", "車用雷達、感測與連接晶片", "https://www.indiesemi.com"],
+["PXLW", "Pixelworks", "NASDAQ", "SoC・感測・顯示", "影像顯示處理 IC", "https://www.pixelworks.com"],
+["MPWR", "芯源系統 MPS", "NASDAQ", "類比・電源", "電源管理 IC；第三季營收 12.02 億美元、年增 63%，全球排名升到第 7", "https://www.monolithicpower.com", 1],
+["POWI", "Power Integrations", "NASDAQ", "類比・電源", "高壓電源轉換 IC、氮化鎵", "https://www.power.com"],
+["ALGM", "Allegro MicroSystems", "NASDAQ", "類比・電源", "磁性感測與馬達驅動 IC", "https://www.allegromicro.com"],
+["NVTS", "Navitas", "NASDAQ", "類比・電源", "氮化鎵、碳化矽功率 IC，AI 資料中心 800V 供電題材", "https://navitassemi.com"],
+["ARM", "安謀 Arm", "NASDAQ", "IP・EDA", "CPU 矽智財龍頭", "https://www.arm.com", 1],
+["SNPS", "新思科技 Synopsys", "NASDAQ", "IP・EDA", "EDA 與介面矽智財", "https://www.synopsys.com"],
+["CDNS", "益華電腦 Cadence", "NASDAQ", "IP・EDA", "EDA 與矽智財", "https://www.cadence.com"],
+["RMBS", "Rambus", "NASDAQ", "IP・EDA", "記憶體介面晶片與安全矽智財", "https://www.rambus.com"],
+["CEVA", "CEVA", "NASDAQ", "IP・EDA", "DSP、無線連接與邊緣 AI 矽智財", "https://www.ceva-ip.com"],
+["INTC", "英特爾 Intel", "NASDAQ", "整合元件廠（間接）", "CPU 大廠，有自己的晶圓廠（間接）", "https://www.intel.com"],
+["TXN", "德州儀器 TI", "NASDAQ", "整合元件廠（間接）", "類比 IC 龍頭，有自己的晶圓廠，價格動向常被台廠電源 IC 參考（間接）", "https://www.ti.com"],
+["ADI", "亞德諾 ADI", "NASDAQ", "整合元件廠（間接）", "高階類比 IC（間接）", "https://www.analog.com"],
+["NXPI", "恩智浦 NXP", "NASDAQ", "整合元件廠（間接）", "車用 MCU 與處理器（間接）", "https://www.nxp.com"]
+];
+const tw=[
+["2454", "聯發科", "上市", "手機・SoC・多媒體", "手機晶片大廠，全球第 5 大無廠 IC 設計。首款資料中心 AI ASIC 9 月開始出貨，第四季估貢獻約 25 億美元；要達財測低標，12 月營收需約 836 億元", "http://www.mediatek.com", 1, 715.05, 52.48],
+["3661", "世芯-KY", "上市", "ASIC・矽智財", "ASIC 設計服務，3 奈米 AI 加速器大量出貨，前三季 2／3 奈米占營收 67%；第二家美系 AI 客戶預計 2027 年第二季開始貢獻", "https://www.alchip.com", 1, 105.45, 520.89],
+["3443", "創意", "上市", "ASIC・矽智財", "台積電轉投資的 ASIC 設計服務廠；10 月自結淨利 5 億元、年增 156.4%", "https://www.guc-asic.com", 1, 86.01, 118.52],
+["3035", "智原", "上市", "ASIC・矽智財", "聯電體系，ASIC 設計服務加矽智財，成熟製程為主；法人看 2027 年營收維持雙位數成長", "https://www.faraday-tech.com", 0, 14.28, 40.48],
+["8227", "巨有科技", "上櫃", "ASIC・矽智財", "台積電設計服務夥伴，承接 ASIC 委託設計與量產", "https://www.pgc.com.tw", 0, 1.1, -48.6],
+["3529", "力旺", "上櫃", "ASIC・矽智財", "嵌入式非揮發性記憶體（eNVM）與 PUF 安全矽智財龍頭，收授權金與權利金", "https://www.ememory.com.tw", 1, 3.79, 9.74],
+["6643", "M31", "上櫃", "ASIC・矽智財", "高速介面與基礎元件矽智財", "https://www.m31tech.com", 0, 1.32, -15.25],
+["6533", "晶心科", "上市", "ASIC・矽智財", "RISC-V 處理器矽智財，聯發科轉投資", "http://www.andestech.com", 0, 1.76, 60.47],
+["6423", "億而得", "上櫃", "ASIC・矽智財", "eNVM 矽智財", "https://www.ymc.com.tw", 0, 0.18, 100.22],
+["7898", "乾瞻", "興櫃", "ASIC・矽智財", "高速互連與記憶體介面矽智財（UCIe、DDR 等），神盾集團", "https://www.inpsy.com", 0, 0.11, -23.5],
+["7796", "擷發科", "興櫃", "ASIC・矽智財", "ASIC 前段設計服務與 AI 軟體；單月基期很低，年增率參考性有限", "https://www.micro-ip.com/tw", 0, 0.17, 1493.29],
+["7707", "益芯科", "興櫃", "ASIC・矽智財", "IC 設計服務，世界先進轉投資", "https://www.cmsc.com.tw", 0, 0.78, -11.17],
+["6786", "芯測", "興櫃", "ASIC・矽智財", "記憶體測試與修復的矽智財、EDA 工具", "http://www.istart-tek.com", 0, 0.12, -4.53],
+["6842", "瑞宇", "興櫃", "ASIC・矽智財", "FPGA 系統設計與晶片驗證平台", "https://www.nexora-tech.com.tw", 0, 1.08, 90.64],
+["8054", "安國", "上櫃", "ASIC・矽智財", "USB 控制 IC 起家，轉做 ASIC 設計服務，神盾集團", "https://www.alcormicro.com", 0, 2.1, -46.32],
+["2388", "威盛", "上市", "手機・SoC・多媒體", "處理器平台與車載、智慧交通方案，也投入 ASIC 設計服務", "http://www.via.com.tw", 0, 11.61, 47.17],
+["2401", "凌陽", "上市", "手機・SoC・多媒體", "車用與多媒體 SoC，控股凌通、凌陽創新", "https://www.sunplus.com", 0, 5.71, 17.78],
+["3041", "揚智", "上市", "手機・SoC・多媒體", "數位機上盒 SoC", "https://www.alitech.com", 0, 1.06, 31.05],
+["6695", "芯鼎", "上市", "手機・SoC・多媒體", "影像處理 SoC（行車記錄器、相機），神盾集團", "http://www.icatchtek.com", 0, 0.97, -10.51],
+["6708", "天擎", "上櫃", "手機・SoC・多媒體", "無線網路攝影機 SoC", "https://www.mars-semi.com.tw", 0, 0.3, 47.27],
+["8102", "傑霖科技", "上櫃", "手機・SoC・多媒體", "影像壓縮與攝影機 SoC", "http://www.jeilin.com.tw", 0, 0.43, 20.44],
+["7913", "通寶半導體", "興櫃", "手機・SoC・多媒體", "印表機、掃描器 SoC", "https://www.qbitsemi.com", 0, 0.39, 37.79],
+["2379", "瑞昱", "上市", "網通・射頻・光通訊", "乙太網路、Wi-Fi、音訊 IC，全球第 8 大。11 月營收創單月新高；100G 光通訊 PHY 預期 2027 年放量。12/21、12/22 連兩天漲停，收 850 元", "https://www.realtek.com", 1, 137.81, 55.15],
+["6526", "達發", "上市", "網通・射頻・光通訊", "聯發科旗下，藍牙音訊、寬頻與光通訊 IC；12/22 逆勢漲停收 925 元，創掛牌新高", "http://www.airoha.com", 1, 24.55, 58.56],
+["4968", "立積", "上市", "網通・射頻・光通訊", "Wi-Fi 射頻前端 IC（功率放大器、開關），Wi-Fi 7 題材；12/22 漲停收 89.2 元", "https://www.richwave.com.tw", 0, 3.3, 6.41],
+["3094", "聯傑", "上市", "網通・射頻・光通訊", "乙太網路 IC", "http://www.davicom.com.tw", 0, 0.17, 15.33],
+["3169", "亞信", "上櫃", "網通・射頻・光通訊", "乙太網路橋接 IC、工業網路 IC", "https://www.asix.com.tw", 0, 0.87, 13.55],
+["8040", "九暘", "上櫃", "網通・射頻・光通訊", "乙太網路交換器與 PHY IC，達發持股", "https://www.icplus.com.tw", 0, 0.65, 22.4],
+["6568", "宏觀", "上櫃", "網通・射頻・光通訊", "電視調諧器、衛星通訊射頻 IC", "http://www.rafaelmicro.com", 0, 0.69, -26.94],
+["5272", "笙科", "上櫃", "網通・射頻・光通訊", "低功耗無線射頻 IC（2.4GHz、藍牙）", "https://www.amiccom.com.tw", 0, 0.27, -4.79],
+["5468", "凱鈺", "上櫃", "網通・射頻・光通訊", "櫃買產業鏈歸在光通訊 IC；營收規模小，也有營建業務", "https://www.tmtech.com.tw", 0, 0.1, 8.63],
+["7415", "元澄半導體", "興櫃", "網通・射頻・光通訊", "矽光子與光通訊 IC 設計；櫃買產業鏈歸在光通訊 IC", "https://best-oeic.com", 0, 0.45, 210.64],
+["5274", "信驊", "上櫃", "介面・伺服器管理", "伺服器遠端管理晶片（BMC）龍頭、台股股王。連 13 個月營收創高，新一代 AST2700 放量；第四季起陸續向客戶反映成本", "https://www.aspeedtech.com", 1, 21.07, 150.69],
+["5269", "祥碩", "上市", "介面・伺服器管理", "USB、PCIe 高速介面與 AMD 主機板晶片組。DDR4 較便宜，客戶轉回低價 AM4 平台，公司看營收谷底在今年第四季到明年第一季", "https://www.asmedia.com.tw/zh-Hant", 1, 6.59, -44.42],
+["4966", "譜瑞-KY", "上櫃", "介面・伺服器管理", "面板時序控制（T-CON）與高速介面 IC；公司估第四季營收季減 20～27%，已調漲晶片價格", "http://www.paradetech.com", 0, 8.0, -38.26],
+["6756", "威鋒電子", "上市", "介面・伺服器管理", "USB 集線器與 USB PD 控制 IC，威盛集團", "https://www.via-labs.com", 0, 1.68, 19.15],
+["6104", "創惟", "上櫃", "介面・伺服器管理", "USB 集線器、讀卡機控制 IC", "https://www.genesyslogic.com", 0, 3.02, -12.72],
+["6411", "晶焱", "上櫃", "介面・伺服器管理", "靜電防護（ESD）IC 與元件", "https://www.amazingIC.com", 0, 2.44, 21.39],
+["6921", "嘉雨思-創", "上市", "介面・伺服器管理", "嘉澤關聯企業，PCIe／USB 高速訊號中繼（Re-driver）IC，祥碩也有投資；創新板", "https://www.leraintech.com", 0, 0.27, 90.81],
+["3014", "聯陽", "上市", "介面・伺服器管理", "筆電嵌入式控制 IC（EC）與輸出入 IC，聯電集團；受筆電拉貨轉弱影響", "https://www.ite.com.tw", 0, 4.51, -13.56],
+["6243", "迅杰", "上市", "介面・伺服器管理", "筆電鍵盤與嵌入式控制 IC，神盾集團", "https://www.ene.com.tw", 0, 0.34, -6.21],
+["4951", "精拓科", "上櫃", "介面・伺服器管理", "主機板與工業電腦用輸出入、監控 IC", "http://www.fintek.com.tw", 0, 0.5, 11.84],
+["6233", "旺玖", "上櫃", "介面・伺服器管理", "USB 轉接控制 IC、電錶 IC", "https://www.prolific.com.tw", 0, 0.39, 25.12],
+["6684", "安格", "上櫃", "介面・伺服器管理", "視訊介面轉換 IC，神盾集團", "https://www.algoltek.com.tw", 0, 0.1, -53.66],
+["7770", "君曜", "上櫃", "介面・伺服器管理", "高速影像橋接 IC 與觸控 IC", "https://www.zeitecsemi.com", 0, 0.29, -41.4],
+["8299", "群聯", "上櫃", "記憶體・儲存控制", "NAND 控制 IC 與儲存方案龍頭；前 11 月營收 2,566.77 億元、年增 301%，記憶體價格影響很大", "https://www.phison.com", 1, 302.16, 330.32],
+["3006", "晶豪科", "上市", "記憶體・儲存控制", "利基型 DRAM 與 Flash 設計", "https://www.esmt.com.tw", 0, 71.71, 411.84],
+["5351", "鈺創", "上櫃", "記憶體・儲存控制", "利基型 DRAM 設計", "https://www.etron.com", 0, 23.61, 369.16],
+["6531", "愛普*", "上市", "記憶體・儲存控制", "客製化記憶體 IC、3D 堆疊記憶體矽智財與矽電容", "https://www.apmemory.com", 1, 11.54, 112.82],
+["7947", "補丁科", "興櫃", "記憶體・儲存控制", "記憶體 IC 設計，南亞科持股約三成五；9/16 登錄興櫃，AI 客製化設計占上半年營收約 40%", "https://www.piecemakers.com.tw", 0, 2.89, 346.63],
+["7843", "英柏得", "上市", "記憶體・儲存控制", "工業級快閃記憶體控制器與模組；12/18 由興櫃轉上市，前三季 EPS 8.21 元", "http://www.embestor.com", 0, 0.47, 51.94],
+["6485", "點序", "上櫃", "記憶體・儲存控制", "快閃記憶體控制 IC", "https://www.asolid-tek.com", 0, 1.03, -25.76],
+["3259", "鑫創", "上櫃", "記憶體・儲存控制", "快閃記憶體控制 IC 與 MEMS 麥克風", "https://www.3system.com.tw", 0, 0.22, -47.65],
+["4925", "智微", "興櫃", "記憶體・儲存控制", "儲存橋接 IC（USB、SATA、PCIe）", "https://www.jmicron.com", 0, 0.51, -18.0],
+["3034", "聯詠", "上市", "顯示驅動・觸控", "面板驅動 IC 與 SoC，全球第 9 大無廠 IC 設計；第三季靠手機客戶備貨成長，之後要推機器人、無人載具視覺 SoC", "https://www.novatek.com.tw", 1, 96.32, 26.42],
+["8016", "矽創", "上市", "顯示驅動・觸控", "中小尺寸與車用面板驅動 IC；4 月起調高驅動 IC 報價", "http://www.sitronix.com.tw", 1, 22.5, 24.95],
+["4961", "天鈺", "上市", "顯示驅動・觸控", "面板驅動、電源管理與電子紙驅動 IC", "https://www.fitipower.com", 0, 22.82, 71.31],
+["3592", "瑞鼎", "上市", "顯示驅動・觸控", "面板驅動 IC（含 OLED），友達、佳世達體系", "https://www.rad-ic.com", 0, 20.2, 12.0],
+["6962", "奕力-KY", "上市", "顯示驅動・觸控", "面板驅動與觸控整合 IC；4 月起調高驅動 IC 報價", "http://www.ilitekholding.com", 0, 19.22, 17.96],
+["3545", "敦泰", "上市", "顯示驅動・觸控", "觸控與驅動整合 IC（IDC）", "http://www.focaltech-electronics.com", 0, 8.47, -12.71],
+["2363", "矽統", "上市", "顯示驅動・觸控", "聯電集團，觸控與麥克風 IC，近年併購擴大 IC 設計版圖", "https://www.sis.com", 0, 4.83, 99.45],
+["6996", "力領科技", "上櫃", "顯示驅動・觸控", "車用與工控面板驅動 IC，矽創集團", "https://www.forcelead.com.tw/zh/index-zh", 0, 2.81, 8.95],
+["3141", "晶宏", "上櫃", "顯示驅動・觸控", "中小尺寸面板與電子紙驅動 IC", "http://www.ultrachip.com", 0, 2.0, 52.44],
+["3527", "聚積", "上櫃", "顯示驅動・觸控", "LED 顯示屏驅動 IC", "https://www.mblock.com.tw/zh-tw", 0, 0.9, -19.26],
+["3556", "禾瑞亞", "上櫃", "顯示驅動・觸控", "中大尺寸觸控控制 IC", "https://www.eeti.com", 0, 1.09, 44.1],
+["6927", "聯合聚晶", "興櫃", "顯示驅動・觸控", "櫃買產業鏈歸在面板驅動 IC；前 11 月營收年增 93.90%", "https://www.ist4u.com", 0, 2.18, 490.1],
+["6415", "矽力*-KY", "上市", "電源管理・功率", "類比電源管理 IC 龍頭；第三季營收 72.6 億元、年增 52.4%，毛利率 47.4%", "https://www.silergy.com/zh", 1, 26.07, 48.97],
+["6138", "茂達", "上櫃", "電源管理・功率", "電源管理與風扇馬達驅動 IC；PC 客戶下修需求，寄望企業級 SSD 客製晶片。計畫 2027 年第一季再調價", "https://www.anpec.com.tw", 0, 6.16, -3.79],
+["8081", "致新", "上市", "電源管理・功率", "電源管理 IC（面板、PC、記憶體模組）", "http://www.gmt.com.tw", 0, 6.52, -4.12],
+["6719", "力智", "上市", "電源管理・功率", "顯示卡、主機板與伺服器用電源管理 IC；第三季營收年減 19%，毛利率升到 40.2%", "https://www.upi-semi.com", 0, 3.39, -19.27],
+["6799", "來頡", "上市", "電源管理・功率", "高整合電源管理 IC（網通、SSD）", "https://www.m3tekic.com", 0, 0.86, 8.18],
+["3588", "通嘉", "上市", "電源管理・功率", "電源供應器與充電器用電源管理 IC", "https://www.leadtrend.com.tw", 0, 1.41, 27.71],
+["3257", "虹冠電", "上市", "電源管理・功率", "高瓦數電源供應器控制 IC、功率元件", "http://www.championmicro.com.tw", 0, 0.5, -50.04],
+["6291", "沛亨", "上櫃", "電源管理・功率", "電源管理 IC", "https://www.analog.com.tw", 0, 2.18, 18.37],
+["3438", "類比科", "上櫃", "電源管理・功率", "電源管理、磁場感測與馬達驅動 IC", "http://www.aat-ic.com", 0, 0.53, -33.58],
+["3288", "點晶", "上櫃", "電源管理・功率", "無刷風扇馬達驅動 IC、LED 驅動 IC", "https://www.siti.com.tw", 0, 0.06, -12.15],
+["7872", "登豐", "上櫃", "電源管理・功率", "顯示卡電源管理 IC；12/18 上櫃，4 顆晶片用在輝達 DGX Spark", "http://www.gstekic.com", 0, 0.52, -30.45],
+["6693", "廣閎科", "上櫃", "電源管理・功率", "風扇馬達驅動 IC 與功率 MOSFET", "http://www.inergy.com.tw", 0, 2.06, 52.11],
+["8261", "富鼎", "上市", "電源管理・功率", "功率 MOSFET 設計，國巨集團", "https://www.a-power.com.tw", 0, 2.79, 11.82],
+["6435", "大中", "上櫃", "電源管理・功率", "功率 MOSFET 設計，國巨集團", "https://www.sinopowersemi.com", 0, 3.36, 16.79],
+["3317", "尼克森", "上櫃", "電源管理・功率", "功率 MOSFET 與電源管理 IC", "https://www.niko-sem.com", 0, 1.51, -34.05],
+["5299", "杰力", "上櫃", "電源管理・功率", "功率 MOSFET 與電源管理 IC", "http://www.excelliancemos.com", 0, 0.87, -13.17],
+["6651", "全宇昕", "上櫃", "電源管理・功率", "功率 MOSFET", "http://www.cystekec.com", 0, 1.74, 46.76],
+["7712", "博盛半導體", "上櫃", "電源管理・功率", "功率 MOSFET", "http://www.potens-semi.com", 0, 2.01, 99.42],
+["4923", "力士", "上櫃", "電源管理・功率", "功率 MOSFET", "http://www.force-mos.com", 0, 0.8, -0.38],
+["6992", "萬勝發科技", "興櫃", "電源管理・功率", "櫃買產業鏈歸在電源管理 IC", "https://www.fortuneadvanced.com", 0, 0.09, -45.51],
+["4919", "新唐", "上市", "MCU・消費性", "微控制器、伺服器管理與電池監控 IC，華邦集團；12/22 漲到 123.5 元", "https://www.nuvoton.com", 1, 33.02, 44.0],
+["6202", "盛群", "上市", "MCU・消費性", "微控制器（家電、安防、健康量測）", "https://www.holtek.com.tw", 0, 3.58, 50.89],
+["4952", "凌通", "上市", "MCU・消費性", "微控制器與互動玩具、語音 IC，凌陽集團", "http://www.generalplus.com", 0, 1.85, 20.27],
+["5471", "松翰", "上市", "MCU・消費性", "微控制器與語音、影像 IC", "https://www.sonix.com.tw", 0, 2.43, 8.65],
+["2436", "偉詮電", "上市", "MCU・消費性", "USB PD 與風扇馬達控制 IC，子公司陞達科技（2025/9/8 終止上櫃）也做風扇馬達驅動 IC；AI 伺服器散熱需求撐住營運", "https://www.weltrend.com.tw", 0, 3.16, -8.03],
+["6907", "雅特力-KY", "上櫃", "MCU・消費性", "32 位元微控制器（Arm 核心），用在無人機、馬達控制", "https://www.arterychip.com/tw", 0, 2.59, 85.03],
+["6229", "研通", "上櫃", "MCU・消費性", "微控制器、顯示與視訊控制 IC", "https://www.vtac.com.tw", 0, 2.76, 61.01],
+["6129", "普誠", "上櫃", "MCU・消費性", "消費性、音訊與驅動 IC", "http://www.princeton.com.tw", 0, 1.14, 11.57],
+["6716", "應廣", "上櫃", "MCU・消費性", "小型微控制器", "http://www.padauk.com.tw", 0, 0.65, -19.79],
+["6494", "九齊", "上櫃", "MCU・消費性", "語音 IC 與微控制器", "https://www.nyquest.com.tw", 0, 0.69, -35.37],
+["3122", "笙泉", "上櫃", "MCU・消費性", "微控制器", "https://www.megawin.com.tw", 0, 0.29, 6.24],
+["3228", "金麗科", "上櫃", "MCU・消費性", "x86 微處理器、嵌入式與工控晶片", "https://www.rdc.com.tw", 0, 0.35, 72.0],
+["3268", "海德威", "上櫃", "MCU・消費性", "消費性 IC 與光電感測", "https://www.higherway.com.tw", 0, 0.66, -1.74],
+["8024", "佑華", "上櫃", "MCU・消費性", "消費性 IC、微控制器", "https://www.ealpha.com.tw", 0, 0.26, 160.38],
+["6720", "久昌", "上櫃", "MCU・消費性", "消費性 ASIC、玩具與遙控 IC", "https://www.major-power.com.tw", 0, 0.36, 10.47],
+["5487", "通泰", "上櫃", "MCU・消費性", "消費性 IC（小家電、照明）", "https://www.tontek.com.tw", 0, 0.16, 17.35],
+["6103", "合邦", "上櫃", "MCU・消費性", "委託設計的消費性 IC", "http://www.avid.com.tw", 0, 0.06, -13.6],
+["5302", "太欣", "上櫃", "MCU・消費性", "消費性 IC；營收規模很小，年增率參考性有限", "https://www.stk.com.tw", 0, 0.04, 141.28],
+["2458", "義隆", "上市", "感測・影像・音訊", "筆電觸控板、觸控與指紋 IC 大廠；受筆電拉貨轉弱影響", "http://www.emc.com.tw", 1, 4.29, -54.66],
+["3227", "原相", "上櫃", "感測・影像・音訊", "滑鼠與影像感測 IC", "http://www.pixart.com", 1, 8.17, 6.24],
+["6462", "神盾", "上櫃", "感測・影像・音訊", "指紋辨識 IC，集團跨足 IP、ASIC 與影像晶片", "http://www.egistec.com", 0, 3.68, -31.35],
+["6732", "昇佳電子", "上櫃", "感測・影像・音訊", "環境光、近接感測 IC，矽創集團", "http://www.sensortek.com.tw", 0, 2.89, -13.53],
+["7749", "意騰-KY", "上市", "感測・影像・音訊", "邊緣 AI 語音晶片與聲學矽智財，聯發科持股", "http://www.intelli-go.com", 0, 1.3, -11.45],
+["6679", "鈺太", "上櫃", "感測・影像・音訊", "MEMS 麥克風與音訊、電源 IC", "https://www.zilltek.com", 0, 1.01, -35.99],
+["5236", "凌陽創新", "上市", "感測・影像・音訊", "筆電鏡頭影像控制 IC，凌陽集團", "http://www.sunplusit.com", 0, 1.26, 0.63],
+["3530", "晶相光", "上市", "感測・影像・音訊", "CMOS 影像感測器，神盾集團", "https://www.soinc.com.tw", 0, 1.24, -34.91],
+["6237", "驊訊", "上櫃", "感測・影像・音訊", "USB 音效與電競耳機 IC", "http://www.cmedia.com.tw", 0, 0.29, -46.34],
+["3150", "鈺寶-創", "上市", "感測・影像・音訊", "無線音訊 IC；創新板", "https://www.syncomm.com.tw/tw", 0, 0.14, -15.93],
+["6563", "映智", "興櫃", "感測・影像・音訊", "指紋與感測 IC；11 月營收為負（沖回），不計年增率", "https://www.imagematch.com.tw", 0, -0.05, null],
+["2344", "華邦電", "上市", "間接相關", "DRAM 與 NOR Flash 原廠，有自己的晶圓廠；不是無廠 IC 設計（間接）", "https://WWW.WINBOND.COM", 0, 305.2, 253.67],
+["2408", "南亞科", "上市", "間接相關", "DRAM 原廠，有自己的晶圓廠（間接）", "https://www.nanya.com", 0, 473.28, 365.43],
+["2337", "旺宏", "上市", "間接相關", "NOR／NAND Flash 原廠，有自己的晶圓廠（間接）", "http://www.macronix.com", 0, 79.8, 226.49],
+["5222", "全訊", "上市", "間接相關", "微波功率放大器與次系統；櫃買列在 IC 設計代工服務（間接）", "http://www.transcominc.com.tw/Chinese/index.php", 0, 0.37, -55.81],
+["2308", "台達電", "上市", "間接相關", "電源與散熱龍頭；櫃買列在電源管理、LED 驅動與消費性 IC，占比低（間接）", "https://www.deltaww.com/zh-TW/index", 0, 719.59, 42.37],
+["3339", "泰谷", "上櫃", "間接相關", "LED 晶粒廠；櫃買列在 IC 設計代工服務（間接）", "https://www.tekcore.com.tw", 0, 0.63, -4.33],
+["4953", "緯致", "上櫃", "間接相關", "資訊委外服務；櫃買列在 IC 設計代工服務（間接）", "https://www.wits.com/tw", 0, 12.65, 17.51],
+["3073", "天方能源", "上櫃", "間接相關", "原為 IC 買賣，現歸綠能環保業；櫃買仍列消費性 IC（間接）", "https://www.tpenergy.com.tw", 0, 0.18, 152.25],
+["6130", "上亞科技", "上櫃", "間接相關", "已轉做生技醫療；櫃買仍列電源管理 IC（間接）", "https://www.singbao.com", 0, 0.23, 90.33]
+];
+const jk=[
+["6526", "索思未來 Socionext", "東證", "ASIC・IP", "日本最大無廠 IC 設計，做客製 SoC；2025 年度營收約 2,008 億日圓，本年度上半年 994 億日圓、年增 14%", "https://www.socionext.com", 1],
+["6875", "MegaChips", "東證", "ASIC・IP", "ASIC 與系統 LSI；2025 年度營收約 362 億日圓、年減 14.5%", "https://www.megachips.co.jp"],
+["3652", "DMP", "東證", "ASIC・IP", "GPU 與 AI 推論矽智財", "https://www.dmprof.com"],
+["6614", "Shikino High-Tech", "東證", "ASIC・IP", "LSI 設計、矽智財與相機模組", "https://www.shikino.co.jp"],
+["6730", "Axell", "東證", "顯示・感測・類比", "遊藝機圖形 LSI、AI 軟體；年營收約 147 億日圓", "https://www.axell.co.jp"],
+["6769", "THine 哉英電子", "東證", "顯示・感測・類比", "高速介面與影像處理 IC；2025 年轉為經常虧損", "https://www.thine.co.jp"],
+["6616", "Torex 特瑞仕", "東證", "顯示・感測・類比", "小型電源管理 IC", "https://www.torexsemi.com"],
+["6723", "瑞薩電子 Renesas", "東證", "SoC・MCU・車用", "車用、工業 MCU 大廠，有自己的晶圓廠（間接）", "https://www.renesas.com"],
+["108320", "LX Semicon", "KOSPI", "顯示・感測・類比", "韓國最大無廠 IC 設計，面板驅動 IC；年營收約 1.87 兆韓元", "https://www.lxsemicon.com", 1],
+["094170", "Dongwoon Anatech", "KOSDAQ", "顯示・感測・類比", "相機自動對焦、觸覺驅動 IC", "https://www.dwanatech.com"],
+["123860", "Anapass", "KOSDAQ", "顯示・感測・類比", "面板時序控制（T-CON）IC", "https://www.anapass.com"],
+["214430", "i3system", "KOSDAQ", "顯示・感測・類比", "紅外線影像感測器，國防應用", "http://www.i3system.com"],
+["087600", "Pixelplus", "KOSDAQ", "顯示・感測・類比", "CMOS 影像感測器", "http://www.pixelplus.com"],
+["115610", "Imagis", "KOSDAQ", "顯示・感測・類比", "觸控與觸覺回饋 IC", "http://www.imagis.co.kr"],
+["054450", "Telechips", "KOSDAQ", "SoC・MCU・車用", "車用資訊娛樂 SoC，現代、起亞供應鏈", "https://www.telechips.com", 1],
+["102120", "ABOV Semiconductor", "KOSDAQ", "SoC・MCU・車用", "家電用 MCU", "https://www.abovsemi.com"],
+["396270", "Nextchip", "KOSDAQ", "SoC・MCU・車用", "車用影像處理與 ADAS SoC", "https://www.nextchip.com"],
+["317120", "Ranix", "KOSDAQ", "SoC・MCU・車用", "車用通訊與安全 SoC", ""],
+["440110", "FADU", "KOSDAQ", "記憶體・通訊", "企業級 SSD 控制 IC", "https://www.fadu.io"],
+["080220", "濟州半導體 Jeju", "KOSDAQ", "記憶體・通訊", "低功耗記憶體與物聯網多晶片封裝", "https://www.jeju-semi.com"],
+["032580", "Fidelix", "KOSDAQ", "記憶體・通訊", "利基型 DRAM、Flash", "http://www.fidelix.co.kr"],
+["389020", "Zaram Technology", "KOSDAQ", "記憶體・通訊", "光纖寬頻（XGS-PON）通訊 SoC", ""],
+["177900", "3A Logics", "KOSDAQ", "記憶體・通訊", "NFC、RFID SoC", ""],
+["052860", "I&C Technology", "KOSDAQ", "記憶體・通訊", "廣播、連接 SoC 與智慧電表通訊", ""],
+["445090", "Asicland", "KOSDAQ", "ASIC・IP", "台積電體系的 ASIC 設計服務", "https://www.asicland.com", 1],
+["399720", "Gaonchips", "KOSDAQ", "ASIC・IP", "三星晶圓代工的設計服務夥伴", "https://www.gaonchips.com"],
+["200710", "ADTechnology", "KOSDAQ", "ASIC・IP", "三星晶圓代工的設計服務夥伴", "https://www.adtek.co.kr"],
+["490470", "SEMIFIVE", "KOSDAQ", "ASIC・IP", "AI ASIC 設計平台", "https://www.semifive.com"],
+["394280", "Openedges", "KOSDAQ", "ASIC・IP", "記憶體子系統與 NPU 矽智財", "https://www.openedges.com"],
+["094360", "Chips&Media", "KOSDAQ", "ASIC・IP", "影像編解碼矽智財", "https://www.chipsnmedia.com"],
+["432720", "Qualitas", "KOSDAQ", "ASIC・IP", "高速介面矽智財", ""]
+];
+const cn=[
+["688256", "寒武紀", "滬市", "AI・CPU・GPU", "雲端 AI 晶片；第一季營收 28.85 億元人民幣、年增 160%", "https://www.cambricon.com", 1],
+["688041", "海光信息", "滬市", "AI・CPU・GPU", "x86 伺服器 CPU 與 DCU 加速卡；12/14 發表「深算四號」並送樣", "https://www.hygon.cn", 1],
+["688795", "摩爾線程", "滬市", "AI・CPU・GPU", "國產 GPU", "https://www.mthreads.com"],
+["688802", "沐曦股份", "滬市", "AI・CPU・GPU", "國產 GPU 與 AI 加速晶片", "https://www.metax-tech.com"],
+["688047", "龍芯中科", "滬市", "AI・CPU・GPU", "自主指令集 CPU", "https://www.loongson.cn"],
+["300474", "景嘉微", "深市", "AI・CPU・GPU", "軍用與信創 GPU", "https://www.jingjiamicro.com"],
+["688521", "芯原股份", "滬市", "AI・CPU・GPU", "矽智財與晶片客製服務", "https://www.verisilicon.com", 1],
+["688262", "國芯科技", "滬市", "AI・CPU・GPU", "嵌入式 CPU、車用與資安晶片", "https://www.china-core.com"],
+["603893", "瑞芯微", "滬市", "SoC・網通・射頻", "AIoT SoC", "https://www.rock-chips.com"],
+["688099", "晶晨股份", "滬市", "SoC・網通・射頻", "電視、機上盒 SoC", "https://www.amlogic.com"],
+["300458", "全志科技", "深市", "SoC・網通・射頻", "智慧終端、機器人 SoC", "https://www.allwinnertech.com"],
+["688608", "恆玄科技", "滬市", "SoC・網通・射頻", "藍牙耳機、智慧手錶與眼鏡 SoC", "https://www.bestechnic.com"],
+["301536", "星宸科技", "深市", "SoC・網通・射頻", "安防、視覺 AI SoC，源自台灣晨星團隊", "https://www.sigmastar.com.cn"],
+["300672", "國科微", "深市", "SoC・網通・射頻", "機上盒、安防 SoC 與儲存控制", "https://www.goke.com"],
+["688018", "樂鑫科技", "滬市", "SoC・網通・射頻", "Wi-Fi／藍牙物聯網 SoC", "https://www.espressif.com"],
+["688220", "翱捷科技", "滬市", "SoC・網通・射頻", "蜂巢式基頻晶片", "https://www.asrmicro.com"],
+["300782", "卓勝微", "深市", "SoC・網通・射頻", "射頻前端晶片", "https://www.maxscend.com"],
+["688153", "唯捷創芯", "滬市", "SoC・網通・射頻", "手機射頻功率放大器", "https://www.vanchip.com"],
+["688702", "盛科通信", "滬市", "SoC・網通・射頻", "乙太網路交換器晶片", "https://www.centec.com"],
+["688515", "裕太微", "滬市", "SoC・網通・射頻", "乙太網路 PHY 晶片", "https://www.motor-comm.com"],
+["603986", "兆易創新", "滬市", "記憶體・MCU", "NOR Flash、利基 DRAM 與 MCU；第一季營收年增 41%，實控人 12 月啟動 10 億元增持", "https://www.gigadevice.com", 1],
+["688008", "瀾起科技", "滬市", "記憶體・MCU", "記憶體介面晶片", "https://www.montage-tech.com", 1],
+["300223", "北京君正", "深市", "記憶體・MCU", "車用記憶體與處理器", "https://www.ingenic.com"],
+["688766", "普冉股份", "滬市", "記憶體・MCU", "NOR Flash、EEPROM 與 MCU", "https://www.puyasemi.com"],
+["688110", "東芯股份", "滬市", "記憶體・MCU", "SLC NAND、利基型記憶體", "https://www.dosilicon.com"],
+["688123", "聚辰股份", "滬市", "記憶體・MCU", "EEPROM、SPD 晶片", "https://www.giantec-semi.com"],
+["688380", "中微半導", "滬市", "記憶體・MCU", "家電 MCU（與設備廠中微公司不同）", "https://www.mcu.com.cn"],
+["688385", "復旦微電", "滬市", "記憶體・MCU", "FPGA、記憶體與智慧卡晶片", "https://www.fmsh.com"],
+["002049", "紫光國微", "深市", "記憶體・MCU", "特種 IC、智慧安全晶片", "https://www.gosinoic.com"],
+["300661", "聖邦股份", "深市", "類比・電源", "類比與電源管理 IC", "https://www.sg-micro.com", 1],
+["688536", "思瑞浦", "滬市", "類比・電源", "訊號鏈與電源類比 IC", "https://www.3peak.com"],
+["688052", "納芯微", "滬市", "類比・電源", "隔離、感測與車用類比 IC", "https://www.novosns.com"],
+["688368", "晶豐明源", "滬市", "類比・電源", "LED 照明驅動與電源管理 IC", "https://www.bpsemi.com"],
+["603501", "豪威集團", "滬市", "感測・觸控", "CMOS 影像感測器，原名韋爾股份；第三季設計營收 8.42 億美元，全球第 10", "https://www.omnivision-group.com", 1],
+["688728", "格科微", "滬市", "感測・觸控", "CMOS 影像感測器與驅動 IC", "https://www.gcoreinc.com"],
+["688213", "思特威", "滬市", "感測・觸控", "安防、車用與手機 CIS", "https://www.smartsenstech.com"],
+["603160", "匯頂科技", "滬市", "感測・觸控", "指紋與觸控 IC", "https://www.goodix.com"]
+];
+const etf=[
+["00947", "台新臺灣IC設計", "台股上市", "追蹤 IC 設計動能指數，跟主題最貼近；2026/11/11 前幾大：創意 13.95%、南亞科 9.79%、聯發科 9.74%、華邦電 8.45%，記憶體比重不低", "https://www.wantgoo.com/stock/etf/00947/technical-chart"],
+["00891", "中信關鍵半導體", "台股上市", "2026/12/21 聯發科 13.09%、創意 3.25%、信驊 2.52%、世芯 2.48%、瑞昱 2.38%；台積電占 44.61%", "https://www.wantgoo.com/stock/etf/00891/technical-chart"],
+["00904", "台新臺灣半導體30", "台股上市", "原新光投信發行。2026/12/21 聯發科 9.35%、力旺 2.90%、世芯-KY 2.03%、創意 1.92%、達發 1.88%；台積電占 41.80%", "https://www.wantgoo.com/stock/etf/00904/technical-chart"],
+["SMH", "VanEck Semiconductor ETF", "美股", "美國最大型的半導體 ETF 之一，輝達、博通占比高，也含台積電與設備股", "https://finance.yahoo.com/quote/SMH"],
+["SOXX", "iShares Semiconductor ETF", "美股", "美國上市半導體股，IC 設計、設備與整合元件廠都有", "https://finance.yahoo.com/quote/SOXX"],
+["XSD", "SPDR S&P Semiconductor ETF", "美股", "接近等權重，中小型 IC 設計股比重較高", "https://finance.yahoo.com/quote/XSD"]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const TWL=["ASIC・矽智財", "手機・SoC・多媒體", "網通・射頻・光通訊", "介面・伺服器管理", "記憶體・儲存控制", "顯示驅動・觸控", "電源管理・功率", "MCU・消費性", "感測・影像・音訊", "間接相關"];
+const JKL=["ASIC・IP", "SoC・MCU・車用", "顯示・感測・類比", "記憶體・通訊"];
+const CNL=["AI・CPU・GPU", "SoC・網通・射頻", "記憶體・MCU", "類比・電源", "感測・觸控"];
+const SUF={"東證":".T","KOSPI":".KS","KOSDAQ":".KQ","滬市":".SS","深市":".SZ"};
+const USL=["AI・運算", "網通・連接", "SoC・感測・顯示", "類比・電源", "IP・EDA", "整合元件廠（間接）"];
+const MK={"上市":1,"上櫃":2,"興櫃":3};
+function setup(data,layers,bodyId,chipId,isTw){
+  let f="全部",mk="全部",sk=null,dir=1,q="";
+  const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
+  chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
+  const draw=()=>{
+    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(!q||(d[0]+d[1]+d[3]+d[4]).toLowerCase().includes(q)));
+    if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);if(x===null||y===null)return (x===null)-(y===null);return (x>y?1:x<y?-1:0)*dir})}
+    body.innerHTML=rows.map(d=>{
+      const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
+      const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
+      const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td>${isTw?`<td class="num">${d[7]===null?"—":d[7].toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td class="num ${d[8]===null?"":d[8]<0?"dn":"up"}">${d[8]===null?"—":(d[8]>0?"+":"−")+Math.abs(d[8]).toFixed(1)+"%"}</td>`:""}<td class="desc">${esc(d[4])}</td></tr>`}).join("")||`<tr><td colspan="7">找不到符合的公司</td></tr>`;
+  };
+  if(isTw){document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();draw()});const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
+    mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
+  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3,rev:7,yoy:8}[b.dataset.k];dir=sk===k?-dir:k>6?-1:1;sk=k;draw()}));
+  draw();
+}
+setup(tw,TWL,"twBody","twChips",true);
+setup(us,USL,"usBody","usChips",false);
+setup(jk,JKL,"jkBody","jkChips",false);
+setup(cn,CNL,"cnBody","cnChips",false);
+// ETF 名稱 → 發行投信官網（依名稱開頭判斷）
+const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
+const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
+const etfName=(n,html)=>etfSite(n)?`<a class="" href="${etfSite(n)}" target="_blank" rel="noopener noreferrer" title="連結至投信官網">${html}</a>`:html;
+// 海外 ETF → 發行商／基金公司官網（陸股以代號、其他以名稱判斷）
+const FCODE={"562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc.com/","158036":"https://www.chinaamc.com/","159530":"https://www.efunds.com.cn/","563530":"https://www.efunds.com.cn/","159770":"https://www.thfund.com.cn/","159278":"https://phfund.com.cn/","158057":"https://phfund.com.cn/","159516":"https://www.gtfund.com/","515880":"https://www.gtfund.com/","159583":"https://www.fullgoal.com.cn/","563230":"https://www.fullgoal.com.cn/","515260":"https://www.fsfund.com/","159206":"https://www.maxwealthfund.com/","159218":"https://www.cmfchina.com/","512630":"https://m.gffunds.com.cn/","515790":"https://www.huatai-pb.com/","512480":"https://www.cpicfunds.com/"};
+const FRULE=[["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
+const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
+const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
+document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2]==="台股上市"?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
+const cnt=m=>tw.filter(d=>d[2]===m).length;
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[cn.length,"陸股檔數"],[etf.length,"相關 ETF"],["+52.5%","聯發科 11 月營收年增"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+</script>
+<script>
+{const LD=[["2454", "聯發科"], ["3661", "世芯-KY"], ["3443", "創意"], ["3529", "力旺"], ["2379", "瑞昱"], ["6526", "達發"], ["5274", "信驊"], ["5269", "祥碩"], ["8299", "群聯"], ["6531", "愛普"], ["3034", "聯詠"], ["8016", "矽創"], ["6415", "矽力"], ["4919", "新唐"], ["2458", "義隆"], ["3227", "原相"], ["NVDA", "輝達 NVIDIA"], ["AMD", "超微 AMD"], ["AVGO", "博通 Broadcom"], ["MRVL", "邁威爾 Marvell"], ["QCOM", "高通 Qualcomm"], ["MPWR", "芯源系統 MPS"], ["ARM", "安謀 Arm"], ["6526", "索思未來 Socionext"], ["108320", "LX Semicon"], ["054450", "Telechips"], ["445090", "Asicland"], ["688256", "寒武紀"], ["688041", "海光信息"], ["688521", "芯原股份"], ["603986", "兆易創新"], ["688008", "瀾起科技"], ["300661", "聖邦股份"], ["603501", "豪威集團"]];
+const st=document.createElement('style');st.textContent='.ldb{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:11.5px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}#ldbtn{background:#111;border:1px solid #ffc23d;color:#ffc23d;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}#ldbtn[aria-pressed=true]{background:#ffc23d;color:#000}html.onlylead table.ldt tbody tr:not(.ldr){display:none}';document.head.appendChild(st);
+const own=e=>e.textContent.trim();
+function mark(){for(const tr of document.querySelectorAll('tbody tr')){if(tr.dataset.ldk)continue;tr.dataset.ldk=1;const tx=tr.textContent;
+ const els=[...tr.querySelectorAll('td,a,span,b')];
+ const hit=LD.find(([c,n])=>tx.includes(n)&&els.some(e=>own(e)===c||own(e)===c+'.T'));if(!hit)continue;
+ tr.classList.add('ldr');tr.closest('table')?.classList.add('ldt');
+ let t=null;for(const e of tr.querySelectorAll('a,b,td,span')){if(own(e).includes(hit[1])&&![...e.children].some(k=>own(k).includes(hit[1]))&&own(e).length<40){t=e;break}}
+ const b=document.createElement('span');b.className='ldb';b.textContent='龍頭';b.title='產業龍頭／指標股';
+ const ce=els.filter(e=>own(e)===hit[0]||own(e)===hit[0]+'.T').pop();if(ce){t=ce;const w=ce.closest('td');if(w&&own(w).length<14)w.style.whiteSpace='nowrap'}if(!t)continue;if(t.tagName==='TD')t.append(b);else t.after(b);}
+ const q=document.getElementById('q')||document.querySelector('table.ldt');if(q&&!document.getElementById('ldbtn')){const x=document.createElement('button');x.id='ldbtn';x.type='button';x.setAttribute('aria-pressed','false');x.textContent='只看龍頭';x.title='只顯示產業龍頭／指標股';x.onclick=()=>{const on=document.documentElement.classList.toggle('onlylead');x.setAttribute('aria-pressed',on)};if(q.tagName==='TABLE'){const w=document.createElement('div');w.style.margin='0 0 10px';w.append(x);(q.closest('.scroll,.tw,div')||q).before(w)}else q.after(x)}}
+let p=0;new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(()=>{p=0;mark()})}}).observe(document.body,{childList:true,subtree:true});mark();}
+</script>
+<script id="etf-links">
+/* ETF 共用連結：名稱→發行公司基金專頁；代號→台股玩股網、海外 TradingView 線圖 */
+{const X={"NASDAQ":"ACWI AIQ BND BNDX BOTZ BUG CIBR DRNZ DTCR DVY EMB ETHA EUFN GPIQ GRID IBB IBIT ICLN IEF IGF IXUS JEPQ KBWB KOID MBB MCHI NVDL ORBX PHO PPI QQQ QQQI QQQM QTUM QYLD SETM SHY SKYY SMH SOXQ SOXX SQQQ TLT TQQQ TSLL UFO VCIT VCSH VGLT VXUS WARP","AMEX":"AGG AMLP ASHR AVUV BDRY BIL BOAT BWET CHAT COPX CPER DBC DGRO DIA DIVO DXJ EEM EFA EWG EWJ EWS EWT EWU EWY EWZ FDN FNGS FTEC FXI GDX GDXJ GLD GLDM HACK HDV HYG IAI IAK IAU IDGT IEMG IGPT IHI IJH IJR ITOT IVE IVV IVW IWD IWF IWM IXG IYR JAAA JEDI JEPI JETS JNK JPST KBE KIE KRE KWEB LAZR LIT LQD LUMA MGK MUB NASA NLR OIH PPA PPLT PSI PSK PSQ QLD REMX ROBO ROKT RSP SCHB SCHD SCHG SCHX SDY SH SHLD SLV SOXL SOXS SPHQ SPXU SPY SPYD SPYG SPYM SSO TAN THD TIP TMF TMV TNA UNG UPRO URA URNM USFR USO UUP VB VEA VFH VGK VGT VHT VIG VNQ VO VOO VT VTI VTV VUG VWO VYM XAR XBI XHB XLB XLC XLE XLF XLI XLK XLP XLRE XLU XLV XLY XME XOP XPH XRT XSD XTL XYLD","CBOE":"ARKG ARKK ARKQ ARKW ARKX BZZ COWZ DI DIPR DRAM FBTC FIVG FOTO GOVT HUMN IEFA IGV INDA ITA ITB IYT LYTE MAGS MARS MOAT MTUM NOBL PAVE QTUP QUAL SPYI TEMC USMV UVXY VIXY VNM WQTM","NYSE":"SGOV"},M={"cathaysite.com.tw":["https://www.cathaysite.com.tw/fund-details/E$",{"00400A":"EA","00636":"66","00655L":"82","00656R":"83","00657":"84","00663L":"87","00664R":"88","00668":"93","00669R":"94","00687B":"A8","00687C":"DY","00688L":"A9","00689R":"AA","00701":"AD","00702":"AE","00725B":"AJ","00726B":"AK","00727B":"AL","00735":"AW","00736":"AU","00737":"AV","00761B":"BE","00770":"BH","00781B":"BJ","00782B":"BK","00780B":"BI","00799B":"BQ","00830":"BO","00852L":"C2","00865B":"CB","00875":"CC","00878":"CN","00881":"CR","00893":"CW","00898":"D6","00909":"DD","00916":"DF","00922":"DO","00933B":"DT","009817":"E9","00990B":"EB"}],"ctbcinvestments.com":["https://www.ctbcinvestments.com/Etf/$/Info",{"00406A":"00682450","00752":"73680588","00753L":"73680567","00772B":"74707446","00773B":"74707494","00795B":"75959067","00848B":"76318219","00849B":"76317990","00862B":"76348749","00863B":"76348733","00864B":"76348728","00882":"88134187","00884B":"88134166","00891":"88182265","00894":"88195183","00896":"88231049","00902":"88261134","00912":"88319403","00917":"88326299","00928":"88398743","00934":"93150242","00941":"93176279","00948B":"93218545","00954":"00512651","00955":"00512646","00956":"00512630","00963":"00527303","00964":"00527296","009800":"00568922","009801":"00568937","009819":"00669317","00981D":"00606159","009828":"00719359","009830":"00724888","00983A":"00586267","00995A":"00653201"}],"capitalfund.com.tw":["https://www.capitalfund.com.tw/etf/product/detail/$/basic",{"00415A":"504","00643":"069","00678":"093","00685L":"094","00686R":"095","00714":"102","00722B":"103","00723B":"104","00724B":"105","00754B":"171","00755B":"172","00756B":"173","00764B":"175","00792B":"189","00859B":"192","00860B":"193","00919":"195","00923":"365","00927":"366","00937B":"378","00946":"388","00953B":"389","009823":"501","009824":"503","00982A":"399","00985B":"390","00992A":"500","00997A":"502"}],"fhtrust.com.tw":["https://www.fhtrust.com.tw/ETF/etf_detail/ETF$",{"006207":"01","00650L":"03","00651R":"04","00710B":"05","00711B":"06","00712":"07","00731":"08","00758B":"10","00759B":"11","00760B":"12","00768B":"14","00789B":"16","00791B":"18","00877":"19","00924":"20","00929":"21","00949":"22","00409A":"26","00418A":"27","00986D":"25","00991A":"23","00998A":"24","00983T":"28"}],"ezmoney.com.tw":["https://www.ezmoney.com.tw/ETF/Fund/Info?fundCode=$YTW",{"00981A":"49","00403A":"63","00939":"46","00988A":"61","00411A":"64","00987D":"65","00757":"36","00853B":"37","00931B":"44","00966B":"47","009811":"50"}],"sitc.sinopac.com":["https://sitc.sinopac.com/newweb/sitcFund/page.do?stock_id=$&tab_on=1",{"006204":"37","00858":"77","00886":"81","00887":"82","00888":"83","00901":"87","00907":"88","00930":"B5","00410A":"E5","00836B":"72","00856B":"75","00857B":"76","00958B":"D8"}],"megafunds.com.tw":["https://www.megafunds.com.tw/MEGA/etf/etf_product.aspx?id=$",{"00690":"5","00911":"16","00913":"17","00921":"18","00932":"19","00943":"20","00957B":"21","00982T":"22","00996A":"23","009832":"24"}],"allianzgi.com":["https://etf.allianzgi.com.tw/etf-info/E000$?tab=1",{"00984A":"1","00993A":"2","00402A":"3","00412A":"4","00426A":"5"}],"uobam.com.tw":["https://www.uobam.com.tw/fund/etf/$",{"00959B":"00515073","00983B":"00580860","00984B":"00580854","009829":"00719554","009815":"00648622","00918":"88329556"}],"ftft.com.tw":["https://www.ftft.com.tw/etf/product/details?id=$",{"00899":"130","00905":"131","00961":"162","00982B":"173","009831":"191"}],"jkoam.com":["https://www.jkoam.com/etf/etf-info/$?tab=1",{"00992B":"62","00715L":"39","00763U":"51","00693U":"34"}],"blackrock.com":["https://www.blackrock.com/tw/$",{"009834":"ishares/009834-world-gold-etf","009835":"ishares/009835-world-mining-etf","009826":"ishares/global-allcap-equity-etf","00991B":"ishares/global-usd-a-bond-etf","00985D":"products/349339/","009813":"products/345655/"}],"yuantafunds.com":["https://www.yuantaetfs.com/product/detail/#/Basic_information",0],"fubon.com":["https://websys.fsit.com.tw/FubonETF/Fund/Profile.aspx?stkId=#",0],"tsit.com.tw":["https://www.tsit.com.tw/ETF/Home/ETFSeriesDetail/#",0],"nomurafunds.com.tw":["https://www.nomurafunds.com.tw/ETFWEB/product-description?fundNo=#",0],"ssga.com":["https://www.ssga.com/us/en/intermediary/etfs/$-@",{"BIL":"state-street-spdr-bloomberg-1-3-month-t-bill-etf","DIA":"state-street-spdr-dow-jones-industrial-average-etf-trust","GLD":"spdr-gold-shares","GLDM":"spdr-gold-minishares","JNK":"state-street-spdr-bloomberg-high-yield-bond-etf","KBE":"state-street-spdr-sp-bank-etf","KIE":"state-street-spdr-sp-insurance-etf","KRE":"state-street-spdr-sp-regional-banking-etf","SDY":"state-street-spdr-sp-dividend-etf","SPY":"state-street-spdr-sp-500-etf-trust","SPYD":"state-street-spdr-portfolio-sp-500-high-dividend-etf","SPYG":"state-street-spdr-portfolio-sp-500-growth-etf","SPYM":"state-street-spdr-portfolio-sp-500-etf","XAR":"state-street-spdr-sp-aerospace-defense-etf","XBI":"state-street-spdr-sp-biotech-etf","XHB":"state-street-spdr-sp-homebuilders-etf","XME":"state-street-spdr-sp-metals-mining-etf","XOP":"state-street-spdr-sp-oil-gas-exploration-production-etf","XPH":"state-street-spdr-sp-pharmaceuticals-etf","XRT":"state-street-spdr-sp-retail-etf","XSD":"state-street-spdr-sp-semiconductor-etf","XTL":"state-street-spdr-sp-telecom-etf","XLB":"state-street-materials-select-sector-spdr-etf","XLC":"state-street-communication-services-select-sector-spdr-etf","XLE":"state-street-energy-select-sector-spdr-etf","XLF":"state-street-financial-select-sector-spdr-etf","XLI":"state-street-industrial-select-sector-spdr-etf","XLK":"state-street-technology-select-sector-spdr-etf","XLP":"state-street-consumer-staples-select-sector-spdr-etf","XLRE":"state-street-real-estate-select-sector-spdr-etf","XLU":"state-street-utilities-select-sector-spdr-etf","XLV":"state-street-health-care-select-sector-spdr-etf","XLY":"state-street-consumer-discretionary-select-sector-spdr-etf"}],"ishares.com":["https://www.ishares.com/us/products/$/",{"SHY":"239452","TLT":"239454","IEF":"239456","AGG":"239458","MBB":"239465","TIP":"239467","GOVT":"239468","DVY":"239500","IYT":"239501","ITA":"239502","IAI":"239504","ITB":"239512","IAK":"239515","IHI":"239516","IYR":"239520","FXI":"239536","IAU":"239561","HDV":"239563","HYG":"239565","LQD":"239566","EMB":"239572","ACWI":"239600","EWZ":"239612","MCHI":"239619","EFA":"239623","EEM":"239637","EUFN":"239645","EWG":"239650","INDA":"239659","EWJ":"239665","EWS":"239678","EWY":"239681","EWT":"239686","THD":"239688","EWU":"239690","USMV":"239695","IBB":"239699","SOXX":"239705","IWF":"239706","IWD":"239708","IWM":"239710","ITOT":"239724","IVW":"239725","IVV":"239726","IVE":"239728","ICLN":"239738","IXG":"239742","IGF":"239746","IJH":"239763","MUB":"239766","IDGT":"239770","IGV":"239771","IJR":"239774","SLV":"239855","IXUS":"244048","IEFA":"244049","IEMG":"244050","MTUM":"251614","QUAL":"256101","DGRO":"264623","IHAK":"307352","SGOV":"314116","IBIT":"333011","ETHA":"337614"}],"vaneck.com":["https://www.vaneck.com/us/en/investments/$-@/",{"SMH":"semiconductor-etf","GDX":"gold-miners-etf","GDXJ":"junior-gold-miners-etf","MOAT":"morningstar-wide-moat-etf","NLR":"uranium-nuclear-energy-etf","OIH":"oil-services-etf","REMX":"rare-earth-strategic-metals-etf","VNM":"vietnam-etf","WARP":"space-etf"}],"wisdomtree.com":["https://www.wisdomtree.com/investments/etfs/megatrends/$",{"WCBR":"wcbr","WQTM":"wqtm"}],"investor.vanguard.com":["https://investor.vanguard.com/investment-products/etfs/profile/@",0],"invesco.com":["https://www.invesco.com/us/financial-products/etfs/product-detail?audienceType=Investor&ticker=#",0],"globalxetfs.com":["https://www.globalxetfs.com/funds/@/",0],"ftportfolios.com":["https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=#",0],"amplifyetfs.com":["https://amplifyetfs.com/@/",0],"ark-funds.com":["https://www.ark-funds.com/funds/@",0],"roundhillinvestments.com":["https://www.roundhillinvestments.com/etf/@/",0],"defianceetfs.com":["https://www.defianceetfs.com/@/",0],"kraneshares.com":["https://kraneshares.com/etf/@/",0]},W={"SCHD":"https://www.schwabassetmanagement.com/products/schd","SCHX":"https://www.schwabassetmanagement.com/products/schx","SCHG":"https://www.schwabassetmanagement.com/products/schg","SCHB":"https://www.schwabassetmanagement.com/products/schb","TQQQ":"https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq","QLD":"https://www.proshares.com/our-etfs/leveraged-and-inverse/qld","SSO":"https://www.proshares.com/our-etfs/leveraged-and-inverse/sso","UPRO":"https://www.proshares.com/our-etfs/leveraged-and-inverse/upro","SQQQ":"https://www.proshares.com/our-etfs/leveraged-and-inverse/sqqq","SH":"https://www.proshares.com/our-etfs/leveraged-and-inverse/sh","PSQ":"https://www.proshares.com/our-etfs/leveraged-and-inverse/psq","SPXU":"https://www.proshares.com/our-etfs/leveraged-and-inverse/spxu","NOBL":"https://www.proshares.com/our-etfs/strategic/nobl","UVXY":"https://www.proshares.com/our-etfs/strategic/uvxy","VIXY":"https://www.proshares.com/our-etfs/strategic/vixy","SOXL":"https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs","SOXS":"https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs","TMF":"https://www.direxion.com/product/daily-20-year-treasury-bull-bear-3x-etfs","TMV":"https://www.direxion.com/product/daily-20-year-treasury-bull-bear-3x-etfs","TNA":"https://www.direxion.com/product/daily-small-cap-bull-bear-3x-etfs","TSLL":"https://www.direxion.com/product/daily-tsla-bull-and-bear-leveraged-single-stock-etfs","USO":"https://www.uscfinvestments.com/uso","QQQI":"https://neosfunds.com/qqqi/"};
+const EX={};for(const k in X)for(const t of X[k].split(' '))EX[t]=k;
+const CH=/wantgoo\.com|yahoo\.com|tradingview\.com|eastmoney\.com|naver\.com/;
+const inE=a=>{if(a.closest('#eb,#etfb,#etfView,#etf'))return 1;const t=a.closest('table'),s=a.closest('section');return /ETF/.test((s&&s.querySelector('h2')||{}).textContent||'')||/ETF/.test(t&&t.previousElementSibling&&t.previousElementSibling.textContent.slice(0,40)||'')};
+const id=a=>{const h=a.href;let m;
+ if(m=h.match(/wantgoo\.com\/stock\/(?:etf\/)?(00\w+)/i)||h.match(/tw\.stock\.yahoo\.com\/quote\/(00\w+)/i))return{c:m[1].toUpperCase(),tw:1};
+ if(m=h.match(/finance\.yahoo\.com\/quote\/([\w.]+)\/?$/)){const c=m[1],p=c.split('.');
+  if(EX[c])return{c,s:EX[c]+':'+c};
+  if(p[1]==='SS'&&/^5/.test(c))return{c:p[0],s:'SSE:'+p[0]};if(p[1]==='SZ'&&/^1/.test(c))return{c:p[0],s:'SZSE:'+p[0]};
+  const f={T:'TSE',KS:'KRX',L:'LSE',HK:'HKEX'}[p[1]];if(f&&inE(a))return{c:p[0],s:f+':'+(f==='HKEX'?+p[0]:p[0])}}
+ if(m=h.match(/eastmoney\.com\/(sh5|sz1)(\d{5})/))return{c:m[1][2]+m[2],s:(m[1]==='sh5'?'SSE:5':'SZSE:1')+m[2]};
+ if((m=h.match(/eastmoney\.com\/hk\/(\d{5})/))&&inE(a))return{c:m[1],s:'HKEX:'+(+m[1])};
+ if((m=h.match(/naver\.com\/.*code=(\w+)/))&&inE(a))return{c:m[1],s:'KRX:'+m[1]};
+ return null};
+const fund=(c,h)=>{if(c==='00625K')c='006205';else c=c.replace(/^(00\d+)K$/,'$1');for(const k in M)if(h===k||h.endsWith('.'+k)){const[u,m]=M[k];if(m&&!m[c])return'';return u.replace('$',m?m[c]:'').replace('@',c.toLowerCase()).replace('#',c)}return''};
+const tip=(a,t)=>{if(a.dataset.tip!==undefined)a.dataset.tip=t;else a.title=t};
+const run=()=>{for(const a of document.querySelectorAll('a[href]:not([data-ek])')){if(!CH.test(a.href)){continue}
+ a.dataset.ek=1;const e=id(a);if(!e)continue;
+ if(e.tw){if(!/technical-chart/.test(a.href))a.href='https://www.wantgoo.com/stock/etf/'+e.c+'/technical-chart';tip(a,'前往玩股網技術分析')}
+ else{a.href='https://tw.tradingview.com/chart/?symbol='+encodeURIComponent(e.s);tip(a,'前往 TradingView 技術分析線圖')}
+ const w=a.closest('tr,li,h3,article,.card')||a.parentElement,L=[...w.querySelectorAll('a[href]')],i=L.indexOf(a);
+ let n=L[i+1];if(!n||CH.test(n.href))n=L[i-1];
+ if(n&&!CH.test(n.href)&&!n.dataset.ef){let h='';try{h=new URL(n.href).hostname}catch(_){}
+  const u=/yuantaetfs|websys\.fsit|\/Etf\/\d/.test(n.href)?n.href:W[e.c]||fund(e.c,h);n.dataset.ef=1;if(u){n.href=u;tip(n,'前往發行公司基金專頁')}else tip(n,'前往發行公司官網')}
+ else if(W[e.c]){const s=a.nextElementSibling;if(s&&s.matches('span.nm')){const b=document.createElement('a');b.className=s.className;b.href=W[e.c];b.target='_blank';b.rel='noopener';b.title='前往發行公司基金專頁';b.dataset.ef=1;b.textContent=s.textContent;s.replaceWith(b)}}
+}};
+let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;run()})}}).observe(document.body,{childList:true,subtree:true});run()}
+</script>
+</body>
+</html>
