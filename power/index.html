@@ -59,10 +59,20 @@ td.co a{text-decoration:none;font-weight:500}
 .m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
 .hot{color:var(--warn)}.tag.na1{color:#b8f5d0;border-color:#2f6b4a}.tag.na2{color:#9aa1ab}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
 td.desc{color:#cfd3d9;min-width:16em}
+.find{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.find .row{display:flex;gap:8px}
+.find input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
+.find input::placeholder{color:var(--mute)}
+.find input::-webkit-search-cancel-button{display:none}
+.find input:focus-visible,.find button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.find button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+#kwMsg{color:var(--mute);font-size:13px;margin:6px 0 0}#kwMsg:empty{display:none}
+section{scroll-margin-top:90px}
 .biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
 @media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
 </style>
 
+<div class="find" role="search"><div class="wrap"><div class="row"><input id="kw" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋全頁股票與 ETF" placeholder="搜尋代號、公司、客戶、業務"><button id="kwClear" type="button" hidden>清除</button></div><p id="kwMsg" role="status"></p></div></div>
 <section id="tw"><div class="wrap">
 <h2>台股</h2>
 <p class="hint">代號連到玩股網技術分析，公司名連到官網或公司資料。市場別用證交所 ISIN 查詢核對過。<span class="hot">★</span> = 族群指標股。<b>客戶</b> = 查到具名客戶或公開占比；<b>客戶類型</b> = 只依業務整理，沒查到具名客戶。<b>北美外銷</b> = 有明確占比、訂單，或公司說明為主要、成長市場；沒標記 = 沒查到，不代表沒有。<b>北美起步</b> = 規模未揭露、金額小、間接供貨，或已設點但尚未出貨。點欄位標題可排序。<a href="#etf">相關 ETF ↓</a></p>
@@ -517,19 +527,26 @@ const CG={
 "Bloom Energy":"8996 6282 3605".split(" ")
 };
 const MK={"上市":1,"上櫃":2,"興櫃":3};
+// 全頁搜尋：空白分隔多個關鍵字，需全部符合
+const norm=s=>String(s).normalize("NFKC").toLowerCase().replace(/臺/g,"台");
+let KW=[];const REDRAW=[],HITS={};
+const hit=s=>{if(!KW.length)return true;const n=norm(s);return KW.every(k=>n.includes(k))};
+const hay=(d,isTw)=>d.slice(0,5).join(" ")+(isTw&&CU[d[0]]?" 客戶 "+CU[d[0]][1]:"")+(isTw&&NA[d[0]]?(NA[d[0]][0]===1?" 北美外銷 ":" 北美起步 ")+NA[d[0]][1]:"");
 function setup(data,layers,bodyId,chipId,isTw){
   let f="全部",mk="全部",sk=null,dir=1,na=false,cg="全部客戶";
   const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
   chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
   const draw=()=>{
     let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(!na||NA[d[0]])&&(cg==="全部客戶"||CG[cg].includes(d[0])));
+    const pre=rows.length<data.length;rows=rows.filter(d=>hit(hay(d,isTw)));HITS[bodyId]=[rows.length,pre?data.filter(d=>hit(hay(d,isTw))).length-rows.length:0];
     if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
     body.innerHTML=rows.map(d=>{
       const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
       const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
       const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
-      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}${isTw&&NA[d[0]]?` <span class="tag na${NA[d[0]][0]}">${NA[d[0]][0]===1?'北美外銷':'北美起步'}</span>`:''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}${isTw&&CU[d[0]]?`<span class="biz">${CU[d[0]][0]===1?"客戶":"客戶類型"}：${esc(CU[d[0]][1])}</span>`:""}${isTw&&NA[d[0]]?`<span class="biz">北美：${esc(NA[d[0]][1])}</span>`:""}</td></tr>`}).join("");
-  };
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}${isTw&&NA[d[0]]?` <span class="tag na${NA[d[0]][0]}">${NA[d[0]][0]===1?'北美外銷':'北美起步'}</span>`:''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}${isTw&&CU[d[0]]?`<span class="biz">${CU[d[0]][0]===1?"客戶":"客戶類型"}：${esc(CU[d[0]][1])}</span>`:""}${isTw&&NA[d[0]]?`<span class="biz">北美：${esc(NA[d[0]][1])}</span>`:""}</td></tr>`}).join("")||'<tr><td colspan="5" class="desc">沒有符合的股票</td></tr>';
+    kwMsg();
+  };REDRAW.push(draw);
   if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
     mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
   if(isTw){const cc=document.getElementById("cuChips");cc.innerHTML=["全部客戶",...Object.keys(CG)].map(g=>`<button type="button" aria-pressed="${g===cg}">${g==="全部客戶"?g:"客戶："+g} <small>${g==="全部客戶"?data.length:data.filter(d=>CG[g].includes(d[0])).length}</small></button>`).join("");
@@ -538,6 +555,11 @@ function setup(data,layers,bodyId,chipId,isTw){
   chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
   body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3}[b.dataset.k];dir=sk===k?-dir:1;sk=k;draw()}));
   draw();
+}
+function kwMsg(){
+  const S=[["tw","twBody","台股"],["us","usBody","美股"],["jk","jkBody","日韓"],["etf","etfBody","ETF"]],on=KW.length>0;let hid=0,sum=0;
+  const txt=S.map(([id,b,n])=>{const h=HITS[b]||[0,0];hid+=h[1];sum+=h[0];document.getElementById(id).hidden=on&&h[0]+h[1]===0;return n+" "+h[0]}).join("・");
+  document.getElementById("kwMsg").textContent=!on?"":sum+hid===0?"找不到符合的股票或 ETF，換個關鍵字試試":txt+(hid?`（另有 ${hid} 檔被下方篩選按鈕隱藏）`:"");
 }
 setup(tw,TWL,"twBody","twChips",true);
 setup(us,USL,"usBody","usChips",false);
@@ -551,7 +573,13 @@ const FCODE={"562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc
 const FRULE=[["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
 const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
 const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
-document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2]==="台股上市"?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
+const drawEtf=()=>{const r=etf.filter(e=>hit(e.slice(0,4).join(" ")));HITS.etfBody=[r.length,0];document.getElementById("etfBody").innerHTML=r.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2]==="台股上市"?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");kwMsg()};
+REDRAW.push(drawEtf);drawEtf();
+{const i=document.getElementById("kw"),c=document.getElementById("kwClear");
+ const go=()=>{KW=norm(i.value).split(/\s+/).filter(Boolean);c.hidden=!i.value;REDRAW.forEach(f=>f())};
+ i.addEventListener("input",e=>{if(!e.isComposing)go()});i.addEventListener("compositionend",go);
+ i.addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.isComposing){i.value="";go()}else if(e.key==="Enter"&&!e.isComposing)i.blur()});
+ c.addEventListener("click",()=>{i.value="";go();i.focus()});}
 const cnt=m=>tw.filter(d=>d[2]===m).length;
 document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[etf.length,"相關 ETF"],["5,645 億","台電強韌電網 10 年投資（元）"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
 </script>
