@@ -158,7 +158,7 @@ tbody tr:hover{background:#0b1112}
 <section class="notes band">
   <h2>閱讀提醒</h2>
   <ul>
-    <li>「客戶群」整理自 2026/12/30 前的公開資料：標「公司」的來自法說會、公告或主管受訪，標「媒體」的是報導點名、公司沒有證實，標「已查」的是查過但公司沒有公布機器人客戶。台股、陸股、韓股、日股已在 2026/12/30 前全部逐檔查過一輪；美股的「尚無資料」代表還沒逐檔查過，不代表沒有客戶；多數公司受保密協議限制，不會公布名稱。送樣、驗廠與合作意向書都還不是訂單。</li>
+    <li>「客戶群」整理自 2026/12/30 前的公開資料：標「公司」的來自法說會、公告或主管受訪，標「媒體」的是報導點名、公司沒有證實，標「已查」的是查過但公司沒有公布機器人客戶。台股、陸股、韓股、日股、美股已在 2026/12/30 前全部逐檔查過一輪，多數每檔只搜尋一到兩次，查不到不代表沒有客戶；多數公司受保密協議限制，不會公布名稱。送樣、驗廠與合作意向書都還不是訂單。</li>
     <li>陸股「2026H1」為上半年歸母淨利年增率；埃斯頓、凌雲光的高成長主要來自股權公允價值變動，扣非後成長幅度小很多。</li>
     <li>宇樹科技發行價 150.8 元，上市首日開盤 1,100 元，之後股價回檔；上緯新材市值押注智元入主，上半年仍虧損 1.67 億元；11 月宣布累計下線 1 萬台，但截至三季報還沒認列機器人收入。</li>
     <li>標示「看盤軟體族群」的 115 檔來自看盤軟體的機器人族群名單。業務說明取自櫃買中心產業價值鏈平台的公司登記資料；關聯度依 2026/12/17 搜尋的新聞與法說會報導判斷：已穩定出貨或揭露營收占比的標「核心」，小量出貨、送樣或有具體產品、訂單的標「高度」，只有族群股價連動或查無新聞的標「題材」。上銀、台達電等 15 檔，以及海華、碩網、恒耀、竹陞、毅嘉、廌家、聯剛 7 檔，另於 2026/12/27 依同一標準重查。</li>
@@ -464,19 +464,19 @@ const KR=[
 ];
 const US=[
 ["AGLT","Agility Robotics","NASDAQ","人形整機",3,"Digit 人形機器人，用於倉儲與工廠搬運；鴻海、NVIDIA、Amazon 為投資人","2026/11/5 掛牌；Digit 5 多年期訂單逾 3 億美元（須達成合約里程碑），2027 上半年起交貨；2026 前三季營收僅約 36 萬美元","https://www.agilityrobotics.com"],
-["TSLA","Tesla","NASDAQ","人形整機",3,"Optimus 人形機器人","Fremont Model S/X 產線改建為 Optimus 專用線，規劃年產能 100 萬台","https://www.tesla.com"],
-["GOOGL","Alphabet","NASDAQ","AI大腦",2,"DeepMind Gemini Robotics 機器人模型","","https://abc.xyz"],
-["NVDA","NVIDIA","NASDAQ","AI大腦",3,"Isaac GR00T 機器人模型、Jetson Thor 運算平台","","https://www.nvidia.com"],
-["ISRG","Intuitive Surgical","NASDAQ","手術機器人",3,"達文西手術機器人龍頭","2026 Q1 營收 27.7 億美元、年增 23%","https://www.intuitive.com"],
+["TSLA","Tesla","NASDAQ","人形整機",3,"Optimus 人形機器人","2026/10 宣布 Fremont 產線開始早期生產；目標年產能約 100 萬台，至少還要一年","https://www.tesla.com"],
+["GOOGL","Alphabet","NASDAQ","AI大腦",2,"DeepMind Gemini Robotics 機器人模型","2026/7 推出 Gemini Robotics 2，可控制人形機器人全身；部分模型只開放早期夥伴","https://abc.xyz"],
+["NVDA","NVIDIA","NASDAQ","AI大腦",3,"Isaac GR00T 機器人模型、Jetson Thor 運算平台","2026/11 法說：本會計年度實體 AI 營收估逾 250 億美元（含自駕車與工業系統）","https://www.nvidia.com"],
+["ISRG","Intuitive Surgical","NASDAQ","手術機器人",3,"達文西手術機器人龍頭","2026 Q3 營收 30.5 億美元、年增 22%；全年達文西手術量成長預估縮小至 14% 至 15%","https://www.intuitive.com"],
 ["SYM","Symbotic","NASDAQ","倉儲物流",3,"AI 倉儲機器人系統","","https://www.symbotic.com"],
-["SERV","Serve Robotics","NASDAQ","倉儲物流",2,"人行道外送機器人","","https://www.serverobotics.com"],
-["RR","Richtech Robotics","NASDAQ","倉儲物流",1,"服務型機器人","","https://www.richtechrobotics.com"],
-["ZBRA","Zebra Technologies","NASDAQ","倉儲物流",1,"倉儲自主移動機器人、掃描設備","","https://www.zebra.com"],
-["TER","Teradyne","NASDAQ","零組件感測",3,"旗下 Universal Robots 協作手臂、MiR 移動機器人","被點名為 Optimus 相關供應鏈","https://www.teradyne.com"],
-["ROK","Rockwell Automation","NYSE","零組件感測",2,"工業自動化與運動控制","","https://www.rockwellautomation.com"],
-["CGNX","Cognex","NASDAQ","零組件感測",2,"機器視覺","","https://www.cognex.com"],
-["VPG","Vishay Precision","NYSE","零組件感測",2,"力量與應變感測器","","https://www.vpgsensors.com"],
-["OUST","Ouster","NASDAQ","零組件感測",1,"光達感測器","","https://ouster.com"]
+["SERV","Serve Robotics","NASDAQ","倉儲物流",3,"人行道外送機器人；醫院機器人","2026 Q3 營收約 280 萬美元、淨損 5,920 萬美元；每日運行 917 台","https://www.serverobotics.com"],
+["RR","Richtech Robotics","NASDAQ","倉儲物流",3,"餐飲、送餐與清潔服務型機器人","2026/6 止九個月營收 390 萬美元；人形機器人 Dex 尚無公開客戶","https://www.richtechrobotics.com"],
+["ZBRA","Zebra Technologies","NASDAQ","倉儲物流",1,"掃描設備、機器視覺；機器人事業已出售","2026/4 把機器人事業賣給 Skild AI，換得現金與少數股權","https://www.zebra.com"],
+["TER","Teradyne","NASDAQ","零組件感測",3,"旗下 Universal Robots 協作手臂、MiR 移動機器人","2026 Q3 機器人營收 9,600 萬美元、年增 28%，部門轉為獲利；占全公司約 7%","https://www.teradyne.com"],
+["ROK","Rockwell Automation","NYSE","零組件感測",3,"工業自動化；OTTO 自主移動機器人","2026/11 簽約收購奧地利移動機器人廠 AGILOX，預計 2027 年初完成","https://www.rockwellautomation.com"],
+["CGNX","Cognex","NASDAQ","零組件感測",3,"機器視覺；機器人深度相機 RealSense","2026/12/2 以 5 億美元完成收購 RealSense","https://www.cognex.com"],
+["VPG","Vishay Precision","NYSE","零組件感測",2,"力量與應變感測器","首家人形機器人客戶的量產訂單預計 2026 Q4 開始，2027 年放量，時程依客戶調整","https://www.vpgsensors.com"],
+["OUST","Ouster","NASDAQ","零組件感測",3,"光達、3D 相機（2026/2 併入 Stereolabs）","2026 Q3 營收 5,900 萬美元、年增 50%；相機出貨約 2 萬顆","https://ouster.com"]
 ];
 // 人形機器人部位（跨環節）：代號清單
 const PART={"靈巧手":["8103","6907","6720","4555","4540","2481","1104","688836","002896","603728","002979","003021","002139","003033","605488"],"關節":["3346","2049","4540","1597","7942","1536","4571","4583","2233","8935","2464","2308","1504","4590","4589","4534","4566","8349","2402","6907","6720","688836","688017","002472","002896","000837","002979","688160","002664","300503","601689","002050","002139"],"IC 設計":["6907","6720","4951","2454","2379","2401","3227","4919","5351","2458","6202","6684","6695"],"電子皮膚":["1104","4760","6907","2402","5434","605488","300007"]};
@@ -741,7 +741,19 @@ const CUST={
 "108490":["媒體","LG 電子、全球約 70 家客戶"],
 "012330":["公司","波士頓動力（Atlas 致動器）"],
 "AGLT":["公司","GXO、Toyota 加拿大廠、Schaeffler、Amazon"],
-"SYM":["公司","Walmart（最大客戶）"]
+"SYM":["公司","Walmart（最大客戶）"],
+"TSLA":["已查","目前自用，還沒對外銷售；執行長估 2027 年底前後交給外部客戶"],
+"GOOGL":["公司","波士頓動力、Apptronik、Agile Robots（模型合作夥伴）"],
+"NVDA":["公司","Agile Robots（參考人形機器人採用 Jetson Thor）"],
+"ISRG":["公司","各國醫院（達文西裝機 12,094 台）"],
+"SERV":["公司","DoorDash、Grubhub、Uber Eats（用量下滑中）"],
+"RR":["公司","Walmart 店內餐廳（與 Ghost Kitchens America 合作）"],
+"ZBRA":["已查","已退出機器人事業"],
+"TER":["媒體","Amazon（Vulcan 倉儲機器人手臂；公司只稱大型電商客戶）、Zalando"],
+"ROK":["已查","未點名移動機器人客戶"],
+"CGNX":["媒體","宇樹、Agility Robotics、波士頓動力、Universal Robots（RealSense 相機）"],
+"VPG":["公司","3 家人形機器人開發商（未具名）"],
+"OUST":["公司","工業與機器人客戶（未具名），用於倉儲自動化、國防、營建"]
 };
 const CG={"Tesla":/Tesla/,"波士頓動力":/波士頓動力/,"Apptronik／Google":/Apptronik/,"Agility Robotics":/Agility/,"Figure":/Figure/,"宇樹":/宇樹/,"優必選":/優必選/,"智元":/智元/,"鴻海":/鴻海/,"半導體廠":/半導體|台積電/,"未具名歐美客戶":/未具名美系|(美系|美國|北美|歐美|歐洲)[^；]*未具名/};
 const cu=r=>CUST[r[0]]||["",""];
