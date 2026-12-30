@@ -62,14 +62,16 @@ td.co a{text-decoration:none;font-weight:500}
 .hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
 td.desc{color:#cfd3d9;min-width:16em}
 td.cu{color:#cfd3d9;min-width:15em}.src{display:inline-block;font-size:12px;line-height:1.6;padding:0 7px;margin-inline-end:6px;border-radius:5px;border:1px solid var(--line);color:var(--mute)}.src.co1{color:var(--acc);border-color:#2f5a42}.src.no{color:var(--warn);border-color:#5e4a2a}.na{color:var(--mute)}
+.tag.gov{color:#9fd0ff;border-color:#2c4f73}.tag.intl{color:#b8f5d0;border-color:#2f5a42}.tg{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.qbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}.qbar .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.qbar input{flex:1 1 260px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid #4a505a;border-radius:10px;padding:10px 14px;min-height:46px}.qbar input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}.qbar output{font-size:14px;color:var(--mute)}.qbar output a{color:var(--acc)}section{scroll-margin-top:72px}td.none{text-align:center;padding:26px 12px;color:var(--mute)}td.none button{font:inherit;color:#000;background:var(--acc);border:0;border-radius:99px;padding:8px 16px;margin-inline-start:8px;cursor:pointer;min-height:40px}
 .cf{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;margin-bottom:12px;max-width:100%}
 .biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
 @media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
 </style>
+<div class="qbar"><div class="wrap"><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋股票" placeholder="搜尋代號、公司或關鍵字，例如 8033、雷虎、烏克蘭"><output id="qn" for="q"></output></div></div>
 <section id="tw"><div class="wrap">
 <h2>台股</h2>
-<p class="hint">代號連到玩股網技術分析，公司名連到官網（游標停留會顯示提示）。灰字「本業」與市場別取自櫃買中心產業價值鏈資訊平台。<span class="hot">★</span> = 無人機國家隊（TEDIBOA）主席或協同主席。標「軍工」小標籤的是無人機股同時屬於軍工族群。點欄位標題可排序。</p>
-<div class="chips theme" id="twChipsT"></div><div class="chips" id="twChips"></div><select class="cf" id="twChipsC" aria-label="客戶群篩選"></select>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網（游標停留會顯示提示）。灰字「本業」與市場別取自櫃買中心產業價值鏈資訊平台。<span class="hot">★</span> = 無人機國家隊（TEDIBOA）主席或協同主席。標「軍工」小標籤的是無人機股同時屬於軍工族群。<span class="tag gov">政府標案</span> = 已得標或已交貨給台灣政府單位；<span class="tag intl">國際訂單</span> = 無人機、軍工或航太產品已有海外訂單或出貨。只簽備忘錄、送樣或爭取中的不標。點欄位標題可排序。</p>
+<div class="chips theme" id="twChipsT"></div><div class="chips" id="twChipsO"></div><div class="chips" id="twChips"></div><select class="cf" id="twChipsC" aria-label="客戶群篩選"></select>
 <div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">層級</button></th><th>無人機／軍工相關業務</th><th>客戶群</th></tr></thead><tbody id="twBody"></tbody></table></div>
 </div></section>
 
@@ -126,7 +128,7 @@ const tw=[
 ["2352", "佳世達", "上市", "整機與系統", "投資擎壤科技、翔隆航太，布局測繪、防災、巡檢無人機，國家隊協同主席", "https://www.qisda.com.tw", 1, "顯示器、投影機、醫療"],
 ["5309", "系統電", "上櫃", "整機與系統", "強固型地面控制站（GCS）與飛控整合、工業電腦", "https://www.sysgration.com", 0, "汽車電子、工業能源產品"],
 ["6928", "攸泰科技", "上市", "整機與系統", "強固型電腦與軍規裝置，無人機標案題材股", "https://www.ubiqconn.com", 0, "工業電腦、嵌入式板卡"],
-["5314", "世紀*", "上櫃", "整機與系統", "本業為保健食品零售，宣布參與國防無人機標案（題材性質高）", "https://www.myson.com.tw", 0, "保健食品零售"],
+["5314", "世紀*", "上櫃", "整機與系統", "2026/12/8 得標國防部「多元運用行政用途無人機」2.47 億元；子公司詠昇取得臺銀訓練用無人機共同供應契約（預估 1.32 億元，實際看各機關下單）", "https://www.myson.com.tw", 0, "保健食品零售"],
 ["6753", "龍德造船", "上市", "無人艇／水下", "參與中科院無人艇載台、慧龍水下載具；自研黑潮攻擊無人艇與 9 公尺級水下載具", "https://www.lungteh.com", 0, "船舶製造與維修"],
 ["2208", "台船", "上市", "無人艇／水下", "自研三胴體軍用無人艇「奮進魔鬼魚」，爭取海軍攻擊無人艇案", "https://www.csbcnet.com.tw", 0, "船艦建造及維修"],
 ["2644", "中信造船", "興櫃", "無人艇／水下", "發表 16 公尺級智慧無人船「中信五號」", "https://www.jongshyn.com", 0, "船舶製造與修繕"],
@@ -195,7 +197,7 @@ const tw=[
 ["1409", "新纖", "上市", "傳產跨界", "打造 InnovHUB 無人載具園區，與瑞士 JEDSY 合資醫療無人機", "https://www.shinkong.com.tw", 0, "合成纖維、工程塑膠、薄膜"],
 ["1449", "佳和", "上市", "傳產跨界", "紡織本業；未查到具體無人機業務", "https://www.chgtex.com", 0, "纖維紡織品加工"],
 ["1466", "聚隆", "上市", "傳產跨界", "耐熱耐燃紗線切入無人機套筒內裡與背袋，預計 2027 年發酵", "https://www.acelon.com.tw", 0, "尼龍與聚酯加工絲、超細纖維"],
-["8916", "光隆", "上櫃", "傳產跨界", "軍規機能服裝，參與國軍裝備標案（國防題材，非無人機本體）", "https://www.klf-group.com", 0, "成衣、羽絨、寢具"],
+["8916", "光隆", "上櫃", "傳產跨界", "軍規機能服裝；2026 年取得首個國防標案，另承接美國軍規服裝品牌訂單（國防題材，非無人機本體）", "https://www.klf-group.com", 0, "成衣、羽絨、寢具"],
 ["4590", "富田-創", "上市", "結構與動力", "電動載具馬達與動力系統；依本業推估可用於無人機，未查到具體訂單", "https://www.fukuta-motor.com.tw", 0, "電動載具馬達與動力系統"],
 ["5471", "松翰", "上市", "飛控與晶片", "SNIT20 低延遲數位圖傳晶片組，瞄準無人機影像回傳", "https://www.sonix.com.tw", 0, "MCU 與影像 IC 設計"],
 ["5236", "凌陽創新", "上市", "飛控與晶片", "影像處理晶片；與天淵實業合作無人機、熱像方案，未查到具體訂單", "https://www.sunplusit.com", 0, "影像與 AI IC 設計"],
@@ -294,7 +296,13 @@ const MK={"上市":1,"上櫃":2,"興櫃":3};
 const CG={"國防部／國軍":/(^|[^美國])國防部|國軍|陸軍司令部|國內國防單位|^陸軍|^海軍|國內軍用/,"中科院":/中科院/,"美國軍方／政府":/美國(國防部|陸軍|海軍|空軍|政府|軍方|陸戰隊|跨部會)|美軍/,"北約／歐洲":/北約|歐洲|英國|法國陸軍/,"烏克蘭":/烏克蘭/,"波音／空巴":/波音|空巴/,"發動機大廠":/GE|普惠|賽峰|勞斯萊斯/,"漢翔":/漢翔/,"無人機廠":/雷虎|Red Cat|無人機(公司|廠|系統商|供應商|供應鏈)|無人機客戶(?!未查到)/,"低軌衛星":/SpaceX|Starlink|衛星/,"半導體廠":/半導體|台積電/,"日本":/日本/};
 const cu=d=>CUST[d[0]]||["",""];
 const inCg=(d,k)=>cu(d)[0]!=="尚無"&&CG[k].test(cu(d)[1])&&(k!=="國防部／國軍"||!isNaN(d[0]));
+const nz=s=>String(s).normalize("NFKC").toLowerCase().replace(/臺/g,"台");let Q=[];const REG=[];
+const otag=d=>[GOV[d[0]]?"政府標案 "+GOV[d[0]].join(" "):"",INTL[d[0]]?"國際訂單 "+INTL[d[0]]:""].join(" ");
+const rank=d=>{const c=nz(d[0]),n=nz(d[1]);return Q.some(w=>c===w||n===w)?0:Q.some(w=>c.startsWith(w)||n.includes(w))?1:2};
+const hitQ=(d,t)=>{const s=nz(t);return Q.every(w=>s.includes(w))};
 function setup(data,layers,bodyId,chipId,isTw){
+  let od="全部";const OF={"全部":()=>true,"政府標案":d=>!!GOV[d[0]],"國際訂單":d=>!!INTL[d[0]],"兩者都有":d=>!!GOV[d[0]]&&!!INTL[d[0]]};
+  const txt=d=>[d[0],d[1],d[2],d[3],d[4],d[7]||"",cu(d)[1],isTw?otag(d):"",isMil(d)?"軍工":""].join(" ");
   let cg="";const cf=document.getElementById(chipId+"C");
   cf.innerHTML='<option value="">全部客戶群</option>'+Object.keys(CG).map(k=>[k,data.filter(d=>inCg(d,k)).length]).filter(x=>x[1]).map(([k,n])=>`<option value="${k}">${k}（${n}）</option>`).join("");
   cf.addEventListener("change",()=>{cg=cf.value;draw()});
@@ -303,14 +311,22 @@ function setup(data,layers,bodyId,chipId,isTw){
   const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
   chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
   const draw=()=>{
-    let rows=data.filter(d=>(!cg||inCg(d,cg))&&(f==="全部"||d[3]===f)&&(th==="全部"||(th==="無人機"?isDrone(d):isMil(d))));
+    let rows=data.filter(d=>(!cg||inCg(d,cg))&&(f==="全部"||d[3]===f)&&(th==="全部"||(th==="無人機"?isDrone(d):isMil(d)))&&OF[od](d)&&hitQ(d,txt(d)));
+    if(Q.length&&sk===null)rows=[...rows].sort((a,b)=>rank(a)-rank(b));
     if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
     body.innerHTML=rows.map(d=>{
       const site=d[5]||(isTw?CN(d[0]):YP(d[0]));
       const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
       const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
-      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(d[0]))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="無人機國家隊主席／協同主席">★</span>':''}${!d[3].startsWith('軍工')&&isMil(d)&&d[3]!=='國防大廠'?' <span class="tag mil" title="同時屬於軍工概念股">軍工</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}${d[7]?`<small class="biz">本業：${esc(d[7])}</small>`:''}</td><td class="cu">${cu(d)[1]?`<span class="src ${{"公司":"co1","尚無":"no"}[cu(d)[0]]||""}">${esc(cu(d)[0])}</span>${esc(cu(d)[1])}`:'<span class="na">尚無資料</span>'}</td></tr>`}).join("");
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(d[0]))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="無人機國家隊主席／協同主席">★</span>':''}${!d[3].startsWith('軍工')&&isMil(d)&&d[3]!=='國防大廠'?' <span class="tag mil" title="同時屬於軍工概念股">軍工</span>':''}${isTw&&(GOV[d[0]]||INTL[d[0]])?`<div class="tg">${GOV[d[0]]?`<span class="tag gov" title="${esc(GOV[d[0]][1])}">政府標案・${esc(GOV[d[0]][0])}</span>`:''}${INTL[d[0]]?`<span class="tag intl" title="${esc(INTL[d[0]])}">國際訂單</span>`:''}</div>`:''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td><td class="desc">${esc(d[4])}${d[7]?`<small class="biz">本業：${esc(d[7])}</small>`:''}</td><td class="cu">${cu(d)[1]?`<span class="src ${{"公司":"co1","尚無":"no"}[cu(d)[0]]||""}">${esc(cu(d)[0])}</span>${esc(cu(d)[1])}`:'<span class="na">尚無資料</span>'}</td></tr>`}).join("")||'<tr><td class="none" colspan="6">沒有符合的股票<button type="button">清除條件</button></td></tr>';
+    return rows.length;
   };
+  const reset=()=>{f="全部";th="全部";od="全部";cg="";cf.value="";for(const g of [thc,chips,oc])if(g)[...g.children].forEach((x,i)=>x.setAttribute("aria-pressed",i===0))};
+  const oc=document.getElementById(chipId+"O");
+  if(oc){oc.innerHTML=Object.keys(OF).map(k=>`<button aria-pressed="${k==="全部"}">${k==="全部"?"訂單不限":k} <small>${data.filter(OF[k]).length}</small></button>`).join("");
+    oc.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const i=[...oc.children].indexOf(b);od=Object.keys(OF)[i];for(const x of oc.children)x.setAttribute("aria-pressed",x===b);draw()})}
+  body.addEventListener("click",ev=>{if(ev.target.closest("td.none button")){reset();document.getElementById("q").value="";runQ()}});
+  REG.push(draw);
   thc.innerHTML=["全部","無人機","軍工"].map(t=>`<button aria-pressed="${t==="全部"}">${t} <small>${t==="全部"?data.length:data.filter(t==="無人機"?isDrone:isMil).length}</small></button>`).join("");
   thc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;th=b.firstChild.textContent.trim();for(const x of thc.children)x.setAttribute("aria-pressed",x===b);draw()});
   chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
@@ -319,6 +335,10 @@ function setup(data,layers,bodyId,chipId,isTw){
 }
 setup(tw,TWL,"twBody","twChips",true);
 setup(us,USL,"usBody","usChips",false);
+function runQ(){const v=document.getElementById("q").value;Q=nz(v).split(/\s+/).filter(Boolean);const n=REG.map(d=>d());let m=0;
+  document.querySelectorAll("#etfBody tr").forEach(r=>{const ok=hitQ(null,r.textContent);r.hidden=!ok;m+=ok});
+  document.getElementById("qn").innerHTML=Q.length?`<a href="#tw">台股 ${n[0]}</a>・<a href="#us">美股 ${n[1]}</a>・<a href="#etf">ETF ${m}</a>`:""}
+document.getElementById("q").addEventListener("input",runQ);
 // ETF 名稱 → 發行投信官網（依名稱開頭判斷）
 const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
 const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
