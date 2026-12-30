@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>矽晶圓概念股</title>
-<meta name="claude:search" content="黑底網頁，整理台股、美歐、日韓與陸股的矽晶圓概念股：矽晶圓製造、母公司、磊晶、再生晶圓、設備載具通路、化合物晶圓與矽晶圓用戶，附相關 ETF。台股列出 11 月營收年增與 12/29 收盤價，各檔附客戶，可依台積電、聯電、美光等客戶篩選，並標出哪些不是矽晶圓、哪些是成本端。">
+<meta name="claude:search" content="黑底網頁，整理台股、美歐、日韓與陸股的矽晶圓概念股：矽晶圓製造、母公司、磊晶、再生晶圓、設備載具通路、化合物晶圓與矽晶圓用戶，附相關 ETF。台股列出 11 月營收年增與 12/29 收盤價，各檔附客戶，可搜尋代號、公司與客戶，也可依台積電、三星、美光等客戶篩選，並標出哪些不是矽晶圓、哪些是成本端。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -60,35 +60,45 @@ td.co a{text-decoration:none;font-weight:500}
 .hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
 td.co,#twBody td:nth-child(4){white-space:nowrap}#jk td.co,#cn td.co,#us td.co{white-space:normal}td.n,th.n{text-align:right;white-space:nowrap}td.n{font-family:"Space Grotesk",sans-serif}.up{color:#ff8a80}.dn{color:#6fdc9a}
 td.desc{color:#cfd3d9;min-width:16em}
+.find{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.find .row{display:flex;gap:8px}
+.find input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
+.find input::placeholder{color:var(--mute)}
+.find input::-webkit-search-cancel-button{display:none}
+.find input:focus-visible,.find button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.find button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+#kwMsg{color:var(--mute);font-size:13px;margin:6px 0 0}#kwMsg:empty{display:none}
+section{scroll-margin-top:90px}.searching :is(.chips,.hint,#ldbtn),.searching #notes{display:none}html.searching.onlylead table.ldt tbody tr:not(.ldr){display:table-row}
 .biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}.biz b{color:var(--acc);font-weight:500}
 @media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
 </style>
 
+<div class="find" role="search"><div class="wrap"><div class="row"><input id="kw" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋全頁股票與 ETF" placeholder="搜尋代號、公司、客戶、業務"><button id="kwClear" type="button" hidden>清除</button></div><p id="kwMsg" role="status"></p></div></div>
 <section id="tw"><div class="wrap">
 <h2>台股</h2>
 <p class="hint">代號連到玩股網技術分析，公司名連到官網。營收年增是 2026 年 11 月，累計是 1～11 月，「—」是沒查到；收盤價是 12/29，興櫃為當日均價。「矽晶圓用戶」是買方，漲價對它們是成本。<span class="hot">★</span> = 族群指標股。<b>客戶</b> = 查到具名客戶，多來自媒體或公司說明，不代表目前訂單大小；<b>客戶類型</b> = 只依業務整理；客戶按鈕只篩有具名的。點欄位標題可排序。 <a href="#etf">相關 ETF ↓</a></p>
-<div class="chips" id="twMk"></div><div class="chips" id="cuChips" role="group" aria-label="依客戶篩選"></div><div class="chips" id="twChips"></div>
+<div class="chips" id="twMk"></div><div class="chips" id="twCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="twChips"></div>
 <div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="yoy">11 月年增</button></th><th class="n"><button data-k="cum">累計年增</button></th><th class="n"><button data-k="px">12/29 收盤</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
 </div></section>
 
 <section id="us"><div class="wrap">
 <h2>美股・歐股</h2>
 <p class="hint">代號連到股價走勢，公司名連到官網。美股沒有大型純矽晶圓廠，主要看德國 Siltronic 與法國 Soitec。 <a href="#etf">相關 ETF ↓</a></p>
-<div class="chips" id="usChips"></div>
+<div class="chips" id="usCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="usChips"></div>
 <div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
 </div></section>
 
 <section id="jk"><div class="wrap">
 <h2>日韓</h2>
 <p class="hint">代號連到股價走勢。全球前兩大矽晶圓廠都在日本；韓國的 SK Siltron 沒有上市，只能透過買方斗山間接參與。 <a href="#etf">相關 ETF ↓</a></p>
-<div class="chips" id="jkChips"></div>
+<div class="chips" id="jkCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="jkChips"></div>
 <div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
 </div></section>
 
 <section id="cn"><div class="wrap">
 <h2>陸股</h2>
 <p class="hint">代號連到股價走勢，公司名連到官網或公司資料。陸股稱「矽片」，要分清楚半導體用還是太陽能用。多數廠出貨成長快，但還在虧損。 <a href="#etf">相關 ETF ↓</a></p>
-<div class="chips" id="cnChips"></div>
+<div class="chips" id="cnCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="cnChips"></div>
 <div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th>相關業務與近況</th></tr></thead><tbody id="cnBody"></tbody></table></div>
 </div></section>
 
@@ -295,31 +305,46 @@ const CU={
 };
 const CL={1:"客戶",2:"客戶類型",3:"矽晶圓供應商"};
 // 客戶篩選：比對第一欄為 1 的客戶說明；左為按鈕名稱，右為關鍵字
-const CK={"台積電":["台積電"],"聯電":["聯電"],"世界先進":["世界先進"],"力積電":["力積電"],"美光":["美光"],"南亞科・華邦電":["南亞科","華邦電"],"英飛凌・安森美":["英飛凌","安森美"],"日月光":["日月光"]};
-const hasCu=(c,g)=>CU[c]&&CU[c][0]===1&&CK[g].some(k=>CU[c][1].includes(k));
+const CK={"台積電":["台積電"],"聯電":["聯電"],"世界先進":["世界先進"],"力積電":["力積電"],"三星":["三星"],"SK 海力士":["SK 海力士"],"美光":["美光"],"英特爾":["英特爾"],"南亞科・華邦電":["南亞科","華邦電"],"英飛凌・安森美":["英飛凌","安森美"],"意法半導體":["意法半導體"],"長江存儲・長鑫存儲":["長江存儲","長鑫存儲"],"中芯國際":["中芯國際"],"日月光":["日月光"]};
+const cuOf=d=>CU[d[0]+(d[2]==="東證"&&CU[d[0]+".T"]?".T":"")];
+const hasCu=(d,g)=>{const c=cuOf(d);return c&&c[0]===1&&CK[g].some(k=>c[1].includes(k))};
 const MK={"上市":1,"上櫃":2,"興櫃":3};
 const pc=v=>v==null?`<td class="n">—</td>`:`<td class="n ${v>=0?"up":"dn"}">${v>0?"+":""}${v.toLocaleString("en-US",{minimumFractionDigits:1})}%</td>`;
+// 全頁搜尋：空白分隔多個關鍵字，需全部符合
+const norm=s=>String(s).normalize("NFKC").toLowerCase().replace(/臺/g,"台");
+let KW=[];const REDRAW=[],HITS={};
+const hit=s=>{const n=norm(s);return KW.every(k=>n.includes(k))};
+const hay=d=>{const c=cuOf(d);return d.slice(0,5).join(" ")+(c?" "+CL[c[0]]+" "+c[1]:"")};
 function setup(data,layers,bodyId,chipId,isTw){
   let f="全部",mk="全部",sk=null,dir=1,cg="全部客戶";
   const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
   chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
-  const cu=d=>{const c=CU[d[0]+(d[2]==="東證"&&CU[d[0]+".T"]?".T":"")];return c?`<span class="biz"><b>${CL[c[0]]}</b>：${esc(c[1])}</span>`:""};
+  const cu=d=>{const c=cuOf(d);return c?`<span class="biz"><b>${CL[c[0]]}</b>：${esc(c[1])}</span>`:""};
   const draw=()=>{
-    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(cg==="全部客戶"||hasCu(d[0],cg)));
+    let rows=data.filter(d=>KW.length?hit(hay(d)):(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(cg==="全部客戶"||hasCu(d,cg)));
+    HITS[bodyId]=rows.length;
     if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk)??-1e9*dir,y=ord(b,sk)??-1e9*dir;return (x>y?1:x<y?-1:0)*dir})}
     body.innerHTML=rows.map(d=>{
       const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
       const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
       const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
-      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td>${isTw?pc(d[7])+pc(d[8])+`<td class="n">${d[9].toLocaleString("en-US")}</td>`:""}<td class="desc">${esc(d[4])}${cu(d)}</td></tr>`}).join("");
-  };
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td>${isTw?pc(d[7])+pc(d[8])+`<td class="n">${d[9].toLocaleString("en-US")}</td>`:""}<td class="desc">${esc(d[4])}${cu(d)}</td></tr>`}).join("")||`<tr><td colspan="${isTw?8:5}" class="desc">沒有符合的股票</td></tr>`;
+    kwMsg();
+  };REDRAW.push(draw);
   if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
     mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
-  if(isTw){const cc=document.getElementById("cuChips"),gs=["全部客戶",...Object.keys(CK)];cc.innerHTML=gs.map(g=>`<button type="button" aria-pressed="${g===cg}">${g==="全部客戶"?g:"客戶："+g} <small>${g==="全部客戶"?data.length:data.filter(d=>hasCu(d[0],g)).length}</small></button>`).join("");
-    cc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cg=gs[[...cc.children].indexOf(b)];for(const x of cc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  const cc=document.getElementById(bodyId.replace("Body","Cu")),gs=["全部客戶",...Object.keys(CK).filter(g=>data.some(d=>hasCu(d,g)))];
+  cc.innerHTML=gs.map(g=>`<button type="button" aria-pressed="${g===cg}">${g==="全部客戶"?g:"客戶："+g} <small>${g==="全部客戶"?data.length:data.filter(d=>hasCu(d,g)).length}</small></button>`).join("");
+  cc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cg=gs[[...cc.children].indexOf(b)];for(const x of cc.children)x.setAttribute("aria-pressed",x===b);draw()});
   chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
   body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k={code:0,name:1,mkt:2,layer:3,yoy:7,cum:8,px:9}[b.dataset.k];dir=sk===k?-dir:k>6?-1:1;sk=k;draw()}));
   draw();
+}
+function kwMsg(){
+  const S=[["tw","twBody","台股"],["us","usBody","美歐"],["jk","jkBody","日韓"],["cn","cnBody","陸股"],["etf","etfBody","ETF"]],on=KW.length>0;let sum=0;
+  document.documentElement.classList.toggle("searching",on);
+  const txt=S.map(([id,b,n])=>{const h=HITS[b]||0;sum+=h;document.getElementById(id).hidden=on&&!h;return n+" "+h}).join("・");
+  document.getElementById("kwMsg").textContent=!on?"":sum?txt:"找不到符合的股票或 ETF，換個關鍵字試試";
 }
 setup(tw,TWL,"twBody","twChips",true);
 setup(us,USL,"usBody","usChips",false);
@@ -334,7 +359,13 @@ const FCODE={"516150":"https://www.jsfund.cn/","516780":"https://www.huatai-pb.c
 const FRULE=[["Japan Semiconductor","https://globalxetfs.co.jp/"],["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
 const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
 const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
-document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2].startsWith("台股")?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
+const drawEtf=()=>{const r=etf.filter(e=>hit(e.slice(0,4).join(" ")));HITS.etfBody=r.length;document.getElementById("etfBody").innerHTML=r.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2].startsWith("台股")?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");kwMsg()};
+REDRAW.push(drawEtf);drawEtf();
+{const i=document.getElementById("kw"),c=document.getElementById("kwClear");
+ const go=()=>{KW=norm(i.value).split(/\s+/).filter(Boolean);c.hidden=!i.value;REDRAW.forEach(f=>f());if(KW.length){const y=document.querySelector(".find").previousElementSibling.getBoundingClientRect().bottom+scrollY;if(scrollY!==y)scrollTo(0,y)}};
+ i.addEventListener("input",e=>{if(!e.isComposing)go()});i.addEventListener("compositionend",go);
+ i.addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.isComposing){i.value="";go()}else if(e.key==="Enter"&&!e.isComposing)i.blur()});
+ c.addEventListener("click",()=>{i.value="";go();i.focus()});}
 const cnt=m=>tw.filter(d=>d[2]===m).length;
 document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美歐檔數"],[jk.length,"日韓檔數"],[cn.length,"陸股檔數"],[etf.length,"相關 ETF"],["+26.0%","矽晶圓・磊晶・再生晶圓前 11 月營收年增中位數"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
 </script>
