@@ -67,7 +67,7 @@ td.desc{color:#cfd3d9;min-width:16em}
 .find input:focus-visible,.find button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .find button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px;min-height:44px;cursor:pointer;white-space:nowrap}
 #kwMsg{color:var(--mute);font-size:13px;margin:6px 0 0}#kwMsg:empty{display:none}
-section{scroll-margin-top:90px}
+section{scroll-margin-top:90px}.searching :is(.chips,.hint,#ldbtn),.searching #notes{display:none}html.searching.onlylead table.ldt tbody tr:not(.ldr){display:table-row}
 .biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
 @media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
 </style>
@@ -537,8 +537,8 @@ function setup(data,layers,bodyId,chipId,isTw){
   const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
   chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
   const draw=()=>{
-    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(!na||NA[d[0]])&&(cg==="全部客戶"||CG[cg].includes(d[0])));
-    const pre=rows.length<data.length;rows=rows.filter(d=>hit(hay(d,isTw)));HITS[bodyId]=[rows.length,pre?data.filter(d=>hit(hay(d,isTw))).length-rows.length:0];
+    let rows=data.filter(d=>KW.length?hit(hay(d,isTw)):(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(!na||NA[d[0]])&&(cg==="全部客戶"||CG[cg].includes(d[0])));
+    HITS[bodyId]=rows.length;
     if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);return (x>y?1:x<y?-1:0)*dir})}
     body.innerHTML=rows.map(d=>{
       const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
@@ -557,9 +557,10 @@ function setup(data,layers,bodyId,chipId,isTw){
   draw();
 }
 function kwMsg(){
-  const S=[["tw","twBody","台股"],["us","usBody","美股"],["jk","jkBody","日韓"],["etf","etfBody","ETF"]],on=KW.length>0;let hid=0,sum=0;
-  const txt=S.map(([id,b,n])=>{const h=HITS[b]||[0,0];hid+=h[1];sum+=h[0];document.getElementById(id).hidden=on&&h[0]+h[1]===0;return n+" "+h[0]}).join("・");
-  document.getElementById("kwMsg").textContent=!on?"":sum+hid===0?"找不到符合的股票或 ETF，換個關鍵字試試":txt+(hid?`（另有 ${hid} 檔被下方篩選按鈕隱藏）`:"");
+  const S=[["tw","twBody","台股"],["us","usBody","美股"],["jk","jkBody","日韓"],["etf","etfBody","ETF"]],on=KW.length>0;let sum=0;
+  document.documentElement.classList.toggle("searching",on);
+  const txt=S.map(([id,b,n])=>{const h=HITS[b]||0;sum+=h;document.getElementById(id).hidden=on&&!h;return n+" "+h}).join("・");
+  document.getElementById("kwMsg").textContent=!on?"":sum?txt:"找不到符合的股票或 ETF，換個關鍵字試試";
 }
 setup(tw,TWL,"twBody","twChips",true);
 setup(us,USL,"usBody","usChips",false);
@@ -573,10 +574,10 @@ const FCODE={"562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc
 const FRULE=[["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
 const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
 const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
-const drawEtf=()=>{const r=etf.filter(e=>hit(e.slice(0,4).join(" ")));HITS.etfBody=[r.length,0];document.getElementById("etfBody").innerHTML=r.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2]==="台股上市"?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");kwMsg()};
+const drawEtf=()=>{const r=etf.filter(e=>hit(e.slice(0,4).join(" ")));HITS.etfBody=r.length;document.getElementById("etfBody").innerHTML=r.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2]==="台股上市"?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");kwMsg()};
 REDRAW.push(drawEtf);drawEtf();
 {const i=document.getElementById("kw"),c=document.getElementById("kwClear");
- const go=()=>{KW=norm(i.value).split(/\s+/).filter(Boolean);c.hidden=!i.value;REDRAW.forEach(f=>f())};
+ const go=()=>{KW=norm(i.value).split(/\s+/).filter(Boolean);c.hidden=!i.value;REDRAW.forEach(f=>f());if(KW.length){const y=document.querySelector(".find").previousElementSibling.getBoundingClientRect().bottom+scrollY;if(scrollY!==y)scrollTo(0,y)}};
  i.addEventListener("input",e=>{if(!e.isComposing)go()});i.addEventListener("compositionend",go);
  i.addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.isComposing){i.value="";go()}else if(e.key==="Enter"&&!e.isComposing)i.blur()});
  c.addEventListener("click",()=>{i.value="";go();i.focus()});}
