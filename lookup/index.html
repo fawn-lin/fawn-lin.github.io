@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>概念股總查詢</title>
-<meta name="claude:search" content="把 27 個概念股網頁合併成一頁的查詢工具。輸入股號或公司名稱，就能看到它屬於哪些概念股、各自的分類與理由；也能勾選多個概念找交集。黑底表格，含台股、美股、日韓、陸港股與 ETF。又稱概念股反查、股票題材查詢。">
+<meta name="claude:search" content="把 28 個概念股網頁合併成一頁的查詢工具。輸入股號或公司名稱，就能看到它屬於哪些概念股、各自的分類與理由；也能勾選多個概念找交集。黑底表格，含台股、美股、日韓、陸港股與 ETF。又稱概念股反查、股票題材查詢。">
 <style>
 body{color-scheme:dark;--bg:#0b0d10;--pn:#15181d;--ln:#2a2f37;--ink:#eceef1;--mu:#a3abb6;--red:#ff6b70;--fill:#c9353b;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 *{box-sizing:border-box;min-width:0}
@@ -109,14 +109,14 @@ footer p{margin:0 0 8px;max-width:60em}
 </style>
 <footer><div class="w">
 <p>暗紅色標籤代表該頁把它標為龍頭。虛線標籤代表關聯較弱：原頁面註明是間接相關，或只出現在低軌衛星頁的鈣鈦礦、QKD、啟碁連動等延伸段落，因此不計入概念數。</p>
-<p>概念數只反映題材有多廣，不代表業務占比或投資價值。分類與說明取自 27 個概念股網頁 2027/01/01 的內容，說明過長會節錄，完整資料請點概念名稱看原頁面。以上為資訊整理，非投資建議。</p>
+<p>概念數只反映題材有多廣，不代表業務占比或投資價值。分類與說明取自 28 個概念股網頁 2027/01/01 的內容，說明過長會節錄，完整資料請點概念名稱看原頁面。以上為資訊整理，非投資建議。</p>
 </div></footer>
 
 <script>
 {
 const HUB='https://fawn-lin.github.io/';
 // [名稱, 分組, 網頁路徑]；順序對應 stocks.json 的概念編號
-const C=[["ASIC・IP","半導體","asic/"],["IC設計","半導體","icdesign/"],["台積電","半導體","tsmc/"],["矽晶圓","半導體","wafer/"],["封測","半導體","osat/"],["記憶體・硬碟","半導體","memory/"],["功率元件・電源管理","半導體","powersemi/"],["特化","半導體","chem/"],["PCB","電子零組件與通訊","pcb/"],["被動元件","電子零組件與通訊","passive/"],["散熱","電子零組件與通訊","cooling/"],["CPO 光通訊","電子零組件與通訊","cpo/"],["網通","電子零組件與通訊","network/"],["機器人","新興科技","robot/"],["無人機與軍工","新興科技","drone/"],["低軌衛星","新興科技","satellite/"],["資安與 PQC","新興科技","pqc/"],["量子電腦","新興科技","quantum/"],["CES","新興科技","ces/"],["重電儲能核能","能源・民生・金融","power/"],["稀土","能源・民生・金融","rare/"],["生技醫療","能源・民生・金融","biotech/"],["金融保險","能源・民生・金融","finance/"],["航空海運","能源・民生・金融","shipping/"],["地緣政治","事件與股權關係","geo/"],["集團","事件與股權關係","group/"],["國家研究院","事件與股權關係","natlab/"]];
+const C=[["ASIC・IP","半導體","asic/"],["IC設計","半導體","icdesign/"],["台積電","半導體","tsmc/"],["矽晶圓","半導體","wafer/"],["封測","半導體","osat/"],["記憶體・硬碟","半導體","memory/"],["功率元件・電源管理","半導體","powersemi/"],["特化","半導體","chem/"],["PCB","電子零組件與通訊","pcb/"],["被動元件","電子零組件與通訊","passive/"],["散熱","電子零組件與通訊","cooling/"],["CPO 光通訊","電子零組件與通訊","cpo/"],["網通","電子零組件與通訊","network/"],["機器人","新興科技","robot/"],["無人機與軍工","新興科技","drone/"],["低軌衛星","新興科技","satellite/"],["資安與 PQC","新興科技","pqc/"],["量子電腦","新興科技","quantum/"],["CES","新興科技","ces/"],["重電儲能核能","能源・民生・金融","power/"],["稀土","能源・民生・金融","rare/"],["鋼鐵","能源・民生・金融","steel/"],["生技醫療","能源・民生・金融","biotech/"],["金融保險","能源・民生・金融","finance/"],["航空海運","能源・民生・金融","shipping/"],["地緣政治","事件與股權關係","geo/"],["集團","事件與股權關係","group/"],["國家研究院","事件與股權關係","natlab/"]];
 const M={tw:'台股',us:'美股',jp:'日股',kr:'韓股',cn:'陸股',hk:'港股',ot:'歐澳加'};
 const MK=[['','全部市場'],['tw','台股（不含 ETF）'],['上市','　台股上市'],['上櫃','　台股上櫃'],['興櫃','　台股興櫃'],['us','美股'],['jp','日股'],['kr','韓股'],['cn','陸股'],['hk','港股'],['ot','歐澳加'],['etf','ETF']];
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -154,7 +154,7 @@ function draw(){
   const op=q&&R.length<=5;
   $('ls').innerHTML=R.slice(0,lim).map(r=>`<details${op?' open':''} data-i="${r.i}"><summary><a class="cd" href="${E(r.u)}" target="_blank" rel="noopener" title="技術分析圖">${E(r.c)}</a><span class="nm">${E(r.name)}<small>${r.b&&r.b!=='ETF'?'台股'+E(r.b):M[r.m]+(r.etf?' ETF':'')}</small></span><span class="ct" title="概念數">${r.n}</span><span class="tg">${r.k.map(k=>`<i class="${k[1]&2?'x':k[1]&1?'l':''}">${C[k[0]][0]}</i>`).join('')}</span></summary>${op?body(r):''}</details>`).join('');
   $('no').hidden=!s.miss.length&&!!R.length;
-  $('no').textContent=s.miss.length?`「${s.miss.join('、')}」不在這 27 個概念股網頁裡。請確認代號，或改用公司名稱查。`:'沒有同時符合這些條件的股票，減少一個條件再試。';
+  $('no').textContent=s.miss.length?`「${s.miss.join('、')}」不在這 28 個概念股網頁裡。請確認代號，或改用公司名稱查。`:'沒有同時符合這些條件的股票，減少一個條件再試。';
   $('more').hidden=R.length<=lim;$('more').textContent=`再顯示 ${Math.min(60,R.length-lim)} 檔`;
 }
 const body=r=>`<ul>${r.w?`<a class="s" href="${E(r.w)}" target="_blank" rel="noopener">${r.etf?'基金官方頁面':'公司官網'}</a>`:''}${r.k.map(k=>`<li><div><a href="${E(url(C[k[0]][2])||HUB+C[k[0]][2])}" target="_blank" rel="noopener">${C[k[0]][0]}</a>${k[1]&1?'<em>龍頭</em>':''}${k[1]&2?'<em class="v">關聯較弱</em>':''}<small>${E(k[2])}</small></div><p>${E(k[3])}</p></li>`).join('')}</ul>`.replace(/<ul>(<a.*?<\/a>)/,'<ul><li style="display:block;padding:6px 0 0">$1</li>');
