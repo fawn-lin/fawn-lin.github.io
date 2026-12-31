@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>鋼鐵概念股</title>
-<meta name="claude:search" content="黑底網頁，整理台股、美股、日韓與陸港股的鋼鐵概念股，也叫鋼鐵股、不鏽鋼概念股、鋼構概念股、螺絲扣件概念股：平板鋼、電爐鋼筋型鋼、不鏽鋼、鋼管、特殊鋼、線材、裁剪通路、鋼構、扣件與副產品，附相關 ETF。台股列出 11 月營收年增、前三季 EPS 與 12/31 收盤價。">
+<meta name="claude:search" content="黑底網頁，整理台股、美股、日韓與陸港股的鋼鐵概念股，也叫鋼鐵股、不鏽鋼概念股、鋼構概念股、螺絲扣件概念股：平板鋼、電爐鋼筋型鋼、不鏽鋼、鋼管、特殊鋼、線材、裁剪通路、鋼構、扣件與副產品，附相關 ETF。台股列出 11 月營收年增、前三季 EPS 與 12/31 收盤價，各檔附客戶群，可搜尋代號、公司、客戶與業務。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -60,35 +60,46 @@ td.co a{text-decoration:none;font-weight:500}
 .hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
 td.co,#twBody td:nth-child(4){white-space:nowrap}#jk td.co,#cn td.co,#us td.co{white-space:normal}td.n,th.n{text-align:right;white-space:nowrap}td.n{font-family:"Space Grotesk",sans-serif}.up{color:#ff8a80}.dn{color:#6fdc9a}
 td.desc{color:#cfd3d9;min-width:16em}
-.biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.find{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.find .row{display:flex;gap:8px}
+.find input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
+.find input::placeholder{color:var(--mute)}
+.find input::-webkit-search-cancel-button{display:none}
+.find input:focus-visible,.find button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.find button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+#kwMsg{color:var(--mute);font-size:13px;margin:6px 0 0}#kwMsg:empty{display:none}
+section{scroll-margin-top:90px}.searching :is(.chips,.hint,#ldbtn),.searching #notes{display:none}html.searching.onlylead table.ldt tbody tr:not(.ldr){display:table-row}
+.biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}.biz b{color:var(--acc);font-weight:500}
+
 @media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
 </style>
 
+<div class="find" role="search"><div class="wrap"><div class="row"><input id="kw" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋全頁股票與 ETF" placeholder="搜尋代號、公司、客戶、業務"><button id="kwClear" type="button" hidden>清除</button></div><p id="kwMsg" role="status"></p></div></div>
 <section id="tw"><div class="wrap">
 <h2>台股</h2>
-<p class="hint">代號連到玩股網技術分析，公司名連到官網。營收年增是 2026 年 11 月，累計是 1～11 月；EPS 是 2026 年前三季；收盤價是 12/31，興櫃為當日均價。「—」表示沒有資料。<span class="hot">★</span> = 族群指標股。點欄位標題可排序。 <a href="#etf">相關 ETF ↓</a></p>
-<div class="chips" id="twMk"></div><div class="chips" id="twChips"></div>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網。營收年增是 2026 年 11 月，累計是 1～11 月；EPS 是 2026 年前三季；收盤價是 12/31，興櫃為當日均價。「—」表示沒有資料。<span class="hot">★</span> = 族群指標股。<b>客戶</b> = 查到具名客戶，不代表目前訂單大小；<b>客戶類型</b> = 只有產業或地區；客戶按鈕只篩有具名的。點欄位標題可排序。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="twMk"></div><div class="chips" id="twCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="twChips"></div>
 <div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="yoy">11 月年增</button></th><th class="n"><button data-k="cum">累計年增</button></th><th class="n"><button data-k="px">12/31 收盤</button></th><th class="n"><button data-k="eps">前三季 EPS</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
 </div></section>
 
 <section id="us"><div class="wrap">
 <h2>美股（含 ADR）</h2>
 <p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。收盤價是 12/30，單位美元；漲跌是和 2025 年底收盤價比，不含股利。 <a href="#etf">相關 ETF ↓</a></p>
-<div class="chips" id="usChips"></div>
+<div class="chips" id="usCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="usChips"></div>
 <div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="px">12/30 收盤</button></th><th class="n"><button data-k="ytd">2026 漲跌</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
 </div></section>
 
 <section id="jk"><div class="wrap">
 <h2>日韓</h2>
 <p class="hint">代號連到 Yahoo Finance 走勢。收盤價是 12/30（兩地 2026 年最後交易日），單位日圓、韓元；漲跌是和 2025 年底比，不含股利。 <a href="#etf">相關 ETF ↓</a></p>
-<div class="chips" id="jkChips"></div>
+<div class="chips" id="jkCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="jkChips"></div>
 <div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="px">12/30 收盤</button></th><th class="n"><button data-k="ytd">2026 漲跌</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
 </div></section>
 
 <section id="cn"><div class="wrap">
 <h2>陸港股</h2>
 <p class="hint">代號連到 Yahoo Finance 走勢。收盤價是 12/31，A 股單位人民幣、港股單位港幣；漲跌是和 2025 年底比，不含股利。36 家上市鋼廠前三季只有 18 家獲利。 <a href="#etf">相關 ETF ↓</a></p>
-<div class="chips" id="cnChips"></div>
+<div class="chips" id="cnCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="cnChips"></div>
 <div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="px">12/31 收盤</button></th><th class="n"><button data-k="ytd">2026 漲跌</button></th><th>相關業務與近況</th></tr></thead><tbody id="cnBody"></tbody></table></div>
 </div></section>
 
@@ -112,8 +123,9 @@ footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid
 <div class="note"><h3>不鏽鋼漲價不等於獲利</h3><p>燁聯、華新 1 月盤價全漲，但主因是鎳生鐵、鉬鐵與匯率成本。唐榮第三季盤價連漲仍出現營業毛損，燁聯上半年虧 18.51 億元；有加工或配管產品的彰源、運錩反而賺錢。</p></div>
 <div class="note"><h3>反傾銷是雙面刃</h3><p>歐盟 11/17 起對台灣冷軋課 20.7%～27%，中鋼、中鴻適用 20.7%。台灣則在 12/7 對中、韓冷軋啟動調查：經濟部 40 日內初步認定，之後財政部 70 日內決定是否臨時課稅，媒體估最快 2027 年 3 月上路。</p></div>
 <div class="note"><h3>中國供給還沒真正收斂</h3><p>中國熱軋 12/14 每噸 3,200 元人民幣，創年內新低；1～11 月鋼材出口年減 1.4%，11 月單月卻年增 7.4%。2027/1/1 起出口改採全鏈條合規管控，效果要看第一季數字。</p></div>
-<div class="note"><h3>AI 題材要分實單與開發中</h3><p>有出貨或在手訂單：大甲、大成鋼、新光鋼、彰源，以及東和、中鋼構、長榮鋼等鋼構廠。還在開發或規劃：允強的液冷分歧管、佳大的半導體清洗。</p></div>
+<div class="note"><h3>AI 題材要分實單與開發中</h3><p>有出貨或在手訂單：大甲、大成鋼、新光鋼、彰源，以及東和、中鋼構、長榮鋼等鋼構廠。美亞的液冷分歧管已開發成功，但客戶與金額沒有揭露。還在開發或規劃：允強的液冷分歧管、佳大的半導體清洗。</p></div>
 <div class="note"><h3>11 月年增別只看數字</h3><p>去年同期基期低，很多公司年增都偏高。中鴻單月年增 86%，前 11 月只增 3.75%；燁輝年增 64%，累計持平；雄順是改變計價方式，駿吉另有封測業務。建議連同累計年增一起看。</p></div>
+<div class="note"><h3>客戶群怎麼看</h3><p>「客戶」是法說會、簡報或媒體點名的公司，不代表目前訂單大小；鋼廠多半經由盤商與加工廠出貨，所以很多公司只查得到產業或地區。「客戶類型」沒有具名：台股多取自法說會或主要業務，海外是依一般業務整理，沒有逐檔查證。</p></div>
 <div class="note"><h3>沒有列入的</h3><p>泰聚亨-DR（911622）是聚亨的泰國子公司存託憑證，沒有台灣月營收可對照。順德、福興、桂盟、福貞、錩新、鐿鈦在櫃買產業鏈列為金屬製品，但營收看的是導線架、門鎖、鏈條等產品。鑫科是靶材廠，勤美是鑄件加營建百貨，都不算鋼鐵股。</p></div>
 <div class="note"><h3>資料怎麼來的</h3><p>台股名單對照櫃買中心產業價值鏈的鋼鐵業與交易所鋼鐵類股，再逐檔看主要業務；行情、營收、EPS 取自證交所與櫃買中心公開資料。燁聯、東盟開發的營收取自公司公告，EPS 沒有查到所以留白。海外股代號與股價以 Yahoo Finance 核對，沒附數字的業務說明是一般公司資料，沒有逐檔查證。</p></div>
 </div>
@@ -152,7 +164,7 @@ const tw=[
 ["2014", "中鴻", "上市", "平板鋼・煉鋼", "中鋼子公司，熱軋、冷軋鋼捲與鋼管。11 月營收 21.95 億元創 19 個月新高，公司說售價與銷量都增加；前三季大約損益兩平。輸歐冷軋占外銷不到 1%，歐盟反傾銷稅影響有限", "http://www.chsteel.com.tw", 1, 86.29, 3.75, 12.6, 0.0],
 ["2023", "燁輝", "上市", "平板鋼・煉鋼", "鍍鋅、烤漆鋼捲大廠，媒體點名受惠美國 AI 基建帶動的外銷訂單，11 月營收月增 22%。1 月內銷鍍鋅、烤漆等漲 300～1,500 元，外銷平盤；前三季仍虧損", "http://www.yiehphui.com.tw", 1, 63.75, 0.0, 14.75, -1.08],
 ["2029", "盛餘", "上市", "平板鋼・煉鋼", "冷軋、鍍鋅、烤漆鋼捲，另替裕鐵代工。美國鋼價走高帶動外銷，第三季 EPS 0.72 元，去年同期小虧", "https://www.shengyusteel.com", 0, 37.01, -2.12, 21.6, 1.7],
-["2008", "高興昌", "上市", "平板鋼・煉鋼", "鋼管、鍍鋅鋼管、鋼管樁與冷軋鋼捲；月營收約 1.7 億元，規模小", "http://www.khc.com.tw", 0, 63.38, -6.35, 30.0, 0.63],
+["2008", "高興昌", "上市", "平板鋼・煉鋼", "鋼管、鍍鋅鋼管與鋼管樁。產能全轉內銷，供半導體與 AI 建廠，在手訂單排到 2027 年 6 月；月營收約 1.7 億元，規模小", "http://www.khc.com.tw", 0, 63.38, -6.35, 30.0, 0.63],
 ["9907", "統一實", "上市", "平板鋼・煉鋼", "馬口鐵（鍍錫鋼片）與製罐、飲料充填，屬包裝用鋼，不太跟建築鋼材景氣", "https://www.tonyi.com.tw", 0, -14.92, -10.05, 12.75, 0.42],
 ["2006", "東和鋼鐵", "上市", "電爐・鋼筋型鋼", "型鋼、鋼筋電爐大廠。鋼構訂單看到 2028 年第二季，美國 H 型鋼訂單接到 2027 年 6 月，前 11 月型鋼接單年增 21.6%；鋼筋接單則年減 14%，產線計畫性減產", "https://www.tunghosteel.com", 1, 34.26, 7.47, 90.9, 6.47],
 ["2015", "豐興", "上市", "電爐・鋼筋型鋼", "電爐廠，每週一開出的廢鋼、鋼筋、型鋼盤價是市場指標。12/28 平盤：廢鋼 9,900 元、鋼筋 1.77 萬元、型鋼 2.55 萬元；鋼筋先前連兩週下跌，累計降 400 元", "https://www.fenghsin.com.tw", 1, 27.88, -2.83, 58.9, 3.28],
@@ -172,7 +184,7 @@ const tw=[
 ["2030", "彰源", "上市", "鋼管・管件", "不鏽鋼管，配管約占營收七成。AI 與半導體建廠帶動無塵室、純水系統配管出貨，公司說已和廠務業者合作並有出貨", "https://www.froch.com", 1, 86.88, 27.63, 24.3, 2.51],
 ["2034", "允強", "上市", "鋼管・管件", "不鏽鋼管占銷售近 69%，工業配管有建廠需求支撐；資料中心液冷分歧管還在開發階段，不能當成已有訂單", "http://www.ycinox.com", 0, 63.13, 15.44, 20.1, 0.54],
 ["2221", "大甲", "上櫃", "鋼管・管件", "半導體超高純度管件與不鏽鋼焊接管配件。公司 9 月說資料中心冷卻相關管配件占比約 60%，訂單排到 2027 年", "http://www.yhmco.com.tw", 1, 96.98, 42.93, 117.5, 3.9],
-["2020", "美亞", "上市", "鋼管・管件", "鋼管老廠，近年轉做高階流體管路，工商時報列為 AI 伺服器液冷管供應商；營收仍在衰退", "http://www.mayer.com.tw", 0, -13.67, -20.31, 22.2, 1.79],
+["2020", "美亞", "上市", "鋼管・管件", "鋼管老廠，近年轉做高階流體管路，11 月法說會說已成功開發 AI 伺服器液冷分歧管。營收衰退主因是結束不鏽鋼板裁切業務、營建收入減少，毛利率升到 23.35%", "http://www.mayer.com.tw", 0, -13.67, -20.31, 22.2, 1.79],
 ["8936", "國統", "上櫃", "鋼管・管件", "大口徑自來水管（預力混凝土管、鋼管包覆）與管線工程，屬水資源工程股，鋼材是成本", "http://www.kti.com.tw", 0, 11.81, 10.36, 36.2, 2.64],
 ["5009", "榮剛", "上櫃", "特殊鋼・合金", "特殊鋼廠，航太占營收約 36%。在手訂單 88～89 億元，航太 VAR 訂單看到 2027 年第三季、能源看到第四季；8,000 噸油壓鍛機預計 2027 年上半年逐步正常化", "https://www.gmtc.com.tw", 1, 33.68, 9.88, 29.65, 1.51],
 ["1584", "精剛", "上櫃", "特殊鋼・合金", "榮剛子公司，鈦合金占 47%、鎳基合金 34%，主力油氣。訂單看到 2027 年第三季，鈦合金 VAR 產線滿載；但前 11 月營收仍年減近一成", "http://www.s-tech.com.tw", 0, 3.02, -9.68, 18.45, 0.4],
@@ -187,7 +199,7 @@ const tw=[
 ["2073", "雄順", "上櫃", "線材・鋼線鋼纜", "線材酸洗、球化、伸線代工。營收暴增是因為第二季起改成自購盤元、連料帶工銷售，不等於加工量倍增；前三季仍小虧。12/31 沒有收盤價", "http://www.ssmc.com.tw", 0, 244.08, 130.34, null, -0.15],
 ["2027", "大成鋼", "上市", "裁剪加工・通路", "美國不鏽鋼與鋁材通路商。前三季 EPS 4.69 元，資料中心用不鏽鋼管每月出貨 2,000～3,000 噸。海運費從每櫃 4,000 美元漲到逾 1 萬美元，第三季毛利率季減 3.7 個百分點", "https://www.tachen.com.tw", 1, 63.18, 38.16, 47.0, 4.69],
 ["2031", "新光鋼", "上市", "裁剪加工・通路", "鋼板裁剪與鋼構件加工。前三季營業利益年增 106%，業外也有近 11 億元貢獻；子公司美生金屬做伺服器機櫃、機殼與滑軌裁剪。11 月年增大，部分是去年同期基期低", "https://www.hkssteel.com.tw", 1, 123.56, 18.1, 42.6, 6.59],
-["2010", "春源", "上市", "裁剪加工・通路", "鋼板裁剪、矽鋼片、特殊鋼加上鋼結構。上半年鋼構在手訂單逾 20 萬噸；另開發微型馬達與智慧倉儲", "http://www.cysco.com.tw/", 0, 1.94, 3.35, 22.0, 2.09],
+["2010", "春源", "上市", "裁剪加工・通路", "鋼板裁剪、矽鋼片、特殊鋼加上鋼結構。鋼構在手訂單逾 20 萬噸，排到 2028 年上半年；另開發微型馬達與智慧倉儲", "http://www.cysco.com.tw/", 0, 1.94, 3.35, 22.0, 2.09],
 ["2013", "中鋼構", "上市", "鋼構", "中鋼子公司。在手工程約 29.2 萬噸，大樓占 61.6%、廠房 31.5%，能見度到 2027 年第四季", "https://www.cssc.com.tw", 1, -1.58, -6.79, 39.15, 2.3],
 ["2211", "長榮鋼", "上市", "鋼構", "鋼構與貨櫃修理。11 月中在手訂單 22.7 萬噸，預估 2027 年認列超過 17 萬噸；業外含集團持股收益", "http://www.evergreennet.com", 1, 14.15, 3.63, 78.4, 6.06],
 ["9958", "世紀鋼", "上市", "鋼構", "鋼構與離岸風電水下基礎。風電專案陸續收尾，改接 AI 廠房、物流與軌道工程，公司說產能排到 2027～2028 年。上半年負債比升到 56%", "https://www.century.com.tw", 1, 46.55, 45.36, 63.4, 5.0],
@@ -197,13 +209,13 @@ const tw=[
 ["3004", "豐達科", "上市", "螺絲扣件", "航太扣件占 62%、機加工件 32%。產能滿載，新訂單交期排到 2027 年底，另切入燃氣渦輪發電扣件", "http://www.nafco.com.tw", 1, 45.28, 43.54, 116.0, 6.54],
 ["5538", "東明-KY", "上市", "螺絲扣件", "不鏽鋼扣件與不鏽鋼線材產銷，另做特殊扣件貿易", "http://www.tonggroup.com.tw", 1, 34.35, 18.81, 36.8, 4.1],
 ["5007", "三星", "上市", "螺絲扣件", "螺帽、螺絲與模具，車用比重高。前九月台灣扣件出口量年減 10.1%，三星同期獲利仍成長近三成", "https://www.sanshing.com.tw", 0, 9.09, 2.5, 58.0, 2.62],
-["8349", "恒耀", "上櫃", "螺絲扣件", "汽車與工業扣件製造，另做整合採購與供應鏈管理", "https://www.qst.com.tw", 0, 9.59, 8.64, 38.15, 1.6],
+["8349", "恒耀", "上櫃", "螺絲扣件", "汽車與工業扣件製造，電動車客戶比重上升；為美系大客戶供應一體化壓鑄大型結構件", "https://www.qst.com.tw", 0, 9.59, 8.64, 38.15, 1.6],
 ["2065", "世豐", "上櫃", "螺絲扣件", "建築用自攻螺絲、木螺絲，外銷為主；前三季獲利已超過去年全年", "https://www.shehfung.com/index.php?lang=cht", 0, 45.59, 16.64, 32.8, 2.92],
 ["2066", "世德", "上櫃", "螺絲扣件", "車用特殊扣件，月營收年減", "https://www.sumeeko.com", 0, -9.01, 7.11, 41.45, 3.37],
 ["5015", "華祺", "上櫃", "螺絲扣件", "不鏽鋼螺絲與線材", "https://www.rodex.com.tw/", 0, 70.1, -9.24, 22.1, 1.13],
 ["2063", "世鎧", "上櫃", "螺絲扣件", "複合不鏽鋼鑽尾螺絲，月營收不到 1 億元", "https://www.shehkai.com.tw", 0, 5.52, -3.26, 20.45, 1.07],
 ["2012", "春雨", "上市", "螺絲扣件", "螺絲、螺帽與線材老廠，台鋼集團；前 11 月營收年減，前三季小虧", "https://www.chunyu.com.tw", 0, -4.51, -9.17, 13.35, -0.16],
-["5011", "久陽", "上櫃", "螺絲扣件", "六角螺栓、螺帽等標準扣件，前 11 月營收年減 24%", "https://www.ofco.com.tw", 0, -6.1, -24.32, 21.2, 0.31],
+["5011", "久陽", "上櫃", "螺絲扣件", "六角螺栓等標準扣件，前 11 月營收年減 24%。子公司榮福的焚化廠業務占第一季營收 43%，3 月另投資半導體靶材廠合一特用材料", "https://www.ofco.com.tw", 0, -6.1, -24.32, 21.2, 0.31],
 ["2071", "震南鐵", "興櫃", "螺絲扣件", "螺絲、線材與盤元加工。興櫃公司不公布第三季季報，上半年 EPS 1.23 元", "https://www.chen-nan.com.tw", 0, 17.82, 5.88, 19.33, null],
 ["1591", "駿吉-KY", "上櫃", "螺絲扣件", "氣動槍釘製造，另跨入 IC 封裝測試；營收暴增與鋼鐵景氣無關的可能性大，成因沒有查到官方說明", "http://inmaxholding.com/", 0, 487.11, 373.64, 43.9, -0.87],
 ["1723", "中碳", "上市", "副產品・周邊", "中鋼集團，煤焦油化學品占營收約 92%，另有介相碳微球負極材料。11 月年增翻倍，主因去年油價與售價基期低", "http://www.cscc.com.tw", 0, 106.31, 27.95, 71.5, 3.0],
@@ -292,27 +304,192 @@ const JKL=["日本・高爐與電爐", "日本・特殊鋼與加工", "日本・
 const CNL=["普鋼・板材", "特鋼・不鏽鋼", "鋼管・金屬製品", "港股"];
 const SUF={"東證":".T","KOSPI":".KS","KOSDAQ":".KQ","滬市":".SS","深市":".SZ","港股":".HK","ASX":".AX","TSX":".TO","TSXV":".V"};
 const USL=["美國鋼廠", "特殊鋼・合金", "加工・通路", "國際鋼廠 ADR", "上游礦商・煤"];
+// 客戶群：1=查到具名客戶，2=客戶類型
+const CU={
+"2002":[1, "國瑞汽車（豐田），中鋼估其在台新車用鋼逾 80% 由中鋼供應。內銷約 6 成，直接用戶、單軋、裁剪、螺絲螺帽業為主；外銷以東南亞、日本、歐洲為大宗"],
+"2014":[2, "下游鋼管、裁剪與單軋廠；輸歐冷軋占外銷不到 1%"],
+"2023":[2, "外銷占 71%，第四季內外銷客戶 227 家；美國成長最快，用在太陽能支架、伺服器、家電與建材，內銷另供半導體廠房樓承板"],
+"2029":[2, "美國外銷與國內建材、家電用鋼客戶；同業裕鐵委託代工"],
+"2008":[2, "2026 上半年外銷降到 0%，全轉內銷，客戶以半導體廠與 AI 資料中心建廠為主"],
+"9907":[2, "食品飲料罐與製罐廠"],
+"2006":[2, "鋼構廠、科技廠房與營造商；廠房占型鋼與鋼構接單逾 30%，住宅降到約 20%，另外銷美國"],
+"2015":[2, "營造廠、鋼筋盤商、型鋼與條鋼加工廠"],
+"2028":[2, "營造廠與鋼筋加工、盤元下游"],
+"2038":[2, "營造廠與鋼筋盤商"],
+"6248":[1, "公司 2025 年底點名科技廠房需求來自台積電等建廠；主要服務民間營造、公共工程與鋼構廠"],
+"1605":[2, "不鏽鋼盤元、棒鋼供扣件與加工廠；彰源的台灣廠也向華新採購"],
+"9957":[1, "彰源（台灣廠原料主要向燁聯、華新採購）；其他為不鏽鋼裁剪、製管與家電建材廠"],
+"2035":[1, "新光鋼（列名供應商）；其他為不鏽鋼裁剪、製管廠"],
+"1480":[2, "不鏽鋼裁剪與加工廠，沒有查到具名客戶"],
+"2025":[2, "不鏽鋼加工廠；日本對台課反傾銷稅後，正開拓新市場"],
+"2069":[2, "不鏽鋼加工、機械與電子零件廠"],
+"2032":[2, "加工製造 32%、防火建材 25%、中盤加工 21%、電工器材 7%、機械 6%；正爭取半導體電子客戶"],
+"5014":[2, "造船、廠房與機械加工用板材客戶，沒有查到具名"],
+"9962":[2, "桶槽、機械與不鏽鋼板加工客戶，沒有查到具名"],
+"4950":[2, "餐具與廚具品牌、通路，沒有查到具名"],
+"2030":[2, "化工、造紙、食品、半導體與機械業；第二季台灣 39%、外銷 33%、中國 28%"],
+"2034":[2, "工業配管（送水、送氣、熱交換）與建廠客戶；液冷分歧管還沒有查到客戶"],
+"2221":[1, "台積電及其供應鏈約占營收 50%（2025 年底說明）、日月光，另有聯華、亞東、三福等氣體廠；化工級管件約 70% 外銷日本、美國"],
+"2020":[2, "台灣占營收 92%，建廠、營建與汽機車零件用管；液冷分歧管已開發成功，客戶沒有具名"],
+"8936":[1, "台灣自來水公司、經濟部水利署、內政部國土管理署、科學園區管理局"],
+"5009":[1, "已取得認證的客戶：波音、Safran、GKN、Leonardo（航太），西門子、三菱重工、東芝、斗山（能源），Baker Hughes、Weatherford（油氣）"],
+"1584":[1, "Baker Hughes、SLB（油氣），GE、西門子、三菱重工（能源），GE 與 Safran 航太件透過榮剛出貨；Honeywell 仍在接觸，波音目標 2030 年"],
+"2064":[2, "車床、CNC、冷鍛、扣件與鍛造廠；車用約占 39%"],
+"2024":[2, "內銷約 75%，精密機械、五金與風扇軸心加工廠；外銷以東南亞為主"],
+"2007":[2, "扣件、線材與焊條加工廠"],
+"2017":[2, "扣件與線材廠；螺絲外銷歐美，另有儲能案場收入"],
+"2022":[2, "前三季內銷 80%、外銷 20%，扣件、線材廠與泰國基建"],
+"2033":[2, "預力混凝土與公共工程、電網鋼索、彈簧與五金廠"],
+"5016":[2, "內銷 76%；外銷日本、泰國、中國，另供海底電纜用鋼絲"],
+"5013":[2, "汽機車扣件、建築螺絲與軸承廠；超潔淨管件供半導體與無塵室建廠"],
+"2073":[1, "三星（5007）等螺絲螺帽廠；盤元來自中鋼、中龍"],
+"2027":[2, "全美約 3,000 家通路與加工客戶；資料中心用鋼管約占美國需求三成"],
+"2031":[1, "台積電（建廠用大型基礎螺栓）、世紀鋼（渢妙風場），美生金屬終端有 Honda、Toyota；全台客戶逾 2,000 家"],
+"2010":[2, "內銷 98.8%；大樓與科技廠房業主、國內車廠，也供應國內工業機器人手臂大廠特殊鋼"],
+"2013":[1, "金仁寶總部、台北雙星、桃園航空城智慧倉庫；高科技廠房在台中、楠梓、嘉義、路科施工，業主沒有具名"],
+"2211":[2, "大樓約占在手訂單 80%、廠房 20%；都更、捷運聯開與半導體廠房業主"],
+"9958":[1, "風睿能源（海盛、海廣）、CIP（渢妙）；過去承攬過台積電 8 吋廠，正爭取台積電等科技廠房訂單"],
+"2072":[1, "風睿能源（海盛、海廣共 92 座水下基礎）、CIP（渢妙一期上半年已完成，二期洽談中）"],
+"8930":[1, "台積電（公司說的在地大廠代表）、南亞科泰山廠；商用與廠辦約 70%、住宅約 30%"],
+"8415":[2, "美國逾 6,000 家扣件經銷商，美國約占九成"],
+"3004":[1, "GE（最大營收來源）、Safran、普惠、勞斯萊斯四大引擎廠；終端是波音與空巴"],
+"5538":[2, "逾 1 萬家經銷商；2025 年中國 69%、美洲 14%、歐洲 12%"],
+"5007":[2, "95% 以上外銷歐美日，以汽車底盤、引擎與車體扣件為主，經由車廠一階供應商"],
+"8349":[1, "福斯、GM、福特與德系豪華車廠（越南廠、德國 ESKA）；另一家沒具名的美系電動車大廠占第三季營收 30%"],
+"2065":[2, "國外大型通路、手工具廠與進口商；美洲為主（2025 年約 54%），其次歐洲"],
+"2066":[1, "BMW、GM、豐田、日產、本田、特斯拉等車廠（早年媒體報導，沒有查到近期更新）"],
+"5015":[2, "歐美工業與汽車用不鏽鋼螺絲客戶，沒有查到近期具名"],
+"2063":[2, "美國客戶是第一大，其次英國；屋頂、太陽能板固定用"],
+"2012":[1, "台積電廠房、台北 101、高鐵（鋼構螺栓實績）；另有印尼、中國、美國子公司就地銷售"],
+"5011":[2, "第一季出口德國 35%、美國 13%、義大利 8%、荷蘭 8%、法國 7%"],
+"2071":[2, "扣件貿易商與線材加工廠，沒有查到具名"],
+"1591":[2, "歐美氣動釘槍耗材通路，沒有查到具名"],
+"1723":[1, "公司轉述客戶說法：SpaceX 星艦鋰電池的負極材料來自中碳；煤化學品供碳黑、煉鋁電極等工業客戶"],
+"9930":[2, "預拌混凝土廠與水泥廠"],
+"6581":[2, "上游是電爐鋼廠（付費處理集塵灰），下游是鋅冶煉廠"],
+"1535":[2, "中鋼集團與公共工程"],
+"2009":[2, "端子、連接器與導線架廠"],
+"2067":[2, "機械、汽車與閥件用鑄件客戶，沒有查到具名"],
+"8942":[2, "建材通路與帷幕牆、廂型車廠商"],
+"NUE":[2, "營建、資料中心、能源、汽車與機械製造商"],
+"STLD":[2, "營建、汽車、家電與金屬加工通路"],
+"CLF":[2, "北美汽車廠為主，另有家電與通路"],
+"CMC":[2, "營建商與鋼筋加工廠"],
+"MTUS":[2, "汽車、工業與國防零件廠"],
+"CRS":[2, "航太引擎、醫療器材廠"],
+"ATI":[2, "航太引擎與國防客戶"],
+"RS":[2, "大量小型製造商，靠當日交貨"],
+"RYZ":[2, "機械、運輸設備與金屬加工廠"],
+"WS":[2, "汽車廠與變壓器廠"],
+"MT":[2, "歐洲、北美、巴西的車廠與營建商"],
+"TX":[2, "墨西哥汽車、家電與營建客戶"],
+"GGB":[2, "美洲營建與工業客戶"],
+"SID":[2, "巴西汽車、包裝與營建客戶"],
+"TS":[2, "油氣公司與鑽井商"],
+"VALE":[2, "中國、日本等地鋼廠"],
+"RIO":[2, "以中國鋼廠為主"],
+"BHP":[2, "以中國、日本、印度鋼廠為主"],
+"HCC":[2, "歐洲、南美與亞洲鋼廠"],
+"5401":[2, "日本車廠、造船、能源；美國由 US Steel 供應"],
+"5411":[2, "日本車廠、造船與營建"],
+"5406":[2, "車廠（鋼材與鋁材）、機械與電力客戶"],
+"5423":[2, "日本營建與加工通路"],
+"5444":[2, "美國、泰國等地鋼構與營建客戶"],
+"5440":[2, "日本、越南、北美營建商"],
+"5445":[2, "日本大樓營造廠"],
+"5410":[2, "日本營建與線材加工廠"],
+"5408":[2, "日本鋼材通路與加工廠"],
+"5471":[2, "車廠、軸承與半導體設備客戶"],
+"5482":[2, "豐田集團為主"],
+"5632":[2, "工程機械與汽車彈簧客戶"],
+"5480":[2, "化工、能源設備廠"],
+"5463":[2, "日本營建、汽車與農業設施客戶"],
+"5451":[2, "日本建材與家電廠"],
+"8078":[2, "日本中小型營建與加工廠"],
+"5911":[2, "日本政府與高速公路公司"],
+"5915":[2, "日本公共工程與鐵骨業主"],
+"005490":[2, "韓國車廠、造船與家電，外銷全球"],
+"004020":[2, "現代、起亞集團車廠與韓國營建商"],
+"460860":[2, "韓國造船與營建商"],
+"460850":[2, "家電廠與建材商"],
+"001430":[2, "韓國車廠、機械與能源客戶"],
+"306200":[2, "北美油氣管材通路"],
+"003030":[2, "北美油氣通路與離岸風電開發商"],
+"005010":[2, "北美油氣管材通路"],
+"016380":[2, "家電、建材與汽車零件廠"],
+"058430":[2, "家電與建材廠"],
+"002710":[2, "電池殼與罐頭製造商"],
+"104700":[2, "韓國營建商"],
+"084010":[2, "韓國營建商"],
+"002240":[2, "輪胎、電梯與橋梁客戶"],
+"600019":[2, "車廠、家電與電工鋼客戶"],
+"000932":[2, "造船、能源、工程機械與汽車客戶"],
+"600282":[2, "造船、能源與機械製造商"],
+"600010":[2, "鐵道、營建客戶；稀土精礦供北方稀土"],
+"000959":[2, "車廠、變壓器與電機廠"],
+"000898":[2, "汽車、造船與家電客戶"],
+"000709":[2, "汽車、家電與營建客戶"],
+"600808":[2, "鐵路車輛、營建客戶"],
+"601003":[2, "華南營建與加工客戶"],
+"002110":[2, "福建營建客戶"],
+"002075":[2, "汽車與機械零件廠"],
+"000708":[2, "軸承、汽車、能源與工程機械客戶"],
+"000825":[2, "不鏽鋼加工、家電與能源設備廠"],
+"600399":[2, "中國航空、軍工與模具客戶"],
+"600507":[2, "卡車彈簧與營建客戶"],
+"603995":[2, "家電、電子與電池殼加工廠"],
+"002756":[2, "特殊鋼線材廠；鋰鹽供電池材料廠"],
+"002318":[2, "石化、油氣、核電與火電設備廠"],
+"002443":[2, "燃氣與自來水公司"],
+"603878":[2, "石化、電站鍋爐客戶"],
+"000778":[2, "自來水與市政工程"],
+"0347":[2, "同鞍鋼 A 股"],
+"0323":[2, "同馬鋼 A 股"],
+"1053":[2, "中國西南營建與製造客戶"],
+"0826":[2, "切削工具與模具廠"],
+"1090":[2, "機械、能源設備製造商"]
+};
+const CL={"1": "客戶", "2": "客戶類型"};
+const CK={"台積電": ["台積電"], "日月光・南亞科": ["日月光", "南亞科"], "航太引擎・飛機": ["波音", "Safran", "GE（"], "油氣大廠": ["Baker Hughes"], "離岸風電開發商": ["風睿能源", "渢妙"], "汽車廠": ["國瑞", "Honda", "BMW", "福斯"], "政府・公共工程": ["台灣自來水", "高鐵"], "台灣鋼廠・加工廠": ["彰源（", "新光鋼（", "三星（5007）"]};
+const cuOf=d=>CU[d[0]];
+const hasCu=(d,g)=>{const c=cuOf(d);return c&&c[0]===1&&CK[g].some(k=>c[1].includes(k))};
 const MK={"上市":1,"上櫃":2,"興櫃":3};
 const pc=v=>v==null?`<td class="n">—</td>`:`<td class="n ${v>=0?"up":"dn"}">${v>0?"+":""}${v.toLocaleString("en-US",{minimumFractionDigits:1})}%</td>`;
 const nm=(v,f)=>`<td class="n${f&&v<0?" dn":""}">${v==null?"—":v.toLocaleString("en-US",f?{minimumFractionDigits:2}:{maximumFractionDigits:3})}</td>`;
+// 全頁搜尋：空白分隔多個關鍵字，需全部符合
+const norm=s=>String(s).normalize("NFKC").toLowerCase().replace(/臺/g,"台");
+let KW=[];const REDRAW=[],HITS={};
+const hit=s=>{const n=norm(s);return KW.every(k=>n.includes(k))};
+const hay=d=>{const c=cuOf(d);return d.slice(0,5).join(" ")+(c?" "+CL[c[0]]+" "+c[1]:"")};
 function setup(data,layers,bodyId,chipId,isTw){
-  let f="全部",mk="全部",sk=null,dir=1;
+  let f="全部",mk="全部",sk=null,dir=1,cg="全部客戶";
   const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
   chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
+  const cu=d=>{const c=cuOf(d);return c?`<span class="biz"><b>${CL[c[0]]}</b>：${esc(c[1])}</span>`:""};
   const draw=()=>{
-    let rows=data.filter(d=>(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk));
+    let rows=data.filter(d=>KW.length?hit(hay(d)):(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(cg==="全部客戶"||hasCu(d,cg)));HITS[bodyId]=rows.length;
     if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);if(x==null||y==null)return (x==null)-(y==null);return (x>y?1:x<y?-1:0)*dir})}
     body.innerHTML=rows.map(d=>{
       const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
       const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
       const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
-      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td>${isTw?pc(d[7])+pc(d[8])+nm(d[9])+nm(d[10],1):nm(d[7])+pc(d[8])}<td class="desc">${esc(d[4])}</td></tr>`}).join("");
-  };
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td>${isTw?pc(d[7])+pc(d[8])+nm(d[9])+nm(d[10],1):nm(d[7])+pc(d[8])}<td class="desc">${esc(d[4])}${cu(d)}</td></tr>`}).join("")||`<tr><td colspan="${isTw?9:7}" class="desc">沒有符合的股票</td></tr>`;kwMsg();
+  };REDRAW.push(draw);
   if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
     mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  const cc=document.getElementById(bodyId.replace("Body","Cu")),gs=["全部客戶",...Object.keys(CK).filter(g=>data.some(d=>hasCu(d,g)))];
+  if(gs.length<2)cc.remove();
+  cc.innerHTML=gs.map(g=>`<button type="button" aria-pressed="${g===cg}">${g==="全部客戶"?g:"客戶："+g} <small>${g==="全部客戶"?data.length:data.filter(d=>hasCu(d,g)).length}</small></button>`).join("");
+  cc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cg=gs[[...cc.children].indexOf(b)];for(const x of cc.children)x.setAttribute("aria-pressed",x===b);draw()});
   chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
   body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k=(isTw?{code:0,name:1,mkt:2,layer:3,yoy:7,cum:8,px:9,eps:10}:{code:0,name:1,mkt:2,layer:3,px:7,ytd:8})[b.dataset.k];dir=sk===k?-dir:k>6?-1:1;sk=k;draw()}));
   draw();
+}
+function kwMsg(){
+  const S=[["tw","twBody","台股"],["us","usBody","美股"],["jk","jkBody","日韓"],["cn","cnBody","陸港股"],["etf","etfBody","ETF"]],on=KW.length>0;let sum=0;
+  document.documentElement.classList.toggle("searching",on);
+  const txt=S.map(([id,b,n])=>{const h=HITS[b]||0;sum+=h;document.getElementById(id).hidden=on&&!h;return n+" "+h}).join("・");
+  document.getElementById("kwMsg").textContent=!on?"":sum?txt:"找不到符合的股票或 ETF，換個關鍵字試試";
 }
 setup(tw,TWL,"twBody","twChips",true);
 setup(us,USL,"usBody","usChips",false);
@@ -327,7 +504,13 @@ const FCODE={"515210":"https://www.gtfund.com/","1623":"https://nextfunds.jp/","
 const FRULE=[["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
 const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
 const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
-document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2].startsWith("台股")?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
+const drawEtf=()=>{const r=etf.filter(e=>hit(e.slice(0,4).join(" ")));HITS.etfBody=r.length;document.getElementById("etfBody").innerHTML=r.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2].startsWith("台股")?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");kwMsg()};
+REDRAW.push(drawEtf);drawEtf();
+{const i=document.getElementById("kw"),c=document.getElementById("kwClear");
+ const go=()=>{KW=norm(i.value).split(/\s+/).filter(Boolean);c.hidden=!i.value;REDRAW.forEach(f=>f());if(KW.length){const y=document.querySelector(".find").previousElementSibling.getBoundingClientRect().bottom+scrollY;if(scrollY!==y)scrollTo(0,y)}};
+ i.addEventListener("input",e=>{if(!e.isComposing)go()});i.addEventListener("compositionend",go);
+ i.addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.isComposing){i.value="";go()}else if(e.key==="Enter"&&!e.isComposing)i.blur()});
+ c.addEventListener("click",()=>{i.value="";go();i.focus()});}
 const cnt=m=>tw.filter(d=>d[2]===m).length;
 document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[cn.length,"陸港股檔數"],[etf.length,"相關 ETF"],["+7.1%","台股前 11 月累計營收年增中位數"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
 </script>
