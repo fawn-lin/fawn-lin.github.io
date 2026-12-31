@@ -136,6 +136,10 @@ th{top:env(safe-area-inset-top,0px);z-index:5;box-shadow:inset 0 -1px 0 var(--li
 .wi-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
 .wi-top .c{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
 .wi-top .n{font-weight:700}
+.wi-top .c a{color:var(--muted);text-decoration:none;border-bottom:1px dotted #444}
+.wi-top .n a{color:var(--fg);text-decoration:none;border-bottom:1px dotted #555}
+.wi-top .n a.nosite{border-bottom-style:dashed;border-color:#333}
+.wi-top .c a:hover,.wi-top .c a:focus-visible,.wi-top .n a:hover,.wi-top .n a:focus-visible{color:var(--accent);border-color:var(--accent);outline:none}
 .wi-top .p{color:var(--up);font-variant-numeric:tabular-nums}
 .wi-top .k{font-size:.7rem;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 5px}
 .wi-top .cc{font-size:.7rem;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 5px}
@@ -321,7 +325,7 @@ function renderWhy(){
   const fl=list.filter(r=>!ok||R.items[r.code][2]); $("whyMore").hidden=fl.length<=9;
   $("whyMore").textContent=whyAll?"收合":`顯示全部 ${fl.length} 檔`; $("whyMore").setAttribute("aria-expanded",whyAll);
   $("whyList").innerHTML=(whyAll?fl:fl.slice(0,9)).map(r=>{const x=R.items[r.code];
-    return `<div class="wi ${x[2]?'ok':''}"><div class="wi-top"><span class="c">${r.mk} ${r.code}</span><span class="n">${escA(r.name)}</span><span class="p">+${fmt(r.pct)}%</span>${x[4]?`<span class="cc">${escA(x[4])}</span>`:""}<span class="k">${escA(x[1])}</span><span class="cf ${x[2]?'y':'g'}">${x[2]?'確認':'推測'}</span></div>
+    return `<div class="wi ${x[2]?'ok':''}"><div class="wi-top"><span class="c">${r.mk} ${codeLink(r)}</span><span class="n">${nameLink(r)}</span><span class="p">+${fmt(r.pct)}%</span>${x[4]?`<span class="cc">${escA(x[4])}</span>`:""}<span class="k">${escA(x[1])}</span><span class="cf ${x[2]?'y':'g'}">${x[2]?'確認':'推測'}</span></div>
     <div class="wi-r">${escA(x[0])}</div>${x[3]&&x[3].length?`<div class="wi-s">來源：${srcs(x[3])}</div>`:""}</div>`;}).join("")||`<div class="meta">此市場沒有符合的個股</div>`;
 }
 let whyAll=false;
