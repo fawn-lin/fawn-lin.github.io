@@ -183,6 +183,7 @@ const tw=[
 ["1710", "東聯", "上市", "化工轉型（間接）", "乙二醇、環氧乙烷與工業氣體", "http://www.oucc.com.tw", 0, 107.4, 19.9, 14.6],
 ["1714", "和桐", "上市", "化工轉型（間接）", "石化原料、清潔劑原料", "http://www.htgroup.com.tw", 0, 39.6, 56.1, 12.3],
 ["1721", "國慶科技", "上市", "化工轉型（間接）", "合成樹脂、化學製品；11 月年增高，累計仍衰退", "http://www.sunko.com.tw", 0, 57.9, -5.6, 14.35],
+["4765", "磐采", "興櫃", "化工轉型（間接）", "光固化油墨、塗料、接著劑與被動元件銀漿；沒查到半導體製程用材料。營收規模小，上半年仍虧損；整理日沒有成交價資料", "http://www.pancolourink.com", 0, 40.1, -0.1, null],
 ["1742", "台蠟", "上櫃", "化工轉型（間接）", "蠟與製蠟特用化學品；櫃買列在半導體化學品，今年營收衰退", "http://www.wax.com.tw/", 0, -11.5, -31.2, 18.2],
 ["4770", "上品", "上市", "設備・通路", "氟素樹脂內襯設備、化學品槽車。在手訂單從年初 38 億元增到 11 月的 80 億元，多數 2027 年交付", "https://www.alliedsupreme.com", 1, 107.1, 19.6, 248],
 ["5434", "崇越", "上市", "設備・通路", "代理信越光阻、矽晶圓、CMP 研磨液，另有廠務工程", "http://www.topco-global.com", 1, 50.1, 30.6, 418],
@@ -290,7 +291,7 @@ function setup(data,layers,bodyId,chipId,isTw){
       const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
       const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
       const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
-      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td>${isTw?pc(d[7])+pc(d[8])+`<td class="n">${d[9].toLocaleString("en-US")}</td>`:""}<td class="desc">${esc(d[4])}</td></tr>`}).join("");
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td>${isTw?pc(d[7])+pc(d[8])+`<td class="n">${d[9]==null?"—":d[9].toLocaleString("en-US")}</td>`:""}<td class="desc">${esc(d[4])}</td></tr>`}).join("");
   };
   if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
     mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
@@ -313,7 +314,7 @@ const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))|
 const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
 document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2].startsWith("台股")?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
 const cnt=m=>tw.filter(d=>d[2]===m).length;
-document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[cn.length,"陸股檔數"],[etf.length,"相關 ETF"],["+22.9%","台股前 11 月累計營收年增中位數"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[cn.length,"陸股檔數"],[etf.length,"相關 ETF"],["+22.2%","台股前 11 月累計營收年增中位數"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
 </script>
 <script>
 {const LD=[["4749", "新應材"], ["5234", "達興材料"], ["1711", "永光"], ["4772", "台特化"], ["4768", "晶呈科技"], ["1773", "勝一"], ["4755", "三福化"], ["1727", "中華化"], ["1717", "長興"], ["7918", "創鉅材料"], ["1560", "中砂"], ["4722", "國精化"], ["4764", "雙鍵"], ["4770", "上品"], ["5434", "崇越"], ["3010", "華立"], ["4186", "東京應化工業"], ["4063", "信越化學"], ["4091", "日本酸素控股"], ["4369", "Tri"], ["4109", "Stella"], ["4004", "力森諾科"], ["5384", "福吉米"], ["005290", "東進世美肯"], ["357780", "秀博瑞殷"], ["014680", "韓松化學"], ["300346", "南大光電"], ["603650", "彤程新材"], ["688146", "中船特氣"], ["688268", "華特氣體"], ["002409", "雅克科技"], ["688019", "安集科技"], ["300054", "鼎龍股份"], ["ENTG", "Entegris"], ["Q", "Qnity"], ["LIN", "Linde"]];
