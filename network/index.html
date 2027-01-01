@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>網通概念股</title>
-<meta name="claude:search" content="黑底網頁，整理網通概念股（網路通訊、交換器、Wi-Fi、5G FWA、光通訊、電信）：台股 93 檔含興櫃，加上美股、日韓、陸股與相關 ETF。台股列出 11 月營收年增、累計年增、12/23 收盤價與當日漲跌，可搜尋、依市場與類別篩選、排序、只看龍頭。">
+<meta name="claude:search" content="黑底網頁，整理網通概念股（網路通訊、交換器、Wi-Fi、5G FWA、光通訊、電信）：台股 96 檔含興櫃，加上美股、日韓、陸股與相關 ETF。台股列出 11 月營收年增、累計年增、12/23 收盤價與當日漲跌，可搜尋、依市場與類別篩選、排序、只看龍頭。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -193,6 +193,7 @@ const tw=[
 ["2444", "兆勁", "上市", "品牌・企業工業網路", "網路通訊產品；11 月營收僅 0.68 億元", "http://www.abocom.com.tw", 0, 26.2, -9.7, 11.2, -1.75],
 ["6277", "宏正", "上市", "品牌・企業工業網路", "ATEN 品牌，機房用 KVM 多電腦切換器與影音傳輸", "http://www.aten.com/tw/zh/", 0, 10.0, 13.5, 85.0, 0.12],
 ["3025", "星通", "上市", "品牌・企業工業網路", "電信與電力專網傳輸設備，客戶含台電、軌道與國防單位，另有工控防火牆", "http://www.looptelecom.com", 0, 7.8, 0.6, 54.6, -7.61],
+["2321", "東訊", "上市", "品牌・企業工業網路", "企業電話總機（PBX）、智慧監控與對講，第三季占營收約 47%；子公司冠德光電做光纜與光纖連接，占約 35%；其餘是能源管理。東元集團，前三季 EPS 1.47 元轉盈。12 月中仍列全額交割股，公司打算 2027 年第一季淨值達標後申請恢復正常交易", "https://www.tecom.com.tw/", 0, -6.4, 1.1, 33.5, -0.74],
 ["3473", "智通聯網", "興櫃", "品牌・企業工業網路", "數位微波、光纖多工機與電信網管系統（明泰集團）", "http://www.fiberlogic.com", 0, 75.4, 172.5, 68.5, -0.72],
 ["5353", "台林", "上櫃", "品牌・企業工業網路", "工業級乙太網路交換器（TSN、環網保護、寬溫），軌道交通是重點應用；另做工業電腦、車用電子與半導體設備模組代工", "http://www.tailyn.com.tw", 0, 37.1, 10.4, 31.75, 9.86],
 ["6245", "立端", "上櫃", "資安網路平台", "網安設備硬體平台龍頭；已推出後量子版 SD-WAN，售價比一般機種高", "http://www.lannerinc.com", 1, 67.4, 22.9, 155.0, -3.12],
@@ -366,7 +367,7 @@ const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))|
 const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
 document.getElementById("etfBody").innerHTML=etf.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2].startsWith("台股")?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");
 const cnt=m=>tw.filter(d=>d[2]===m).length;
-document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[cn.length,"陸股檔數"],[etf.length,"相關 ETF"],["+20.6%","台股前 11 月累計營收年增中位數"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[cn.length,"陸股檔數"],[etf.length,"相關 ETF"],["+20.2%","台股前 11 月累計營收年增中位數"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
 </script>
 <script>
 {const LD=[["2345", "智邦"], ["3380", "明泰"], ["3558", "神準"], ["6285", "啟碁"], ["5388", "中磊"], ["3596", "智易"], ["3704", "合勤控"], ["2332", "友訊"], ["6263", "普萊德"], ["6245", "立端"], ["6416", "瑞祺電通"], ["2379", "瑞昱"], ["2454", "聯發科"], ["4968", "立積"], ["3105", "穩懋"], ["6442", "光聖"], ["3081", "聯亞"], ["3163", "波若威"], ["3491", "昇達科"], ["3665", "貿聯-KY"], ["2412", "中華電"], ["6561", "是方"], ["6701", "NEC"], ["6754", "安立知"], ["5803", "藤倉"], ["9432", "NTT"], ["218410", "RFHIC"], ["017670", "SK"], ["301165", "銳捷網絡"], ["000938", "紫光股份"], ["000063", "中興通訊"], ["688702", "盛科通信"], ["601138", "工業富聯"], ["300308", "中際旭創"], ["300502", "新易盛"], ["603236", "移遠通信"], ["600941", "中國移動"], ["ANET", "Arista"], ["CSCO", "Cisco"], ["NVDA", "NVIDIA"], ["CLS", "Celestica"], ["AVGO", "Broadcom"], ["MRVL", "Marvell"], ["CIEN", "Ciena"], ["NOK", "Nokia"]];
