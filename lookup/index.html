@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>概念股總查詢</title>
-<meta name="claude:search" content="把 28 個概念股網頁合併成一頁的查詢工具。輸入股號或公司名稱，就能看到它屬於哪些概念股、各自的分類與理由；也能勾選多個概念找交集。黑底表格，含台股、美股、日韓、陸港股與 ETF。又稱概念股反查、股票題材查詢。">
+<meta name="claude:search" content="把 28 個概念股網頁合併成一頁的查詢工具。輸入股號或公司名稱，就能看到它屬於哪些概念股、各自的分類與理由；輸入無人機、液冷等關鍵字，會列出分類或說明提到它的股票；也能勾選多個概念找交集。黑底表格，含台股、美股、日韓、陸港股與 ETF。又稱概念股反查、股票題材查詢。">
 <style>
 body{color-scheme:dark;--bg:#0b0d10;--pn:#15181d;--ln:#2a2f37;--ink:#eceef1;--mu:#a3abb6;--red:#ff6b70;--fill:#c9353b;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 *{box-sizing:border-box;min-width:0}
@@ -33,8 +33,8 @@ header p{margin:0 0 20px;color:var(--mu);max-width:44em}
 </style>
 <header class="w">
 <h1>概念股總查詢</h1>
-<p>輸入股號或公司名稱，看它屬於哪些概念股。也可以一次貼多檔，用空格或逗號分開。</p>
-<div class="q" role="search"><input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="股號或公司名稱" placeholder="例如 2330、台達電、NVDA"><button id="clr" type="button" hidden>清除</button></div>
+<p>輸入股號或公司名稱，看它屬於哪些概念股；輸入關鍵字（例如無人機），列出分類或說明提到它的股票。多檔股票或多個關鍵字，用空格或逗號分開。</p>
+<div class="q" role="search"><input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="股號、公司名稱或關鍵字" placeholder="例如 2330、台達電、無人機"><button id="clr" type="button" hidden>清除</button></div>
 <div class="f">
 <select id="mk" aria-label="市場"></select>
 <select id="mn" aria-label="概念數"><option value="1">概念數不限</option><option value="2">2 個以上</option><option value="3">3 個以上</option><option value="4">4 個以上</option><option value="5">5 個以上</option></select>
@@ -67,7 +67,7 @@ header p{margin:0 0 20px;color:var(--mu);max-width:44em}
 #ls details{border-top:1px solid var(--ln)}
 #ls summary{display:grid;grid-template-columns:92px 200px 48px 1fr 20px;gap:14px;align-items:center;padding:11px 8px;cursor:pointer;list-style:none;min-height:52px}
 #ls summary::-webkit-details-marker{display:none}
-#ls summary::after{content:"＋";color:var(--mu);text-align:right}
+#ls summary::after{content:"＋";color:var(--mu);text-align:right;grid-column:5;grid-row:1}
 #ls [open]>summary::after{content:"－"}
 #ls summary:hover,#ls [open]{background:var(--pn)}
 .cd{font-weight:600;font-variant-numeric:tabular-nums;text-underline-offset:3px;overflow-wrap:anywhere}
@@ -86,13 +86,15 @@ header p{margin:0 0 20px;color:var(--mu);max-width:44em}
 #ls li .v{color:var(--mu)}
 #ls li p{margin:0;font-size:15px;overflow-wrap:anywhere}
 #ls .s{display:inline-block;margin:0 0 6px;font-size:15px;min-height:28px}
+.kw{grid-column:4;margin:0;font-size:14px;line-height:1.5;color:var(--mu);overflow-wrap:anywhere}
+#ls mark{background:#5a4300;color:#ffe08a;border-radius:3px;padding:0 2px}
 #no{padding:26px 0;border-top:1px solid var(--ln);color:var(--mu)}
 #more{display:block;margin:18px auto}
 @media(max-width:760px){
 #ls summary{grid-template-columns:minmax(0,1fr) 40px 18px;gap:4px 10px;padding:12px 4px}
 #ls .cd{grid-column:1;justify-self:start}.nm{grid-column:1;grid-row:2}.ct{grid-column:2;grid-row:1/3}
 #ls summary::after{grid-column:3;grid-row:1/3}
-.tg{grid-column:1/-1;grid-row:3;margin-top:4px}
+.tg{grid-column:1/-1;grid-row:3;margin-top:4px}.kw{grid-column:1/-1;grid-row:4}
 #ls ul{padding:0 4px 12px}#ls li{grid-template-columns:1fr}
 }
 </style>
@@ -123,7 +125,7 @@ const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>`&#${
 const url=u=>/^https?:/.test(u)?u:'';
 const norm=s=>s.normalize('NFKC').toLowerCase().replace(/臺/g,'台');
 const S0={q:'',mk:'tw',mn:'1',so:'n',ld:false,c:[]};
-let S={...S0},D=[],lim=60;
+let S={...S0},D=[],lim=60,wide='';
 $('mk').innerHTML=MK.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
 $('cd').open=innerWidth>1000;
 
@@ -131,42 +133,91 @@ const okM=(r,v)=>!v||(v==='etf'?r.etf:!r.etf&&(r.m===v||r.b===v));
 // 搜尋：先整串比對，找不到才拆成多檔
 const hit=(r,t)=>r.lc===t?0:r.lc.startsWith(t)?1:r.ln===t?1:r.ln.startsWith(t)?2:r.hay.includes(t)?3:-1;
 const find=t=>D.map(r=>[r,hit(r,t)]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+// 關鍵字：英數字要整個詞相符（避免 GaN 比到 organ），中文直接比對
+const rx=t=>{const e=t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp((/^[a-z0-9]/.test(t)?'(?<![a-z0-9])':'')+e+(/[a-z0-9]$/.test(t)?'(?![a-z0-9])':''))};
+const usable=t=>t.length>1&&!/^\d+$/.test(t);
+const CN=C.map(c=>norm(c[0]));
+// 每檔取最相關的一筆（w：0 分類、1 說明、2 名稱、3 只屬於同名概念）；同名概念頁裡提到的最前、龍頭優先，關聯較弱的最後
+function kwFind(tk){
+  if(!tk.length||!tk.every(usable))return[];
+  const X=tk.map(rx),out=[];
+  for(const r of D){
+    let sum=0,best=null;
+    for(const x of X){
+      let b=null;
+      r.k.forEach((k,j)=>{const w=x.test(r.kt[j][0])?0:x.test(r.kt[j][1])?1:x.test(CN[k[0]])?3:-1;if(w>=0){const s=(w===3?5:w+(x.test(CN[k[0]])?0:2))+(k[1]&2?6:0)-(k[1]&1?.5:0);if(!b||s<b.s)b={s,w,k}}});
+      if(!b&&x.test(r.hay))b={s:4,w:2,k:null};
+      if(!b){best=null;sum=-1;break}
+      sum+=b.s;if(!best||b.s<best.s)best=b;
+    }
+    if(sum>=0)out.push({r,s:sum,best});
+  }
+  return out.sort((a,b)=>a.s-b.s||a.r.i-b.r.i);
+}
 function search(){
   const t=norm(S.q).trim();if(!t)return{rows:D,miss:[]};
-  const ex=D.filter(r=>r.lc===t),all=ex.length?ex:find(t),tk=[...new Set(t.split(/[\s,、;，；]+/).filter(Boolean))];
-  if(all.length||tk.length<2)return{rows:all,miss:all.length?[]:[S.q.trim()],one:1};
+  const tk=[...new Set(t.split(/[\s,、;，；]+/).filter(Boolean))];
+  const ex=D.filter(r=>r.lc===t),all=ex.length?ex:find(t);
+  const asKw=f=>({rows:f.map(x=>x.r),miss:[],kw:tk,why:new Map(f.map(x=>[x.r,x.best]))});
+  if(all.length){
+    const f=kwFind(tk),same=all.some(r=>r.lc===t||r.ln===t);
+    // 公司名稱完全相符就只列該公司；只是名稱含有這個詞、又是概念名稱時直接列關鍵字結果
+    if(f.length&&(wide===t||!same&&(CN.some(c=>rx(t).test(c))||!all.some(r=>rx(t).test(r.hay)||r.lc.startsWith(t)||r.ln.startsWith(t)))))return asKw(f);
+    const set=new Set(all);return{rows:all,miss:[],more:f.filter(x=>!set.has(x.r)).length,t};
+  }
   const set=new Set(),miss=[];
-  for(const k of tk){let f=find(k);const ex=f.filter(r=>r.lc===k||r.ln===k);if(ex.length)f=ex;f.length?f.forEach(r=>set.add(r)):miss.push(k)}
-  return{rows:[...set],miss,one:1};
+  if(tk.length>1)for(const k of tk){let f=find(k);const ex=f.filter(r=>r.lc===k||r.ln===k);if(ex.length)f=ex;f.length?f.forEach(r=>set.add(r)):miss.push(k)}
+  if(tk.length<2||miss.length){const f=kwFind(tk);if(f.length)return asKw(f)}
+  return{rows:[...set],miss:tk.length<2?[S.q.trim()]:miss};
 }
+// 標出關鍵字；逐字正規化並記住位置，全形字也對得上
+function mark(s,tk,cut){
+  s=String(s);let n='';const at=[];let p=0;
+  for(const ch of s){const c=norm(ch);for(let i=0;i<c.length;i++)at.push([p,p+ch.length]);n+=c;p+=ch.length}
+  const H=[];for(const t of tk||[])for(const m of n.matchAll(new RegExp(rx(t).source,'g')))H.push([at[m.index][0],at[m.index+m[0].length-1][1]]);
+  H.sort((a,b)=>a[0]-b[0]);
+  let from=0,to=s.length;
+  if(cut&&H.length){from=Math.max(0,H[0][0]-24);to=Math.min(s.length,H[0][1]+46);if(from<6)from=0}
+  let o=from?'…':'',q=from;
+  for(const[x,y]of H){if(x<q||y>to)continue;o+=E(s.slice(q,x))+'<mark>'+E(s.slice(x,y))+'</mark>';q=y}
+  return o+E(s.slice(q,to))+(to<s.length?'…':'');
+}
+const why=(b,tk)=>!b?'':b.w===2?'公司名稱相符':C[b.k[0]][0]+'：'+(b.w===0?mark(b.k[2],tk):b.w===1?mark(b.k[3],tk,1):'屬於這個概念，說明沒有直接提到');
+let KW=null;
 function draw(){
-  const s=search(),q=!!S.q.trim();
-  // 搜尋時不受市場限制，避免查美股代號卻被台股篩掉
-  let R=s.rows.filter(r=>(q||okM(r,S.mk))&&(q||S.mn==='1'||r.n>=+S.mn)&&S.c.every(c=>r.has.has(c))&&(!S.ld||(S.c.length?S.c.every(c=>r.lead.has(c)):r.lead.size)));
+  const s=search(),kw=s.kw,q=!!S.q.trim()&&!kw;KW=kw;
+  // 查股票時不受市場限制，避免查美股代號卻被台股篩掉
+  const pass=r=>(q||S.mn==='1'||r.n>=+S.mn)&&S.c.every(c=>r.has.has(c))&&(!S.ld||(S.c.length?S.c.every(c=>r.lead.has(c)):r.lead.size));
+  let R=s.rows.filter(r=>(q||okM(r,S.mk))&&pass(r));
+  const away=kw?s.rows.filter(pass).length-R.length:0;
+  $('so').options[0].text=kw?'關聯高的在前':'概念多的在前';
   if(!q)R=S.so==='c'?[...R].sort((a,b)=>a.c<b.c?-1:a.c>b.c?1:0):R;
   const n=Array(C.length).fill(0);R.forEach(r=>r.has.forEach(c=>n[c]++));
   document.querySelectorAll('#cg button').forEach(b=>{const i=+b.dataset.c,on=S.c.includes(i);b.setAttribute('aria-pressed',on);b.querySelector('b').textContent=n[i];b.disabled=!on&&!n[i]});
   $('cs').textContent=S.c.length?'已選 '+S.c.map(i=>C[i][0]).join('＋'):'可選多個，只列出同時屬於的股票';
   $('cp').hidden=q&&!S.c.length;$('ld').setAttribute('aria-pressed',S.ld);$('clr').hidden=!S.q;
   for(const i of['mk','mn','so']){$(i).value=S[i];$(i).disabled=q}
-  const dirty=q||S.c.length||S.ld||S.mk!=='tw'||S.mn!=='1';
-  $('st').innerHTML=`<span><b>${R.length.toLocaleString()}</b> 檔</span>`+(q?'<span>搜尋範圍包含所有市場與 ETF</span>':'')+(dirty?'<button id="rs" type="button">全部重設</button>':'');
-  const op=q&&R.length<=5;
-  $('ls').innerHTML=R.slice(0,lim).map(r=>`<details${op?' open':''} data-i="${r.i}"><summary><a class="cd" href="${E(r.u)}" target="_blank" rel="noopener" title="技術分析圖">${E(r.c)}</a><span class="nm">${E(r.name)}<small>${r.b&&r.b!=='ETF'?'台股'+E(r.b):M[r.m]+(r.etf?' ETF':'')}</small></span><span class="ct" title="概念數">${r.n}</span><span class="tg">${r.k.map(k=>`<i class="${k[1]&2?'x':k[1]&1?'l':''}">${C[k[0]][0]}</i>`).join('')}</span></summary>${op?body(r):''}</details>`).join('');
+  const dirty=S.q.trim()||S.c.length||S.ld||S.mk!=='tw'||S.mn!=='1';
+  $('st').innerHTML=`<span><b>${R.length.toLocaleString()}</b> 檔</span>`+(q?'<span>搜尋範圍包含所有市場與 ETF</span>':'')+(kw?`<span>概念、分類或說明提到「${E(S.q.trim().split(/[\s,、;，；]+/).filter(Boolean).join('＋'))}」</span>`:'')+(away?`<button id="aw" type="button">其他市場另有 ${away} 檔</button>`:'')+(s.more?`<button id="kb" type="button">另有 ${s.more} 檔的說明提到「${E(S.q.trim())}」</button>`:'')+(dirty?'<button id="rs" type="button">全部重設</button>':'');
+  const op=(q||kw)&&R.length<=5;
+  $('ls').innerHTML=R.slice(0,lim).map(r=>`<details${op?' open':''} data-i="${r.i}"><summary><a class="cd" href="${E(r.u)}" target="_blank" rel="noopener" title="技術分析圖">${E(r.c)}</a><span class="nm">${E(r.name)}<small>${r.b&&r.b!=='ETF'?'台股'+E(r.b):M[r.m]+(r.etf?' ETF':'')}</small></span><span class="ct" title="概念數">${r.n}</span><span class="tg">${r.k.map(k=>`<i class="${k[1]&2?'x':k[1]&1?'l':''}">${C[k[0]][0]}</i>`).join('')}</span>${kw?`<p class="kw">${why(s.why.get(r),kw)}</p>`:''}</summary>${op?body(r):''}</details>`).join('');
   $('no').hidden=!s.miss.length&&!!R.length;
-  $('no').textContent=s.miss.length?`「${s.miss.join('、')}」不在這 28 個概念股網頁裡。請確認代號，或改用公司名稱查。`:'沒有同時符合這些條件的股票，減少一個條件再試。';
+  $('no').textContent=s.miss.length?`「${s.miss.join('、')}」不在這 28 個概念股網頁裡。請確認代號，或換個公司名稱、關鍵字。`:away?'目前選的市場沒有符合的股票，可以改看其他市場。':'沒有同時符合這些條件的股票，減少一個條件再試。';
   $('more').hidden=R.length<=lim;$('more').textContent=`再顯示 ${Math.min(60,R.length-lim)} 檔`;
 }
-const body=r=>`<ul>${r.w?`<a class="s" href="${E(r.w)}" target="_blank" rel="noopener">${r.etf?'基金官方頁面':'公司官網'}</a>`:''}${r.k.map(k=>`<li><div><a href="${E(url(C[k[0]][2])||HUB+C[k[0]][2])}" target="_blank" rel="noopener">${C[k[0]][0]}</a>${k[1]&1?'<em>龍頭</em>':''}${k[1]&2?'<em class="v">關聯較弱</em>':''}<small>${E(k[2])}</small></div><p>${E(k[3])}</p></li>`).join('')}</ul>`.replace(/<ul>(<a.*?<\/a>)/,'<ul><li style="display:block;padding:6px 0 0">$1</li>');
+const body=r=>`<ul>${r.w?`<a class="s" href="${E(r.w)}" target="_blank" rel="noopener">${r.etf?'基金官方頁面':'公司官網'}</a>`:''}${r.k.map(k=>`<li><div><a href="${E(url(C[k[0]][2])||HUB+C[k[0]][2])}" target="_blank" rel="noopener">${C[k[0]][0]}</a>${k[1]&1?'<em>龍頭</em>':''}${k[1]&2?'<em class="v">關聯較弱</em>':''}<small>${mark(k[2],KW)}</small></div><p>${mark(k[3],KW)}</p></li>`).join('')}</ul>`.replace(/<ul>(<a.*?<\/a>)/,'<ul><li style="display:block;padding:6px 0 0">$1</li>');
 $('ls').addEventListener('toggle',e=>{const d=e.target;if(d.open&&!d.querySelector('ul'))d.insertAdjacentHTML('beforeend',body(D[d.dataset.i]))},true);
 
-const go=()=>{lim=60;draw()};
+const go=()=>{lim=60;if(wide&&wide!==norm(S.q).trim())wide='';draw()};
 $('q').addEventListener('input',e=>{S.q=e.target.value;go()});
 $('clr').onclick=()=>{S.q=$('q').value='';go();$('q').focus()};
 for(const i of['mk','mn','so'])$(i).onchange=e=>{S[i]=e.target.value;go()};
 $('ld').onclick=()=>{S.ld=!S.ld;go()};
 $('more').onclick=()=>{lim+=60;draw()};
-$('st').onclick=e=>{if(e.target.id==='rs'){S={...S0,c:[],so:S.so};$('q').value='';go()}};
+$('st').onclick=e=>{
+  if(e.target.id==='aw'){S.mk='';return go()}
+  if(e.target.id==='kb'){wide=norm(S.q).trim();return go()}
+  if(e.target.id==='rs'){S={...S0,c:[],so:S.so};$('q').value='';go()}};
 $('cg').innerHTML=[...new Set(C.map(c=>c[1]))].map(g=>`<div class="g"><h2>${g}</h2><div>${C.map((c,i)=>c[1]===g?`<button type="button" data-c="${i}" aria-pressed="false">${c[0]}<b></b></button>`:'').join('')}</div></div>`).join('');
 $('cg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.c;S.c=S.c.includes(i)?S.c.filter(x=>x!==i):[...S.c,i];go()};
 
@@ -178,7 +229,7 @@ const start=async d=>{
   try{
     const j=await(await fetch('stocks.json')).json();
     D=j.map(([m,c,name,al,b,etf,u,w,k],i)=>({i,m,c,name,b,etf,k,w:url(w),u:m==='tw'?`https://www.wantgoo.com/stock/${etf?'etf/':''}${c}/technical-chart`:url(u),
-      n:k.filter(x=>!(x[1]&2)).length,has:new Set(k.map(x=>x[0])),lead:new Set(k.filter(x=>x[1]&1).map(x=>x[0])),lc:norm(c),ln:norm(name),hay:norm(c+' '+name+' '+al)}));
+      n:k.filter(x=>!(x[1]&2)).length,has:new Set(k.map(x=>x[0])),lead:new Set(k.filter(x=>x[1]&1).map(x=>x[0])),lc:norm(c),ln:norm(name),hay:norm(c+' '+name+' '+al),kt:k.map(x=>[norm(x[2]),norm(x[3])])}));
     draw();
   }catch(e){$('st').textContent='資料載入失敗，請重新整理頁面。'}
 };
