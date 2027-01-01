@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>餐飲概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台股、美股、日韓與陸港股的餐飲概念股，也叫餐飲股、餐廳股、火鍋股、手搖飲概念股、外食概念股：火鍋燒肉吃到飽、各國餐廳、速食早午餐、咖啡茶飲、宴會飯店、食材用油、POS 點餐機，附相關 ETF。台股列出 11 月營收年增、前三季 EPS 與 12/31 收盤價，各檔附客群，可搜尋、篩選、排序。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>餐飲概念股</h1>
+<p class="sub">2026 年前 11 月餐飲業營業額 1 兆 46 億元、年增 3.3%，創同期新高；但 11 月轉為年減 1%，扣掉漲價後實質少了約 4%。大集團靠展店繼續長大，高單價與展店過快的公司先受傷。2027 年元旦起最低工資調到 30,900 元，成本再往上墊一層。整理日期 2027/1/1，台股股價為 2026/12/31 收盤。</p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs"><a href="#tw">台股</a><a href="#us">美股</a><a href="#jk">日韓</a><a href="#cn">陸港股</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
+</div></header>
+<style>
+section{padding:28px 0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips.theme button{font-weight:700;padding:9px 18px}.chips.theme button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.chips button:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;font-weight:700;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.code a:hover,td.co a:hover{text-decoration:underline}
+td.co a{text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.m-東證,.m-OTC,.m-KOSDAQ,.m-KOSPI,.m-滬市,.m-深市,.m-港股{color:#b9c0ca}.m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
+.hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
+td.co,#twBody td:nth-child(4){white-space:nowrap}#jk td.co,#cn td.co,#us td.co{white-space:normal}td.n,th.n{text-align:right;white-space:nowrap}td.n{font-family:"Space Grotesk",sans-serif}.up{color:#ff8a80}.dn{color:#6fdc9a}
+td.desc{color:#cfd3d9;min-width:16em}
+.find{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.find .row{display:flex;gap:8px}
+.find input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
+.find input::placeholder{color:var(--mute)}
+.find input::-webkit-search-cancel-button{display:none}
+.find input:focus-visible,.find button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.find button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+#kwMsg{color:var(--mute);font-size:13px;margin:6px 0 0}#kwMsg:empty{display:none}
+section{scroll-margin-top:90px}.searching :is(.chips,.hint,#ldbtn),.searching #notes{display:none}html.searching.onlylead table.ldt tbody tr:not(.ldr){display:table-row}
+.biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}.biz b{color:var(--acc);font-weight:500}
+
+@media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
+</style>
+
+<div class="find" role="search"><div class="wrap"><div class="row"><input id="kw" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋全頁股票與 ETF" placeholder="搜尋代號、公司、客戶、業務"><button id="kwClear" type="button" hidden>清除</button></div><p id="kwMsg" role="status"></p></div></div>
+<section id="tw"><div class="wrap">
+<h2>台股</h2>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網。營收年增是 2026 年 11 月，累計是 1～11 月；EPS 是 2026 年前三季，興櫃多半只公布半年報所以留白，查得到的寫在說明欄；收盤價是 12/31，興櫃為當日均價。「—」表示沒有資料。<span class="hot">★</span> = 族群指標股。<b>客群</b> = 主要消費族群或客戶類型；<b>客戶</b> = 查到具名的企業客戶，不代表目前訂單大小；客戶按鈕只篩有具名的。點欄位標題可排序。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="twMk"></div><div class="chips" id="twCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="twChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="yoy">11 月年增</button></th><th class="n"><button data-k="cum">累計年增</button></th><th class="n"><button data-k="px">12/31 收盤</button></th><th class="n"><button data-k="eps">前三季 EPS</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
+</div></section>
+
+<section id="us"><div class="wrap">
+<h2>美股（含 ADR）</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。收盤價是 12/31，單位美元；漲跌是和 2025 年底收盤價比，不含股利。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="usCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="usChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="px">12/31 收盤</button></th><th class="n"><button data-k="ytd">2026 漲跌</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
+</div></section>
+
+<section id="jk"><div class="wrap">
+<h2>日韓</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。收盤價是 12/30（兩地 2026 年最後交易日），單位日圓、韓元；漲跌是和 2025 年底比，不含股利。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="jkCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="jkChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="px">12/30 收盤</button></th><th class="n"><button data-k="ytd">2026 漲跌</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
+</div></section>
+
+<section id="cn"><div class="wrap">
+<h2>陸港股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。收盤價是 12/31，A 股單位人民幣、港股單位港幣；漲跌是和 2025 年底比，不含股利。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="cnCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="cnChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="px">12/31 收盤</button></th><th class="n"><button data-k="ytd">2026 漲跌</button></th><th>相關業務與近況</th></tr></thead><tbody id="cnBody"></tbody></table></div>
+</div></section>
+
+<section id="etf"><div class="wrap">
+<h2>相關 ETF</h2>
+<p class="hint">沒有查到只投資台灣餐飲股的 ETF，美國原本的餐廳 ETF（EATZ）也查不到報價了。下面幾檔都只是部分持有餐飲股。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>特色</th></tr></thead><tbody id="etfBody"></tbody></table></div>
+</div></section>
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>背景與備註</h2>
+<div class="notes">
+<div class="note"><h3>營業額創高，但客人沒有變多</h3><p>經濟部統計，11 月餐飲業營業額 879 億元、年減 1%，結束連 9 個月成長；外食物價年增 3.16%，換算實質減少約 4.16%。官方說明是去年普發現金墊高基期、假日少一天。外燴及團膳反而年增 14.5%。12 月數字 1/26 公布。</p></div>
+<div class="note"><h3>最低工資與漲價</h3><p>2027/1/1 起月薪 30,900 元、時薪 205 元，調幅約 4.7%。已漲價的有饗食天堂、漢來海港、路易莎、福勝亭。漲得動的是剛需或品牌強的公司，能不能守住來客數，看第一季營收。</p></div>
+<div class="note"><h3>大者恆大，價格帶往下走</h3><p>王品董事長說，股市震盪時均價 600～700 元以上的品牌較受影響，平價反而受惠，所以 2027 年主攻平價火鍋。老乾杯也考慮把部分店轉成定食。</p></div>
+<div class="note"><h3>近期掛牌與送件</h3><p>饗賓 1/5 轉上市、超秦 1/8 轉上市、普達 12/29 已上櫃、森森燒肉 12/18 登錄興櫃；開展、多那之已送件申請上櫃。饗賓興櫃均價 221.03 元、超秦 40.28 元，都高於承銷價，掛牌初期波動會大。</p></div>
+<div class="note"><h3>財務要小心的</h3><p>築間（銀行額度用罄、大量關店）、御嵿（負債比 74.6%）、皇家美食、雅茗-KY、橘焱胡同、豊漁、多那之、華軒最近公布的財報都是虧損。</p></div>
+<div class="note"><h3>沙拉油事件的兩面</h3><p>6/30 中聯油脂通報沙拉油苯駢芘超標，股東福壽、福懋油、泰山遭起訴且前三季都虧損，南僑也受波及。供油吃緊則有利大統益，佳格趁機切入商用油。中聯 12/18 獲准驗證性生產，但產品還不能食用。</p></div>
+<div class="note"><h3>外送平台</h3><p>Grab 買台灣 foodpanda 的案子，10 月已遭公平會駁回，台灣仍是 Uber Eats 與 foodpanda 兩家。兩家都沒有在台股掛牌。</p></div>
+<div class="note"><h3>中國茶飲退燒</h3><p>2025 年外送補貼大戰墊高基期，2026 年茶飲股多數大跌，蜜雪跌 54%。鮮活果汁-KY 的客戶就是這些品牌，目前靠會員店直飲產品撐住成長。</p></div>
+<div class="note"><h3>查過但沒列入的</h3><p>好樂迪、錢櫃是 KTV，餐飲只是附帶收入。大略-KY 已轉做太陽能且停止買賣。寶得利以觀光購物為主。海灣是飯店與樂園。美而快本業是服飾電商，11 月營收成長來自記憶體模組。長榮空廚（9978）只有公開發行，沒有掛牌。雄獅等旅行社、遠百等百貨也沒有列入。</p></div>
+<div class="note"><h3>客群怎麼看</h3><p>餐廳面對的是一般消費者，所以標「客群」，包含價位與通路。食材與設備商若有法說會或媒體點名的客戶，才標「客戶」。海外股沒有整理。</p></div>
+<div class="note"><h3>資料怎麼來的</h3><p>台股名單從兩家交易所的觀光餐旅類股逐檔過濾，再補食材、設備與母公司。營收、EPS、股價取自交易所公開資料；近況取自法說會備忘錄、公司公告與新聞。老四川、Q Burger、富味鄉、拍檔、天仁查到的近況較少。海外股代號與股價以 Yahoo Finance 核對，沒附數字的業務說明是一般公司資料，沒有逐檔查證。</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">整理日期：2027-01-01（台股股價 2026-12-31）。資料來源：證交所、櫃買中心、經濟部統計處、公開資訊觀測站重大訊息、富果法說會備忘錄、鉅亨網、經濟日報、工商時報、時報資訊、中央社、MoneyDJ、BigGo、知新聞、公視、壹蘋新聞網、Grab 財報新聞稿、The Motley Fool、Insider Monkey、FourWeekMBA、新浪財經、36氪、Yahoo Finance。以上為資訊整理，非投資建議。</div></footer>
+
+<script>
+const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
+const Y=t=>`https://finance.yahoo.com/quote/${t}`;
+const CN=c=>`https://www.cnyes.com/twstock/${c}`;
+const YP=t=>`https://finance.yahoo.com/quote/${t}/profile`;
+const us=[
+["MCD", "麥當勞", "NYSE", "速食・披薩", "全球最大速食連鎖", "https://www.mcdonalds.com", 1, 288.55, -5.6],
+["YUM", "百勝餐飲", "NYSE", "速食・披薩", "肯德基、Taco Bell、必勝客品牌主", "https://www.yum.com", 1, 163.78, 8.3],
+["QSR", "Restaurant Brands", "NYSE", "速食・披薩", "漢堡王、Tim Hortons、Popeyes 品牌主，可對照皇家美食", "https://www.rbi.com", 0, 79.68, 16.8],
+["WEN", "Wendy's", "NASDAQ", "速食・披薩", "美式漢堡連鎖", "https://www.wendys.com", 0, 10.2, 22.4],
+["DPZ", "達美樂", "NASDAQ", "速食・披薩", "全球披薩外送龍頭", "https://www.dominos.com", 0, 378.11, -9.3],
+["PZZA", "Papa John's", "NASDAQ", "速食・披薩", "北美需求疲弱，2026 年股價腰斩，推 Unbox Better 改善計畫", "https://www.papajohns.com", 0, 16.39, -57.4],
+["WING", "Wingstop", "NASDAQ", "速食・披薩", "雞翅連鎖，第三季美國同店銷售年減 5.4%", "https://www.wingstop.com", 0, 161.38, -32.3],
+["SHAK", "Shake Shack", "NYSE", "速食・披薩", "中高價漢堡", "https://shakeshack.com", 0, 63.54, -21.7],
+["CMG", "Chipotle", "NYSE", "快速休閒", "墨西哥捲餅，來客數連三季成長，股價與年初相當", "https://www.chipotle.com", 1, 36.7, -0.8],
+["CAVA", "Cava", "NYSE", "快速休閒", "地中海輕食，第三季突破 500 家，同店銷售成長 3.1%", "https://cava.com", 0, 53.02, -9.7],
+["SG", "Sweetgreen", "NYSE", "快速休閒", "沙拉連鎖。第三季同店銷售仍年減 6.4%，股價卻大漲，屬於跌深反彈", "https://www.sweetgreen.com", 0, 12.89, 90.7],
+["JMKE", "Jersey Mike's", "NYSE", "快速休閒", "潛艇堡連鎖，2026 年新上市，沒有全年漲跌可比", "https://www.jerseymikes.com", 0, 17.96, null],
+["DRI", "Darden", "NYSE", "休閒餐廳", "Olive Garden、LongHorn 母公司，休閒餐廳龍頭", "https://www.darden.com", 1, 244.79, 33.0],
+["EAT", "Brinker", "NYSE", "休閒餐廳", "Chili's 母公司，靠平價套餐把客人從速食店拉回來", "https://www.brinker.com", 0, 213.09, 48.5],
+["TXRH", "Texas Roadhouse", "NASDAQ", "休閒餐廳", "牛排連鎖，興櫃開展在台灣與上海代理", "https://www.texasroadhouse.com", 0, 182.49, 9.9],
+["CAKE", "Cheesecake Factory", "NASDAQ", "休閒餐廳", "起司蛋糕與美式餐廳", "https://www.thecheesecakefactory.com", 0, 92.38, 83.0],
+["CBRL", "Cracker Barrel", "NASDAQ", "休閒餐廳", "前一年改商標惹議、股價重挫，2026 年反彈逾一倍", "https://www.crackerbarrel.com", 0, 62.27, 145.2],
+["KRUS", "Kura Sushi USA", "NASDAQ", "休閒餐廳", "美國藏壽司，和亞洲藏壽司同屬日本母公司；2026 年跌逾六成", "https://kurasushi.com", 0, 19.91, -62.0],
+["SBUX", "星巴克", "NASDAQ", "咖啡茶飲", "最新一季美國同店銷售成長 7.7%，2027 年試賣下午鹹點", "https://www.starbucks.com", 1, 105.71, 25.5],
+["BROS", "Dutch Bros", "NYSE", "咖啡茶飲", "得來速咖啡，第三季營收年增 29.8%，股價仍近腰斬；2027 年計畫開約 250 家", "https://www.dutchbros.com", 0, 31.58, -48.4],
+["LKNCY", "瑞幸咖啡 ADR", "OTC", "咖啡茶飲", "中國最大咖啡連鎖，鮮活果汁-KY 的客戶", "https://www.luckincoffee.com", 0, 37.7, 12.5],
+["CHA", "霸王茶姬", "NASDAQ", "咖啡茶飲", "中國原葉鮮奶茶連鎖", "https://www.chagee.com", 0, 13.95, 19.9],
+["YUMC", "百勝中國", "NYSE", "中國餐飲", "中國肯德基、必勝客，也在香港掛牌", "https://www.yumchina.com", 1, 53.52, 12.1],
+["ARMK", "Aramark", "NYSE", "團膳與食材配送", "美國團膳服務，2026 年漲逾六成", "https://www.aramark.com", 0, 59.46, 61.3],
+["SYY", "Sysco", "NYSE", "團膳與食材配送", "全球最大餐飲食材配送商", "https://www.sysco.com", 1, 77.55, 5.2],
+["USFD", "US Foods", "NYSE", "團膳與食材配送", "美國第二大餐飲食材配送商", "https://www.usfoods.com", 0, 107.89, 43.2],
+["PFGC", "Performance Food", "NYSE", "團膳與食材配送", "餐飲食材與便利店配送", "https://www.pfgc.com", 0, 109.55, 21.8],
+["TOST", "Toast", "NYSE", "外送・點餐系統", "餐廳 POS 與支付平台，可對照 91APP 的 iCHEF", "https://pos.toasttab.com", 1, 33.43, -5.9],
+["DASH", "DoorDash", "NASDAQ", "外送・點餐系統", "美國外送龍頭", "https://www.doordash.com", 0, 173.28, -23.5],
+["UBER", "Uber", "NYSE", "外送・點餐系統", "Uber Eats 是台灣兩大外送平台之一", "https://www.uber.com", 0, 58.37, -28.6],
+["GRAB", "Grab", "NASDAQ", "外送・點餐系統", "東南亞外送叫車。原訂 6 億美元買台灣 foodpanda，10 月遭公平會駁回，要付 6,000 萬美元分手費", "https://www.grab.com", 0, 2.66, -46.7]
+];
+const tw=[
+["2727", "王品", "上市", "火鍋・燒肉・吃到飽", "台灣餐飲龍頭，石二鍋、聚、青花驕、西堤、陶板屋、夏慕尼等品牌。台灣店數 12 月底 380 家，目標 2027 年第二季到 400 家，展店以平價火鍋為主；中國連續 10 季獲利但態度保守。耶誕連兩天單日營收破 1 億元", "http://www.wowprime.com", 1, 6.08, 11.95, 230.0, 14.32],
+["7883", "饗賓", "興櫃", "火鍋・燒肉・吃到飽", "吃到飽龍頭，饗食天堂、旭集、饗饗、饗 A Joy，12 個品牌 106 家店。2027/1/5 轉上市，承銷價 188.55 元、申購中籤率 1.83%。2027 年計畫再開 20 家以上，2028～2030 年前進海外。12 月起饗食天堂漲 30 元", "http://www.feastogether.com", 1, 10.07, 20.35, 221.03, 12.35],
+["1268", "漢來美食", "上櫃", "火鍋・燒肉・吃到飽", "漢來海港、島語自助餐，加上漢來名人坊、上海湯包與宴會廳，共 22 個品牌。上半年獲利年增 50%，來自海港升級為島語與宴會成長；2028 年前再開 23 家，另投 16.8 億元蓋南北兩座中央工廠", "https://www.hilai-foods.com", 1, 10.5, 17.86, 174.0, 11.2],
+["7723", "築間", "上櫃", "火鍋・燒肉・吃到飽", "築間幸福鍋物、燒肉 Smile 等。連續虧損，一年關掉 52 家店，11 月底剩 141 家；日本子公司已清算。2027 年先止血、不以展店為優先。銀行額度 5.83 億元已全數動用，要留意現金流", "https://www.jhujian.com.tw/", 0, -35.82, -21.26, 18.45, -4.87],
+["1269", "乾杯", "興櫃", "火鍋・燒肉・吃到飽", "乾杯、老乾杯、黑毛屋、和牛 47，10 月時共 66 家店，含中國 7 家、倫敦 1 家。高單價生意受股市回檔影響，老乾杯有一、兩家想轉做燒肉定食；新品牌牛舌佑介展店中。上半年 EPS 0.42 元，去年同期虧損", "https://www.kanpai.com.tw", 0, -9.36, 4.03, 52.83, null],
+["7982", "森森燒肉", "興櫃", "火鍋・燒肉・吃到飽", "2026/12/18 以 50 元登錄興櫃。森森燒肉、鉄鮮森、燒肉Q 等 14 家店；前三季營收 9.06 億元，約為 2025 年全年的 92%，2025 年稅後純益 0.82 億元", "https://33mori.com.tw", 0, null, null, 49.14, null],
+["2761", "橘焱胡同", "興櫃", "火鍋・燒肉・吃到飽", "胡同燒肉等品牌。營收成長但上半年每股虧 2.05 元，10 月以每股 12 元完成現增 4,800 萬元，12/31 均價 8.8 元已低於增資價", "https://gyen.com.tw", 0, 11.15, 13.12, 8.8, null],
+["2741", "老四川", "興櫃", "火鍋・燒肉・吃到飽", "麻辣鍋連鎖。上半年 EPS 0.53 元，去年同期 0.22 元；營收小幅成長", "http://www.oldsichuan.com.tw", 0, -3.19, 4.91, 16.31, null],
+["2729", "瓦城", "上櫃", "中西日韓餐廳", "泰式料理龍頭，另有時時香、大心、1010 湘等，6 月底 10 個品牌 152 家直營店。洛杉磯開出 VERY THAI 與 BOBO Thai。第三季 EPS 掉到 0.53 元，去年同期 2.05 元，11 月營收也年減；9 月決議買回庫藏股", "http://www.ttfb.com", 1, -7.63, 4.29, 121.5, 4.0],
+["2752", "豆府", "上櫃", "中西日韓餐廳", "韓式餐廳龍頭，涓豆腐、北村豆腐家、韓姜熙小廚房、姜滿堂，9 月底 101 家。連續多年賺超過一個股本，配息率約九成；11 月營收小減", "https://www.tofuglobal.com/tw/home.html", 1, -2.24, 7.58, 171.0, 12.21],
+["7708", "全家餐飲", "上櫃", "中西日韓餐廳", "全家便利商店子公司，代理大戶屋、bb.q CHICKEN，自創 IKIGAI 燒肉，10 月底 77 家。前三季獲利年增 26%；12 月引進第四個品牌豊島拉麵，每年開 8～10 家。12/31 沒有撮合收盤價，採當日均價", "http://www.familygourmet.com.tw/", 0, 2.27, 10.1, 89.63, 6.35],
+["2751", "王座", "上櫃", "中西日韓餐廳", "六角子公司，專做品牌代理：銀座杏子豬排、京都勝牛、橋村炸雞、段純貞、養心茶樓。2027 年上半年在高雄開「鰻の成瀬」台灣首店；12/16 決議買回庫藏股", "http://www.kingza.com.tw", 0, 5.9, 18.64, 57.0, 3.86],
+["2754", "亞洲藏壽司", "上櫃", "中西日韓餐廳", "日本藏壽司子公司，迴轉壽司 9 月時 64 家，目標 100 家；2027 年第一季在泰國開首店。11 月營收年減 9%，對手壽司郎已漲價", "http://investor.kurasushi.tw/", 0, -9.0, 4.3, 51.9, 3.6],
+["7757", "金色三麥", "上櫃", "中西日韓餐廳", "精釀啤酒餐廳，9 個品牌 42 家店。前三季獲利年減 29%；8 月底開出三麥茶樓切入日常用餐，啤酒打進美國 5 州超市", "https://www.sunmaigroup.com", 0, -1.15, 0.51, 80.4, 4.64],
+["7789", "開展", "興櫃", "中西日韓餐廳", "TGI FRIDAYS、Texas Roadhouse、Dan Ryan's、SALT&STONE，布局台灣、香港、上海。2025 年轉盈，8 月底送件申請上櫃，每年開 4～6 家", "https://www.casualrestaurants.com/", 0, 18.72, 18.39, 36.06, null],
+["7847", "豊漁", "興櫃", "中西日韓餐廳", "初魚鮨、初魚鉄板料亭等日料，近年改推平價品牌。展店太快，上半年每股虧 3.78 元；股價從登錄興櫃時的 40 元跌到 11.12 元", "https://www.chu-yu.com.tw", 0, -4.45, 15.49, 11.12, null],
+["2740", "華軒", "上櫃", "中西日韓餐廳", "原本是洋蔥牛排餐廳，現在規模很小：11 月營收只有 272 萬元、年減 59%，公司說是門店數減少。前三季每股虧 2.7 元", "http://www.mr-onion.com", 0, -59.25, -60.84, 29.05, -2.7],
+["2753", "八方雲集", "上市", "速食・早午餐・便當", "鍋貼水餃加盟龍頭，11 月底台灣八方雲集 1,066 家、梁社漢排骨 260 家。11 月營收創單月新高；美國德州中央工廠 9 月啟用，2027 年底前目標在德州開 10 家以上。客單價低，較不怕景氣", "https://www.8way.com.tw/", 1, 7.78, 7.86, 170.5, 10.0],
+["2755", "揚秦", "上櫃", "速食・早午餐・便當", "麥味登早午餐 1,059 家，另有炸雞大獅、涮金鍋。加盟主複數開店帶動成長，炸雞大獅前進美國。關係企業超秦供應雞肉；12/23 公告會員資料遭未授權存取", "http://www.youngqin.com.tw", 1, 13.34, 17.75, 82.4, 4.33],
+["7705", "三商餐飲", "上市", "速食・早午餐・便當", "三商巧福、拿坡里、福勝亭等 445 家。走汰弱留強，店數持平；12/7 起福勝亭 13 款定食漲 15～20 元。11 月營收年減 14%", "https://www.mfb.com.tw/", 0, -13.55, 1.36, 27.6, 1.86],
+["1259", "安心", "上櫃", "速食・早午餐・便當", "摩斯漢堡，東元集團，近 300 家直營。投資近 20 億元的屏東食品廠每年多約 5,000 萬元折舊，要靠門市效率與對外接單消化。第三季 EPS 0.65 元，去年同期 1.96 元", "http://www.mos.com.tw", 0, 4.84, 4.22, 76.2, 2.67],
+["4419", "皇家美食", "上櫃", "速食・早午餐・便當", "台鋼集團，台灣漢堡王加上台中潮港城宴會。連年虧損，前三季每股虧 1.07 元；9 月對台鋼漢堡王減資再增資，並以每股 36.95 元私募約 1.51 億元", "http://www.tsgkh.com.tw/", 0, -2.23, 1.75, 51.8, -1.07],
+["7418", "香繼光", "興櫃", "速食・早午餐・便當", "繼光香香雞全球 417 家，其中中國 315 家，另代理金子半之助、辻半、宇奈とと。2026/6 以 84 元登錄興櫃；上半年 EPS 2.6 元，2027 年至少再開 40 家。12/31 沒有成交，股價用前一日均價", "https://tw.group.jgssg.com.tw/", 0, -0.81, 6.45, 61.03, null],
+["7797", "Q Burger", "興櫃", "速食・早午餐・便當", "連鎖早午餐，登錄興櫃時 373 家、直營近五成。上半年 EPS 0.47 元，去年同期 1.38 元；股價從登錄時的 118 元跌到 49.63 元", "https://www.qburger.com.tw/", 0, -1.24, 7.98, 49.63, null],
+["2723", "美食-KY", "上市", "咖啡・茶飲・烘焙", "85 度C，第一季營收美國占 55%、中國 26%、台灣 19%。中國大幅關店後獲利改善，第一季毛利率 61% 創新高；台灣靠生甜甜圈店成長，美國目標百店", "http://www.85cafe.com", 1, -2.3, -8.13, 60.8, 4.3],
+["2732", "六角", "上櫃", "咖啡・茶飲・烘焙", "日出茶太全球逾 1,400 家，併購翰林茶館與德國手搖原料商 BoboQ，也是王座的母公司。前三季營收年增逾兩成，但美國、澳洲、中國仍虧損", "http://www.lakaffagroup.com/", 1, 12.89, 24.94, 60.0, 2.63],
+["2756", "聯發國際", "上櫃", "咖啡・茶飲・烘焙", "歇腳亭與 UG 茶飲。下半年營收轉弱，11 月年減 28%。12/1 決議以約 2.1 億元買下韓國食材進口商韓濟名味品 90% 股權，公司估 2027 年貢獻營收三成以上；UG 將進澳洲", "http://www.1992lianfa.com/", 0, -28.34, 2.03, 63.7, 2.51],
+["2726", "雅茗-KY", "上櫃", "咖啡・茶飲・烘焙", "快樂檸檬，重心在美國，共 116 家，與 Walmart、Costco 合作；台灣在全家設智能調飲機店中店。前三季每股虧 1.51 元，股價剩 3.98 元", "http://www.yummy-town.tw/", 0, -11.48, -7.99, 3.98, -1.51],
+["2758", "路易莎咖啡", "興櫃", "咖啡・茶飲・烘焙", "台灣連鎖咖啡逾 500 家，跨足牛排與鍋物。12/30 起多數品項漲 5 元、平均約 3%。上半年 EPS 0.33 元，去年同期 1.04 元；公司說最低工資調漲每月多 500 萬元人事成本", "https://www.louisacoffee.co/", 0, 3.55, 8.91, 46.76, null],
+["7756", "多那之", "興櫃", "咖啡・茶飲・烘焙", "高雄起家的咖啡烘焙連鎖，多那之、卡啡那、Mini.D。12 月送件申請上櫃，但前三季每股虧 0.22 元", "https://www.donutes.com.tw/tw", 0, 4.67, 1.51, 39.0, -0.22],
+["1233", "天仁", "上市", "咖啡・茶飲・烘焙", "茶葉與喫茶趣餐廳，推內部加盟。前三季獲利年增 48%，基期低", "http://www.tenren.com.tw/", 0, 4.43, 4.9, 28.8, 0.81],
+["8940", "新天地", "上市", "宴會・飯店餐飲", "台中宴會、外燴老店，樂葵鐵板燒營收占比升到 20%。11 月營收年減 32%，婚宴受少子化影響；承辦王品 12 月尾牙", "http://www.newpalace.com.tw", 0, -31.91, -0.07, 13.8, 0.21],
+["3522", "御嵿", "上櫃", "宴會・飯店餐飲", "晶宴會館、海峽會、燒肉牛匠、鴨覓。財務吃緊：前三季每股虧 1.36 元，11 月底負債比 74.6%、流動比 55.9%，櫃買中心要求每月公告；營運長 12/31 轉任顧問", "http://www.toplusglobal.com", 0, -27.71, 3.4, 9.48, -1.36],
+["2707", "晶華", "上市", "宴會・飯店餐飲", "晶華、晶英、捷絲旅等飯店，餐飲是其中一塊（間接）。上半年 EPS 含出售 Regent 品牌股權約 2.05 元的一次性利益；2027 年預計再賣剩下 12%", "https://www.silkshotelgroup.com/tw/", 1, 3.52, 5.96, 164.5, 11.1],
+["2748", "雲品", "上市", "宴會・飯店餐飲", "雲品溫泉酒店與君品、頤宮中餐廳。餐飲出海的頤宮阿布達比延到 2027 年上半年；2026 年新增五個據點，2027 年才有完整貢獻（間接）", "http://www.fdc-i.com/", 0, -4.77, 4.15, 30.95, 1.23],
+["2739", "寒舍", "上市", "宴會・飯店餐飲", "喜來登、艾美、寒沐酒店，餐飲約占營收六成，探索廚房改裝後上半年營收年增 22%。第三季小虧 0.15 元", "http://www.mhh-group.com", 0, -5.66, 2.6, 30.55, 2.58],
+["2704", "國賓", "上市", "宴會・飯店餐飲", "台北國賓改建中，餐飲占營收 79%，有 A CUT 牛排館，9 月在大巨蛋開副牌。獲利翻倍主要來自金融資產評價，不是本業", "http://www.ambassador-hotels.com", 0, -1.96, 4.04, 40.0, 1.95],
+["7760", "享溫馨", "上市", "宴會・飯店餐飲", "南部 KTV，囍宴會館占營收約 27%，另有鍋物、鐵板燒品牌（間接）。第三季虧損，11 月營收年減 24%", "https://www.sws.com.tw/", 0, -24.23, -5.27, 33.7, 0.44],
+["1264", "德麥", "上櫃", "食材・用油・冷凍", "烘焙原料龍頭，第三季 EPS 6.51 元創單季新高。台灣貢獻約七成獲利，馬來西亞維持雙位數成長；中國面臨烘焙店倒閉與日本麵粉短缺", "http://www.tehmag.com.tw", 1, 2.93, 6.12, 257.0, 17.52],
+["1256", "鮮活果汁-KY", "上市", "食材・用油・冷凍", "中國新茶飲的果汁原料商。前三季 EPS 16.84 元，已超越 2025 年全年；楊枝甘露等直飲產品打進會員店。客戶集中在大型茶飲品牌，要留意蜜雪等單店營收下滑", "https://www.sunjuice.com/", 1, 30.51, 37.6, 171.0, 16.84],
+["8345", "超秦", "興櫃", "食材・用油・冷凍", "北台灣最大家禽電宰場，揚秦的關係企業，深加工雞肉供應餐飲業。2027/1/8 轉上市，承銷價 27 元；前三季獲利年減 10%，第三季回溫。前 11 月營收 38.7 億元，11 月單月年增沒有資料", "https://www.qinchicken.com/", 0, null, 6.37, 40.28, 2.23],
+["1215", "卜蜂", "上市", "食材・用油・冷凍", "雞肉、豬肉與熟食加工。前三季獲利年減 30%，飼料原料貴、下腳料處理費增加；公司看 2027 年優於 2026 年", "http://www.cptwn.com.tw", 0, 7.32, 5.88, 109.0, 5.47],
+["1210", "大成", "上市", "食材・用油・冷凍", "飼料、肉品、食品加工，也有餐飲服務事業。食品加工 2025 年銷售成長 11%，替通路代工熟食", "http://www.dachan.com", 0, 12.1, 10.23, 52.4, 2.57],
+["1231", "聯華食", "上市", "食材・用油・冷凍", "可樂果加上超商鮮食代工。前三季稅後淨利 9.9 億元、年增約 48%；觀音廠 2027 年第一季投產。受 7 月油品事件波及的是代工品項，損失已認列", "https://www.lianhwa.com.tw", 0, 3.98, 2.74, 72.8, 3.02],
+["7791", "皇家可口", "上市", "食材・用油・冷凍", "南僑子公司，冰品占營收約 75%，急凍熟麵供應餐飲業。冰品衰退使前 11 月營收年減 7%；2027/1/1 起接手母公司冷凍麵糰的非烘焙業經銷", "https://luckyroyal.com.tw/", 0, 3.49, -6.79, 46.5, 3.62],
+["1702", "南僑", "上市", "食材・用油・冷凍", "烘焙油脂、冷凍麵糰，餐飲占營收約 4%。受中國價格競爭與油品事件影響，前三季每股虧 0.1 元；被北市衛生局罰 300 萬元，也被泰山列為求償對象", "https://www.namchow.com.tw/", 0, -2.96, 1.45, 25.6, -0.1],
+["4205", "中華食", "上櫃", "食材・用油・冷凍", "中華豆腐，豆腐類占營收 77%，也做百頁豆腐等火鍋料。屏東新廠已投產，黃豆、雞蛋成本上升使上半年獲利略減", "http://www.herngyih.com.tw/", 0, -0.94, 2.07, 64.6, 3.06],
+["1260", "富味鄉", "興櫃", "食材・用油・冷凍", "芝麻油與芝麻製品。上半年 EPS 1.98 元，去年同期 0.15 元，11 月營收年增 56%", "http://www.flavor.com.tw", 0, 55.68, 7.53, 29.95, null],
+["1232", "大統益", "上市", "食材・用油・冷凍", "黃豆油脂大廠，統一集團，子公司美食家做餐飲食材配送。11 月營收年增 42%，同期中聯停工、營業用沙拉油供應吃緊", "https://www.ttet.com.tw", 1, 41.98, 22.05, 170.5, 8.03],
+["1227", "佳格", "上市", "食材・用油・冷凍", "得意的一天、桂格。油品事件後切入商用油與連鎖餐飲、鮮食通路；中國葵花油成本高，毛利率下滑（間接）", "https://www.sfworldwide.com/", 0, 2.74, 6.12, 23.0, 0.96],
+["1225", "福懋油", "上市", "食材・用油・冷凍", "沙拉油與麵粉。中聯油脂股東，問題油事件遭起訴、被求償，前三季每股虧 0.78 元（負面關聯）", "http://www.fopco.com.tw", 0, -6.81, -4.36, 23.15, -0.78],
+["1219", "福壽", "上市", "食材・用油・冷凍", "沙拉油與飼料。中聯油脂股東，同案遭起訴，前三季每股虧 2.18 元（負面關聯）", "http://www.fwusow.com.tw", 0, -19.11, -10.17, 11.2, -2.18],
+["1218", "泰山", "上市", "食材・用油・冷凍", "沙拉油與飲料。中聯油脂股東，同案遭起訴；9 月反告中聯、福壽、福懋油、南僑求償 10 億元，前三季每股虧 2.32 元（負面關聯）", "http://www.taisun.com.tw", 0, -31.79, -17.03, 11.5, -2.32],
+["8905", "裕國", "上櫃", "食材・用油・冷凍", "冷凍肉品買賣占 78%，加上冷凍倉儲與物流。前三季獲利年增 82%，含少量營建收入", "http://www.eaglegroup.com.tw", 0, 30.71, 11.91, 38.9, 0.8],
+["6206", "飛捷", "上市", "點餐機・POS・設備", "餐飲零售 POS 與自助點餐機，上半年 EPS 連兩季創新高。子公司 Berry AI 替連鎖速食店做影像辨識，導入家數上修到 1,000 家；6 月底庫存創新高要追蹤", "http://www.flytech.com", 1, 20.05, 30.69, 129.0, 8.65],
+["8114", "振樺電", "上市", "點餐機・POS・設備", "Posiflex POS 與 Kiosk。但營收爆發來自半導體測試與工控代工，POS 所在的 O2O 事業第三季年減 4%（間接）", "https://www.posiflex.com/tw/", 1, 90.71, -2.51, 169.5, 10.56],
+["6599", "普達系統", "上櫃", "點餐機・POS・設備", "2026/12/29 由興櫃轉上櫃，仁寶集團，POS 與自助點餐設備，靠英國、德國通路銷售", "http://www.poindus.com", 0, 18.11, -5.26, 22.4, 1.22],
+["8076", "伍豐", "上櫃", "點餐機・POS・設備", "POS 與智助終端，子公司碩豐做餐飲軟硬整合訂閱。前三季營收年增 45%，但成長也靠投票機等非餐飲應用；11 月營收年減 29%", "https://www.fecpos.com/tw/", 0, -28.86, 33.84, 19.65, 0.55],
+["3097", "拍檔", "興櫃", "點餐機・POS・設備", "POS 主機與自助設備。上半年 EPS 1.2 元，去年同期 0.49 元", "https://www.partnertechcorp.com", 0, 10.87, 26.67, 20.76, null],
+["5258", "虹堡", "上市", "點餐機・POS・設備", "刷卡機與自助支付設備，餐飲是收單應用之一（間接）。iPOS 整合機原訂 2026 年底出貨", "http://www.castlestech.com", 0, 18.57, 13.41, 57.4, 1.86],
+["6741", "91APP*-KY", "上櫃", "點餐機・POS・設備", "併購餐廳 POS 業者 iCHEF，新增約 1.5 萬家餐飲客戶，跨入餐飲 SaaS 與支付", "https://www.91app.com", 0, 11.95, 29.14, 41.55, 3.38],
+["1580", "新麥", "上櫃", "點餐機・POS・設備", "烘焙設備，攪拌機與烤爐。美洲占營收 35%，已超過中國；前三季獲利年減 18%，主因匯損", "http://www.sinmag.com.tw", 0, -8.96, -3.29, 95.4, 7.73],
+["6671", "三能-KY", "上市", "點餐機・POS・設備", "烘焙烤模器具，中國約占營收六成。前三季獲利年減 32%，想拓展連鎖餐飲等非烘焙客戶；印尼建廠", "https://www.sannenggroup.com/", 0, 7.22, -10.91, 23.0, 1.14],
+["2912", "統一超", "上市", "超商・母公司", "7-ELEVEN 的鮮食與現煮咖啡是外食競爭者，集團經營台灣星巴克等餐飲（間接）。前三季 EPS 創同期新高", "http://www.7-11.com.tw", 1, 5.92, 5.88, 207.0, 8.94],
+["5903", "全家", "上櫃", "超商・母公司", "全家餐飲母公司，鮮食是成長核心（間接）。6 月底 4,504 店；前三季 EPS 6.07 元", "https://www.family.com.tw", 0, -0.92, 5.26, 191.0, 6.07],
+["1216", "統一", "上市", "超商・母公司", "食品與通路集團，旗下有統一超、大統益與餐飲事業（間接）", "https://www.uni-president.com.tw", 0, 6.42, 4.52, 78.7, 3.7],
+["2905", "三商", "上市", "超商・母公司", "三商餐飲、三商家購母公司（間接）。前三季每股虧 37.41 元與三商美邦人壽有關，9/1 起三商壽已不是子公司，年增率不能直接比", "http://www.mercuries.com.tw", 0, 250.58, 22.72, 12.75, -37.41]
+];
+const jk=[
+["3563", "壽司郎 Food & Life", "東證", "日本・壽司與日式", "壽司郎母公司，在台展店快，是亞洲藏壽司的直接對手", "https://food-and-life.co.jp", 1, 4923, 24.4],
+["2695", "藏壽司", "東證", "日本・壽司與日式", "亞洲藏壽司與 Kura Sushi USA 的母公司", "https://www.kurasushi.co.jp", 0, 1629, 0.2],
+["2705", "大戶屋控股", "東證", "日本・壽司與日式", "定食連鎖，台灣由全家餐飲經營；2026 年股價漲一倍", "https://www.ootoya.jp", 0, 12040, 103.7],
+["3397", "TORIDOLL", "東證", "日本・壽司與日式", "丸龜製麵母公司", "https://www.toridoll.com", 0, 5235, 23.5],
+["7630", "壱番屋", "東證", "日本・壽司與日式", "CoCo 壱番屋咖哩", "https://www.ichibanya.co.jp", 0, 1243, 36.3],
+["7550", "ZENSHO", "東證", "日本・牛丼與速食", "すき家、はま壽司，日本最大餐飲集團", "https://www.zensho.co.jp", 1, 11995, 33.6],
+["9861", "吉野家", "東證", "日本・牛丼與速食", "牛丼連鎖，2026 年漲逾六成", "https://www.yoshinoya-holdings.com", 0, 5097, 66.0],
+["9887", "松屋", "東證", "日本・牛丼與速食", "牛丼與松乃家豬排", "https://www.matsuyafoods.co.jp", 0, 5330, -17.9],
+["2702", "日本麥當勞", "東證", "日本・牛丼與速食", "2026 年股價漲約六成，和美國母公司走勢相反", "https://www.mcd-holdings.co.jp", 1, 10195, 59.5],
+["8153", "摩斯食品服務", "東證", "日本・牛丼與速食", "摩斯漢堡品牌主，安心食品的授權來源", "https://www.mos.co.jp", 0, 4875, 14.7],
+["3197", "SKYLARK", "東證", "日本・家庭餐廳與燒肉", "Gusto、涮乃葉，家庭餐廳龍頭，在台也有展店", "https://www.skylark.co.jp", 1, 3854, 14.5],
+["7581", "薩莉亞", "東證", "日本・家庭餐廳與燒肉", "平價義式餐廳，在台灣、中國都有店", "https://www.saizeriya.co.jp", 0, 7860, 43.4],
+["7616", "COLOWIDE", "東證", "日本・家庭餐廳與燒肉", "牛角、溫野菜等燒肉火鍋品牌", "https://www.colowide.co.jp", 0, 2463, 40.0],
+["3097", "物語 Corporation", "東證", "日本・家庭餐廳與燒肉", "燒肉 King，代號和台股拍檔相同", "https://www.monogatari.co.jp", 0, 5160, 17.0],
+["3387", "create restaurants", "東證", "日本・家庭餐廳與燒肉", "商場多品牌餐飲集團", "https://www.createrestaurants.com", 0, 864, 11.3],
+["3543", "客美多 KOMEDA", "東證", "日本・咖啡", "客美多咖啡，在台有店", "https://www.komeda-holdings.co.jp", 0, 3100, 2.1],
+["3087", "羅多倫日餐", "東證", "日本・咖啡", "羅多倫咖啡，2026 年漲逾六成", "https://www.dnh.co.jp", 0, 4285, 64.9],
+["339770", "校村 Kyochon", "KOSPI", "韓國", "韓國炸雞連鎖，台灣「橋村炸雞」的品牌主", "https://www.kyochonfnb.com", 1, 4075, -6.1],
+["475560", "The Born Korea", "KOSPI", "韓國", "白種元的多品牌餐飲加盟集團，2026 年再跌約四成", "https://www.theborn.co.kr", 0, 14580, -39.8],
+["453340", "現代綠食品", "KOSPI", "韓國", "團膳與食材", "https://www.hyundaigreenfood.com", 0, 20600, 32.0],
+["051500", "CJ Freshway", "KOSDAQ", "韓國", "餐飲食材配送與團膳", "https://www.cjfreshway.com", 0, 21700, -18.9]
+];
+const cn=[
+["6862", "海底撈", "港股", "火鍋・正餐", "中國火鍋龍頭，2026 年跌約兩成", "https://www.haidilao.com", 1, 11.16, -21.4],
+["9658", "特海國際", "港股", "火鍋・正餐", "海底撈分拆的海外事業，以東南亞、北美為主", "https://www.superhiinternational.com", 0, 7.385, -42.0],
+["0520", "呷哺呷哺", "港股", "火鍋・正餐", "平價小火鍋，股價剩 0.195 港元", "https://www.xiabu.com", 0, 0.195, -74.7],
+["9922", "九毛九", "港股", "火鍋・正餐", "太二酸菜魚，2026 年跌 45%", "https://www.jiumaojiu.com", 0, 0.985, -45.0],
+["0999", "小菜園", "港股", "火鍋・正餐", "平價中式正餐", "", 0, 6.715, -28.4],
+["6831", "綠茶集團", "港股", "火鍋・正餐", "平價中式融合菜，2026 年股價腰斬", "", 0, 3.22, -51.7],
+["605108", "同慶樓", "滬市", "火鍋・正餐", "安徽宴會、酒店餐飲", "", 0, 10.95, -43.0],
+["603043", "廣州酒家", "滬市", "火鍋・正餐", "粵菜與月餅、速凍食品", "", 0, 14.86, -15.7],
+["002186", "全聚德", "深市", "火鍋・正餐", "北京烤鴨老字號", "https://www.quanjude.com.cn", 0, 8.96, -23.9],
+["2097", "蜜雪集團", "港股", "茶飲", "全球門市最多的平價茶飲。上半年獲利年減 14.7%，外送補貼退潮後單店營收下滑，股價跌破發行價", "https://www.mxbc.com", 1, 189.1, -54.0],
+["1364", "古茗", "港股", "茶飲", "2026 年茶飲股裡最抗跌，鮮活果汁-KY 的客戶", "https://www.gumingnc.com", 0, 24.28, -2.0],
+["2555", "茶百道", "港股", "茶飲", "加盟型茶飲，2026 年跌約四成", "https://www.chabaidao.com", 0, 3.86, -41.3],
+["2589", "滬上阿姨", "港股", "茶飲", "加盟型茶飲", "", 0, 58.95, -30.6],
+["2150", "奈雪的茶", "港股", "茶飲", "直營茶飲，股價從 19.8 港元發行價跌到 1 港元以下", "https://www.naixue.com", 0, 0.73, -31.1],
+["9987", "百勝中國", "港股", "速食・麵食", "中國肯德基、必勝客", "https://www.yumchina.com", 1, 424.8, 15.4],
+["1405", "達勢股份", "港股", "速食・麵食", "中國達美樂，2026 年股價腰斬", "https://www.dpcdash.com", 0, 35.14, -50.7],
+["2408", "遇見小麵", "港股", "速食・麵食", "重慶小麵連鎖，2025 年底上市，2026 年腰斬", "", 0, 2.25, -50.3],
+["0341", "大家樂", "港股", "速食・麵食", "香港快餐龍頭，2026 年反彈約兩成", "https://www.cafedecoral.com", 0, 5.91, 20.1],
+["0052", "大快活", "港股", "速食・麵食", "香港快餐", "https://www.fairwood.com.hk", 0, 5.81, 24.4],
+["0538", "味千中國", "港股", "速食・麵食", "味千拉麵中國", "https://www.ajisen.com.hk", 0, 0.675, -21.5],
+["603345", "安井食品", "滬市", "食材・滷味・外送", "火鍋料與速凍食品龍頭", "https://www.anjoyfood.com", 1, 89.5, 12.9],
+["001215", "千味央廚", "深市", "食材・滷味・外送", "供應連鎖餐飲的速凍米麵", "", 0, 26.35, -31.6],
+["605338", "巴比食品", "滬市", "食材・滷味・外送", "包子連鎖與團餐", "", 0, 22.14, -29.3],
+["603517", "絕味食品", "滬市", "食材・滷味・外送", "鴨脖滷味連鎖", "", 0, 8.65, -32.2],
+["603057", "紫燕食品", "滬市", "食材・滷味・外送", "佐餐滷味連鎖", "", 0, 14.63, -28.1],
+["3690", "美團", "港股", "食材・滷味・外送", "中國外送龍頭，2025 年外送補貼大戰的主角之一", "https://www.meituan.com", 1, 69.9, -32.0]
+];
+const etf=[
+["PEJ", "Invesco Leisure and Entertainment ETF", "美股", "美國休閒娛樂股，成分含餐廳、飯店與旅遊，是較接近餐飲的一檔。12/31 收 67.89 美元，2026 年 +10.7%", "https://finance.yahoo.com/quote/PEJ"],
+["XLY", "State Street Consumer Discretionary SPDR", "美股", "非必需消費大型股，含麥當勞、星巴克，但亞馬遜、特斯拉權重更大。12/31 收 116.83 美元，2026 年 −2.2%", "https://finance.yahoo.com/quote/XLY"],
+["PBJ", "Invesco Food & Beverage ETF", "美股", "食品飲料股，偏食材與包裝食品。12/31 收 45.30 美元，2026 年 +1.1%", "https://finance.yahoo.com/quote/PBJ"],
+["1630", "NEXT FUNDS TOPIX-17 零售業 ETF", "日股", "東證把餐飲公司歸在零售業，所以這檔含日本餐飲股，但大型零售商占比更高。2026 年 +5.2%（到 12/30）", "https://finance.yahoo.com/quote/1630.T"],
+["159736", "食品飲料ETF天弘", "陸股", "中證食品飲料指數，以白酒、乳品、調味品為主，餐廳很少。2026 年 −7.9%", "https://finance.yahoo.com/quote/159736.SZ"],
+["515650", "消費50ETF富國", "陸股", "A 股消費龍頭 50 檔，餐飲占比低。2026 年 +2.0%", "https://finance.yahoo.com/quote/515650.SS"]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const TWL=["火鍋・燒肉・吃到飽", "中西日韓餐廳", "速食・早午餐・便當", "咖啡・茶飲・烘焙", "宴會・飯店餐飲", "食材・用油・冷凍", "點餐機・POS・設備", "超商・母公司"];
+const JKL=["日本・壽司與日式", "日本・牛丼與速食", "日本・家庭餐廳與燒肉", "日本・咖啡", "韓國"];
+const CNL=["火鍋・正餐", "茶飲", "速食・麵食", "食材・滷味・外送"];
+const SUF={"東證":".T","KOSPI":".KS","KOSDAQ":".KQ","滬市":".SS","深市":".SZ","港股":".HK","ASX":".AX","TSX":".TO","TSXV":".V"};
+const USL=["速食・披薩", "快速休閒", "休閒餐廳", "咖啡茶飲", "中國餐飲", "團膳與食材配送", "外送・點餐系統"];
+// 客戶群：1=查到具名客戶，2=客戶類型
+const CU={
+"2727":[2, "大眾到中高價聚餐；董事長說均價 600～700 元以上的品牌受股市震盪影響較大"],
+"7883":[2, "中高價聚餐與家庭客，會員 385 萬人，貢獻約 75% 營收"],
+"1268":[2, "中高價聚餐、宴會；進駐台中洲際與台北大巨蛋百貨"],
+"7723":[2, "平價到中價火鍋、燒肉客；加盟主 58 家"],
+"1269":[2, "高價燒肉與商務聚餐，老乾杯客單價 2,000 元以上；另有和牛外販"],
+"7982":[2, "中高價燒肉吃到飽與聚餐客"],
+"2761":[2, "中高價燒肉與日式餐飲"],
+"2741":[2, "聚餐客"],
+"2729":[2, "百貨與街邊的中價聚餐客"],
+"2752":[2, "百貨商場客，客單 200～600 元的日常聚餐"],
+"7708":[2, "六都百貨商場的日常用餐客"],
+"2751":[2, "百貨商場客；海外授權金來自東南亞等地"],
+"2754":[2, "家庭與年輕客，靠扭蛋與動漫聯名集客"],
+"7757":[1, "中華航空（機上酒吧合作）；聚餐與百貨商場客"],
+"7789":[2, "美式餐廳聚餐客，台港滬商場"],
+"7847":[2, "高價無菜單料理客，新品牌轉向平價；新光三越、漢神入股"],
+"2740":[2, "牛排餐廳客"],
+"2753":[2, "上班族與外帶剛性需求，台灣外帶約七成；加盟主是主要直接客戶"],
+"2755":[2, "早午餐加盟主與社區客"],
+"7705":[2, "平價外食與外送客，會員 143 萬人"],
+"1259":[2, "速食與早餐客；新廠未來想接外部通路"],
+"4419":[2, "速食客與中部宴會客"],
+"7418":[2, "外帶炸雞客；中國加盟主與海外代理商"],
+"7797":[2, "早午餐與外送客"],
+"2723":[2, "美國、中國、台灣的麵包咖啡客"],
+"2732":[2, "海外代理商與加盟主，遍及 64 國；台灣手搖與餐廳客"],
+"2756":[2, "全球加盟主與代理商，北美占比高"],
+"2726":[1, "Walmart（店中店）、Costco（禮券卡）、全家便利商店（調飲機）"],
+"2758":[2, "日常咖啡與早餐客；餐廳進駐飯店"],
+"7756":[2, "中南部咖啡麵包客"],
+"1233":[2, "茶葉禮盒、手搖與餐廳客；外銷占 12%"],
+"8940":[1, "王品、台新金控、和泰汽車、國泰金控等企業外燴與尾牙"],
+"3522":[2, "婚宴、商務宴客"],
+"2707":[2, "國際旅客、宴會與自助餐客"],
+"2748":[2, "國旅、宴會與高端中餐客；受託管理飯店"],
+"2739":[2, "飯店自助餐、宴會與萬豪會員"],
+"2704":[2, "高端牛排、中餐與宴會客"],
+"7760":[2, "南台灣 KTV、婚宴與尾牙客"],
+"1264":[2, "麵包店、餐飲與量販通路，台、中、馬、港"],
+"1256":[1, "蜜雪冰城、瑞幸、古茗；山姆會員店、盒馬"],
+"8345":[1, "麥味登等揚秦體系；其他餐飲業與零售通路"],
+"1215":[2, "餐飲、超商與量販的肉品採購"],
+"1210":[1, "Costco、7-ELEVEN（加工食品）；餐飲與家樂福、全聯"],
+"1231":[1, "統一超商（鮮食）"],
+"7791":[2, "約 2 萬家餐飲業客戶、便利商店與量販店"],
+"1702":[2, "兩岸烘焙店、餐飲與食品廠"],
+"4205":[2, "超市量販、火鍋店與代工客戶"],
+"1260":[2, "餐飲、食品廠與外銷"],
+"1232":[2, "食品加工廠、餐飲業"],
+"1227":[2, "家用為主，新增連鎖餐飲與鮮食業者"],
+"1225":[2, "餐飲、食品廠桶裝油"],
+"1219":[2, "餐飲、食品廠桶裝油；飼料客戶"],
+"1218":[2, "零售通路、餐飲桶裝油"],
+"8905":[2, "肉品通路、餐飲與冷鏈倉儲客戶"],
+"6206":[2, "美國大型連鎖餐飲、零售與支付業者，未具名"],
+"8114":[2, "零售與餐飲連鎖；半導體、醫療、網通客戶"],
+"6599":[2, "歐洲零售連鎖、餐飲品牌與加油站"],
+"8076":[2, "餐飲零售；美洲投票系統商"],
+"3097":[2, "歐美零售與餐飲系統商"],
+"5258":[2, "銀行、收單機構與自動販賣機業者"],
+"6741":[2, "零售品牌；iCHEF 的 1.5 萬家餐廳"],
+"1580":[2, "麵包店、商超與中央工廠"],
+"6671":[2, "食品廠、烘焙店與家用"],
+"2912":[2, "日常外食與咖啡消費者"],
+"5903":[2, "日常外食消費者，APP 會員 2,000 萬人"],
+"1216":[2, "食品、通路與餐飲消費者"],
+"2905":[2, "餐飲、超市消費者"]
+};
+const CL={"1": "客戶", "2": "客群"};
+const CK={"超商・量販": ["統一超商", "全家便利", "Costco", "Walmart", "山姆"], "連鎖餐飲": ["蜜雪", "瑞幸", "麥味登", "王品"], "航空・企業": ["中華航空", "台新金控"]};
+const cuOf=d=>MK[d[2]]?CU[d[0]]:undefined;
+const hasCu=(d,g)=>{const c=cuOf(d);return c&&c[0]===1&&CK[g].some(k=>c[1].includes(k))};
+const MK={"上市":1,"上櫃":2,"興櫃":3};
+const pc=v=>v==null?`<td class="n">—</td>`:`<td class="n ${v>=0?"up":"dn"}">${v>0?"+":""}${v.toLocaleString("en-US",{minimumFractionDigits:1})}%</td>`;
+const nm=(v,f)=>`<td class="n${f&&v<0?" dn":""}">${v==null?"—":v.toLocaleString("en-US",f?{minimumFractionDigits:2}:{maximumFractionDigits:3})}</td>`;
+// 全頁搜尋：空白分隔多個關鍵字，需全部符合
+const norm=s=>String(s).normalize("NFKC").toLowerCase().replace(/臺/g,"台");
+let KW=[];const REDRAW=[],HITS={};
+const hit=s=>{const n=norm(s);return KW.every(k=>n.includes(k))};
+const hay=d=>{const c=cuOf(d);return d.slice(0,5).join(" ")+(c?" "+CL[c[0]]+" "+c[1]:"")};
+function setup(data,layers,bodyId,chipId,isTw){
+  let f="全部",mk="全部",sk=null,dir=1,cg="全部客戶";
+  const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
+  chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
+  const cu=d=>{const c=cuOf(d);return c?`<span class="biz"><b>${CL[c[0]]}</b>：${esc(c[1])}</span>`:""};
+  const draw=()=>{
+    let rows=data.filter(d=>KW.length?hit(hay(d)):(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(cg==="全部客戶"||hasCu(d,cg)));HITS[bodyId]=rows.length;
+    if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);if(x==null||y==null)return (x==null)-(y==null);return (x>y?1:x<y?-1:0)*dir})}
+    body.innerHTML=rows.map(d=>{
+      const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
+      const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
+      const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td>${isTw?pc(d[7])+pc(d[8])+nm(d[9])+nm(d[10],1):nm(d[7])+pc(d[8])}<td class="desc">${esc(d[4])}${cu(d)}</td></tr>`}).join("")||`<tr><td colspan="${isTw?9:7}" class="desc">沒有符合的股票</td></tr>`;kwMsg();
+  };REDRAW.push(draw);
+  if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
+    mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  const cc=document.getElementById(bodyId.replace("Body","Cu")),gs=["全部客戶",...Object.keys(CK).filter(g=>data.some(d=>hasCu(d,g)))];
+  if(gs.length<2)cc.remove();
+  cc.innerHTML=gs.map(g=>`<button type="button" aria-pressed="${g===cg}">${g==="全部客戶"?g:"客戶："+g} <small>${g==="全部客戶"?data.length:data.filter(d=>hasCu(d,g)).length}</small></button>`).join("");
+  cc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cg=gs[[...cc.children].indexOf(b)];for(const x of cc.children)x.setAttribute("aria-pressed",x===b);draw()});
+  chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
+  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k=(isTw?{code:0,name:1,mkt:2,layer:3,yoy:7,cum:8,px:9,eps:10}:{code:0,name:1,mkt:2,layer:3,px:7,ytd:8})[b.dataset.k];dir=sk===k?-dir:k>6?-1:1;sk=k;draw()}));
+  draw();
+}
+function kwMsg(){
+  const S=[["tw","twBody","台股"],["us","usBody","美股"],["jk","jkBody","日韓"],["cn","cnBody","陸港股"],["etf","etfBody","ETF"]],on=KW.length>0;let sum=0;
+  document.documentElement.classList.toggle("searching",on);
+  const txt=S.map(([id,b,n])=>{const h=HITS[b]||0;sum+=h;document.getElementById(id).hidden=on&&!h;return n+" "+h}).join("・");
+  document.getElementById("kwMsg").textContent=!on?"":sum?txt:"找不到符合的股票或 ETF，換個關鍵字試試";
+}
+setup(tw,TWL,"twBody","twChips",true);
+setup(us,USL,"usBody","usChips",false);
+setup(jk,JKL,"jkBody","jkChips",false);
+setup(cn,CNL,"cnBody","cnChips",false);
+// ETF 名稱 → 發行投信官網（依名稱開頭判斷）
+const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
+const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
+const etfName=(n,html)=>etfSite(n)?`<a class="" href="${etfSite(n)}" target="_blank" rel="noopener noreferrer" title="連結至投信官網">${html}</a>`:html;
+// 海外 ETF → 發行商／基金公司官網（陸股以代號、其他以名稱判斷）
+const FCODE={"515210":"https://www.gtfund.com/","1623":"https://nextfunds.jp/","117680":"https://www.samsungfund.com/etf/main.do","516150":"https://www.jsfund.cn/","516780":"https://www.huatai-pb.com/","159713":"https://www.fullgoal.com.cn/","159715":"https://www.efunds.com.cn/","SETM":"https://sprottetfs.com/","562590":"https://www.chinaamc.com/","159558":"https://www.efunds.com.cn/","562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc.com/","158036":"https://www.chinaamc.com/","159530":"https://www.efunds.com.cn/","563530":"https://www.efunds.com.cn/","159770":"https://www.thfund.com.cn/","159278":"https://phfund.com.cn/","158057":"https://phfund.com.cn/","159516":"https://www.gtfund.com/","515880":"https://www.gtfund.com/","159583":"https://www.fullgoal.com.cn/","563230":"https://www.fullgoal.com.cn/","515260":"https://www.fsfund.com/","159206":"https://www.maxwealthfund.com/","159218":"https://www.cmfchina.com/","512630":"https://m.gffunds.com.cn/","515790":"https://www.huatai-pb.com/","512480":"https://www.cpicfunds.com/"};
+const FRULE=[["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
+const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
+const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
+const drawEtf=()=>{const r=etf.filter(e=>hit(e.slice(0,4).join(" ")));HITS.etfBody=r.length;document.getElementById("etfBody").innerHTML=r.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2].startsWith("台股")?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");kwMsg()};
+REDRAW.push(drawEtf);drawEtf();
+{const i=document.getElementById("kw"),c=document.getElementById("kwClear");
+ const go=()=>{KW=norm(i.value).split(/\s+/).filter(Boolean);c.hidden=!i.value;REDRAW.forEach(f=>f());if(KW.length){const y=document.querySelector(".find").previousElementSibling.getBoundingClientRect().bottom+scrollY;if(scrollY!==y)scrollTo(0,y)}};
+ i.addEventListener("input",e=>{if(!e.isComposing)go()});i.addEventListener("compositionend",go);
+ i.addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.isComposing){i.value="";go()}else if(e.key==="Enter"&&!e.isComposing)i.blur()});
+ c.addEventListener("click",()=>{i.value="";go();i.focus()});}
+const cnt=m=>tw.filter(d=>d[2]===m).length;
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[cn.length,"陸港股檔數"],[etf.length,"相關 ETF"],["+5.1%","台股前 11 月累計營收年增中位數"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+</script>
+<script>
+{const LD=[["2727", "王品"], ["7883", "饗賓"], ["1268", "漢來美食"], ["2729", "瓦城"], ["2752", "豆府"], ["2753", "八方雲集"], ["2755", "揚秦"], ["2723", "美食-KY"], ["2732", "六角"], ["2707", "晶華"], ["1264", "德麥"], ["1256", "鮮活果汁-KY"], ["1232", "大統益"], ["6206", "飛捷"], ["8114", "振樺電"], ["2912", "統一超"], ["MCD", "麥當勞"], ["YUM", "百勝餐飲"], ["CMG", "Chipotle"], ["DRI", "Darden"], ["SBUX", "星巴克"], ["YUMC", "百勝中國"], ["SYY", "Sysco"], ["TOST", "Toast"], ["3563", "壽司郎"], ["7550", "ZENSHO"], ["2702", "日本麥當勞"], ["3197", "SKYLARK"], ["339770", "校村"], ["6862", "海底撈"], ["2097", "蜜雪集團"], ["9987", "百勝中國"], ["603345", "安井食品"], ["3690", "美團"]];
+const st=document.createElement('style');st.textContent='.ldb{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:11.5px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}#ldbtn{background:#111;border:1px solid #ffc23d;color:#ffc23d;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}#ldbtn[aria-pressed=true]{background:#ffc23d;color:#000}html.onlylead table.ldt tbody tr:not(.ldr){display:none}';document.head.appendChild(st);
+const own=e=>e.textContent.trim();
+function mark(){for(const tr of document.querySelectorAll('tbody tr')){if(tr.dataset.ldk)continue;tr.dataset.ldk=1;const tx=tr.textContent;
+ const els=[...tr.querySelectorAll('td,a,span,b')];
+ const hit=LD.find(([c,n])=>tx.includes(n)&&els.some(e=>own(e)===c||own(e)===c+'.T'));if(!hit)continue;
+ tr.classList.add('ldr');tr.closest('table')?.classList.add('ldt');
+ let t=null;for(const e of tr.querySelectorAll('a,b,td,span')){if(own(e).includes(hit[1])&&![...e.children].some(k=>own(k).includes(hit[1]))&&own(e).length<40){t=e;break}}
+ const b=document.createElement('span');b.className='ldb';b.textContent='龍頭';b.title='產業龍頭／指標股';
+ const ce=els.filter(e=>own(e)===hit[0]||own(e)===hit[0]+'.T').pop();if(ce){t=ce;const w=ce.closest('td');if(w&&own(w).length<14)w.style.whiteSpace='nowrap'}if(!t)continue;if(t.tagName==='TD')t.append(b);else t.after(b);}
+ const q=document.getElementById('q')||document.querySelector('table.ldt');if(q&&!document.getElementById('ldbtn')){const x=document.createElement('button');x.id='ldbtn';x.type='button';x.setAttribute('aria-pressed','false');x.textContent='只看龍頭';x.title='只顯示產業龍頭／指標股';x.onclick=()=>{const on=document.documentElement.classList.toggle('onlylead');x.setAttribute('aria-pressed',on)};if(q.tagName==='TABLE'){const w=document.createElement('div');w.style.margin='0 0 10px';w.append(x);(q.closest('.scroll,.tw,div')||q).before(w)}else q.after(x)}}
+let p=0;new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(()=>{p=0;mark()})}}).observe(document.body,{childList:true,subtree:true});mark();}
+</script>
+<script id="etf-links">
+/* ETF 共用連結：名稱→發行公司基金專頁；代號→台股玩股網、海外 TradingView 線圖 */
+{const X={"NASDAQ":"ACWI AIQ BND BNDX BOTZ BUG CIBR DRNZ DTCR DVY EMB ETHA EUFN GPIQ GRID IBB IBIT ICLN IEF IGF IXUS JEPQ KBWB KOID MBB MCHI NVDL ORBX PHO PPI QQQ QQQI QQQM QTUM QYLD SETM SHY SKYY SMH SOXQ SOXX SQQQ TLT TQQQ TSLL UFO VCIT VCSH VGLT VXUS WARP","AMEX":"AGG AMLP ASHR AVUV BDRY BIL BOAT BWET CHAT COPX CPER DBC DGRO DIA DIVO DXJ EEM EFA EWG EWJ EWS EWT EWU EWY EWZ FDN FNGS FTEC FXI GDX GDXJ GLD GLDM HACK HDV HYG IAI IAK IAU IDGT IEMG IGPT IHI IJH IJR ITOT IVE IVV IVW IWD IWF IWM IXG IYR JAAA JEDI JEPI JETS JNK JPST KBE KIE KRE KWEB LAZR LIT LQD LUMA MGK MUB NASA NLR OIH PPA PPLT PSI PSK PSQ QLD REMX ROBO ROKT RSP SCHB SCHD SCHG SCHX SDY SH SHLD SLV SOXL SOXS SPHQ SPXU SPY SPYD SPYG SPYM SSO TAN THD TIP TMF TMV TNA UNG UPRO URA URNM USFR USO UUP VB VEA VFH VGK VGT VHT VIG VNQ VO VOO VT VTI VTV VUG VWO VYM XAR XBI XHB XLB XLC XLE XLF XLI XLK XLP XLRE XLU XLV XLY XME XOP XPH XRT XSD XTL XYLD","CBOE":"ARKG ARKK ARKQ ARKW ARKX BZZ COWZ DI DIPR DRAM FBTC FIVG FOTO GOVT HUMN IEFA IGV INDA ITA ITB IYT LYTE MAGS MARS MOAT MTUM NOBL PAVE QTUP QUAL SPYI TEMC USMV UVXY VIXY VNM WQTM","NYSE":"SGOV"},M={"cathaysite.com.tw":["https://www.cathaysite.com.tw/fund-details/E$",{"00400A":"EA","00636":"66","00655L":"82","00656R":"83","00657":"84","00663L":"87","00664R":"88","00668":"93","00669R":"94","00687B":"A8","00687C":"DY","00688L":"A9","00689R":"AA","00701":"AD","00702":"AE","00725B":"AJ","00726B":"AK","00727B":"AL","00735":"AW","00736":"AU","00737":"AV","00761B":"BE","00770":"BH","00781B":"BJ","00782B":"BK","00780B":"BI","00799B":"BQ","00830":"BO","00852L":"C2","00865B":"CB","00875":"CC","00878":"CN","00881":"CR","00893":"CW","00898":"D6","00909":"DD","00916":"DF","00922":"DO","00933B":"DT","009817":"E9","00990B":"EB"}],"ctbcinvestments.com":["https://www.ctbcinvestments.com/Etf/$/Info",{"00406A":"00682450","00752":"73680588","00753L":"73680567","00772B":"74707446","00773B":"74707494","00795B":"75959067","00848B":"76318219","00849B":"76317990","00862B":"76348749","00863B":"76348733","00864B":"76348728","00882":"88134187","00884B":"88134166","00891":"88182265","00894":"88195183","00896":"88231049","00902":"88261134","00912":"88319403","00917":"88326299","00928":"88398743","00934":"93150242","00941":"93176279","00948B":"93218545","00954":"00512651","00955":"00512646","00956":"00512630","00963":"00527303","00964":"00527296","009800":"00568922","009801":"00568937","009819":"00669317","00981D":"00606159","009828":"00719359","009830":"00724888","00983A":"00586267","00995A":"00653201"}],"capitalfund.com.tw":["https://www.capitalfund.com.tw/etf/product/detail/$/basic",{"00415A":"504","00643":"069","00678":"093","00685L":"094","00686R":"095","00714":"102","00722B":"103","00723B":"104","00724B":"105","00754B":"171","00755B":"172","00756B":"173","00764B":"175","00792B":"189","00859B":"192","00860B":"193","00919":"195","00923":"365","00927":"366","00937B":"378","00946":"388","00953B":"389","009823":"501","009824":"503","00982A":"399","00985B":"390","00992A":"500","00997A":"502"}],"fhtrust.com.tw":["https://www.fhtrust.com.tw/ETF/etf_detail/ETF$",{"006207":"01","00650L":"03","00651R":"04","00710B":"05","00711B":"06","00712":"07","00731":"08","00758B":"10","00759B":"11","00760B":"12","00768B":"14","00789B":"16","00791B":"18","00877":"19","00924":"20","00929":"21","00949":"22","00409A":"26","00418A":"27","00986D":"25","00991A":"23","00998A":"24","00983T":"28"}],"ezmoney.com.tw":["https://www.ezmoney.com.tw/ETF/Fund/Info?fundCode=$YTW",{"00981A":"49","00403A":"63","00939":"46","00988A":"61","00411A":"64","00987D":"65","00757":"36","00853B":"37","00931B":"44","00966B":"47","009811":"50"}],"sitc.sinopac.com":["https://sitc.sinopac.com/newweb/sitcFund/page.do?stock_id=$&tab_on=1",{"006204":"37","00858":"77","00886":"81","00887":"82","00888":"83","00901":"87","00907":"88","00930":"B5","00410A":"E5","00836B":"72","00856B":"75","00857B":"76","00958B":"D8"}],"megafunds.com.tw":["https://www.megafunds.com.tw/MEGA/etf/etf_product.aspx?id=$",{"00690":"5","00911":"16","00913":"17","00921":"18","00932":"19","00943":"20","00957B":"21","00982T":"22","00996A":"23","009832":"24"}],"allianzgi.com":["https://etf.allianzgi.com.tw/etf-info/E000$?tab=1",{"00984A":"1","00993A":"2","00402A":"3","00412A":"4","00426A":"5"}],"uobam.com.tw":["https://www.uobam.com.tw/fund/etf/$",{"00959B":"00515073","00983B":"00580860","00984B":"00580854","009829":"00719554","009815":"00648622","00918":"88329556"}],"ftft.com.tw":["https://www.ftft.com.tw/etf/product/details?id=$",{"00899":"130","00905":"131","00961":"162","00982B":"173","009831":"191"}],"jkoam.com":["https://www.jkoam.com/etf/etf-info/$?tab=1",{"00992B":"62","00715L":"39","00763U":"51","00693U":"34"}],"blackrock.com":["https://www.blackrock.com/tw/$",{"009834":"ishares/009834-world-gold-etf","009835":"ishares/009835-world-mining-etf","009826":"ishares/global-allcap-equity-etf","00991B":"ishares/global-usd-a-bond-etf","00985D":"products/349339/","009813":"products/345655/"}],"yuantafunds.com":["https://www.yuantaetfs.com/product/detail/#/Basic_information",0],"fubon.com":["https://websys.fsit.com.tw/FubonETF/Fund/Profile.aspx?stkId=#",0],"tsit.com.tw":["https://www.tsit.com.tw/ETF/Home/ETFSeriesDetail/#",0],"nomurafunds.com.tw":["https://www.nomurafunds.com.tw/ETFWEB/product-description?fundNo=#",0],"ssga.com":["https://www.ssga.com/us/en/intermediary/etfs/$-@",{"BIL":"state-street-spdr-bloomberg-1-3-month-t-bill-etf","DIA":"state-street-spdr-dow-jones-industrial-average-etf-trust","GLD":"spdr-gold-shares","GLDM":"spdr-gold-minishares","JNK":"state-street-spdr-bloomberg-high-yield-bond-etf","KBE":"state-street-spdr-sp-bank-etf","KIE":"state-street-spdr-sp-insurance-etf","KRE":"state-street-spdr-sp-regional-banking-etf","SDY":"state-street-spdr-sp-dividend-etf","SPY":"state-street-spdr-sp-500-etf-trust","SPYD":"state-street-spdr-portfolio-sp-500-high-dividend-etf","SPYG":"state-street-spdr-portfolio-sp-500-growth-etf","SPYM":"state-street-spdr-portfolio-sp-500-etf","XAR":"state-street-spdr-sp-aerospace-defense-etf","XBI":"state-street-spdr-sp-biotech-etf","XHB":"state-street-spdr-sp-homebuilders-etf","XME":"state-street-spdr-sp-metals-mining-etf","XOP":"state-street-spdr-sp-oil-gas-exploration-production-etf","XPH":"state-street-spdr-sp-pharmaceuticals-etf","XRT":"state-street-spdr-sp-retail-etf","XSD":"state-street-spdr-sp-semiconductor-etf","XTL":"state-street-spdr-sp-telecom-etf","XLB":"state-street-materials-select-sector-spdr-etf","XLC":"state-street-communication-services-select-sector-spdr-etf","XLE":"state-street-energy-select-sector-spdr-etf","XLF":"state-street-financial-select-sector-spdr-etf","XLI":"state-street-industrial-select-sector-spdr-etf","XLK":"state-street-technology-select-sector-spdr-etf","XLP":"state-street-consumer-staples-select-sector-spdr-etf","XLRE":"state-street-real-estate-select-sector-spdr-etf","XLU":"state-street-utilities-select-sector-spdr-etf","XLV":"state-street-health-care-select-sector-spdr-etf","XLY":"state-street-consumer-discretionary-select-sector-spdr-etf"}],"ishares.com":["https://www.ishares.com/us/products/$/",{"SHY":"239452","TLT":"239454","IEF":"239456","AGG":"239458","MBB":"239465","TIP":"239467","GOVT":"239468","DVY":"239500","IYT":"239501","ITA":"239502","IAI":"239504","ITB":"239512","IAK":"239515","IHI":"239516","IYR":"239520","FXI":"239536","IAU":"239561","HDV":"239563","HYG":"239565","LQD":"239566","EMB":"239572","ACWI":"239600","EWZ":"239612","MCHI":"239619","EFA":"239623","EEM":"239637","EUFN":"239645","EWG":"239650","INDA":"239659","EWJ":"239665","EWS":"239678","EWY":"239681","EWT":"239686","THD":"239688","EWU":"239690","USMV":"239695","IBB":"239699","SOXX":"239705","IWF":"239706","IWD":"239708","IWM":"239710","ITOT":"239724","IVW":"239725","IVV":"239726","IVE":"239728","ICLN":"239738","IXG":"239742","IGF":"239746","IJH":"239763","MUB":"239766","IDGT":"239770","IGV":"239771","IJR":"239774","SLV":"239855","IXUS":"244048","IEFA":"244049","IEMG":"244050","MTUM":"251614","QUAL":"256101","DGRO":"264623","IHAK":"307352","SGOV":"314116","IBIT":"333011","ETHA":"337614"}],"vaneck.com":["https://www.vaneck.com/us/en/investments/$-@/",{"SMH":"semiconductor-etf","GDX":"gold-miners-etf","GDXJ":"junior-gold-miners-etf","MOAT":"morningstar-wide-moat-etf","NLR":"uranium-nuclear-energy-etf","OIH":"oil-services-etf","REMX":"rare-earth-strategic-metals-etf","VNM":"vietnam-etf","WARP":"space-etf"}],"wisdomtree.com":["https://www.wisdomtree.com/investments/etfs/megatrends/$",{"WCBR":"wcbr","WQTM":"wqtm"}],"investor.vanguard.com":["https://investor.vanguard.com/investment-products/etfs/profile/@",0],"invesco.com":["https://www.invesco.com/us/financial-products/etfs/product-detail?audienceType=Investor&ticker=#",0],"globalxetfs.com":["https://www.globalxetfs.com/funds/@/",0],"ftportfolios.com":["https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=#",0],"amplifyetfs.com":["https://amplifyetfs.com/@/",0],"ark-funds.com":["https://www.ark-funds.com/funds/@",0],"roundhillinvestments.com":["https://www.roundhillinvestments.com/etf/@/",0],"defianceetfs.com":["https://www.defianceetfs.com/@/",0],"kraneshares.com":["https://kraneshares.com/etf/@/",0]},W={"SCHD":"https://www.schwabassetmanagement.com/products/schd","SCHX":"https://www.schwabassetmanagement.com/products/schx","SCHG":"https://www.schwabassetmanagement.com/products/schg","SCHB":"https://www.schwabassetmanagement.com/products/schb","TQQQ":"https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq","QLD":"https://www.proshares.com/our-etfs/leveraged-and-inverse/qld","SSO":"https://www.proshares.com/our-etfs/leveraged-and-inverse/sso","UPRO":"https://www.proshares.com/our-etfs/leveraged-and-inverse/upro","SQQQ":"https://www.proshares.com/our-etfs/leveraged-and-inverse/sqqq","SH":"https://www.proshares.com/our-etfs/leveraged-and-inverse/sh","PSQ":"https://www.proshares.com/our-etfs/leveraged-and-inverse/psq","SPXU":"https://www.proshares.com/our-etfs/leveraged-and-inverse/spxu","NOBL":"https://www.proshares.com/our-etfs/strategic/nobl","UVXY":"https://www.proshares.com/our-etfs/strategic/uvxy","VIXY":"https://www.proshares.com/our-etfs/strategic/vixy","SOXL":"https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs","SOXS":"https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs","TMF":"https://www.direxion.com/product/daily-20-year-treasury-bull-bear-3x-etfs","TMV":"https://www.direxion.com/product/daily-20-year-treasury-bull-bear-3x-etfs","TNA":"https://www.direxion.com/product/daily-small-cap-bull-bear-3x-etfs","TSLL":"https://www.direxion.com/product/daily-tsla-bull-and-bear-leveraged-single-stock-etfs","USO":"https://www.uscfinvestments.com/uso","QQQI":"https://neosfunds.com/qqqi/"};
+const EX={};for(const k in X)for(const t of X[k].split(' '))EX[t]=k;
+const CH=/wantgoo\.com|yahoo\.com|tradingview\.com|eastmoney\.com|naver\.com/;
+const inE=a=>{if(a.closest('#eb,#etfb,#etfView,#etf'))return 1;const t=a.closest('table'),s=a.closest('section');return /ETF/.test((s&&s.querySelector('h2')||{}).textContent||'')||/ETF/.test(t&&t.previousElementSibling&&t.previousElementSibling.textContent.slice(0,40)||'')};
+const id=a=>{const h=a.href;let m;
+ if(m=h.match(/wantgoo\.com\/stock\/(?:etf\/)?(00\w+)/i)||h.match(/tw\.stock\.yahoo\.com\/quote\/(00\w+)/i))return{c:m[1].toUpperCase(),tw:1};
+ if(m=h.match(/finance\.yahoo\.com\/quote\/([\w.]+)\/?$/)){const c=m[1],p=c.split('.');
+  if(EX[c])return{c,s:EX[c]+':'+c};
+  if(p[1]==='SS'&&/^5/.test(c))return{c:p[0],s:'SSE:'+p[0]};if(p[1]==='SZ'&&/^1/.test(c))return{c:p[0],s:'SZSE:'+p[0]};
+  const f={T:'TSE',KS:'KRX',L:'LSE',HK:'HKEX'}[p[1]];if(f&&inE(a))return{c:p[0],s:f+':'+(f==='HKEX'?+p[0]:p[0])}}
+ if(m=h.match(/eastmoney\.com\/(sh5|sz1)(\d{5})/))return{c:m[1][2]+m[2],s:(m[1]==='sh5'?'SSE:5':'SZSE:1')+m[2]};
+ if((m=h.match(/eastmoney\.com\/hk\/(\d{5})/))&&inE(a))return{c:m[1],s:'HKEX:'+(+m[1])};
+ if((m=h.match(/naver\.com\/.*code=(\w+)/))&&inE(a))return{c:m[1],s:'KRX:'+m[1]};
+ return null};
+const fund=(c,h)=>{if(c==='00625K')c='006205';else c=c.replace(/^(00\d+)K$/,'$1');for(const k in M)if(h===k||h.endsWith('.'+k)){const[u,m]=M[k];if(m&&!m[c])return'';return u.replace('$',m?m[c]:'').replace('@',c.toLowerCase()).replace('#',c)}return''};
+const tip=(a,t)=>{if(a.dataset.tip!==undefined)a.dataset.tip=t;else a.title=t};
+const run=()=>{for(const a of document.querySelectorAll('a[href]:not([data-ek])')){if(!CH.test(a.href)){continue}
+ a.dataset.ek=1;const e=id(a);if(!e)continue;
+ if(e.tw){if(!/technical-chart/.test(a.href))a.href='https://www.wantgoo.com/stock/etf/'+e.c+'/technical-chart';tip(a,'前往玩股網技術分析')}
+ else{a.href='https://tw.tradingview.com/chart/?symbol='+encodeURIComponent(e.s);tip(a,'前往 TradingView 技術分析線圖')}
+ const w=a.closest('tr,li,h3,article,.card')||a.parentElement,L=[...w.querySelectorAll('a[href]')],i=L.indexOf(a);
+ let n=L[i+1];if(!n||CH.test(n.href))n=L[i-1];
+ if(n&&!CH.test(n.href)&&!n.dataset.ef){let h='';try{h=new URL(n.href).hostname}catch(_){}
+  const u=/yuantaetfs|websys\.fsit|\/Etf\/\d/.test(n.href)?n.href:W[e.c]||fund(e.c,h);n.dataset.ef=1;if(u){n.href=u;tip(n,'前往發行公司基金專頁')}else tip(n,'前往發行公司官網')}
+ else if(W[e.c]){const s=a.nextElementSibling;if(s&&s.matches('span.nm')){const b=document.createElement('a');b.className=s.className;b.href=W[e.c];b.target='_blank';b.rel='noopener';b.title='前往發行公司基金專頁';b.dataset.ef=1;b.textContent=s.textContent;s.replaceWith(b)}}
+}};
+let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;run()})}}).observe(document.body,{childList:true,subtree:true});run()}
+</script>
+</body>
+</html>
