@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>環保概念股</title>
+<meta name="claude:search" content="黑底網頁，整理台股、美股、日韓與陸港股的環保概念股，也叫環保股、廢棄物處理概念股、資源回收概念股、水處理概念股、循環經濟概念股：焚化掩埋、土壤整治、再生水、廢氣防治、金屬與電池回收、半導體廢液再生、塑膠橡膠紙再生、低碳建材，附相關 ETF。台股列出 11 月營收年增、前三季 EPS 與 12/31 收盤價，各檔附客戶群，可搜尋、篩選、排序。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0f11;--line:#24272c;--ink:#eceef1;--mute:#9aa1ab;--acc:#b8f5d0;--warn:#ffcf6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,6vw,50px);font-weight:700}
+.sub{color:var(--mute);margin:10px 0 18px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.kpi span{color:var(--mute);font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:14px}
+nav.tabs a:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+<header><div class="wrap">
+<h1>環保概念股</h1>
+<p class="sub">2027 年元旦起全面禁止廚餘養豬，《資源循環推動法》也在 2026 年三讀，環保股多了政策題材。但真正賺到錢的是兩群：吃半導體擴廠的水處理、廢氣與廢液再生，以及吃到鎢、鉬、銅漲價的金屬回收；土壤整治和傳統廢水工程反而在低潮。整理日期 2027/1/1，台股股價為 2026/12/31 收盤。</p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs"><a href="#tw">台股</a><a href="#us">美股</a><a href="#jk">日韓</a><a href="#cn">陸港股</a><a href="#etf">相關 ETF ↓</a><a href="#notes">背景與備註</a></nav>
+</div></header>
+<style>
+section{padding:28px 0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
+.chips.theme button{font-weight:700;padding:9px 18px}.chips.theme button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.chips button[aria-pressed=true]{background:var(--acc);color:#000;border-color:var(--acc);font-weight:700}
+.chips button:focus-visible,th button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tbl{max-height:78vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+thead th{position:sticky;top:0;background:#16181c;z-index:1;text-align:left;font-weight:700;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th button{all:unset;cursor:pointer}th button::after{content:" ⇅";color:var(--mute);font-size:12px}
+tbody tr:hover{background:#121418}
+td.code a{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);text-decoration:none}
+td.code a:hover,td.co a:hover{text-decoration:underline}
+td.co a{text-decoration:none;font-weight:500}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.m-上市{color:#8fd3ff;border-color:#2b4c63}.m-上櫃{color:#ffd28f;border-color:#5e4a2a}.m-興櫃{color:#f5a3c7;border-color:#5f2f47}
+.m-東證,.m-OTC,.m-KOSDAQ,.m-KOSPI,.m-滬市,.m-深市,.m-港股{color:#b9c0ca}.m-NASDAQ,.m-NYSE,.m-NYSE\ American{color:#c9b8ff;border-color:#43386b}
+.hot{color:var(--warn)}.tag.mil{color:#ff9b8f;border-color:#5e2f2a;margin-left:4px}
+td.co,#twBody td:nth-child(4){white-space:nowrap}#jk td.co,#cn td.co,#us td.co{white-space:normal}td.n,th.n{text-align:right;white-space:nowrap}td.n{font-family:"Space Grotesk",sans-serif}.up{color:#ff8a80}.dn{color:#6fdc9a}
+td.desc{color:#cfd3d9;min-width:16em}
+.find{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.find .row{display:flex;gap:8px}
+.find input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
+.find input::placeholder{color:var(--mute)}
+.find input::-webkit-search-cancel-button{display:none}
+.find input:focus-visible,.find button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.find button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+#kwMsg{color:var(--mute);font-size:13px;margin:6px 0 0}#kwMsg:empty{display:none}
+section{scroll-margin-top:90px}.searching :is(.chips,.hint,#ldbtn),.searching #notes{display:none}html.searching.onlylead table.ldt tbody tr:not(.ldr){display:table-row}
+.biz{display:block;color:var(--mute);font-size:13px;margin-top:3px}.biz b{color:var(--acc);font-weight:500}
+
+@media(max-width:700px){table{font-size:13px}th,td{padding:8px}}
+</style>
+
+<div class="find" role="search"><div class="wrap"><div class="row"><input id="kw" type="search" autocomplete="off" enterkeyhint="search" aria-label="搜尋全頁股票與 ETF" placeholder="搜尋代號、公司、客戶、業務"><button id="kwClear" type="button" hidden>清除</button></div><p id="kwMsg" role="status"></p></div></div>
+<section id="tw"><div class="wrap">
+<h2>台股</h2>
+<p class="hint">代號連到玩股網技術分析，公司名連到官網。營收年增是 2026 年 11 月，累計是 1～11 月；EPS 是 2026 年前三季，興櫃多半只公布半年報所以留白，寫在說明欄；收盤價是 12/31，興櫃為當日均價。「—」表示沒有資料。<span class="hot">★</span> = 族群指標股。<b>客戶</b> = 查到具名客戶，不代表目前訂單大小；<b>客戶類型</b> = 只有產業或地區；客戶按鈕只篩有具名的。點欄位標題可排序。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="twMk"></div><div class="chips" id="twCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="twChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="yoy">11 月年增</button></th><th class="n"><button data-k="cum">累計年增</button></th><th class="n"><button data-k="px">12/31 收盤</button></th><th class="n"><button data-k="eps">前三季 EPS</button></th><th>相關業務與近況</th></tr></thead><tbody id="twBody"></tbody></table></div>
+</div></section>
+
+<section id="us"><div class="wrap">
+<h2>美股（含 ADR）</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢，公司名連到官網。收盤價是 12/31，單位美元；漲跌是和 2025 年底收盤價比，不含股利。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="usCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="usChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">交易所</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="px">12/31 收盤</button></th><th class="n"><button data-k="ytd">2026 漲跌</button></th><th>相關業務與近況</th></tr></thead><tbody id="usBody"></tbody></table></div>
+</div></section>
+
+<section id="jk"><div class="wrap">
+<h2>日韓</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。收盤價是 12/30（兩地 2026 年最後交易日），單位日圓、韓元；漲跌是和 2025 年底比，不含股利。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="jkCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="jkChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="px">12/30 收盤</button></th><th class="n"><button data-k="ytd">2026 漲跌</button></th><th>相關業務與近況</th></tr></thead><tbody id="jkBody"></tbody></table></div>
+</div></section>
+
+<section id="cn"><div class="wrap">
+<h2>陸港股</h2>
+<p class="hint">代號連到 Yahoo Finance 走勢。收盤價是 12/31，A 股單位人民幣、港股單位港幣；漲跌是和 2025 年底比，不含股利。 <a href="#etf">相關 ETF ↓</a></p>
+<div class="chips" id="cnCu" role="group" aria-label="依客戶篩選"></div><div class="chips" id="cnChips"></div>
+<div class="tbl"><table><thead><tr><th><button data-k="code">代號</button></th><th><button data-k="name">公司</button></th><th><button data-k="mkt">市場</button></th><th><button data-k="layer">類別</button></th><th class="n"><button data-k="px">12/31 收盤</button></th><th class="n"><button data-k="ytd">2026 漲跌</button></th><th>相關業務與近況</th></tr></thead><tbody id="cnBody"></tbody></table></div>
+</div></section>
+
+<section id="etf"><div class="wrap">
+<h2>相關 ETF</h2>
+<p class="hint">沒有查到只投資台灣環保股的 ETF。最貼近廢棄物處理的是 EVX；水資源 ETF 持股多半是水務與泵浦公司；中國的「環保」ETF 裡新能源股比重高。</p>
+<div class="tbl"><table><thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>特色</th></tr></thead><tbody id="etfBody"></tbody></table></div>
+</div></section>
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:16px;color:var(--acc)}
+.note p{margin:0;color:#cfd3d9;font-size:15px}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px;border-top:1px solid var(--line)}
+</style>
+<section id="notes"><div class="wrap">
+<h2>背景與備註</h2>
+<div class="notes">
+<div class="note"><h3>禁廚餘養豬，誰接得到</h3><p>2027/1/1 起全面禁止。環境部說 2026 年前 9 月仍有每天約 451 公噸廚餘拿去養豬，要另找去處；中央 2027～2028 年編 14.66 億元補助。最直接的是山林水外埔廠（4 月擴到 9 萬噸），崑鼎在爭取生質能廠標案，裕山做廚餘製肥。台南、高雄的新廠最晚到 2028 年才完工，短期多半先送焚化。</p></div>
+<div class="note"><h3>營收暴增要先看原因</h3><p>可寧衛年增 223% 是焚化爐建廠依會計規定認列，沒有毛利；益鈞環科年增 404 倍是基期幾乎為零；鋼聯年增 327%、中茂年增 767% 也是去年同期低。建議對照累計年增與 EPS。</p></div>
+<div class="note"><h3>半導體是最大客戶</h3><p>兆聯、聯純、華懋、鈺祥、鋒霈、立盈、衛司特都靠晶圓廠或 PCB 廠擴產，訂單看得遠，但也跟著半導體資本支出走。公司多半不點名客戶，本頁照實標「客戶類型」。</p></div>
+<div class="note"><h3>金屬回收跟著報價走</h3><p>聯友金屬（鎢）、華鉬（鉬、釩）、鋼聯（鋅）、昶昕與衛司特（銅）、金益鼎與佳龍（金、銀）、泰銘（鉛）。漲價時獲利放大，反轉時也快。聯友金屬 11 月已月減 47%，公司說是工檢停工與出貨排程。</p></div>
+<div class="note"><h3>處於低潮的</h3><p>裕山、台境等土壤整治在大案結束後衰退，裕山預期 2027 年下半年才復甦。萬年清、濾能、合水先進、中茂、成信、再生-KY 最近公布的財報都虧損。日友大陸三廠停工，第四季要留意資產減損。</p></div>
+<div class="note"><h3>掛牌後跌破承銷價</h3><p>立盈 120 元上櫃、台鎔 66 元上市，12/31 分別是 77 元與 50.2 元。營收都還在成長，跌的是評價。</p></div>
+<div class="note"><h3>資金需求高</h3><p>環保廠蓋廠要先花錢，2026 年籌資的有可寧衛（25 億元可轉債）、山林水（約 12 億元，預計 2027 年第一季完成）、金益鼎、佳龍、旭然、華鉬、傑智、旭東。現增與可轉債會稀釋 EPS。</p></div>
+<div class="note"><h3>太陽能與風電沒有列入</h3><p>交易所的「綠能環保」類股有很大一部分是太陽能、風電、儲能，例如雲豹能源、泓德能源、世紀能源、東方風能、睿禾金碳、海利普、台普威，這些放在重電儲能核能概念股頁。本頁只收處理污染、廢棄物、水與資源再生的公司。</p></div>
+<div class="note"><h3>查過但沒列入的</h3><p>世禾是設備零件清洗，天宇、新晶投控已轉做儲能與綠電，撼訊本業是顯示卡。信紘科、朋億、帆宣、漢唐的廢水或廢液系統只是廠務工程的一部分。宏全、福懋、中纖、永豐餘有再生材料產品，但占比沒有揭露。</p></div>
+<div class="note"><h3>客戶群怎麼看</h3><p>「客戶」是法說會、公司公告或媒體點名的對象，不代表目前訂單大小，也包含合作備忘錄。「客戶類型」沒有具名。海外股沒有整理客戶。</p></div>
+<div class="note"><h3>資料怎麼來的</h3><p>台股名單從證交所、櫃買中心的綠能環保類股逐檔過濾，再補上其他產業有環保業務的公司；營收、EPS、股價取自兩家交易所公開資料。近況多取自法說會備忘錄、公司公告與新聞；奇鼎、益鈞、環拓、傑智、泰銘查到的近況較少。海外股代號與股價以 Yahoo Finance 核對，沒附數字的業務說明是一般公司資料，沒有逐檔查證。</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">整理日期：2027-01-01（台股股價 2026-12-31）。資料來源：證交所、櫃買中心、公開資訊觀測站重大訊息、富果法說會備忘錄、經濟日報、工商時報、時報資訊、MoneyDJ、鉅亨網、優分析、理財周刊、數位時代、環境資訊中心、TVBS、Waste Today、GlobeNewswire、Salt Creek Advisory、栗田工業、業界ダイジェスト、BigGo、證券之星、Yahoo Finance。以上為資訊整理，非投資建議。</div></footer>
+
+<script>
+const W=c=>`https://www.wantgoo.com/stock/${c}/technical-chart`;
+const Y=t=>`https://finance.yahoo.com/quote/${t}`;
+const CN=c=>`https://www.cnyes.com/twstock/${c}`;
+const YP=t=>`https://finance.yahoo.com/quote/${t}/profile`;
+const us=[
+["WM", "Waste Management", "NYSE", "廢棄物清運掩埋", "北美最大垃圾清運與掩埋商，也做回收、掩埋場沼氣，併購 Stericycle 後加入醫療廢棄物", "https://www.wm.com", 1, 240.21, 9.3],
+["RSG", "Republic Services", "NYSE", "廢棄物清運掩埋", "美國第二大。第二季核心價格漲 5.3%，但處理量減 1.6%，成長主要靠漲價與併購", "https://www.republicservices.com", 1, 250.05, 18.0],
+["WCN", "Waste Connections", "NYSE", "廢棄物清運掩埋", "主攻次級與偏遠市場的清運掩埋商", "https://www.wasteconnections.com", 0, 173.25, -1.2],
+["GFL", "GFL Environmental", "NYSE", "廢棄物清運掩埋", "加拿大清運商，已分拆環境服務事業、專注一般廢棄物", "https://gflenv.com", 0, 38.76, -9.8],
+["CWST", "Casella Waste Systems", "NASDAQ", "廢棄物清運掩埋", "美國東北部區域清運掩埋商", "https://www.casella.com", 0, 96.39, -1.6],
+["CLH", "Clean Harbors", "NYSE", "有害廢棄物・整治", "北美有害廢棄物龍頭，第二季營收 17.4 億美元創新高；10 月完成兩筆合計 7.75 億美元的收購。題材含 PFAS 處理", "https://www.cleanharbors.com", 1, 286.72, 22.3],
+["VEOEY", "Veolia 威立雅 ADR", "OTC", "有害廢棄物・整治", "法國水務與廢棄物集團，2026/6/1 以 30 億美元買下 Clean Earth，成為美國第二大有害廢棄物業者", "https://www.veolia.com", 1, 18.68, 7.6],
+["PESI", "Perma-Fix", "NASDAQ", "有害廢棄物・整治", "核廢料與混合廢棄物處理", "https://www.perma-fix.com", 0, 12.27, -2.5],
+["TTEK", "Tetra Tech", "NASDAQ", "有害廢棄物・整治", "水務與環境工程顧問", "https://www.tetratech.com", 0, 34.79, 3.7],
+["XYL", "Xylem", "NYSE", "水處理設備", "水泵、水處理與智慧水表大廠；2026 年股價跌約三成", "https://www.xylem.com", 1, 95.29, -30.0],
+["VLTO", "Veralto", "NYSE", "水處理設備", "從丹納赫分拆，水質檢測（Hach）與消毒", "https://www.veralto.com", 0, 115.96, 16.2],
+["ECL", "Ecolab", "NYSE", "水處理設備", "工業水處理藥劑（Nalco）與清潔消毒", "https://www.ecolab.com", 1, 299.56, 14.1],
+["PNR", "Pentair", "NYSE", "水處理設備", "家用、商用淨水與泳池設備；2026 年股價跌近四成", "https://www.pentair.com", 0, 63.99, -38.6],
+["BMI", "Badger Meter", "NYSE", "水處理設備", "智慧水表與漏水監測", "https://www.badgermeter.com", 0, 156.93, -10.0],
+["WTS", "Watts Water", "NYSE", "水處理設備", "閥門、逆流防止與淨水", "https://www.watts.com", 0, 342.67, 24.1],
+["ERII", "Energy Recovery", "NASDAQ", "水處理設備", "海水淡化能量回收裝置；2026 年股價近腰斬", "https://energyrecovery.com", 0, 6.84, -49.3],
+["AWK", "American Water Works", "NYSE", "水務公用事業", "美國最大上市自來水公司", "https://www.amwater.com", 0, 151.26, 15.9],
+["WTRG", "Essential Utilities", "NYSE", "水務公用事業", "自來水與天然氣公用事業", "https://www.essential.co", 0, 45.94, 19.8],
+["CECO", "CECO Environmental", "NASDAQ", "空污防制・過濾", "工業廢氣處理與分離設備", "https://www.cecoenviro.com", 0, 62.25, 4.0],
+["DCI", "Donaldson", "NYSE", "空污防制・過濾", "工業集塵與引擎過濾，可對照濾能、旭然的濾材生意", "https://www.donaldson.com", 0, 85.69, -3.3],
+["DAR", "Darling Ingredients", "NYSE", "回收・再生材料", "回收廢食用油與動物副產物，做飼料與再生柴油，和台灣廚餘議題最接近", "https://www.darlingii.com", 0, 48.69, 35.3],
+["CMC", "Commercial Metals", "NYSE", "回收・再生材料", "廢鋼回收加電爐鋼廠", "https://www.cmc.com", 0, 58.02, -16.2],
+["PCT", "PureCycle", "NASDAQ", "回收・再生材料", "聚丙烯塑膠回收。第三季營收遠低於預期，11/5 單日跌約 33%，已有投資人提起證券集體訴訟", "https://www.purecycle.com", 0, 1.87, -78.2],
+["ABAT", "American Battery Technology", "NASDAQ", "回收・再生材料", "鋰電池回收；2026 年股價跌逾七成", "https://americanbatterytechnology.com", 0, 0.78, -76.5]
+];
+const tw=[
+["8422", "可寧衛*", "上市", "廢棄物處理・焚化", "事業廢棄物掩埋龍頭，岡山掩埋場估可再用 10～15 年以上；另有土壤整治、漁電共生。11 月營收年增 223% 要打折看：高雄南區焚化爐 BOT 的建廠工程依會計規定認列營收，但沒有毛利，公司說 2026～2028 年都會這樣。大承再生粒料廠預計 2027 年第一季商轉，年營收貢獻估 5～6 億元", "http://www.cleanaway.tw", 1, 222.97, 59.08, 22.45, 0.97],
+["6803", "崑鼎", "上櫃", "廢棄物處理・焚化", "中鼎集團環工廠，操作 11 座焚化廠（能資源中心），占營收 56%。已取得基隆 ROT 案與南科零廢中心硫酸再生廠，另有再生水、廢溶劑、廢光電板回收。12/24 公告否認取得台積電美國三期工程", "http://www.ecove.com", 1, 2.72, 2.29, 253.5, 14.41],
+["8341", "日友", "上市", "廢棄物處理・焚化", "醫療與有害事業廢棄物焚化、固化、掩埋。上半年受惠石綿瓦清除專案，固化產能接近滿載。12/24 決議大陸宿遷、運城、日照三座虧損廠全面停工，前三季已認列虧損 2 億元以上，後續還要評估資產減損", "http://www.sunnyfriend.com.tw/", 1, 2.64, 12.2, 71.5, 5.09],
+["6951", "青新-創", "上市", "廢棄物處理・焚化", "日友子公司，醫療廢棄物清運市占約 43%。斗六空瓶回收廠 2026 年 4 月投產；上半年靠石綿瓦清運，11 月營收年減 18%", "https://www.chin-hsin.com.tw/", 0, -18.09, 6.52, 54.4, 4.35],
+["6947", "台鎔科技", "上市", "廢棄物處理・焚化", "半導體廢溶劑與廢液焚化、蒸餾，2026/7 上市。子公司翰陽綠能的新竹縣焚化廠 2025 年底商轉；11 月通過 17.5 億元新建焚化爐，完工後有害廢棄物焚化許可量從每月 3,840 噸增到 8,000 噸", "http://www.tech-zone.com.tw", 0, -0.5, 48.72, 50.2, 1.5],
+["6923", "中台", "上市", "廢棄物處理・焚化", "三座甲級廠：焚化發電、廢燈管與含汞廢棄物、廢電路板。二仁溪河道清理案 12/13 開工，決標 10.23 億元、履約 25 個月，中台占約九成；一廠二期擴建目標 2028 年試運轉", "https://www.chinalab.com.tw/index.html", 0, 47.2, 21.78, 71.9, 3.54],
+["6912", "益鈞環科*", "興櫃", "廢棄物處理・焚化", "醫療廢棄物再利用，11 月營收只有 81 萬元。年增 404 倍是因為去年幾乎沒有營收，不能當成長指標；蘆竹廠仍在營運準備期", "http://www.yichungt.com", 0, 40450.0, 861.42, 7.0, null],
+["2211", "長榮鋼", "上市", "廢棄物處理・焚化", "本業是鋼構（間接）。轉投資欣榮等環保事業做焚化廠營運，法說會說整改後效益提升，預期 2027 年穩定成長", "http://www.evergreennet.com", 0, 14.15, 3.63, 78.4, 6.06],
+["9933", "中鼎", "上市", "環境工程・土壤整治", "國內最大統包工程商，崑鼎母公司。蓋再生水廠、焚化廠與海淡廠，近期取得新加坡高科技廠再生水案；環保只是工程的一部分", "http://www.ctci.com", 0, 20.77, -4.39, 59.5, 4.86],
+["1535", "中宇", "上市", "環境工程・土壤整治", "中鋼集團環保與機電工程。代營運占營收約 40%、機電 35%、綠能環保 15%；前三季營收年減 28% 是工案結案時程影響，毛利率反而從 9% 升到 12%", "http://www.ecotek.com.tw", 0, -12.93, -26.73, 42.6, 2.44],
+["7715", "裕山", "上櫃", "環境工程・土壤整治", "土壤與地下水整治。中油高雄煉油廠大案 2025 年結束，前 11 月營收年減 41%、第三季虧損；公司預期整治市場要到 2027 年下半年才復甦，另布局廚餘製肥與廢木料燃料化", "http://www.yseec.com", 0, -42.97, -40.75, 22.3, 0.02],
+["8476", "台境*", "上市", "環境工程・土壤整治", "污染整治、廢棄物再利用與水處理操作。前三季因專案結算調整而虧損，公司說年底前轉盈機率低；2026 年與南山商務共同取得國防部 15 億元訓練設施案，各半承攬", "http://www.tesc.com.tw", 0, -61.84, -37.62, 17.9, -0.95],
+["3703", "欣陸", "上市", "水處理・再生水", "子公司欣達環工是水務龍頭，取得新竹客雅再生水 BTO 案後，環工營收存量 1,055 億元創新高。但 2026 年獲利成長主要來自建設公司交屋，不是環工", "http://www.continental-holdings.com", 1, 61.03, 12.92, 23.2, 1.87],
+["8473", "山林水", "上市", "水處理・再生水", "污水廠、再生水與廚餘發電。合約存量約 325 億元；外埔廚餘廠 2027 年 4 月擴到年處理 9 萬噸，直接對應禁廚餘養豬。前三季獲利年增 70%，其中約 1.55 億元是工程節省成本的一次性貢獻", "http://www.mfw.com.tw", 1, 8.64, 2.43, 36.15, 3.13],
+["8936", "國統", "上櫃", "水處理・再生水", "輸水管線與海淡、淨水工程。在手未認列 241 億元，最大案是台南海水淡化廠；公共工程比重上升使毛利率降到 21%。持股 60% 的國永泓切入 HDPE 管材", "http://www.kti.com.tw", 1, 11.81, 10.36, 36.2, 2.64],
+["6944", "兆聯實業", "上市", "水處理・再生水", "半導體廠超純水與廢水回收系統。第二季底在手訂單 277 億元，公司說能見度到 2028 年；上半年毛利受惠記憶體與海外案", "http://www.megaunion-tw.com/", 1, 44.22, 43.62, 594, 25.23],
+["6977", "聯純", "興櫃", "水處理・再生水", "純水與廢水回收系統，11 月營收年增 113%。媒體引述法人估 2027 年營收上看 40 億元，公司 12/14 澄清是外界推估。上半年 EPS 3.29 元", "http://www.upt.com.tw/", 0, 113.38, 14.04, 157.11, null],
+["6971", "惠民實業", "上櫃", "水處理・再生水", "污水廠代操作為主，每年約 15～16 億元穩定營收，也做水利工程。12/28 公告子公司因違反空污法被罰 312 萬元；污泥處理子公司萬家環保 2025 年虧損約 4,000 餘萬元", "https://www.huimin.com.tw", 0, -18.07, -9.32, 21.0, 1.16],
+["6771", "平和環保-創", "上市", "水處理・再生水", "工業廢水代處理占營收 72%，毛利率 46%～48%。子公司規劃 2027 年上半年跨入有害廢棄物清除；廢硫酸再利用還沒有客戶定案", "http://www.pinghounion.com.tw", 0, 8.25, -7.47, 35.15, 2.41],
+["6624", "萬年清", "上櫃", "水處理・再生水", "工業廢水高級氧化處理（Fenton、UV 光氧化）。公司說訂單看到 2027 年下半年，但前 11 月營收年減 31%，前三季虧損", "http://www.ever-clear.com.tw/", 0, -21.14, -31.46, 35.5, -0.15],
+["6641", "基士德-KY", "上市", "水處理・再生水", "水泵、鼓風機等水處理設備，大陸占營收 81%。擬以 1 億泰銖買泰國通路商 49% 股權，預計 2027 年第一季交割；本業前三季仍小虧", "https://www.gsd.net.tw/", 0, 12.47, 14.13, 15.7, 0.25],
+["7857", "合水先進", "興櫃", "水處理・再生水", "MBR 薄膜水處理工程約占六成、污水廠操作約四成。上半年 EPS −1.06 元，去年同期賺 1.48 元", "https://www.aswater.com.tw", 0, -26.37, -16.88, 17.59, null],
+["7818", "溢泰實業", "上市", "水處理・再生水", "家用與商用淨水器代工占 60%，車載戶外裝備 35%，工業水處理只有 5%。上半年客戶調整庫存，第三季起回溫；2026 年上市後股價走弱並買回庫藏股", "https://www.kemflogroup.com", 0, 24.61, -2.3, 54.6, 2.41],
+["4556", "旭然", "上櫃", "水處理・再生水", "液體過濾濾心與設備，半導體與電子約占六成，另布局 AI 水冷過濾。前三季獲利年增 1.26 倍；2 億元可轉債 12/31 掛牌，另辦每股 77 元現增", "https://www.filtrafine.com.tw", 0, 17.91, 18.47, 96.4, 1.11],
+["5205", "中茂", "上櫃", "水處理・再生水", "自來水管材與安裝、污泥清運。11 月營收只有約 900 萬元，規模很小且前三季虧損；10 月曾因短期漲幅過大被列處置股", "http://www.twget.com.tw/", 0, 766.57, 59.85, 17.6, -1.42],
+["1343", "旭東環保", "興櫃", "水處理・再生水", "名稱有環保，實際做 HDPE 管材、浮動式太陽能載具與箱網，不是回收廠（間接）。上半年 EPS −0.66 元，正辦理現金增資", "https://www.srise.com.tw/", 0, 115.22, -32.65, 36.63, null],
+["5292", "華懋", "上市", "廢氣・微污染防治", "半導體 VOC 廢氣處理設備龍頭，半導體占營收 95%。10 月底在手訂單逾 60 億元；前三季營收小減是客戶建廠與環評進度延後。12/18 通過屏東新廠投資，上限 8.15 億元", "https://www.dtech.com.tw", 1, 51.14, -0.95, 211.5, 7.83],
+["6723", "傑智環境", "興櫃", "廢氣・微污染防治", "濃縮轉輪、有機溶劑回收與焚化等廢氣處理設備。前 11 月營收年減 39%，正辦理現金增資。上半年 EPS 0.79 元", "https://www.jgok.net", 0, -10.56, -39.1, 23.45, null],
+["7909", "鈺祥", "興櫃", "廢氣・微污染防治", "無塵室化學濾網（AMC），公司說半導體先進製程高階濾網市占逾八成。推再生濾網訂閱制，目標中長期占營收過半，另切入液體過濾", "https://www.yesiang.com/", 1, 98.64, 82.05, 321.4, null],
+["6849", "奇鼎科技", "興櫃", "廢氣・微污染防治", "去除微污染設備與無塵室溫控、節能工程，工程約占營收八成。營收大增是依完工進度認列", "https://www.chd-tech.com.tw/", 0, 135.23, 128.91, 126.02, null],
+["6823", "濾能", "上櫃", "廢氣・微污染防治", "化學濾網與再生濾網。受原料成本與缺工影響，前三季每股虧 5.5 元；再生濾網與 SPR 設備原訂第四季貢獻營收，但 11 月營收年減 36%", "https://www.greenfiltec.com", 0, -35.6, -5.26, 40.95, -5.5],
+["8390", "金益鼎", "上櫃", "金屬・電池回收", "電子廢料回收貴金屬與銅。西濱新廠做廢太陽能板，2026 年稼動目標約六成，瞄準 2027～2031 年退役潮；泰國廠預計 2027 年第二季投產。12/30 剛完成現金增資", "http://www.jyd.com.tw", 1, 13.07, 38.77, 70.7, 7.82],
+["7610", "聯友金屬-創", "上市", "金屬・電池回收", "回收廢硬質合金做鎢酸鈉與鈷，鎢價大漲帶動獲利。11 月月減 47% 是工檢停工與出貨排程，公司已預告第四季產能受影響；擴產主力要到 2027 年", "http://www.lianyoucorp.com", 1, 229.74, 532.15, 773, 50.85],
+["6894", "衛司特", "上櫃", "金屬・電池回收", "在客戶廠內用電解回收廢水中的銅，另賣 PCB 電鍍用陽極鈦網，受惠 AI 伺服器板。2026 年併購鉛電池回收廠城鋒，改造期間沒有營收；9 月以 6 億元入股天瑛 20.83%", "http://www.recotech.com.tw", 1, 85.86, 71.0, 295.5, 15.46],
+["6581", "鋼聯", "上市", "金屬・電池回收", "回收電爐集塵灰做成氧化鋅，焚化飛灰再利用市占 84%。11 月年增 327% 是去年同期出貨少，累計年增 19%。龍井水洗廠預計 2027 年上半年營運", "https://www.tsutw.com.tw/", 1, 326.56, 18.64, 109, 6.4],
+["6990", "華鉬", "興櫃", "金屬・電池回收", "從廢觸媒等廢料回收鉬、釩。鉬釩漲價加上訂單增加，前 11 月營收年增 80%；上半年 EPS 2.18 元，去年同期 0.18 元。12/31 公告第二次現金增資時程", "https://www.plummonix.com/zh-tw", 0, 154.11, 79.69, 66.43, null],
+["8438", "昶昕", "上市", "金屬・電池回收", "賣 PCB 蝕刻液，再回收含銅廢液做成硫酸銅、氧化銅。受惠 AI 伺服器多層板與銅價；越南再利用廠預計 2026 年下半年開始產出", "https://www.persee.com.tw", 0, 45.88, 40.82, 52.3, 3.42],
+["8440", "綠電", "上櫃", "金屬・電池回收", "廢家電與廢資訊物品拆解，家電市占約 14%、資訊品約 19%。控制回收成本加上銅價走高，前三季獲利創新高，但規模仍小", "http://www.eer.com.tw", 0, 42.47, 7.02, 17.95, 1.12],
+["9955", "佳龍", "上市", "金屬・電池回收", "電子廢料回收金、銀。貴金屬占營收約 87%，毛利低；前三季本業虧損，獲利靠業外。目標 2028 年把非貴金屬占比拉到三成", "http://www.sdti.com.tw", 0, -5.19, 16.46, 17.75, 1.1],
+["9927", "泰銘", "上市", "金屬・電池回收", "國內最大鉛回收廠，廢鉛蓄電池再生成鉛錠與鉛合金，獲利跟著國際鉛價走", "http://www.tmicl.com.tw", 0, 3.15, 20.78, 52.3, 3.18],
+["7865", "金聯成", "興櫃", "金屬・電池回收", "廢鉛蓄電池處理，脫硫產線已升級。擬以 1：1 換股併入廢鋰電池處理廠名仁資源，基準日暫訂 2027/4/20。上半年 EPS −0.46 元", "http://www.jlc-ycle.com/", 0, 6.18, -5.31, 29.03, null],
+["7761", "三大未來", "興櫃", "金屬・電池回收", "二次鋰電池回收，公司自稱處理市占逾八成；12/17 與美琪瑪簽策略聯盟。月營收只有約 2,500 萬元。上半年 EPS 0.63 元", "https://www.powerwin.com.tw/", 0, 19.52, 21.14, 39.83, null],
+["1785", "光洋科", "上櫃", "金屬・電池回收", "貴金屬靶材與材料，向客戶回收殘靶、廢料再提純（間接）；獲利主要看半導體與硬碟靶材", "http://www.solartech.com.tw/tw/index.html", 0, 28.52, 57.34, 81.0, 6.34],
+["7934", "鋒霈環境科技", "興櫃", "半導體廢液・溶劑再生", "在客戶廠內把廢酸做成冰晶石、硫酸銨、再生硫酸，也做純水廢水系統。9/10 以參考價 170 元登錄興櫃，股價已漲到 423 元；自結前 7 月 EPS 5.53 元", "https://www.retech.com.tw/", 1, 109.24, 70.31, 423.45, null],
+["7820", "立盈", "上櫃", "半導體廢液・溶劑再生", "把半導體廢氫氟酸與氟化鈣污泥做成人造螢石，賣給煉鋼廠，外銷過半。2026/4 以 120 元上櫃，目前已跌破承銷價", "https://www.lept.com.tw", 0, 65.45, 43.62, 77.0, 2.33],
+["6969", "成信實業*-創", "上市", "半導體廢液・溶劑再生", "研磨污泥（CMP）與矽廢料再利用，研磨污泥占營收約 6～7 成。許可量提高到每月 1,000 噸，但前三季仍小虧", "https://www.transcene.com.tw", 0, 3.51, -4.96, 19.4, -0.2],
+["4755", "三福化", "上市", "半導體廢液・溶劑再生", "本業是工業與半導體化學品（間接）。環保題材是 TMAH 顯影液回收，相關工程預估 2027 年從 2 億元增到 6 億元", "http://www.sfchem.com.tw", 0, 10.53, 4.18, 114, 4.96],
+["1773", "勝一", "上市", "半導體廢液・溶劑再生", "電子級溶劑廠，電子級占個體營收約 74%（間接）；環保題材是廢溶劑回收再製", "http://www.shinychem.com.tw/", 0, 30.81, 27.26, 138.5, 6.82],
+["6887", "寶綠特-KY", "上市", "塑膠・橡膠・紙再生", "寶特瓶回收設備加再生聚酯纖維。9 月底設備在手訂單 22.6 億元，南亞占 72%；但設備部門前三季虧損，獲利靠材料部門與化纖", "https://bo-re-tech.group/", 1, 44.4, 4.24, 33.9, 1.74],
+["8423", "保綠-KY", "上櫃", "塑膠・橡膠・紙再生", "廢輪胎處理與再生膠。宜蘭蘇澳新廠預計 2027 年第二季量產；橡膠瀝青在台灣已鋪約 100 公里", "http://www.pgr.com.tw", 0, -23.66, 8.13, 17.8, 0.9],
+["7507", "環拓科技", "興櫃", "塑膠・橡膠・紙再生", "廢輪胎熱裂解，產出環保碳黑與再生油。月營收約 2,800 萬元；每月須公告流動比率與現金收支，財務壓力要留意", "http://www.enrestec.com.tw", 0, -33.68, 20.2, 17.25, null],
+["1337", "再生-KY", "上市", "塑膠・橡膠・紙再生", "廢塑膠做 EVA 發泡，2026 年已裁撤回收造粒部門，改開發福建晉江工業園區出售；本業持續虧損，環保成分已經很低", "http://asia-recycle.com", 0, 25.48, -5.89, 3.46, -1.35],
+["1402", "遠東新", "上市", "塑膠・橡膠・紙再生", "聚酯與紡織大廠，再生聚酯粒（R-PET）全球布局。2025 年綠色產品占合併營收約 25%；獲利另看遠傳與土地（間接）", "http://www.fenc.com", 1, 13.73, 8.73, 26.3, 1.79],
+["1409", "新纖", "上市", "塑膠・橡膠・紙再生", "聚酯粒與纖維，做化學回收與機械回收聚酯粒，開發可回收彈性纖維 NeoLAST（間接）；獲利另含金融轉投資", "https://www.shinkong.com.tw/", 0, 34.68, 13.91, 21.4, 1.96],
+["1904", "正隆", "上市", "塑膠・橡膠・紙再生", "工業用紙與紙箱，回收紙利用率 97.6%，2025 年全台用掉 156 萬噸回收紙；后里廠沼氣發電準備併聯", "http://www.clc.com.tw", 0, 9.03, 10.04, 19.1, 1.86],
+["1909", "榮成", "上市", "塑膠・橡膠・紙再生", "回收廢紙造工業用紙，兩岸 20 座環保站、4 座紙廠。預計 2027/1/4 轉型為控股公司，更名榮成投控", "https://www.longchenpaper.com", 0, -6.69, 13.26, 8.05, 0.34],
+["9930", "中聯資源", "上市", "低碳建材・爐石", "國內最大爐石粉廠，把高爐爐石做成水泥替代料。營建降溫使前三季獲利年減約 17%；支撐來自 AI 廠房與公共工程", "http://www.chc.com.tw", 1, 11.54, -0.5, 59.2, 3.21],
+["1101", "台泥", "上市", "低碳建材・爐石", "水泥廠（間接）。低碳水泥已用於 4,600 多個工程，公司說減碳約 35%，第二季起供應台積電園區工程；也做水泥窯協同處理廢棄物", "https://www.tccgroupholdings.com/tw/", 0, 6.35, 5.07, 24.25, 0.63],
+["1102", "亞泥", "上市", "低碳建材・爐石", "水泥廠（間接）。花蓮廠用廢棄物當替代原料，加入環境部的碳交易試行；獲利仍看兩岸水泥與轉投資", "http://www.acc.com.tw", 0, 10.54, -3.88, 31.8, 2.86],
+["1104", "環泥", "上市", "低碳建材・爐石", "水泥與石膏板（間接）。開始對工地廢石膏板回收收費，也開發半導體廢硫酸製石膏", "http://www.ucctw.com", 0, -4.7, -7.53, 25.0, 1.78]
+];
+const jk=[
+["6370", "栗田工業", "東證", "日本・水處理", "半導體超純水與水處理藥劑龍頭。10/29 因美國大型電子案虧損，把本年度營業利益預估下修到 435 億日圓；同時電子事業上半年接單年增 194%", "https://www.kurita-water.com", 1, 5936, -6.5],
+["6368", "ORGANO 奧璐佳瑙", "東證", "日本・水處理", "超純水設備，台灣、美國大型半導體案帶動第一季接單年增 85%，全年接單預估上修到 3,000 億日圓。2026/10/1 一股分割為五股，漲跌已還原", "https://www.organo.co.jp", 1, 1905, -26.5],
+["6254", "野村微科學", "東證", "日本・水處理", "半導體超純水設備，獲利集中在會計年度下半年", "https://www.nomura-nms.co.jp", 0, 2445, -17.9],
+["9551", "METAWATER", "東證", "日本・水處理", "自來水與污水廠設備、代操作", "https://www.metawater.co.jp", 0, 4085, 21.4],
+["6332", "月島控股", "東證", "日本・水處理", "污水污泥處理設備與工業機械", "", 0, 2765, -2.1],
+["6361", "荏原製作所", "東證", "日本・水處理", "水泵、半導體真空與研磨設備，子公司做焚化爐", "https://www.ebara.co.jp", 0, 3707, 0.6],
+["9336", "大榮環境", "東證", "日本・廢棄物與焚化", "關西最大民間廢棄物處理商，有掩埋場與焚化發電", "", 1, 3755, -3.3],
+["9793", "DAISEKI", "東證", "日本・廢棄物與焚化", "工業廢液、廢油回收處理", "https://www.daiseki.co.jp", 0, 3485, 2.5],
+["9247", "TRE 控股", "東證", "日本・廢棄物與焚化", "建築廢棄物與廢金屬回收", "https://www.tre-hd.co.jp", 0, 1363, -15.3],
+["6564", "MIDAC 控股", "東證", "日本・廢棄物與焚化", "工業廢棄物焚化與掩埋", "", 0, 1807, -5.9],
+["6013", "TAKUMA 田熊", "東證", "日本・廢棄物與焚化", "垃圾焚化發電廠與鍋爐大廠；2026 年漲逾四成", "https://www.takuma.co.jp", 1, 3550, 43.3],
+["7004", "Kanadevia（前日立造船）", "東證", "日本・廢棄物與焚化", "全球焚化發電廠工程商", "https://www.kanadevia.com", 0, 1058, 11.4],
+["5714", "DOWA 控股", "東證", "日本・金屬與塑膠回收", "冶煉、電子廢料回收與有害廢棄物處理", "https://hd.dowa.co.jp", 1, 8105, 9.1],
+["5857", "ARE 控股", "東證", "日本・金屬與塑膠回收", "貴金屬回收精煉，可對照金益鼎、佳龍", "https://www.are-holdings.com", 0, 3760, 17.7],
+["7456", "松田產業", "東證", "日本・金屬與塑膠回收", "電子廢料貴金屬回收，另有食品原料貿易", "https://www.matsuda-sangyo.co.jp", 0, 5230, -0.9],
+["5698", "ENVIPRO 控股", "東證", "日本・金屬與塑膠回收", "廢金屬、廢車與鋰電池回收", "https://www.envipro.jp", 0, 673, 7.9],
+["7375", "REFINVERSE", "東證", "日本・金屬與塑膠回收", "廢地毯、廢漁網做再生樹脂", "https://www.r-inverse.com", 0, 1004, 23.8],
+["383310", "Ecopro HN", "KOSDAQ", "韓國", "無塵室化學濾網與溫室氣體減量設備，可對照鈺祥、濾能", "", 1, 22050, -8.3],
+["365340", "SungEel HiTech", "KOSDAQ", "韓國", "鋰電池回收，受電動車需求放緩影響，股價腰斬", "https://www.sungeelht.com", 0, 18920, -53.7],
+["060150", "仁善 ENT", "KOSDAQ", "韓國", "營建廢棄物與廢車回收", "", 0, 3070, -31.6],
+["067900", "Y-Entec", "KOSDAQ", "韓國", "工業廢棄物焚化、掩埋", "", 0, 6180, -6.8]
+];
+const cn=[
+["0257", "光大環境", "港股", "垃圾焚燒", "全球最大垃圾焚燒發電營運商", "https://www.cebenvironment.com", 1, 5.54, 14.9],
+["1330", "綠色動力環保", "港股", "垃圾焚燒", "垃圾焚燒發電，A＋H 掛牌", "https://www.dynagreen.com.cn", 0, 6.69, 28.7],
+["0586", "海螺創業", "港股", "垃圾焚燒", "垃圾焚燒與水泥窯處理廢棄物，持有海螺水泥股權", "https://www.conchventure.com", 0, 7.33, -22.0],
+["600323", "瀚藍環境", "滬市", "垃圾焚燒", "垃圾焚燒加供水、燃氣，高股息型", "https://www.grandblue.cn", 1, 35.24, 23.2],
+["603568", "偉明環保", "滬市", "垃圾焚燒", "垃圾焚燒、設備與印尼鎳材料。前三季淨利年減 34%，主因設備交貨認列放慢", "", 0, 13.28, -37.2],
+["601827", "三峰環境", "滬市", "垃圾焚燒", "焚燒爐設備與營運，出口海外", "", 0, 8.18, -3.4],
+["002034", "旺能環境", "深市", "垃圾焚燒", "垃圾焚燒與鋰電池回收", "", 0, 14.14, -11.1],
+["301109", "軍信股份", "深市", "垃圾焚燒", "長沙垃圾焚燒，拓展中亞", "", 0, 15.77, 5.1],
+["000035", "中國天楹", "深市", "垃圾焚燒", "垃圾焚燒，跨足重力儲能與綠氫", "", 0, 4.08, -26.1],
+["0371", "北控水務", "港股", "水務・水處理", "中國最大水務集團之一；2026 年跌逾三成", "https://www.bewg.net", 1, 1.57, -36.2],
+["0270", "粵海投資", "港股", "水務・水處理", "東江水供港，防禦型水務股", "https://www.gdi.com.hk", 0, 7.18, 6.9],
+["0855", "中國水務", "港股", "水務・水處理", "城市供水與直飲水", "", 0, 4.06, -21.5],
+["600008", "首創環保", "滬市", "水務・水處理", "污水、供水與固廢", "", 0, 2.76, -8.0],
+["000598", "興蓉環境", "深市", "水務・水處理", "成都供水、污水與垃圾焚燒", "", 0, 7.9, 10.2],
+["300070", "碧水源", "深市", "水務・水處理", "MBR 薄膜水處理", "https://www.originwater.com", 0, 2.78, -29.1],
+["603279", "景津裝備", "滬市", "水務・水處理", "壓濾機龍頭，污泥脫水與礦用", "", 0, 13.66, -19.0],
+["600388", "龍淨環保", "滬市", "大氣治理・監測", "電廠除塵脫硫設備，紫金礦業控股後跨足綠電、儲能", "https://www.longking.com.cn", 1, 16.26, -0.3],
+["300203", "聚光科技", "深市", "大氣治理・監測", "環境與工業氣體監測儀器", "https://www.fpi-inc.com", 0, 10.2, -35.7],
+["002658", "雪迪龍", "深市", "大氣治理・監測", "煙氣排放與碳排監測", "https://www.chsdl.com", 0, 6.22, -31.1],
+["002340", "格林美", "深市", "資源回收", "鋰電池與電子廢棄物回收、電池材料、印尼鎳", "https://www.gem.com.cn", 1, 5.35, -36.0],
+["603588", "高能環境", "滬市", "資源回收", "危廢處理與金屬資源化", "https://www.bgechina.cn", 0, 8.93, 15.7],
+["002266", "浙富控股", "深市", "資源回收", "危廢資源化與水電設備", "https://www.zhefu.cn", 0, 3.58, -13.9],
+["600217", "中再資環", "滬市", "資源回收", "廢家電拆解，可對照台股綠電", "", 0, 2.36, -42.2],
+["688087", "英科再生", "滬市", "資源回收", "廢塑膠回收製成相框、再生粒子", "", 0, 37.31, 21.1]
+];
+const etf=[
+["EVX", "VanEck Environmental Services ETF", "美股", "最貼近本頁主題：清運、焚化、有害廢棄物與回收。12/31 收 39.11 美元，2026 年 +2.3%", "https://finance.yahoo.com/quote/EVX"],
+["PHO", "Invesco Water Resources ETF", "美股", "美國水資源與水處理股。12/31 收 74.17 美元，2026 年 +5.3%", "https://finance.yahoo.com/quote/PHO"],
+["FIW", "First Trust Water ETF", "美股", "美國水務與水設備。12/31 收 112.06 美元，2026 年 +3.1%", "https://finance.yahoo.com/quote/FIW"],
+["CGW", "Invesco S&P Global Water Index ETF", "美股", "全球水務與水設備。12/31 收 59.27 美元，2026 年 −5.9%", "https://finance.yahoo.com/quote/CGW"],
+["PIO", "Invesco Global Water ETF", "美股", "全球水資源股。12/31 收 44.40 美元，2026 年 +0.6%", "https://finance.yahoo.com/quote/PIO"],
+["AQWA", "Global X Clean Water ETF", "美股", "淨水與水處理。12/31 收 17.91 美元，2026 年 −4.6%", "https://finance.yahoo.com/quote/AQWA"],
+["KRBN", "KraneShares Global Carbon ETF", "美股", "買的是歐美碳權期貨，不是環保公司股票。12/31 收 27.69 美元，2026 年 −21.8%", "https://finance.yahoo.com/quote/KRBN"],
+["512580", "環保ETF廣發", "陸股", "追蹤中證環保產業指數，含新能源與電池股，不只環保工程。2026 年 −27.4%（到 12/30）", "https://finance.yahoo.com/quote/512580.SS"],
+["159861", "環保ETF國泰", "陸股", "追蹤中證環保產業 50 指數，同樣含新能源股。2026 年 −29.3%（到 12/30）", "https://finance.yahoo.com/quote/159861.SZ"]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const TWL=["廢棄物處理・焚化", "環境工程・土壤整治", "水處理・再生水", "廢氣・微污染防治", "金屬・電池回收", "半導體廢液・溶劑再生", "塑膠・橡膠・紙再生", "低碳建材・爐石"];
+const JKL=["日本・水處理", "日本・廢棄物與焚化", "日本・金屬與塑膠回收", "韓國"];
+const CNL=["垃圾焚燒", "水務・水處理", "大氣治理・監測", "資源回收"];
+const SUF={"東證":".T","KOSPI":".KS","KOSDAQ":".KQ","滬市":".SS","深市":".SZ","港股":".HK","ASX":".AX","TSX":".TO","TSXV":".V"};
+const USL=["廢棄物清運掩埋", "有害廢棄物・整治", "水處理設備", "水務公用事業", "空污防制・過濾", "回收・再生材料"];
+// 客戶群：1=查到具名客戶，2=客戶類型
+const CU={
+"8422":[2, "事業單位、營建與公共工程；土壤整治有 205 兵工廠案，焚化爐 BOT 對象是高雄市政府"],
+"6803":[1, "台積電（南科再生水廠操作維護）、基隆市政府、嘉義市政府；另操作澳門焚化廠"],
+"8341":[2, "醫院診所、製造業；石綿瓦清除是地方環保局年度標案"],
+"6951":[2, "醫院診所與科技業；公司說多家台灣 AI 供應鏈廠是客戶，未具名"],
+"6947":[1, "新竹縣政府（翰陽綠能處理 13 鄉鎮垃圾）；半導體與面板大廠未具名"],
+"6923":[1, "臺南市政府（二仁溪清理案）；過去承攬中油高雄煉油廠整治；另有電子、PCB 廠"],
+"6912":[2, "醫療院所"],
+"2211":[2, "環保部分是地方政府焚化廠與事業廢棄物"],
+"9933":[2, "政府機關、高科技廠、石化業；新加坡再生水案的高科技客戶未具名"],
+"1535":[1, "中鋼、中龍、台灣自來水公司（澄清湖、金門太湖淨水場代操作）"],
+"7715":[1, "中油（高雄煉油廠整治案，2025 年告一段落）；另有地方政府垃圾分選案"],
+"8476":[1, "國防部、財政部國產署（地上權開發）；5 座公共水資源設施"],
+"3703":[1, "新竹市政府（客雅 BTO 案）；城西、橋頭再生水案"],
+"8473":[2, "中科、南科等科學園區，國土署與地方政府，共 22 個場域"],
+"8936":[1, "台灣自來水公司、國土管理署、科學園區、屏東縣政府；逾九成業主是公部門"],
+"6944":[2, "先進半導體與記憶體廠，遍及台灣、新加坡、美國、中國"],
+"6977":[2, "半導體與電子廠"],
+"6971":[1, "台積電（使用其仁德再生水廠供水）；污水廠業主是政府單位"],
+"6771":[2, "南部金屬表面處理、電鍍、螺絲與藥品業，前三季 94 家"],
+"6624":[2, "化工、半導體、封裝與電子材料廠；拓展越南、印度"],
+"6641":[1, "臺南市五座水資源回收中心導入監測設備；桃園航空城廢水廠"],
+"7857":[2, "工業區與公共污水廠、科技廠"],
+"7818":[2, "歐美家電品牌與餐飲連鎖品牌（代工）"],
+"4556":[1, "漢唐、亞翔等建廠工程公司；半導體、食品飲料業"],
+"5205":[1, "台灣自來水公司（管線工程）；污泥清運客戶未具名"],
+"1343":[2, "化工、藥品、水利與水面太陽能業者"],
+"5292":[2, "晶圓代工、DRAM 與封測廠，半導體占 95%"],
+"6723":[2, "使用有機溶劑的電子與製造業"],
+"7909":[2, "晶圓代工龍頭、先進封裝與記憶體廠，公司未點名"],
+"6849":[2, "全球最大晶圓代工廠等，公司未點名"],
+"6823":[2, "晶圓廠無塵室，另有日本、南京據點"],
+"8390":[2, "美系一線品牌直接簽約、半導體與 PCB 廠"],
+"7610":[1, "富士模具（子公司鈷粉測試完成、小批量交貨）；鎢製品供國際硬質合金與軍工供應鏈"],
+"6894":[2, "PCB、面板與封裝廠，採 6～10 年長約"],
+"6581":[2, "上游是電爐鋼廠與公營焚化廠，下游是鋅冶煉廠"],
+"6990":[2, "鋼鐵、軍工供應鏈；半導體應用仍在送樣"],
+"8438":[2, "PCB、封裝與半導體廠；再生品賣礦業、原料業"],
+"8440":[2, "回收商與回收基金補貼體系；再生金屬賣冶煉廠"],
+"9955":[1, "名仁資源（MOU，超商回收分工）；半導體、PCB 廠未具名"],
+"9927":[2, "汽機車電池廠"],
+"7865":[1, "總盈汽車（MOU）；汽車電池回收體系、晶圓廠不斷電系統電池"],
+"7761":[1, "美琪瑪（策略聯盟）；半導體大廠未具名"],
+"1785":[2, "半導體、硬碟與面板廠"],
+"7934":[2, "半導體龍頭與先進製程廠，公司未點名"],
+"7820":[1, "台積電中科零廢中心進駐廠商；人造螢石賣國內外煉鋼廠"],
+"6969":[2, "晶圓廠與封裝廠（廢料來源）、鋼鐵與建材廠（產品）"],
+"4755":[2, "半導體 8 吋、12 吋廠與面板廠"],
+"1773":[1, "台積電（媒體報導為主要客戶，公司說廢溶劑回收曾獲其綠色製造獎項）"],
+"6887":[2, "南亞、中東、中國大陸的回收與製瓶廠"],
+"8423":[1, "國道與公路局路面工程（橡膠瀝青）；輪胎與橡膠製品廠"],
+"7507":[2, "廢輪胎處理、橡膠與燃料業者"],
+"1337":[2, "箱包、玩具與包裝業；中東訂單 2026 年第二季起幾乎停擺"],
+"1402":[2, "運動與飲料品牌；2026 世界盃 22 支球隊球衣材料"],
+"1409":[1, "Nike（世界盃贊助球隊用料）；飲料與服飾品牌"],
+"1904":[2, "電子、食品、電商包裝"],
+"1909":[2, "兩岸電商、食品與工業包裝"],
+"9930":[2, "預拌混凝土廠、營造廠、公共工程；爐石來源是中鋼體系"],
+"1101":[1, "台積電、ASML、UPS（低碳混凝土）"],
+"1102":[2, "預拌混凝土廠；固碳技術在國際科技大廠案場測試，未具名"],
+"1104":[2, "營建業；廢硫酸技術與半導體業合作"]
+};
+const CL={"1": "客戶", "2": "客戶類型"};
+const CK={"台積電": ["台積電"], "政府・公共工程": ["政府", "自來水", "國防部", "公路局", "水資源回收中心"], "中鋼・中油": ["中鋼", "中油"], "運動品牌": ["Nike"], "電池回收合作": ["MOU", "策略聯盟"]};
+const cuOf=d=>CU[d[0]];
+const hasCu=(d,g)=>{const c=cuOf(d);return c&&c[0]===1&&CK[g].some(k=>c[1].includes(k))};
+const MK={"上市":1,"上櫃":2,"興櫃":3};
+const pc=v=>v==null?`<td class="n">—</td>`:`<td class="n ${v>=0?"up":"dn"}">${v>0?"+":""}${v.toLocaleString("en-US",{minimumFractionDigits:1})}%</td>`;
+const nm=(v,f)=>`<td class="n${f&&v<0?" dn":""}">${v==null?"—":v.toLocaleString("en-US",f?{minimumFractionDigits:2}:{maximumFractionDigits:3})}</td>`;
+// 全頁搜尋：空白分隔多個關鍵字，需全部符合
+const norm=s=>String(s).normalize("NFKC").toLowerCase().replace(/臺/g,"台");
+let KW=[];const REDRAW=[],HITS={};
+const hit=s=>{const n=norm(s);return KW.every(k=>n.includes(k))};
+const hay=d=>{const c=cuOf(d);return d.slice(0,5).join(" ")+(c?" "+CL[c[0]]+" "+c[1]:"")};
+function setup(data,layers,bodyId,chipId,isTw){
+  let f="全部",mk="全部",sk=null,dir=1,cg="全部客戶";
+  const chips=document.getElementById(chipId),body=document.getElementById(bodyId);
+  chips.innerHTML=["全部",...layers].map(l=>`<button aria-pressed="${l==="全部"}">${l} <small>${l==="全部"?data.length:data.filter(d=>d[3]===l).length}</small></button>`).join("");
+  const cu=d=>{const c=cuOf(d);return c?`<span class="biz"><b>${CL[c[0]]}</b>：${esc(c[1])}</span>`:""};
+  const draw=()=>{
+    let rows=data.filter(d=>KW.length?hit(hay(d)):(f==="全部"||d[3]===f)&&(mk==="全部"||d[2]===mk)&&(cg==="全部客戶"||hasCu(d,cg)));HITS[bodyId]=rows.length;
+    if(sk!==null){const ord=(d,k)=>k===3?layers.indexOf(d[3]):k===2&&isTw?MK[d[2]]:d[k];rows=[...rows].sort((a,b)=>{const x=ord(a,sk),y=ord(b,sk);if(x==null||y==null)return (x==null)-(y==null);return (x>y?1:x<y?-1:0)*dir})}
+    body.innerHTML=rows.map(d=>{
+      const sym=d[0]+(SUF[d[2]]||"");const site=d[5]||(isTw?CN(d[0]):YP(sym));
+      const tip=d[5]?`開啟 ${d[1]} 官網`:`查看 ${d[1]} 公司資料`;
+      const ctip=isTw?`玩股網 ${d[0]} 技術分析`:`${d[0]} 股價走勢`;
+      return `<tr><td class="code"><a href="${esc(isTw?W(d[0]):Y(sym))}" title="${esc(ctip)}" target="_blank" rel="noopener">${esc(d[0])}</a></td><td class="co"><a href="${esc(site)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(d[1])}</a>${d[6]===1?' <span class="hot" title="族群指標股">★</span>':''}</td><td><span class="tag m-${esc(d[2])}">${esc(d[2])}</span></td><td>${esc(d[3])}</td>${isTw?pc(d[7])+pc(d[8])+nm(d[9])+nm(d[10],1):nm(d[7])+pc(d[8])}<td class="desc">${esc(d[4])}${cu(d)}</td></tr>`}).join("")||`<tr><td colspan="${isTw?9:7}" class="desc">沒有符合的股票</td></tr>`;kwMsg();
+  };REDRAW.push(draw);
+  if(isTw){const mc=document.getElementById("twMk");mc.innerHTML=["全部","上市","上櫃","興櫃"].map(m=>`<button aria-pressed="${m==="全部"}">${m==="全部"?"全部市場":m} <small>${m==="全部"?data.length:data.filter(d=>d[2]===m).length}</small></button>`).join("");
+    mc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.firstChild.textContent.trim();mk=t==="全部市場"?"全部":t;for(const x of mc.children)x.setAttribute("aria-pressed",x===b);draw()});}
+  const cc=document.getElementById(bodyId.replace("Body","Cu")),gs=["全部客戶",...Object.keys(CK).filter(g=>data.some(d=>hasCu(d,g)))];
+  if(gs.length<2)cc.remove();
+  cc.innerHTML=gs.map(g=>`<button type="button" aria-pressed="${g===cg}">${g==="全部客戶"?g:"客戶："+g} <small>${g==="全部客戶"?data.length:data.filter(d=>hasCu(d,g)).length}</small></button>`).join("");
+  cc.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cg=gs[[...cc.children].indexOf(b)];for(const x of cc.children)x.setAttribute("aria-pressed",x===b);draw()});
+  chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f=b.firstChild.textContent.trim();for(const x of chips.children)x.setAttribute("aria-pressed",x===b);draw()});
+  body.closest("table").querySelectorAll("th button").forEach(b=>b.addEventListener("click",()=>{const k=(isTw?{code:0,name:1,mkt:2,layer:3,yoy:7,cum:8,px:9,eps:10}:{code:0,name:1,mkt:2,layer:3,px:7,ytd:8})[b.dataset.k];dir=sk===k?-dir:k>6?-1:1;sk=k;draw()}));
+  draw();
+}
+function kwMsg(){
+  const S=[["tw","twBody","台股"],["us","usBody","美股"],["jk","jkBody","日韓"],["cn","cnBody","陸港股"],["etf","etfBody","ETF"]],on=KW.length>0;let sum=0;
+  document.documentElement.classList.toggle("searching",on);
+  const txt=S.map(([id,b,n])=>{const h=HITS[b]||0;sum+=h;document.getElementById(id).hidden=on&&!h;return n+" "+h}).join("・");
+  document.getElementById("kwMsg").textContent=!on?"":sum?txt:"找不到符合的股票或 ETF，換個關鍵字試試";
+}
+setup(tw,TWL,"twBody","twChips",true);
+setup(us,USL,"usBody","usChips",false);
+setup(jk,JKL,"jkBody","jkChips",false);
+setup(cn,CNL,"cnBody","cnChips",false);
+// ETF 名稱 → 發行投信官網（依名稱開頭判斷）
+const ISSUER={"元大":"https://www.yuantafunds.com","國泰":"https://www.cathaysite.com.tw","富邦":"https://www.fubon.com/asset-management/","群益":"https://www.capitalfund.com.tw","中信":"https://www.ctbcinvestments.com","復華":"https://www.fhtrust.com.tw","統一":"https://www.ezmoney.com.tw","兆豐":"https://www.megafunds.com.tw/MEGA/","永豐":"https://sitc.sinopac.com","凱基":"https://www.kgifund.com.tw","第一金":"https://www.fsitc.com.tw","台新":"https://www.tsit.com.tw","新光":"https://www.tsit.com.tw","野村":"https://www.nomurafunds.com.tw","FT":"https://www.ftft.com.tw","大華":"https://www.uobam.com.tw","聯博":"https://www.abfunds.com.tw","聯邦":"https://www.usitc.com.tw","安聯":"https://tw.allianzgi.com","摩根":"https://am.jpmorgan.com/tw/zh/asset-management/per/","貝萊德":"https://www.blackrock.com/tw","街口":"http://www.jkoam.com","華南永昌":"https://www.hnfunds.com.tw","玉山":"https://www.esunam.com"};
+const etfSite=n=>{const s=n.replace(/^(主動|平衡|期)/,'');const k=Object.keys(ISSUER).find(k=>s.startsWith(k));return k?ISSUER[k]:'';};
+const etfName=(n,html)=>etfSite(n)?`<a class="" href="${etfSite(n)}" target="_blank" rel="noopener noreferrer" title="連結至投信官網">${html}</a>`:html;
+// 海外 ETF → 發行商／基金公司官網（陸股以代號、其他以名稱判斷）
+const FCODE={"515210":"https://www.gtfund.com/","1623":"https://nextfunds.jp/","117680":"https://www.samsungfund.com/etf/main.do","516150":"https://www.jsfund.cn/","516780":"https://www.huatai-pb.com/","159713":"https://www.fullgoal.com.cn/","159715":"https://www.efunds.com.cn/","SETM":"https://sprottetfs.com/","562590":"https://www.chinaamc.com/","159558":"https://www.efunds.com.cn/","562500":"https://www.chinaamc.com/","515050":"https://www.chinaamc.com/","158036":"https://www.chinaamc.com/","159530":"https://www.efunds.com.cn/","563530":"https://www.efunds.com.cn/","159770":"https://www.thfund.com.cn/","159278":"https://phfund.com.cn/","158057":"https://phfund.com.cn/","159516":"https://www.gtfund.com/","515880":"https://www.gtfund.com/","159583":"https://www.fullgoal.com.cn/","563230":"https://www.fullgoal.com.cn/","515260":"https://www.fsfund.com/","159206":"https://www.maxwealthfund.com/","159218":"https://www.cmfchina.com/","512630":"https://m.gffunds.com.cn/","515790":"https://www.huatai-pb.com/","512480":"https://www.cpicfunds.com/"};
+const FRULE=[["VanEck","https://www.vaneck.com/"],["iShares","https://www.ishares.com/"],["Invesco","https://www.invesco.com/us/en/solutions/invesco-etfs.html"],["Tema","https://temaetfs.com/"],["Roundhill","https://www.roundhillinvestments.com/"],["KraneShares","https://kraneshares.com/"],["Tuttle","https://www.tuttlecap.com/"],["Defiance","https://www.defianceetfs.com/"],["SPDR","https://www.ssga.com/us/en/intermediary"],["^ARK","https://www.ark-funds.com/"],["^REX","https://www.rexshares.com/"],["Global X","https://www.globalxetfs.com/"],["^GX ","https://globalxetfs.co.jp/"],["Corgi","https://corgiinvest.com/"],["Vanguard","https://investor.vanguard.com/investment-products/list/etfs"],["First Trust","https://www.ftportfolios.com/"],["Procure","https://procureetfs.com/"],["Amplify","https://amplifyetfs.com/"],["WisdomTree","https://www.wisdomtree.com/"],["^ROBO Global","https://roboglobal.com/"],["^KODEX","https://www.samsungfund.com/etf/main.do"],["^TIGER","https://investments.miraeasset.com/tigeretf/"],["^KoAct","https://www.samsungactive.co.kr/"],["^ACE ","https://www.aceetf.co.kr/"],["^SOL ","https://www.soletf.com/"],["^RISE ","https://eng.riseetf.co.kr/"],["惠理","https://www.valuepartners-group.com/"]];
+const foreignSite=(c,n)=>FCODE[c]||(FRULE.find(r=>new RegExp(r[0],'i').test(n))||[])[1]||'';
+const foreignName=(c,n,html)=>foreignSite(c,n)?`<a class="" href="${foreignSite(c,n)}" target="_blank" rel="noopener noreferrer" title="連結至發行商官網">${html}</a>`:html;
+const drawEtf=()=>{const r=etf.filter(e=>hit(e.slice(0,4).join(" ")));HITS.etfBody=r.length;document.getElementById("etfBody").innerHTML=r.map(e=>`<tr><td class="code"><a href="${esc(e[4])}" target="_blank" rel="noopener" title="${esc(e[0])} 走勢">${esc(e[0])}</a></td><td>${e[2].startsWith("台股")?etfName(e[1],esc(e[1])):foreignName(e[0],e[1],esc(e[1]))}</td><td>${esc(e[2])}</td><td class="desc">${esc(e[3])}</td></tr>`).join("");kwMsg()};
+REDRAW.push(drawEtf);drawEtf();
+{const i=document.getElementById("kw"),c=document.getElementById("kwClear");
+ const go=()=>{KW=norm(i.value).split(/\s+/).filter(Boolean);c.hidden=!i.value;REDRAW.forEach(f=>f());if(KW.length){const y=document.querySelector(".find").previousElementSibling.getBoundingClientRect().bottom+scrollY;if(scrollY!==y)scrollTo(0,y)}};
+ i.addEventListener("input",e=>{if(!e.isComposing)go()});i.addEventListener("compositionend",go);
+ i.addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.isComposing){i.value="";go()}else if(e.key==="Enter"&&!e.isComposing)i.blur()});
+ c.addEventListener("click",()=>{i.value="";go();i.focus()});}
+const cnt=m=>tw.filter(d=>d[2]===m).length;
+document.getElementById("kpis").innerHTML=[[tw.length,"台股檔數"],[`${cnt("上市")}／${cnt("上櫃")}／${cnt("興櫃")}`,"上市／上櫃／興櫃"],[us.length,"美股檔數"],[jk.length,"日韓檔數"],[cn.length,"陸港股檔數"],[etf.length,"相關 ETF"],["+10.2%","台股前 11 月累計營收年增中位數"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+</script>
+<script>
+{const LD=[["8422", "可寧衛"], ["6803", "崑鼎"], ["8341", "日友"], ["3703", "欣陸"], ["8473", "山林水"], ["8936", "國統"], ["6944", "兆聯實業"], ["5292", "華懋"], ["7909", "鈺祥"], ["8390", "金益鼎"], ["7610", "聯友金屬"], ["6894", "衛司特"], ["6581", "鋼聯"], ["7934", "鋒霈環境科技"], ["6887", "寶綠特"], ["1402", "遠東新"], ["9930", "中聯資源"], ["WM", "Waste"], ["RSG", "Republic"], ["CLH", "Clean"], ["VEOEY", "Veolia"], ["XYL", "Xylem"], ["ECL", "Ecolab"], ["6370", "栗田工業"], ["6368", "ORGANO"], ["9336", "大榮環境"], ["6013", "TAKUMA"], ["5714", "DOWA"], ["383310", "Ecopro"], ["0257", "光大環境"], ["600323", "瀚藍環境"], ["0371", "北控水務"], ["600388", "龍淨環保"], ["002340", "格林美"]];
+const st=document.createElement('style');st.textContent='.ldb{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:4px;background:#ffc23d;color:#000;font-size:11.5px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap}#ldbtn{background:#111;border:1px solid #ffc23d;color:#ffc23d;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:32px}#ldbtn[aria-pressed=true]{background:#ffc23d;color:#000}html.onlylead table.ldt tbody tr:not(.ldr){display:none}';document.head.appendChild(st);
+const own=e=>e.textContent.trim();
+function mark(){for(const tr of document.querySelectorAll('tbody tr')){if(tr.dataset.ldk)continue;tr.dataset.ldk=1;const tx=tr.textContent;
+ const els=[...tr.querySelectorAll('td,a,span,b')];
+ const hit=LD.find(([c,n])=>tx.includes(n)&&els.some(e=>own(e)===c||own(e)===c+'.T'));if(!hit)continue;
+ tr.classList.add('ldr');tr.closest('table')?.classList.add('ldt');
+ let t=null;for(const e of tr.querySelectorAll('a,b,td,span')){if(own(e).includes(hit[1])&&![...e.children].some(k=>own(k).includes(hit[1]))&&own(e).length<40){t=e;break}}
+ const b=document.createElement('span');b.className='ldb';b.textContent='龍頭';b.title='產業龍頭／指標股';
+ const ce=els.filter(e=>own(e)===hit[0]||own(e)===hit[0]+'.T').pop();if(ce){t=ce;const w=ce.closest('td');if(w&&own(w).length<14)w.style.whiteSpace='nowrap'}if(!t)continue;if(t.tagName==='TD')t.append(b);else t.after(b);}
+ const q=document.getElementById('q')||document.querySelector('table.ldt');if(q&&!document.getElementById('ldbtn')){const x=document.createElement('button');x.id='ldbtn';x.type='button';x.setAttribute('aria-pressed','false');x.textContent='只看龍頭';x.title='只顯示產業龍頭／指標股';x.onclick=()=>{const on=document.documentElement.classList.toggle('onlylead');x.setAttribute('aria-pressed',on)};if(q.tagName==='TABLE'){const w=document.createElement('div');w.style.margin='0 0 10px';w.append(x);(q.closest('.scroll,.tw,div')||q).before(w)}else q.after(x)}}
+let p=0;new MutationObserver(()=>{if(!p){p=1;requestAnimationFrame(()=>{p=0;mark()})}}).observe(document.body,{childList:true,subtree:true});mark();}
+</script>
+<script id="etf-links">
+/* ETF 共用連結：名稱→發行公司基金專頁；代號→台股玩股網、海外 TradingView 線圖 */
+{const X={"NASDAQ":"ACWI AIQ BND BNDX BOTZ BUG CIBR DRNZ DTCR DVY EMB ETHA EUFN GPIQ GRID IBB IBIT ICLN IEF IGF IXUS JEPQ KBWB KOID MBB MCHI NVDL ORBX PHO PPI QQQ QQQI QQQM QTUM QYLD SETM SHY SKYY SMH SOXQ SOXX SQQQ TLT TQQQ TSLL UFO VCIT VCSH VGLT VXUS WARP","AMEX":"AGG AMLP ASHR AVUV BDRY BIL BOAT BWET CHAT COPX CPER DBC DGRO DIA DIVO DXJ EEM EFA EWG EWJ EWS EWT EWU EWY EWZ FDN FNGS FTEC FXI GDX GDXJ GLD GLDM HACK HDV HYG IAI IAK IAU IDGT IEMG IGPT IHI IJH IJR ITOT IVE IVV IVW IWD IWF IWM IXG IYR JAAA JEDI JEPI JETS JNK JPST KBE KIE KRE KWEB LAZR LIT LQD LUMA MGK MUB NASA NLR OIH PPA PPLT PSI PSK PSQ QLD REMX ROBO ROKT RSP SCHB SCHD SCHG SCHX SDY SH SHLD SLV SOXL SOXS SPHQ SPXU SPY SPYD SPYG SPYM SSO TAN THD TIP TMF TMV TNA UNG UPRO URA URNM USFR USO UUP VB VEA VFH VGK VGT VHT VIG VNQ VO VOO VT VTI VTV VUG VWO VYM XAR XBI XHB XLB XLC XLE XLF XLI XLK XLP XLRE XLU XLV XLY XME XOP XPH XRT XSD XTL XYLD","CBOE":"ARKG ARKK ARKQ ARKW ARKX BZZ COWZ DI DIPR DRAM FBTC FIVG FOTO GOVT HUMN IEFA IGV INDA ITA ITB IYT LYTE MAGS MARS MOAT MTUM NOBL PAVE QTUP QUAL SPYI TEMC USMV UVXY VIXY VNM WQTM","NYSE":"SGOV"},M={"cathaysite.com.tw":["https://www.cathaysite.com.tw/fund-details/E$",{"00400A":"EA","00636":"66","00655L":"82","00656R":"83","00657":"84","00663L":"87","00664R":"88","00668":"93","00669R":"94","00687B":"A8","00687C":"DY","00688L":"A9","00689R":"AA","00701":"AD","00702":"AE","00725B":"AJ","00726B":"AK","00727B":"AL","00735":"AW","00736":"AU","00737":"AV","00761B":"BE","00770":"BH","00781B":"BJ","00782B":"BK","00780B":"BI","00799B":"BQ","00830":"BO","00852L":"C2","00865B":"CB","00875":"CC","00878":"CN","00881":"CR","00893":"CW","00898":"D6","00909":"DD","00916":"DF","00922":"DO","00933B":"DT","009817":"E9","00990B":"EB"}],"ctbcinvestments.com":["https://www.ctbcinvestments.com/Etf/$/Info",{"00406A":"00682450","00752":"73680588","00753L":"73680567","00772B":"74707446","00773B":"74707494","00795B":"75959067","00848B":"76318219","00849B":"76317990","00862B":"76348749","00863B":"76348733","00864B":"76348728","00882":"88134187","00884B":"88134166","00891":"88182265","00894":"88195183","00896":"88231049","00902":"88261134","00912":"88319403","00917":"88326299","00928":"88398743","00934":"93150242","00941":"93176279","00948B":"93218545","00954":"00512651","00955":"00512646","00956":"00512630","00963":"00527303","00964":"00527296","009800":"00568922","009801":"00568937","009819":"00669317","00981D":"00606159","009828":"00719359","009830":"00724888","00983A":"00586267","00995A":"00653201"}],"capitalfund.com.tw":["https://www.capitalfund.com.tw/etf/product/detail/$/basic",{"00415A":"504","00643":"069","00678":"093","00685L":"094","00686R":"095","00714":"102","00722B":"103","00723B":"104","00724B":"105","00754B":"171","00755B":"172","00756B":"173","00764B":"175","00792B":"189","00859B":"192","00860B":"193","00919":"195","00923":"365","00927":"366","00937B":"378","00946":"388","00953B":"389","009823":"501","009824":"503","00982A":"399","00985B":"390","00992A":"500","00997A":"502"}],"fhtrust.com.tw":["https://www.fhtrust.com.tw/ETF/etf_detail/ETF$",{"006207":"01","00650L":"03","00651R":"04","00710B":"05","00711B":"06","00712":"07","00731":"08","00758B":"10","00759B":"11","00760B":"12","00768B":"14","00789B":"16","00791B":"18","00877":"19","00924":"20","00929":"21","00949":"22","00409A":"26","00418A":"27","00986D":"25","00991A":"23","00998A":"24","00983T":"28"}],"ezmoney.com.tw":["https://www.ezmoney.com.tw/ETF/Fund/Info?fundCode=$YTW",{"00981A":"49","00403A":"63","00939":"46","00988A":"61","00411A":"64","00987D":"65","00757":"36","00853B":"37","00931B":"44","00966B":"47","009811":"50"}],"sitc.sinopac.com":["https://sitc.sinopac.com/newweb/sitcFund/page.do?stock_id=$&tab_on=1",{"006204":"37","00858":"77","00886":"81","00887":"82","00888":"83","00901":"87","00907":"88","00930":"B5","00410A":"E5","00836B":"72","00856B":"75","00857B":"76","00958B":"D8"}],"megafunds.com.tw":["https://www.megafunds.com.tw/MEGA/etf/etf_product.aspx?id=$",{"00690":"5","00911":"16","00913":"17","00921":"18","00932":"19","00943":"20","00957B":"21","00982T":"22","00996A":"23","009832":"24"}],"allianzgi.com":["https://etf.allianzgi.com.tw/etf-info/E000$?tab=1",{"00984A":"1","00993A":"2","00402A":"3","00412A":"4","00426A":"5"}],"uobam.com.tw":["https://www.uobam.com.tw/fund/etf/$",{"00959B":"00515073","00983B":"00580860","00984B":"00580854","009829":"00719554","009815":"00648622","00918":"88329556"}],"ftft.com.tw":["https://www.ftft.com.tw/etf/product/details?id=$",{"00899":"130","00905":"131","00961":"162","00982B":"173","009831":"191"}],"jkoam.com":["https://www.jkoam.com/etf/etf-info/$?tab=1",{"00992B":"62","00715L":"39","00763U":"51","00693U":"34"}],"blackrock.com":["https://www.blackrock.com/tw/$",{"009834":"ishares/009834-world-gold-etf","009835":"ishares/009835-world-mining-etf","009826":"ishares/global-allcap-equity-etf","00991B":"ishares/global-usd-a-bond-etf","00985D":"products/349339/","009813":"products/345655/"}],"yuantafunds.com":["https://www.yuantaetfs.com/product/detail/#/Basic_information",0],"fubon.com":["https://websys.fsit.com.tw/FubonETF/Fund/Profile.aspx?stkId=#",0],"tsit.com.tw":["https://www.tsit.com.tw/ETF/Home/ETFSeriesDetail/#",0],"nomurafunds.com.tw":["https://www.nomurafunds.com.tw/ETFWEB/product-description?fundNo=#",0],"ssga.com":["https://www.ssga.com/us/en/intermediary/etfs/$-@",{"BIL":"state-street-spdr-bloomberg-1-3-month-t-bill-etf","DIA":"state-street-spdr-dow-jones-industrial-average-etf-trust","GLD":"spdr-gold-shares","GLDM":"spdr-gold-minishares","JNK":"state-street-spdr-bloomberg-high-yield-bond-etf","KBE":"state-street-spdr-sp-bank-etf","KIE":"state-street-spdr-sp-insurance-etf","KRE":"state-street-spdr-sp-regional-banking-etf","SDY":"state-street-spdr-sp-dividend-etf","SPY":"state-street-spdr-sp-500-etf-trust","SPYD":"state-street-spdr-portfolio-sp-500-high-dividend-etf","SPYG":"state-street-spdr-portfolio-sp-500-growth-etf","SPYM":"state-street-spdr-portfolio-sp-500-etf","XAR":"state-street-spdr-sp-aerospace-defense-etf","XBI":"state-street-spdr-sp-biotech-etf","XHB":"state-street-spdr-sp-homebuilders-etf","XME":"state-street-spdr-sp-metals-mining-etf","XOP":"state-street-spdr-sp-oil-gas-exploration-production-etf","XPH":"state-street-spdr-sp-pharmaceuticals-etf","XRT":"state-street-spdr-sp-retail-etf","XSD":"state-street-spdr-sp-semiconductor-etf","XTL":"state-street-spdr-sp-telecom-etf","XLB":"state-street-materials-select-sector-spdr-etf","XLC":"state-street-communication-services-select-sector-spdr-etf","XLE":"state-street-energy-select-sector-spdr-etf","XLF":"state-street-financial-select-sector-spdr-etf","XLI":"state-street-industrial-select-sector-spdr-etf","XLK":"state-street-technology-select-sector-spdr-etf","XLP":"state-street-consumer-staples-select-sector-spdr-etf","XLRE":"state-street-real-estate-select-sector-spdr-etf","XLU":"state-street-utilities-select-sector-spdr-etf","XLV":"state-street-health-care-select-sector-spdr-etf","XLY":"state-street-consumer-discretionary-select-sector-spdr-etf"}],"ishares.com":["https://www.ishares.com/us/products/$/",{"SHY":"239452","TLT":"239454","IEF":"239456","AGG":"239458","MBB":"239465","TIP":"239467","GOVT":"239468","DVY":"239500","IYT":"239501","ITA":"239502","IAI":"239504","ITB":"239512","IAK":"239515","IHI":"239516","IYR":"239520","FXI":"239536","IAU":"239561","HDV":"239563","HYG":"239565","LQD":"239566","EMB":"239572","ACWI":"239600","EWZ":"239612","MCHI":"239619","EFA":"239623","EEM":"239637","EUFN":"239645","EWG":"239650","INDA":"239659","EWJ":"239665","EWS":"239678","EWY":"239681","EWT":"239686","THD":"239688","EWU":"239690","USMV":"239695","IBB":"239699","SOXX":"239705","IWF":"239706","IWD":"239708","IWM":"239710","ITOT":"239724","IVW":"239725","IVV":"239726","IVE":"239728","ICLN":"239738","IXG":"239742","IGF":"239746","IJH":"239763","MUB":"239766","IDGT":"239770","IGV":"239771","IJR":"239774","SLV":"239855","IXUS":"244048","IEFA":"244049","IEMG":"244050","MTUM":"251614","QUAL":"256101","DGRO":"264623","IHAK":"307352","SGOV":"314116","IBIT":"333011","ETHA":"337614"}],"vaneck.com":["https://www.vaneck.com/us/en/investments/$-@/",{"SMH":"semiconductor-etf","GDX":"gold-miners-etf","GDXJ":"junior-gold-miners-etf","MOAT":"morningstar-wide-moat-etf","NLR":"uranium-nuclear-energy-etf","OIH":"oil-services-etf","REMX":"rare-earth-strategic-metals-etf","VNM":"vietnam-etf","WARP":"space-etf"}],"wisdomtree.com":["https://www.wisdomtree.com/investments/etfs/megatrends/$",{"WCBR":"wcbr","WQTM":"wqtm"}],"investor.vanguard.com":["https://investor.vanguard.com/investment-products/etfs/profile/@",0],"invesco.com":["https://www.invesco.com/us/financial-products/etfs/product-detail?audienceType=Investor&ticker=#",0],"globalxetfs.com":["https://www.globalxetfs.com/funds/@/",0],"ftportfolios.com":["https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=#",0],"amplifyetfs.com":["https://amplifyetfs.com/@/",0],"ark-funds.com":["https://www.ark-funds.com/funds/@",0],"roundhillinvestments.com":["https://www.roundhillinvestments.com/etf/@/",0],"defianceetfs.com":["https://www.defianceetfs.com/@/",0],"kraneshares.com":["https://kraneshares.com/etf/@/",0]},W={"SCHD":"https://www.schwabassetmanagement.com/products/schd","SCHX":"https://www.schwabassetmanagement.com/products/schx","SCHG":"https://www.schwabassetmanagement.com/products/schg","SCHB":"https://www.schwabassetmanagement.com/products/schb","TQQQ":"https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq","QLD":"https://www.proshares.com/our-etfs/leveraged-and-inverse/qld","SSO":"https://www.proshares.com/our-etfs/leveraged-and-inverse/sso","UPRO":"https://www.proshares.com/our-etfs/leveraged-and-inverse/upro","SQQQ":"https://www.proshares.com/our-etfs/leveraged-and-inverse/sqqq","SH":"https://www.proshares.com/our-etfs/leveraged-and-inverse/sh","PSQ":"https://www.proshares.com/our-etfs/leveraged-and-inverse/psq","SPXU":"https://www.proshares.com/our-etfs/leveraged-and-inverse/spxu","NOBL":"https://www.proshares.com/our-etfs/strategic/nobl","UVXY":"https://www.proshares.com/our-etfs/strategic/uvxy","VIXY":"https://www.proshares.com/our-etfs/strategic/vixy","SOXL":"https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs","SOXS":"https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs","TMF":"https://www.direxion.com/product/daily-20-year-treasury-bull-bear-3x-etfs","TMV":"https://www.direxion.com/product/daily-20-year-treasury-bull-bear-3x-etfs","TNA":"https://www.direxion.com/product/daily-small-cap-bull-bear-3x-etfs","TSLL":"https://www.direxion.com/product/daily-tsla-bull-and-bear-leveraged-single-stock-etfs","USO":"https://www.uscfinvestments.com/uso","QQQI":"https://neosfunds.com/qqqi/"};
+const EX={};for(const k in X)for(const t of X[k].split(' '))EX[t]=k;
+const CH=/wantgoo\.com|yahoo\.com|tradingview\.com|eastmoney\.com|naver\.com/;
+const inE=a=>{if(a.closest('#eb,#etfb,#etfView,#etf'))return 1;const t=a.closest('table'),s=a.closest('section');return /ETF/.test((s&&s.querySelector('h2')||{}).textContent||'')||/ETF/.test(t&&t.previousElementSibling&&t.previousElementSibling.textContent.slice(0,40)||'')};
+const id=a=>{const h=a.href;let m;
+ if(m=h.match(/wantgoo\.com\/stock\/(?:etf\/)?(00\w+)/i)||h.match(/tw\.stock\.yahoo\.com\/quote\/(00\w+)/i))return{c:m[1].toUpperCase(),tw:1};
+ if(m=h.match(/finance\.yahoo\.com\/quote\/([\w.]+)\/?$/)){const c=m[1],p=c.split('.');
+  if(EX[c])return{c,s:EX[c]+':'+c};
+  if(p[1]==='SS'&&/^5/.test(c))return{c:p[0],s:'SSE:'+p[0]};if(p[1]==='SZ'&&/^1/.test(c))return{c:p[0],s:'SZSE:'+p[0]};
+  const f={T:'TSE',KS:'KRX',L:'LSE',HK:'HKEX'}[p[1]];if(f&&inE(a))return{c:p[0],s:f+':'+(f==='HKEX'?+p[0]:p[0])}}
+ if(m=h.match(/eastmoney\.com\/(sh5|sz1)(\d{5})/))return{c:m[1][2]+m[2],s:(m[1]==='sh5'?'SSE:5':'SZSE:1')+m[2]};
+ if((m=h.match(/eastmoney\.com\/hk\/(\d{5})/))&&inE(a))return{c:m[1],s:'HKEX:'+(+m[1])};
+ if((m=h.match(/naver\.com\/.*code=(\w+)/))&&inE(a))return{c:m[1],s:'KRX:'+m[1]};
+ return null};
+const fund=(c,h)=>{if(c==='00625K')c='006205';else c=c.replace(/^(00\d+)K$/,'$1');for(const k in M)if(h===k||h.endsWith('.'+k)){const[u,m]=M[k];if(m&&!m[c])return'';return u.replace('$',m?m[c]:'').replace('@',c.toLowerCase()).replace('#',c)}return''};
+const tip=(a,t)=>{if(a.dataset.tip!==undefined)a.dataset.tip=t;else a.title=t};
+const run=()=>{for(const a of document.querySelectorAll('a[href]:not([data-ek])')){if(!CH.test(a.href)){continue}
+ a.dataset.ek=1;const e=id(a);if(!e)continue;
+ if(e.tw){if(!/technical-chart/.test(a.href))a.href='https://www.wantgoo.com/stock/etf/'+e.c+'/technical-chart';tip(a,'前往玩股網技術分析')}
+ else{a.href='https://tw.tradingview.com/chart/?symbol='+encodeURIComponent(e.s);tip(a,'前往 TradingView 技術分析線圖')}
+ const w=a.closest('tr,li,h3,article,.card')||a.parentElement,L=[...w.querySelectorAll('a[href]')],i=L.indexOf(a);
+ let n=L[i+1];if(!n||CH.test(n.href))n=L[i-1];
+ if(n&&!CH.test(n.href)&&!n.dataset.ef){let h='';try{h=new URL(n.href).hostname}catch(_){}
+  const u=/yuantaetfs|websys\.fsit|\/Etf\/\d/.test(n.href)?n.href:W[e.c]||fund(e.c,h);n.dataset.ef=1;if(u){n.href=u;tip(n,'前往發行公司基金專頁')}else tip(n,'前往發行公司官網')}
+ else if(W[e.c]){const s=a.nextElementSibling;if(s&&s.matches('span.nm')){const b=document.createElement('a');b.className=s.className;b.href=W[e.c];b.target='_blank';b.rel='noopener';b.title='前往發行公司基金專頁';b.dataset.ef=1;b.textContent=s.textContent;s.replaceWith(b)}}
+}};
+let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;run()})}}).observe(document.body,{childList:true,subtree:true});run()}
+</script>
+</body>
+</html>

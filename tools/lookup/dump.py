@@ -1,6 +1,6 @@
 import json,os
 from playwright.sync_api import sync_playwright
-P="asic tsmc osat pcb cpo wafer memory passive powersemi cooling network robot drone satellite pqc quantum power rare chem biotech finance shipping geo group natlab ces".split()+['icdesign','steel']
+P="asic tsmc osat pcb cpo wafer memory passive powersemi cooling network robot drone satellite pqc quantum power rare chem biotech finance shipping geo group natlab ces".split()+['icdesign','steel','enviro']
 out={}
 with sync_playwright() as pw:
     b=pw.chromium.launch()

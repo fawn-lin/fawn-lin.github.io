@@ -11,6 +11,11 @@ for f in ('dump','robot','build','out'):
     if r.returncode:stop(f'{f}.py 失敗\n'+r.stderr[-1500:])
 new_txt=open(OUT).read();new=json.loads(new_txt)
 html=open('lookup/index.html').read();NAMES=re.findall(r'\["([^"]+)","[^"]+","[a-z0-9]+/"\]',html)
+# 新增概念時索引會位移：把舊資料的索引依名稱對到新索引再比較
+_h=subprocess.run(['git','show','HEAD:lookup/index.html'],capture_output=True,text=True).stdout
+ON=re.findall(r'\["([^"]+)","[^"]+","[a-z0-9]+/"\]',_h) or NAMES
+if ON!=NAMES:
+    for r in old:r[8]=[[NAMES.index(ON[k[0]]),*k[1:]] for k in r[8] if ON[k[0]] in NAMES]
 PATHS=re.findall(r'\["[^"]+","[^"]+","([a-z0-9]+)/"\]',html)
 errs=[x for x in json.load(open(D+'dump.json')) if x not in PATHS]
 if errs or len(PATHS)!=len(set(PATHS)):stop(f'概念清單不一致 {errs}')
