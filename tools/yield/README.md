@@ -11,3 +11,11 @@ Claude 頁面：https://claude.ai/artifact/2c3VBXRNJLuNQfWJTZq3bS（同樣兩個
 5. `python3 calc.py 股價日 股利期間 營收月 營收說明 更新時間` → data.js（含 window.META）。
 公司官網連結在 yield/sites.js（window.SITES，代號→網址），不用每天更新；有新掛牌公司時，在 mopsov 分頁用 ajax_t51sb01（TYPEK=sii/otc/rotc）重抓「公司網址」欄。
 6. 版面有改時才需要 `python3 build.py`（由 head.html、body.html、app.js 組出 index.html，在 tools/yield 執行後複製到 yield/）。
+
+## XQ 自選股清單（.dsl）
+data.js 更新並複製到 yield/data.js 後，在 repo 根目錄：
+```
+node tools/yield/dsl_rows.js yield/index.html > syms.txt
+python3 tools/yield/dsl.py syms.txt yield/yield.dsl
+```
+清單名稱「殖利率排行」：個股（上市、上櫃 .TW，興櫃 .TE，排除分割配股／面額變更）依合計殖利率由高到低，後接 ETF（同樣排序）。清單 ID 固定，匯入 XQ 會更新同一張清單。格式與寫檔程式共用 tools/ma60/dsl.py。
