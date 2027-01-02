@@ -3,6 +3,7 @@
 用法：node dsl_rows.js ../../yield/index.html > syms.txt
       python3 dsl.py syms.txt 輸出.dsl [清單名稱]"""
 import sys, os
+sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ma60'))
 from dsl import write_dsl
 
