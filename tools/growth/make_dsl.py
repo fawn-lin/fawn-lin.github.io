@@ -4,6 +4,7 @@
 產生 growth/growth.dsl（雙成長選股：RAW 全部）與 growth/growth_an.dsl（雙成長站上季線及附近：分類 A 或 N）。
 """
 import json, os, re, sys
+sys.dont_write_bytecode = True  # 不在 tools/gainers 留下 __pycache__
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'gainers'))
 from make_dsl import write_cfb  # noqa: E402
 
