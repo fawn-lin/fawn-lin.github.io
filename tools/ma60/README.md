@@ -18,3 +18,7 @@
 - 證交所請求間隔約 2.3 秒、櫃買約 0.9 秒、公開資訊觀測站約 3.5 秒；腳本內已處理。
 - 股價未還原權息；ETF 的股票分割（價格整數倍變動）自動還原。
 - 版面在 `head.html`、`body.html`；`build.py` 只替換 `__XXX__` 佔位字串。改版面時改這兩個檔。
+
+## XQ 自選股清單
+
+`python3 tools/ma60/make_dsl.py ma60/index.html ma60/ma60.dsl`：讀頁面的 `const R=`，寫出清單「日週月站上季線」（個股依代號、上市櫃 `.TW`、興櫃 `.TE`，後接 ETF），印出 `{date, total, 上市, 上櫃, 興櫃, ETF}`。格式沿用 tools/gainers/make_dsl.py 的 write_cfb，清單 ID 固定不要改。
